@@ -1,0 +1,642 @@
+{
+  "schema_version": 1,
+  "meta": {
+    "brand": "Trader Expert",
+    "title": "Daily Dashboard",
+    "date": "2026-11-28",
+    "date_label": "Sat Nov 28, 2026",
+    "generated": "2026-11-28T14:50:38",
+    "generated_label": "Sat Nov 28, 2026, 2:50 PM ET",
+    "exported_at": "Sat Nov 28, 2026, 6:36 PM ET",
+    "headline": "Risk-off regime (-0.43); the portfolio scores 62.6/100, mode IMPROVE; 9 red and 30 amber flags, alert; top discovery KNTK (+9.2%).",
+    "disclaimer": "Paper / research only \u00b7 Not financial advice",
+    "footer_disclaimer": "Paper / research only. Not financial advice. No brokerage access; nothing on this page places or recommends a trade.",
+    "sources": [
+      "Master report 2026-11-28 (summary.json, judge, roadmap)",
+      "Holdings file owned by Thalassa (read-only at build time)",
+      "Copilot premarket: session 2026-11-27, last bar Fri Nov 27 05:00 PM ET",
+      "Copilot discover: session 2026-11-27",
+      "Copilot close: n/a",
+      "Black Horse ratings: blackhorse-ratings-2026-11-27.json"
+    ],
+    "gaps": [
+      "Close scan: n/a (no official run under signals/runs; the scanner uses the later premarket run). A demo/test close from Sat Nov 28 11:47 AM ET exists but is not the report source.",
+      "Prior portfolio score: n/a (first master report; no prior to compare).",
+      "Sizing / stress: n/a (input missing).",
+      "13F / smart money: n/a (input missing).",
+      "FXNAX score: n/a (bond fund, excluded from the weighted score)."
+    ],
+    "notes": [
+      "Account dollar balances are intentionally omitted from this file. Scores, weights, coverage and list averages are included."
+    ]
+  },
+  "holdings_as_of": {
+    "text": "Fidelity read 2026-11-26 12:58 PM ET, priced at the 2026-11-25 close. Pending orders not checked.",
+    "read_date": "2026-11-26",
+    "priced_date": "2026-11-25",
+    "trading_days_old": 1,
+    "stale": false,
+    "fresh_label": "1 trading day old \u00b7 read 2026-11-26"
+  },
+  "score": {
+    "value": 62.634,
+    "display": "62.6",
+    "mode": "IMPROVE",
+    "detail": "IMPROVE; first report; no prior to compare",
+    "prior": null
+  },
+  "regime": {
+    "state": "risk-off",
+    "label": "Risk-off",
+    "composite": -0.426,
+    "composite_display": "-0.43",
+    "prev_composite": -0.614,
+    "prev_display": "-0.61",
+    "detail": "composite -0.43 (prior -0.61)",
+    "date": "2026-11-27"
+  },
+  "flags": {
+    "red": 9,
+    "amber": 30,
+    "alert": true,
+    "detail": "1 count toward an alert; alert: YES"
+  },
+  "coverage": {
+    "unique": 375,
+    "scanned": 375,
+    "scored": 357
+  },
+  "scanner": {
+    "mode": "premarket",
+    "asof_session": "2026-11-27",
+    "asof_last_bar": "Fri Nov 27 05:00 PM ET",
+    "close_note": "Close scan: n/a",
+    "movers": [
+      {
+        "ticker": "SNDK",
+        "ret": 0.161747,
+        "move": "+16.17%",
+        "signal": "intraday, z=+1.8",
+        "severity": "teal"
+      },
+      {
+        "ticker": "QUCY",
+        "ret": 0.160977,
+        "move": "+16.10%",
+        "signal": "intraday, z=+2.1",
+        "severity": "amber"
+      },
+      {
+        "ticker": "KSTR",
+        "ret": 0.136431,
+        "move": "+13.64%",
+        "signal": "intraday, z=+3.5",
+        "severity": "red"
+      },
+      {
+        "ticker": "BRF",
+        "ret": 0.123149,
+        "move": "+12.31%",
+        "signal": "intraday, z=+2.2",
+        "severity": "amber"
+      },
+      {
+        "ticker": "CNXT",
+        "ret": 0.120239,
+        "move": "+12.02%",
+        "signal": "intraday, z=+3.4",
+        "severity": "red"
+      },
+      {
+        "ticker": "EWZS",
+        "ret": 0.106103,
+        "move": "+10.61%",
+        "signal": "intraday, z=+2.0",
+        "severity": "teal"
+      },
+      {
+        "ticker": "FLBR",
+        "ret": 0.100883,
+        "move": "+10.09%",
+        "signal": "intraday, z=+2.8",
+        "severity": "amber"
+      },
+      {
+        "ticker": "EWZ",
+        "ret": 0.100282,
+        "move": "+10.03%",
+        "signal": "intraday, z=+2.8",
+        "severity": "amber"
+      }
+    ],
+    "unusual": [
+      {
+        "ticker": "EEMA",
+        "relvol": 6.07,
+        "relvol_display": "6.1x",
+        "signal": "by 01:00 PM",
+        "severity": "red"
+      },
+      {
+        "ticker": "EPU",
+        "relvol": 3.22,
+        "relvol_display": "3.2x",
+        "signal": "by 01:00 PM",
+        "severity": "amber"
+      },
+      {
+        "ticker": "AAXJ",
+        "relvol": 2.86,
+        "relvol_display": "2.9x",
+        "signal": "by 01:00 PM",
+        "severity": "amber"
+      },
+      {
+        "ticker": "SNDK",
+        "relvol": 2.76,
+        "relvol_display": "2.8x",
+        "signal": "by 04:45 PM",
+        "severity": "amber"
+      },
+      {
+        "ticker": "FTAG",
+        "relvol": 2.74,
+        "relvol_display": "2.7x",
+        "signal": "by 09:45 AM",
+        "severity": "amber"
+      },
+      {
+        "ticker": "ARKQ",
+        "relvol": 2.7,
+        "relvol_display": "2.7x",
+        "signal": "by 01:00 PM",
+        "severity": "amber"
+      }
+    ]
+  },
+  "ideas": [
+    {
+      "ticker": "LLY",
+      "score": 77.7,
+      "score_display": "77.7",
+      "label": "heroic",
+      "label_short": "heroic",
+      "lists": [
+        "Black Horse"
+      ],
+      "lists_display": "Black Horse",
+      "fit": "fits (defensive beta); trend pillar 18/20, beta 0.39"
+    },
+    {
+      "ticker": "DV",
+      "score": 73.6,
+      "score_display": "73.6",
+      "label": "priced for less than history",
+      "label_short": "less than history",
+      "lists": [
+        "Black Horse"
+      ],
+      "lists_display": "Black Horse",
+      "fit": "fits (defensive beta); trend pillar 17/20, beta 0.91"
+    },
+    {
+      "ticker": "TOST",
+      "score": 73.0,
+      "score_display": "73.0",
+      "label": "priced for less than history",
+      "label_short": "less than history",
+      "lists": [
+        "Black Horse",
+        "AI DataCenter"
+      ],
+      "lists_display": "Black Horse, AI DataCenter",
+      "fit": "against regime (high beta); trend pillar 17/20, beta 1.71"
+    },
+    {
+      "ticker": "ANET",
+      "score": 72.8,
+      "score_display": "72.8",
+      "label": "stretched",
+      "label_short": "stretched",
+      "lists": [
+        "Black Horse",
+        "AI DataCenter"
+      ],
+      "lists_display": "Black Horse, AI DataCenter",
+      "fit": "against regime (high beta); trend pillar 15/20, beta 1.64"
+    },
+    {
+      "ticker": "SHEL",
+      "score": 71.4,
+      "score_display": "71.4",
+      "label": "stretched",
+      "label_short": "stretched",
+      "lists": [
+        "Energy"
+      ],
+      "lists_display": "Energy",
+      "fit": "fits (defensive beta); trend pillar 16/20, beta -0.25"
+    },
+    {
+      "ticker": "LMT",
+      "score": 69.4,
+      "score_display": "69.4",
+      "label": "roughly fair",
+      "label_short": "roughly fair",
+      "lists": [
+        "Defense"
+      ],
+      "lists_display": "Defense",
+      "fit": "fits (defensive beta); trend pillar 16/20, beta 0.08"
+    },
+    {
+      "ticker": "CVX",
+      "score": 67.8,
+      "score_display": "67.8",
+      "label": "roughly fair",
+      "label_short": "roughly fair",
+      "lists": [
+        "Energy",
+        "Dividends"
+      ],
+      "lists_display": "Energy, Dividends",
+      "fit": "fits (defensive beta); trend pillar 17/20, beta 0.45"
+    },
+    {
+      "ticker": "EWW",
+      "score": 67.6,
+      "score_display": "67.6",
+      "label": "priced for less than history",
+      "label_short": "less than history",
+      "lists": [
+        "Dividends"
+      ],
+      "lists_display": "Dividends",
+      "fit": "neutral; trend pillar 13/20"
+    },
+    {
+      "ticker": "GD",
+      "score": 61.8,
+      "score_display": "61.8",
+      "label": "roughly fair",
+      "label_short": "roughly fair",
+      "lists": [
+        "Defense"
+      ],
+      "lists_display": "Defense",
+      "fit": "fits (defensive beta); trend pillar 12/20, beta 0.30"
+    }
+  ],
+  "accounts": [
+    {
+      "name": "UTMA",
+      "score": 62.63,
+      "score_display": "62.6",
+      "list_avg": 59.08,
+      "list_avg_display": "59.1",
+      "coverage": 0.7798,
+      "coverage_display": "78% of account value scored",
+      "unscored": [
+        "FXNAX"
+      ]
+    },
+    {
+      "name": "SEP-IRA",
+      "score": 62.63,
+      "score_display": "62.6",
+      "list_avg": 62.15,
+      "list_avg_display": "62.1",
+      "coverage": 0.8938,
+      "coverage_display": "89% of account value scored",
+      "unscored": [
+        "FXNAX"
+      ]
+    }
+  ],
+  "gap_contributors": [
+    {
+      "ticker": "FSKAX",
+      "score": 63.0,
+      "share": 0.733,
+      "share_display": "73.3%",
+      "gap_points": 20.06
+    },
+    {
+      "ticker": "FTIHX",
+      "score": 61.3,
+      "share": 0.224,
+      "share_display": "22.4%",
+      "gap_points": 6.13
+    },
+    {
+      "ticker": "LMT",
+      "score": 69.4,
+      "share": 0.0151,
+      "share_display": "1.5%",
+      "gap_points": 0.41
+    },
+    {
+      "ticker": "NVDA",
+      "score": 65.0,
+      "share": 0.0119,
+      "share_display": "1.2%",
+      "gap_points": 0.33
+    },
+    {
+      "ticker": "INTC",
+      "score": 42.4,
+      "share": 0.0092,
+      "share_display": "0.9%",
+      "gap_points": 0.25
+    },
+    {
+      "ticker": "FCX",
+      "score": 53.4,
+      "share": 0.0068,
+      "share_display": "0.7%",
+      "gap_points": 0.19
+    }
+  ],
+  "actions": [
+    "Track the funds' trend, valuation and catalyst pillars daily: FSKAX and FTIHX are 96% of the 27.4-point gap, and +1 point on a fund pillar adds 0.96.",
+    "Treat INTC and FCX as a small lever: together 0.44 point of the gap; fixing both to 90 adds +0.44.",
+    "Test paper swaps and fund-mix changes against the method: realistic ones add +0.7; the ceilings (67.0 and 73.6) are extreme concentration and still below 90.",
+    "Watch the market-led path to 70: funds closing 25% of their pillar shortfall gives 69.3; 50% gives 75.8.",
+    "Research step: decide whether bond funds should be scored; FXNAX is excluded today."
+  ],
+  "list_averages": [
+    {
+      "list": "UTMA",
+      "n": 7,
+      "scored": 6,
+      "avg": 59.08,
+      "avg_display": "59.1"
+    },
+    {
+      "list": "SEP-IRA",
+      "n": 3,
+      "scored": 2,
+      "avg": 62.15,
+      "avg_display": "62.1"
+    },
+    {
+      "list": "Black Horse",
+      "n": 49,
+      "scored": 46,
+      "avg": 52.92,
+      "avg_display": "52.9"
+    },
+    {
+      "list": "Book A",
+      "n": 9,
+      "scored": 8,
+      "avg": 56.29,
+      "avg_display": "56.3"
+    },
+    {
+      "list": "Book B",
+      "n": 10,
+      "scored": 10,
+      "avg": 51.95,
+      "avg_display": "52.0"
+    },
+    {
+      "list": "Planned UTMA mix",
+      "n": 20,
+      "scored": 17,
+      "avg": 59.76,
+      "avg_display": "59.8"
+    },
+    {
+      "list": "AI DataCenter",
+      "n": 17,
+      "scored": 17,
+      "avg": 57.73,
+      "avg_display": "57.7"
+    },
+    {
+      "list": "Added names",
+      "n": 3,
+      "scored": 3,
+      "avg": 51.67,
+      "avg_display": "51.7"
+    },
+    {
+      "list": "Defense",
+      "n": 11,
+      "scored": 11,
+      "avg": 56.76,
+      "avg_display": "56.8"
+    },
+    {
+      "list": "Dividends",
+      "n": 20,
+      "scored": 16,
+      "avg": 57.73,
+      "avg_display": "57.7"
+    },
+    {
+      "list": "Energy",
+      "n": 10,
+      "scored": 10,
+      "avg": 53.4,
+      "avg_display": "53.4"
+    },
+    {
+      "list": "Fintech",
+      "n": 9,
+      "scored": 9,
+      "avg": 55.2,
+      "avg_display": "55.2"
+    },
+    {
+      "list": "HealthCare",
+      "n": 13,
+      "scored": 13,
+      "avg": 50.6,
+      "avg_display": "50.6"
+    },
+    {
+      "list": "US Market",
+      "n": 17,
+      "scored": 13,
+      "avg": 51.05,
+      "avg_display": "51.0"
+    },
+    {
+      "list": "YAZ Ind. Ticks",
+      "n": 175,
+      "scored": 171,
+      "avg": 49.98,
+      "avg_display": "50.0"
+    },
+    {
+      "list": "Yaz ETFs",
+      "n": 153,
+      "scored": 146,
+      "avg": 57.01,
+      "avg_display": "57.0"
+    }
+  ],
+  "black_horse": {
+    "asof": "2026-11-27",
+    "items": [
+      {
+        "ticker": "ADP",
+        "stars": 4,
+        "score": 68.6,
+        "score_display": "68.6",
+        "reason": "Strong uptrend: above all MAs (316.72 vs 200d 245.67), RSI 66.5, FCF $6.5B, op margin 27%; extended near 52w high 319.58 - buy pullback"
+      },
+      {
+        "ticker": "BUG",
+        "stars": 4,
+        "score": 58.6,
+        "score_display": "58.6",
+        "reason": "Cyber ETF above 200d (47.62 vs 36.69), reclaimed 20d 46.14, 1y +53%, volume 2x avg; buy on pullback to 46-47"
+      },
+      {
+        "ticker": "PJP",
+        "stars": 4,
+        "score": 61.0,
+        "score_display": "61.0",
+        "reason": "Pharma ETF in steady uptrend: above 20/50/200d (130.72 vs 200d 116.49), 1y +22.7%, near 52w high 132.59; defensive leadership in risk-off tape"
+      }
+    ]
+  },
+  "discovery": {
+    "asof": "2026-11-27",
+    "candidates": [
+      {
+        "ticker": "KNTK",
+        "name": "Kinetik Holdings Inc.",
+        "ret": 0.0925,
+        "move": "+9.2%",
+        "direction": "bullish",
+        "score": 76.4,
+        "score_display": "76.4",
+        "sector": "Energy",
+        "new_high": true,
+        "new_low": false,
+        "why": "Bullish: 1.9x volume, +9.3% (+4.7\u03c3), new 52-week high, relative-strength breakout vs SPY (3-month). Links: theme: XLE; moves with: XLE 0.67, DVN 0.66, CQP 0.63."
+      },
+      {
+        "ticker": "NTSK",
+        "name": "Netskope, Inc.",
+        "ret": 0.0779,
+        "move": "+7.8%",
+        "direction": "bullish",
+        "score": 54.7,
+        "score_display": "54.7",
+        "sector": "n/a",
+        "new_high": true,
+        "new_low": false,
+        "why": "Bullish: +7.8% (+1.7\u03c3), new 52-week high, relative-strength breakout vs SPY (3-month). Links: moves with: BUG 0.91, WCBR 0.91, CIBR 0.85."
+      },
+      {
+        "ticker": "NPK",
+        "name": "National Presto Industries, Inc",
+        "ret": 0.0298,
+        "move": "+3.0%",
+        "direction": "bullish",
+        "score": 50.8,
+        "score_display": "50.8",
+        "sector": "Industrials",
+        "new_high": true,
+        "new_low": false,
+        "why": "Bullish: +3.0% (+1.3\u03c3), new 52-week high, relative-strength breakout vs SPY (3-month). Links: theme: XLI, ITA, PPA, ARKX, RKLB; moves with: PKB 0.65, WAB 0.64, MISL 0.64."
+      },
+      {
+        "ticker": "UPBD",
+        "name": "Upbound Group, Inc.",
+        "ret": 0.0529,
+        "move": "+5.3%",
+        "direction": "bullish",
+        "score": 50.4,
+        "score_display": "50.4",
+        "sector": "Consumer Discretionary",
+        "new_high": true,
+        "new_low": false,
+        "why": "Bullish: +5.3% (+1.4\u03c3), new 52-week high, relative-strength breakout vs SPY (3-month). Links: theme: XLY; moves with: ITB 0.67, VYX 0.61, IHI 0.55."
+      },
+      {
+        "ticker": "CRVL",
+        "name": "CorVel Corp.",
+        "ret": 0.0214,
+        "move": "+2.1%",
+        "direction": "bullish",
+        "score": 49.4,
+        "score_display": "49.4",
+        "sector": "Health Care",
+        "new_high": true,
+        "new_low": false,
+        "why": "Bullish: +2.1% (+1.3\u03c3), new 52-week high, relative-strength breakout vs SPY (3-month). Links: theme: XLV; moves with: DUK 0.57, D 0.56, XLP 0.56."
+      },
+      {
+        "ticker": "WTW",
+        "name": "Willis Towers Watson Public Lim",
+        "ret": 0.0207,
+        "move": "+2.1%",
+        "direction": "bullish",
+        "score": 49.3,
+        "score_display": "49.3",
+        "sector": "Financials",
+        "new_high": true,
+        "new_low": false,
+        "why": "Bullish: +2.1% (+1.2\u03c3), new 52-week high, relative-strength breakout vs SPY (3-month). Links: theme: XLF; moves with: DIVB 0.77, ADP 0.72, NSRGY 0.69."
+      },
+      {
+        "ticker": "DV",
+        "name": "DoubleVerify Holdings, Inc.",
+        "ret": 0.0015,
+        "move": "+0.1%",
+        "direction": "bullish",
+        "score": 48.3,
+        "score_display": "48.3",
+        "sector": "Communication Services",
+        "new_high": false,
+        "new_low": false,
+        "why": "Bullish: 8.2x volume, +0.1% (+0.7\u03c3), within 2% of 52-week high. Links: theme: XLC."
+      },
+      {
+        "ticker": "GT",
+        "name": "The Goodyear Tire & Rubber Comp",
+        "ret": -0.0307,
+        "move": "-3.1%",
+        "direction": "bearish",
+        "score": 28.2,
+        "score_display": "28.2",
+        "sector": "Consumer Discretionary",
+        "new_high": false,
+        "new_low": true,
+        "why": "Bearish: -3.1% (-1.1\u03c3), new 52-week low. Links: theme: XLY; moves with: VFH 0.51, LMND 0.51, XLF 0.50."
+      },
+      {
+        "ticker": "VRTX",
+        "name": "Vertex Pharmaceuticals Incorpor",
+        "ret": -0.0524,
+        "move": "-5.2%",
+        "direction": "bearish",
+        "score": 28.0,
+        "score_display": "28.0",
+        "sector": "Health Care",
+        "new_high": false,
+        "new_low": false,
+        "why": "Bearish: -5.2% (-2.8\u03c3). Links: theme: XLV, XBI, PBE, PJP; moves with: PJP 0.68, FHLC 0.67, XLV 0.66."
+      },
+      {
+        "ticker": "AMSF",
+        "name": "AMERISAFE, Inc.",
+        "ret": -0.0022,
+        "move": "-0.2%",
+        "direction": "bearish",
+        "score": 21.4,
+        "score_display": "21.4",
+        "sector": "Financials",
+        "new_high": false,
+        "new_low": true,
+        "why": "Bearish: -0.2% (-0.1\u03c3), new 52-week low. Links: theme: XLF; moves with: FJTSY 0.63."
+      }
+    ]
+  }
+}
