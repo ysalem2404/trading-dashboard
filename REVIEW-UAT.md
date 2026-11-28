@@ -1,0 +1,67 @@
+# Dashboard review and UAT — data.json refactor, 28 Nov 2026
+
+Paper/research only. Not financial advice. Served over `python3 -m http.server` at `http://127.0.0.1:8765/` and exercised with Playwright-core against system Chrome.
+
+Reviewed files: `dashboard.html` / `index.html`, `data.json` (schema_version 1, from the 28 Nov 2026 master report). Runner: `/workspace/trading-journal/tools/dashboard/run_review_repo.mjs`. Raw results: `review-results.json`.
+
+Screenshots (re-rendered after the fixes below): `preview-dark.png`, `preview-light.png` (1440×1000), `preview-mobile-dark.png`, `preview-mobile-light.png` (390×1600), `preview-fallback-error.png` (missing `data.json`).
+
+## 1) Senior Dev + QA + UI/UX
+
+| Item | Result | Notes |
+|---|---|---|
+| Data loads over HTTP | **Pass** | `fetch('data.json', { cache: 'no-store' })` succeeds; `data-ready="ok"`. |
+| Responsiveness 1440 / 1024 / 768 / 390 / 360 | **Pass** | `scrollWidth` equals the viewport width at every size, both themes. No page-level horizontal scroll. |
+| Theme toggle, `?theme=`, persistence, prefers-color-scheme, ARIA, keyboard, no FOUC | **Pass** | Same behaviour as the previous MVP. Toggle is 110×44px. |
+| No JS console errors | **Pass** | Zero `console.error` / `pageerror` on the happy path (a silent favicon data-URI was added so Chrome does not 404 `/favicon.ico`). |
+| Fallback: missing `data.json` | **Pass** | Error card names the 404, explains the `file://` gotcha, and shows `python3 -m http.server 8080`. KPI / main / extras cards are hidden. Paper-only label stays in the header and footer. |
+| Fallback: malformed JSON | **Pass** | Error card says the file is not valid JSON and how to regenerate it. |
+| Fallback: missing optional section | **Pass** | Payload without `scanner`, `discovery` or `black_horse` still renders the score and shows **n/a** in the empty modules; the page does not break. |
+| XSS-safe rendering | **Pass** | `<script>` and `<img onerror>` in ticker, rationale and headline render as text (`textContent` / `createElement`). `window.__xss` stays unset; no injected nodes. |
+| Clean Fintech polish | **Pass** (after fixes) | Navy canvas, white / soft-blue cards, Dark/Light toggle, responsive grid. |
+
+## 2) Senior Trader Analyst UAT
+
+Programmatic DOM-vs-`data.json` check (every displayed mover, unusual-activity row, idea, account score, gap share, roadmap action, list average, Black Horse name and discovery move).
+
+| Use case | Result | Notes |
+|---|---|---|
+| Score and regime | **Pass** | 62.6 / 100, IMPROVE, Risk-off, composite −0.43 (prior −0.61). Matches `data.json` and the Friday report. |
+| Movers and flags | **Pass** | 9 red / 30 amber, alert YES. Top eight official moves and unusual volume (EEMA 6.1x, signal “by 01:00 PM” — the multiple is no longer repeated). Close scan labelled n/a. |
+| Opportunities and rationales | **Pass** | All nine PM Ideas, including LLY 77.7 heroic, DV 73.6 less than history, TOST 73.0, ANET 72.8 stretched, SHEL 71.4 stretched, with official `fit` text. |
+| Portfolio health | **Pass** | UTMA / SEP-IRA weighted scores 62.6, list averages 59.1 / 62.1, coverage 78% / 89%, FSKAX 73.3% and FTIHX 22.4% of the gap, Improve actions. **No account dollar balances** on the page or in `data.json`. |
+| Useful as a paper/research copilot | **Pass** | Data date, holdings freshness (read 2026-11-26, 1 trading day old) and “Paper / research only · Not financial advice” are in the header and footer. Gaps (close, prior score, 13F, sizing, FXNAX) stay n/a. Every DOM value matched `data.json`. |
+
+## Fixes applied in this pass
+
+1. **Dynamic data no longer baked into the HTML.** The page fetches `data.json` and renders with `textContent` / `createElement` only.
+2. **Duplicate volume multiple** (“6.1x” and “6.1x volume”) is gone. The Rel Vol column shows the multiple; the signal is a time window such as “by 01:00 PM”.
+3. **Account dollar balances omitted** from `data.json` and the UI (scores, coverage percentages and list averages remain).
+4. **Unclosed `@media (max-width: 640px)`** after the earlier tablet-stack edit had left the error-state CSS inside the phone breakpoint, so the 404 card still showed empty KPI modules on desktop. The query is closed; error CSS is global. Re-tested at 1440px.
+5. **Error card leftover “Loading dashboard data…”** headline is cleared when a load fails.
+6. **Favicon data-URI** so a missing `/favicon.ico` does not show up as a console 404.
+
+## Remaining known issues
+
+- Official close scan, prior score, sizing/stress and 13F stay n/a (same as the Friday report).
+- Desktop 1440×1000 and mobile 390×1600 screenshots still clip content below the fold (vertical scroll only).
+- NTSK sector is n/a in Discovery (source field was NaN).
+- Black Horse ADP notes still contain a company fundamental (“FCF $6.5B”) from the ratings file. That is not an account balance.
+- Opening the HTML as `file://` is expected to fail; the error card tells you to use `python3 -m http.server` or GitHub Pages.
+
+## Local test and publish commands (not run)
+
+```bash
+cd /workspace/trading-journal/dashboard-repo
+python3 -m http.server 8080
+# open http://127.0.0.1:8080/
+
+# regenerate data from a later master report, then refresh the browser
+python3 /workspace/trading-journal/tools/dashboard/export_data.py --date YYYY-MM-DD --data-out /workspace/trading-journal/dashboard-repo/data.json
+
+# publish (do this yourself; this review did not init or push)
+git init
+git add .
+git commit -m "Initial trading dashboard (paper/research only)"
+gh repo create ysalem2404/trading-dashboard --private --source . --push
+```

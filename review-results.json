@@ -1,0 +1,275 @@
+{
+  "widths": [
+    {
+      "width": 1440,
+      "theme": "dark",
+      "scrollWidth": 1440,
+      "clientWidth": 1440,
+      "overflow": false,
+      "delta": 0,
+      "toggle": {
+        "w": 110,
+        "h": 44,
+        "label": "Switch to light theme",
+        "pressed": "false"
+      },
+      "toggleOk": true,
+      "themeOk": true,
+      "ready": "ok",
+      "consoleErrors": []
+    },
+    {
+      "width": 1440,
+      "theme": "light",
+      "scrollWidth": 1440,
+      "clientWidth": 1440,
+      "overflow": false,
+      "delta": 0,
+      "toggle": {
+        "w": 110,
+        "h": 44,
+        "label": "Switch to dark theme",
+        "pressed": "true"
+      },
+      "toggleOk": true,
+      "themeOk": true,
+      "ready": "ok",
+      "consoleErrors": []
+    },
+    {
+      "width": 1024,
+      "theme": "dark",
+      "scrollWidth": 1024,
+      "clientWidth": 1024,
+      "overflow": false,
+      "delta": 0,
+      "toggle": {
+        "w": 110,
+        "h": 44,
+        "label": "Switch to light theme",
+        "pressed": "false"
+      },
+      "toggleOk": true,
+      "themeOk": true,
+      "ready": "ok",
+      "consoleErrors": []
+    },
+    {
+      "width": 1024,
+      "theme": "light",
+      "scrollWidth": 1024,
+      "clientWidth": 1024,
+      "overflow": false,
+      "delta": 0,
+      "toggle": {
+        "w": 110,
+        "h": 44,
+        "label": "Switch to dark theme",
+        "pressed": "true"
+      },
+      "toggleOk": true,
+      "themeOk": true,
+      "ready": "ok",
+      "consoleErrors": []
+    },
+    {
+      "width": 768,
+      "theme": "dark",
+      "scrollWidth": 768,
+      "clientWidth": 768,
+      "overflow": false,
+      "delta": 0,
+      "toggle": {
+        "w": 110,
+        "h": 44,
+        "label": "Switch to light theme",
+        "pressed": "false"
+      },
+      "toggleOk": true,
+      "themeOk": true,
+      "ready": "ok",
+      "consoleErrors": []
+    },
+    {
+      "width": 768,
+      "theme": "light",
+      "scrollWidth": 768,
+      "clientWidth": 768,
+      "overflow": false,
+      "delta": 0,
+      "toggle": {
+        "w": 110,
+        "h": 44,
+        "label": "Switch to dark theme",
+        "pressed": "true"
+      },
+      "toggleOk": true,
+      "themeOk": true,
+      "ready": "ok",
+      "consoleErrors": []
+    },
+    {
+      "width": 390,
+      "theme": "dark",
+      "scrollWidth": 390,
+      "clientWidth": 390,
+      "overflow": false,
+      "delta": 0,
+      "toggle": {
+        "w": 110,
+        "h": 44,
+        "label": "Switch to light theme",
+        "pressed": "false"
+      },
+      "toggleOk": true,
+      "themeOk": true,
+      "ready": "ok",
+      "consoleErrors": []
+    },
+    {
+      "width": 390,
+      "theme": "light",
+      "scrollWidth": 390,
+      "clientWidth": 390,
+      "overflow": false,
+      "delta": 0,
+      "toggle": {
+        "w": 110,
+        "h": 44,
+        "label": "Switch to dark theme",
+        "pressed": "true"
+      },
+      "toggleOk": true,
+      "themeOk": true,
+      "ready": "ok",
+      "consoleErrors": []
+    },
+    {
+      "width": 360,
+      "theme": "dark",
+      "scrollWidth": 360,
+      "clientWidth": 360,
+      "overflow": false,
+      "delta": 0,
+      "toggle": {
+        "w": 110,
+        "h": 44,
+        "label": "Switch to light theme",
+        "pressed": "false"
+      },
+      "toggleOk": true,
+      "themeOk": true,
+      "ready": "ok",
+      "consoleErrors": []
+    },
+    {
+      "width": 360,
+      "theme": "light",
+      "scrollWidth": 360,
+      "clientWidth": 360,
+      "overflow": false,
+      "delta": 0,
+      "toggle": {
+        "w": 110,
+        "h": 44,
+        "label": "Switch to dark theme",
+        "pressed": "true"
+      },
+      "toggleOk": true,
+      "themeOk": true,
+      "ready": "ok",
+      "consoleErrors": []
+    }
+  ],
+  "theme": {
+    "urlParam": {
+      "theme": "light",
+      "stored": null,
+      "pass": true,
+      "errors": []
+    },
+    "clickPersists": {
+      "after": {
+        "theme": "dark",
+        "stored": "dark",
+        "label": "Switch to light theme",
+        "pressed": "false"
+      },
+      "pass": true
+    },
+    "storageBeatsPrefers": {
+      "pass": true
+    },
+    "prefersLight": {
+      "theme": "light",
+      "pass": true
+    },
+    "prefersDark": {
+      "pass": true
+    },
+    "urlBeatsStorage": {
+      "pass": true
+    },
+    "foucGuard": {
+      "scriptBeforeStyle": true,
+      "viewport": true,
+      "fetchNoStore": true,
+      "pass": true
+    }
+  },
+  "keyboard": {
+    "focused": true,
+    "after": {
+      "theme": "light",
+      "label": "Switch to dark theme",
+      "pressed": "true"
+    },
+    "pass": true
+  },
+  "numbers": [],
+  "fallback": {
+    "missing": {
+      "errorVisible": true,
+      "mentionsJson": true,
+      "mentionsFix": true,
+      "kpisHidden": true,
+      "errors": [],
+      "pass": true
+    },
+    "malformed": {
+      "errorVisible": true,
+      "mentionsParse": true,
+      "pass": true,
+      "errors": []
+    },
+    "optionalMissing": {
+      "ready": "ok",
+      "scoreOk": true,
+      "naCount": 13,
+      "hasNa": true,
+      "pageDidNotBreak": true,
+      "errors": [],
+      "pass": true
+    }
+  },
+  "xss": {
+    "executed": false,
+    "dialogs": 0,
+    "tickerEscaped": true,
+    "fitEscaped": true,
+    "headlineEscaped": true,
+    "noInjectedNodes": true,
+    "errors": [],
+    "pass": true
+  },
+  "console": [
+    {
+      "where": "desktop-dark-body",
+      "errors": []
+    }
+  ],
+  "dataLoaded": {
+    "ready": "ok",
+    "pass": true
+  }
+}

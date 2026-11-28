@@ -1,0 +1,234 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "trading-dashboard-data.schema.json",
+  "title": "Trader Expert dashboard data",
+  "description": "Daily paper/research dashboard payload. schema_version 1. Account dollar balances must not be included. Scores, weights and coverage are allowed. Not financial advice.",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "score",
+    "regime",
+    "flags",
+    "meta"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "integer",
+      "const": 1
+    },
+    "meta": {
+      "type": "object",
+      "required": [
+        "date"
+      ],
+      "properties": {
+        "brand": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "date": {
+          "type": "string"
+        },
+        "date_label": {
+          "type": "string"
+        },
+        "generated": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "generated_label": {
+          "type": "string"
+        },
+        "exported_at": {
+          "type": "string"
+        },
+        "headline": {
+          "type": "string"
+        },
+        "disclaimer": {
+          "type": "string"
+        },
+        "footer_disclaimer": {
+          "type": "string"
+        },
+        "sources": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "gaps": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "notes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "holdings_as_of": {
+      "type": "object"
+    },
+    "score": {
+      "type": "object",
+      "anyOf": [
+        {
+          "required": [
+            "value"
+          ]
+        },
+        {
+          "required": [
+            "display"
+          ]
+        }
+      ],
+      "properties": {
+        "value": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "display": {
+          "type": "string"
+        },
+        "mode": {
+          "type": "string"
+        },
+        "detail": {
+          "type": "string"
+        },
+        "prior": {
+          "type": [
+            "number",
+            "null"
+          ]
+        }
+      }
+    },
+    "regime": {
+      "type": "object",
+      "anyOf": [
+        {
+          "required": [
+            "state"
+          ]
+        },
+        {
+          "required": [
+            "label"
+          ]
+        }
+      ],
+      "properties": {
+        "state": {
+          "type": "string"
+        },
+        "label": {
+          "type": "string"
+        },
+        "composite": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "composite_display": {
+          "type": "string"
+        },
+        "prev_composite": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "prev_display": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "detail": {
+          "type": "string"
+        },
+        "date": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "flags": {
+      "type": "object",
+      "required": [
+        "red",
+        "amber"
+      ],
+      "properties": {
+        "red": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "amber": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "alert": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "detail": {
+          "type": "string"
+        }
+      }
+    },
+    "coverage": {
+      "type": "object"
+    },
+    "scanner": {
+      "type": "object"
+    },
+    "ideas": {
+      "type": "array"
+    },
+    "accounts": {
+      "type": "array"
+    },
+    "gap_contributors": {
+      "type": "array"
+    },
+    "actions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "list_averages": {
+      "type": "array"
+    },
+    "black_horse": {
+      "type": "object"
+    },
+    "discovery": {
+      "type": "object"
+    }
+  },
+  "additionalProperties": true
+}
