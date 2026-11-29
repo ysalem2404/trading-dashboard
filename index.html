@@ -452,6 +452,29 @@ table.data tr:last-child td { border-bottom: 0; }
   color: var(--muted);
   margin: 0 0 8px;
 }
+table.data.nautilus { font-size: 13px; }
+table.data.nautilus th, table.data.nautilus td { padding-right: 12px; }
+table.data.nautilus .num-empty { color: var(--muted); }
+.nautilus-meta { margin-bottom: 16px; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.nautilus-meta .wide { grid-column: span 2; }
+.nautilus-meta a { color: var(--teal-ink); text-decoration: underline; text-underline-offset: 2px; font-weight: 650; }
+@media (max-width: 640px) {
+  .nautilus-meta { grid-template-columns: 1fr 1fr; }
+  .nautilus-meta .wide { grid-column: 1 / -1; }
+}
+.nautilus-health { margin: 0 0 4px; }
+.nautilus-health .block { margin: 0 0 12px; }
+.nautilus-health .block:last-child { margin-bottom: 0; }
+.nautilus-health .k {
+  display: block;
+  font-size: 12px;
+  font-weight: 650;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 4px;
+}
+.nautilus-health p { margin: 0; color: var(--ink); line-height: 1.45; }
 
 .stars { color: var(--amber-ink); font-weight: 650; letter-spacing: 0.04em; white-space: nowrap; }
 .why { color: var(--muted); }
@@ -530,6 +553,23 @@ table.data tr:last-child td { border-bottom: 0; }
   table.stack.holdings td.status { grid-area: status; }
   table.stack.holdings td.scorecell { grid-area: score; justify-self: end; }
   table.stack.holdings td.note { grid-area: note; }
+  table.stack.nautilus tr { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+  table.stack.nautilus td {
+    display: grid;
+    grid-template-columns: 108px minmax(0, 1fr);
+    gap: 4px 8px;
+    align-items: start;
+  }
+  table.stack.nautilus td::before {
+    content: attr(data-label);
+    font-size: 11px;
+    font-weight: 650;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  table.stack.nautilus td:not([data-label]) { display: block; }
+  table.stack.nautilus td:not([data-label])::before { content: none; }
 }
 
 @media (max-width: 640px) {
@@ -961,6 +1001,7 @@ html[data-sidebar="collapsed"] .sidebar-collapse svg { transform: rotate(180deg)
         <a class="nav-link" href="#portfolio" aria-label="Portfolio Health"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h16v11H4z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span class="nav-label">Portfolio Health</span></a>
         <a class="nav-link" href="#lists" aria-label="Black Horse / Lists"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12"/><circle cx="4" cy="6" r="1.2" fill="currentColor" stroke="none"/><circle cx="4" cy="12" r="1.2" fill="currentColor" stroke="none"/><circle cx="4" cy="18" r="1.2" fill="currentColor" stroke="none"/></svg><span class="nav-label">Black Horse / Lists</span></a>
         <a class="nav-link" href="#discovery" aria-label="Discovery"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polygon points="12,7 14.5,12 12,17 9.5,12"/></svg><span class="nav-label">Discovery</span></a>
+        <a class="nav-link" href="#nautilus" aria-label="Nautilus Integration"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="8" width="16" height="10" rx="2"/><path d="M12 8V4M9 4h6"/><circle cx="9" cy="13" r="1" fill="currentColor" stroke="none"/><circle cx="15" cy="13" r="1" fill="currentColor" stroke="none"/></svg><span class="nav-label">Nautilus Integration</span></a>
         <a class="nav-link" href="#report" aria-label="Report"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h6"/></svg><span class="nav-label">Report</span></a>
       </nav>
       <div class="sidebar-bottom">
@@ -1109,6 +1150,40 @@ html[data-sidebar="collapsed"] .sidebar-collapse svg { transform: rotate(180deg)
                 <tbody id="disc-list"></tbody>
               </table>
             </div>
+          </article>
+        </section>
+
+        <section class="dash-section" id="nautilus" aria-label="Nautilus Integration">
+          <article class="card">
+            <h2>Nautilus Integration</h2>
+            <p class="asof-line" id="nautilus-asof">…</p>
+            <div class="bond-metrics nautilus-meta" id="nautilus-meta"></div>
+            <p class="section-label">Signals</p>
+            <p class="paper-note" id="nautilus-signals-note">Paper / research only. Not trade instructions. Prices stay blank until the daily run writes a real signal.</p>
+            <div class="table-wrap">
+              <table class="data stack nautilus">
+                <thead>
+                  <tr>
+                    <th>Symbol</th>
+                    <th>Direction</th>
+                    <th>Conviction</th>
+                    <th>Entry</th>
+                    <th>Stop</th>
+                    <th>Target</th>
+                    <th>Size %</th>
+                    <th>Invalidation</th>
+                    <th>Source</th>
+                    <th>Timestamp</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody id="nautilus-signals"></tbody>
+              </table>
+            </div>
+            <p class="section-label" style="margin-top:16px">Health</p>
+            <div class="nautilus-health" id="nautilus-health"></div>
+            <p class="section-label" style="margin-top:16px">Next steps</p>
+            <ul class="gap-list" id="nautilus-next"></ul>
           </article>
         </section>
 
@@ -1463,6 +1538,8 @@ html[data-sidebar="collapsed"] .sidebar-collapse svg { transform: rotate(180deg)
 
     text($("disc-asof"), disc && disc.asof ? ("Scan as of " + disc.asof + " close · top unlisted candidates") : "n/a");
     renderDiscovery($("disc-list"), disc && Array.isArray(disc.candidates) ? disc.candidates : null);
+
+    renderNautilus(data.nautilus);
 
     text($("footer-disclaimer"), meta.footer_disclaimer, $("footer-disclaimer") && $("footer-disclaimer").textContent);
     var built = "Dashboard data exported " + (meta.exported_at || "n/a") + ". Report generated " + (meta.generated_label || "n/a") + ". Data dates as shown on each card.";
@@ -2104,6 +2181,156 @@ html[data-sidebar="collapsed"] .sidebar-collapse svg { transform: rotate(180deg)
       var valueText = c.display || (isNaN(n) ? "n/a" : (n >= 0 ? "+" : "") + n.toFixed(2));
       root.appendChild(barRow(c.label || c.key || "n/a", width, valueText, fillBand));
     });
+  }
+
+  function directionBand(dir) {
+    var d = String(dir || "").toUpperCase();
+    if (d === "LONG") return "green";
+    if (d === "SHORT") return "red";
+    if (d === "FLAT") return "teal";
+    if (d === "PENDING") return "amber";
+    return "grey";
+  }
+
+  function signalStatusBand(status) {
+    var s = String(status || "").toLowerCase();
+    if (s.indexOf("await") !== -1 || s.indexOf("pending") !== -1) return "amber";
+    if (s.indexOf("active") !== -1 || s.indexOf("open") !== -1) return "teal";
+    if (s.indexOf("closed") !== -1 || s.indexOf("cancel") !== -1) return "grey";
+    return "grey";
+  }
+
+  function metric(label, value) {
+    var wrap = el("div");
+    wrap.appendChild(el("span", "k", label));
+    wrap.appendChild(el("span", "v", value == null || value === "" ? "n/a" : String(value)));
+    return wrap;
+  }
+
+  function healthBlock(label, value) {
+    var wrap = el("div", "block");
+    wrap.appendChild(el("span", "k", label));
+    wrap.appendChild(el("p", "", value == null || value === "" ? "n/a" : String(value)));
+    return wrap;
+  }
+
+  function renderNautilus(n) {
+    var meta = $("nautilus-meta");
+    var health = $("nautilus-health");
+    var next = $("nautilus-next");
+    var tbody = $("nautilus-signals");
+    var cols = [
+      ["symbol", "Symbol"],
+      ["direction", "Direction"],
+      ["conviction", "Conviction"],
+      ["entry", "Entry"],
+      ["stop", "Stop"],
+      ["target", "Target"],
+      ["size_pct", "Size %"],
+      ["invalidation", "Invalidation"],
+      ["source", "Source"],
+      ["timestamp", "Timestamp"],
+      ["status", "Status"]
+    ];
+
+    if (!n || typeof n !== "object") {
+      text($("nautilus-asof"), "n/a — no nautilus object in this report", "n/a");
+      if (meta) { clear(meta); meta.appendChild(el("p", "asof-line", "n/a")); }
+      if (tbody) {
+        clear(tbody);
+        tbody.appendChild(naRow(cols.length, "No signals yet. The daily automation has not written a research signal."));
+      }
+      if (health) { clear(health); health.appendChild(healthBlock("Strategy", "n/a")); health.appendChild(healthBlock("Backtest", "n/a")); }
+      if (next) { clear(next); next.appendChild(el("li", "", "n/a")); }
+      return;
+    }
+
+    var bits = [];
+    if (n.status) bits.push(String(n.status));
+    if (n.mode) bits.push(String(n.mode));
+    if (n.automation) bits.push(String(n.automation));
+    text($("nautilus-asof"), bits.join(" · ") || "n/a", "n/a");
+
+    if (meta) {
+      clear(meta);
+      var statusCell = el("div");
+      statusCell.appendChild(el("span", "k", "Status"));
+      var statusVal = el("span", "v");
+      statusVal.appendChild(pill(n.status === "active" ? "teal" : "grey", n.status || "n/a"));
+      statusCell.appendChild(statusVal);
+      meta.appendChild(statusCell);
+      meta.appendChild(metric("Engine", n.engine));
+      meta.appendChild(metric("Mode", n.mode));
+      meta.appendChild(metric("Automation", n.automation));
+      var repoCell = el("div", "wide");
+      repoCell.appendChild(el("span", "k", "Repo"));
+      var repoVal = el("span", "v");
+      if (n.repo) {
+        var link = el("a");
+        link.href = String(n.repo);
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        var label = String(n.repo).replace(/^https?:\/\//, "");
+        label.split("/").forEach(function (part, i) {
+          if (i) {
+            link.appendChild(document.createElement("wbr"));
+            link.appendChild(document.createTextNode("/"));
+          }
+          link.appendChild(document.createTextNode(part));
+        });
+        repoVal.appendChild(link);
+      } else {
+        repoVal.textContent = "n/a";
+      }
+      repoCell.appendChild(repoVal);
+      meta.appendChild(repoCell);
+      meta.appendChild(metric("Updated", n.updated));
+    }
+
+    if (tbody) {
+      clear(tbody);
+      var signals = Array.isArray(n.signals) ? n.signals : null;
+      if (!signals || !signals.length) {
+        tbody.appendChild(naRow(cols.length, "No signals yet. The daily automation has not written a research signal."));
+      } else {
+        signals.forEach(function (s) {
+          s = s || {};
+          var tr = el("tr");
+          cols.forEach(function (c) {
+            var key = c[0];
+            var td = el("td");
+            td.setAttribute("data-label", c[1]);
+            var val = s[key];
+            if (key === "symbol") td.className = "ticker";
+            if (key === "direction") {
+              td.appendChild(pill(directionBand(val), val || "n/a"));
+            } else if (key === "status") {
+              td.appendChild(pill(signalStatusBand(val), val || "n/a"));
+            } else if (val === null || val === undefined || val === "") {
+              td.classList.add("num-empty");
+              td.textContent = "—";
+            } else {
+              td.textContent = String(val);
+            }
+            tr.appendChild(td);
+          });
+          tbody.appendChild(tr);
+        });
+      }
+    }
+
+    var h = n.health && typeof n.health === "object" ? n.health : {};
+    if (health) {
+      clear(health);
+      health.appendChild(healthBlock("Strategy", h.strategy));
+      health.appendChild(healthBlock("Backtest", h.backtest));
+    }
+    if (next) {
+      clear(next);
+      var steps = Array.isArray(h.next_steps) ? h.next_steps : [];
+      if (!steps.length) next.appendChild(el("li", "", "n/a"));
+      else steps.forEach(function (step) { next.appendChild(el("li", "", step)); });
+    }
   }
 
   function renderReport(data) {
