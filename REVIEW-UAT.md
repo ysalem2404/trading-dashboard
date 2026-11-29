@@ -12,13 +12,13 @@ Screenshots (re-rendered after the fixes below): `preview-dark.png`, `preview-li
 |---|---|---|
 | Data loads over HTTP | **Pass** | `fetch('data.json', { cache: 'no-store' })` succeeds; `data-ready="ok"`. |
 | Responsiveness 1440 / 1024 / 768 / 390 / 360 | **Pass** | `scrollWidth` equals the viewport width at every size, both themes. No page-level horizontal scroll. |
-| Theme toggle, `?theme=`, persistence, prefers-color-scheme, ARIA, keyboard, no FOUC | **Pass** | Same behaviour as the previous MVP. Toggle is 110×44px. |
+| Theme toggle, `?theme=`, persistence, ARIA, keyboard, no FOUC | **Pass** (updated 28 Nov evening) | Dark is now the first-load default. The page no longer follows `prefers-color-scheme`. Toggle is 110×44px. See the theme-default pass below. |
 | No JS console errors | **Pass** | Zero `console.error` / `pageerror` on the happy path (a silent favicon data-URI was added so Chrome does not 404 `/favicon.ico`). |
 | Fallback: missing `data.json` | **Pass** | Error card names the 404, explains the `file://` gotcha, and shows `python3 -m http.server 8080`. KPI / main / extras cards are hidden. Paper-only label stays in the header and footer. |
 | Fallback: malformed JSON | **Pass** | Error card says the file is not valid JSON and how to regenerate it. |
 | Fallback: missing optional section | **Pass** | Payload without `scanner`, `discovery` or `black_horse` still renders the score and shows **n/a** in the empty modules; the page does not break. |
 | XSS-safe rendering | **Pass** | `<script>` and `<img onerror>` in ticker, rationale and headline render as text (`textContent` / `createElement`). `window.__xss` stays unset; no injected nodes. |
-| Clean Fintech polish | **Pass** (after fixes) | Navy canvas, white / soft-blue cards, Dark/Light toggle, responsive grid. |
+| Clean Fintech polish | **Pass** (updated 28 Nov evening) | Navy canvas. Dark mode uses slate cards (`#13203A` / `#18284A`) and light text, not white cards. Light mode keeps white / light-grey cards. |
 
 ## 2) Senior Trader Analyst UAT
 
@@ -40,6 +40,26 @@ Programmatic DOM-vs-`data.json` check (every displayed mover, unusual-activity r
 4. **Unclosed `@media (max-width: 640px)`** after the earlier tablet-stack edit had left the error-state CSS inside the phone breakpoint, so the 404 card still showed empty KPI modules on desktop. The query is closed; error CSS is global. Re-tested at 1440px.
 5. **Error card leftover “Loading dashboard data…”** headline is cleared when a load fails.
 6. **Favicon data-URI** so a missing `/favicon.ico` does not show up as a console 404.
+
+
+
+## Theme default pass — 28 Nov 2026 evening
+
+Live GitHub Pages (`https://ysalem2404.github.io/trading-dashboard/`) was showing a Light look (white cards). Diagnosis:
+
+1. First-load JS order was `?theme` → `localStorage.te-dashboard-theme` → `prefers-color-scheme` → Dark. A device in Light mode, with no saved toggle, loaded Light.
+2. A stale `te-dashboard-theme=light` value from an earlier visit or UAT click could also force Light.
+3. There was no `@media (prefers-color-scheme)` CSS block. `:root` already included the “dark” token set, but that set used **white / soft-blue cards and dark ink** (`--card: #F4F7FB`, `--ink: #122033`) on the navy page, so even a correct Dark theme looked like Light blocks.
+4. `<html>` had no static `data-theme="dark"`, so a failed or delayed script left the page without an explicit theme.
+
+Fixes applied:
+
+- Choice order is now `?theme` → saved `localStorage.te-dashboard-theme-v2` → Dark. `prefers-color-scheme` is ignored in JS and is not used in CSS.
+- New storage key discards stale `te-dashboard-theme` values.
+- Default (dark) palette lives on `:root` (and `html[data-theme="dark"]`); Light overrides live only under `html[data-theme="light"]`. `<html lang="en" data-theme="dark">` is set in the markup. `color-scheme` is `dark` / `light` accordingly.
+- Dark cards are navy/slate (`#13203A` / `#18284A`) with light text (`#F4F7FB`) and AA ink-on-tint badges. Light mode is unchanged (light-grey page, white cards, dark text). The toggle still writes the user’s choice and survives reload.
+
+Re-tested over `python3 -m http.server` at `http://127.0.0.1:8765/` with Playwright, including `colorScheme: "light"` and `"dark"` with empty storage (both must render Dark), toggle → Light then reload, `?theme=light`, no console errors, and overflow at 390 and 1440. Previews were re-rendered after the fix.
 
 ## Remaining known issues
 

@@ -22,9 +22,10 @@ Then open [http://127.0.0.1:8080/](http://127.0.0.1:8080/). `index.html` is a co
 The header switch flips Dark and Light via CSS variables and `html[data-theme]`.
 
 - An inline script in `<head>`, before the stylesheet, sets the theme so the first paint is already correct.
-- Choice order: `?theme=light` or `?theme=dark` (not written to storage) → `localStorage.te-dashboard-theme` → `prefers-color-scheme` → Dark.
-- Click or Enter/Space persists the choice. The control is at least 44×44px, with `aria-label` and `aria-pressed` (pressed = Light).
-- Status colours stay the same in both themes (`#2E9E5B`, `#D64541`, `#F2A541`, `#1A9E9E`, `#8A8F98` on dots, bars and gauges). Badge text uses darker ink on a tint for WCAG AA.
+- Dark is the default on first load. The page does not follow `prefers-color-scheme`.
+- Choice order: `?theme=light` or `?theme=dark` (not written to storage) → a theme the user saved in `localStorage.te-dashboard-theme-v2` → Dark.
+- Click or Enter/Space persists the choice under that new key (earlier `te-dashboard-theme` values are ignored). The control is at least 44×44px, with `aria-label` and `aria-pressed` (pressed = Light).
+- Dark mode is a navy page (`#0B1C33`) with slate cards (`#13203A` / `#18284A`) and light text. Light mode is a light-grey page with white cards and dark text. Status colours (`#2E9E5B`, `#D64541`, `#F2A541`, `#1A9E9E`, `#8A8F98`) stay the same on dots, bars and gauges. Badge text uses ink-on-tint chips that are AA in both themes.
 
 ## What’s in `data.json` (and what isn’t)
 
