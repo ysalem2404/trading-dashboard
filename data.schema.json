@@ -158,6 +158,24 @@
             "null"
           ]
         },
+        "prev_state": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "prev_state_label": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "prev_date": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
         "detail": {
           "type": "string"
         },
@@ -166,6 +184,29 @@
             "string",
             "null"
           ]
+        },
+        "components": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "key": {
+                "type": "string"
+              },
+              "label": {
+                "type": "string"
+              },
+              "value": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "display": {
+                "type": "string"
+              }
+            }
+          }
         }
       }
     },

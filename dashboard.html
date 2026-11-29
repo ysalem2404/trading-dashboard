@@ -520,7 +520,8 @@ table.data tr:last-child td { border-bottom: 0; }
 /* Loading skeleton and error card (data.json fetch) */
 .is-loading .kpis .card,
 .is-loading .main .card,
-.is-loading .extras .card {
+.is-loading .extras .card,
+.is-loading .dash-section .card {
   position: relative;
 }
 .is-loading .kpi-value,
@@ -556,7 +557,8 @@ table.data tr:last-child td { border-bottom: 0; }
 .app-is-error .error-card { display: block; }
 .app-is-error .kpis,
 .app-is-error .main,
-.app-is-error .extras { display: none; }
+.app-is-error .extras,
+.app-is-error .dash-section { display: none; }
 .error-card h2 { margin: 0 0 8px; font-size: 22px; }
 .error-card p { margin: 0 0 10px; }
 .error-card code, .error-fix {
@@ -571,129 +573,523 @@ table.data tr:last-child td { border-bottom: 0; }
 }
 .error-card ul { margin: 0; padding-left: 18px; }
 .error-card li { margin: 0 0 6px; }
+
+/* ===== App chrome: left sidebar + top bar ===== */
+:root {
+  --sidebar-width: 240px;
+  --sidebar-rail: 72px;
+  --sidebar-bg: #071422;
+  --sidebar-border: rgba(244, 247, 251, 0.10);
+  --sidebar-text: #F4F7FB;
+  --sidebar-muted: #B8C3D0;
+  --sidebar-hover: rgba(244, 247, 251, 0.06);
+  --sidebar-active-bg: rgba(26, 158, 158, 0.16);
+}
+html[data-theme="light"] {
+  --sidebar-bg: #FFFFFF;
+  --sidebar-border: rgba(18, 32, 51, 0.10);
+  --sidebar-text: #122033;
+  --sidebar-muted: #5B6573;
+  --sidebar-hover: rgba(18, 32, 51, 0.05);
+  --sidebar-active-bg: rgba(26, 158, 158, 0.12);
+}
+
+.shell { min-height: 100vh; max-width: 100%; }
+.sidebar-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(4, 12, 24, 0.55);
+  z-index: 50;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  cursor: pointer;
+}
+.sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: var(--sidebar-width);
+  background: var(--sidebar-bg);
+  color: var(--sidebar-text);
+  border-right: 1px solid var(--sidebar-border);
+  z-index: 60;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+}
+.sidebar-top {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 16px 12px 12px;
+  flex: 0 0 auto;
+}
+.sidebar-brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  flex: 1 1 auto;
+}
+.sidebar-brand-name {
+  font-size: 15px;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--sidebar-text);
+}
+.paper-badge {
+  flex: 0 0 auto;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 2px 6px;
+  border-radius: 999px;
+  color: var(--amber-ink);
+  background: var(--amber-bg);
+  border: 1px solid color-mix(in srgb, var(--amber) 45%, transparent);
+}
+.sidebar-collapse,
+.sidebar-close,
+.menu-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid var(--chip-line);
+  border-radius: 10px;
+  background: var(--chip-bg);
+  color: inherit;
+  cursor: pointer;
+  flex: 0 0 auto;
+}
+.sidebar-close { display: none; }
+.menu-toggle { display: none; }
+.sidebar-collapse svg,
+.sidebar-close svg,
+.menu-toggle svg,
+.nav-link svg { width: 20px; height: 20px; flex: 0 0 auto; }
+html[data-sidebar="collapsed"] .sidebar-collapse svg { transform: rotate(180deg); }
+
+.sidebar-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 4px 8px 12px;
+  overflow-y: auto;
+  flex: 1 1 auto;
+}
+.nav-link {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  padding: 8px 12px 8px 14px;
+  border-radius: 10px;
+  text-decoration: none;
+  color: var(--sidebar-text);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.2;
+  min-width: 0;
+}
+.nav-link:hover { background: var(--sidebar-hover); }
+.nav-link[aria-current="page"] {
+  background: var(--sidebar-active-bg);
+  color: var(--sidebar-text);
+}
+.nav-link[aria-current="page"]::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 8px;
+  bottom: 8px;
+  width: 3px;
+  border-radius: 0 3px 3px 0;
+  background: var(--teal);
+}
+.nav-label {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.nav-link[hidden] { display: none; }
+
+.sidebar-bottom {
+  flex: 0 0 auto;
+  padding: 12px;
+  border-top: 1px solid var(--sidebar-border);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.sidebar .theme-toggle {
+  grid-column: auto;
+  grid-row: auto;
+  width: 100%;
+  justify-content: center;
+  color: var(--sidebar-text);
+}
+.sidebar-asof,
+.sidebar-note {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.35;
+  color: var(--sidebar-muted);
+}
+
+.main-wrap {
+  margin-left: var(--sidebar-width);
+  min-width: 0;
+  max-width: 100%;
+}
+.topbar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 24px 0;
+  max-width: 1360px;
+  margin: 0 auto;
+  color: var(--header-ink);
+}
+.topbar-title {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 650;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+  min-width: 0;
+  flex: 0 1 auto;
+}
+.topbar .meta { flex: 1 1 auto; }
+.page { padding-top: 16px; }
+
+.dash-section { margin-bottom: 16px; scroll-margin-top: 24px; }
+#overview { scroll-margin-top: 24px; }
+
+.regime-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px 16px;
+  margin-bottom: 8px;
+}
+.regime-head .kpi-value { font-size: 32px; }
+.regime-components { margin-top: 8px; }
+.report-dl {
+  display: grid;
+  grid-template-columns: minmax(0, 160px) minmax(0, 1fr);
+  gap: 8px 16px;
+  margin: 0 0 16px;
+}
+.report-dl dt {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 650;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.report-dl dd { margin: 0; color: var(--ink); min-width: 0; overflow-wrap: anywhere; }
+.report-list { margin: 0 0 16px; padding-left: 18px; }
+.report-list li { margin: 0 0 6px; color: var(--ink); }
+
+/* Desktop collapsed rail */
+@media (min-width: 1024px) {
+  html[data-sidebar="collapsed"] .sidebar { width: var(--sidebar-rail); }
+  html[data-sidebar="collapsed"] .main-wrap { margin-left: var(--sidebar-rail); }
+  html[data-sidebar="collapsed"] .sidebar-brand-name,
+  html[data-sidebar="collapsed"] .paper-badge,
+  html[data-sidebar="collapsed"] .nav-label,
+  html[data-sidebar="collapsed"] .toggle-text,
+  html[data-sidebar="collapsed"] .sidebar-asof,
+  html[data-sidebar="collapsed"] .sidebar-note {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+  }
+  html[data-sidebar="collapsed"] .nav-link {
+    justify-content: center;
+    padding-left: 8px;
+    padding-right: 8px;
+    gap: 0;
+  }
+  html[data-sidebar="collapsed"] .sidebar-brand { justify-content: center; }
+  html[data-sidebar="collapsed"] .sidebar-top { flex-direction: column; padding: 12px 8px 8px; }
+  html[data-sidebar="collapsed"] .sidebar .theme-toggle { padding: 6px; }
+}
+
+/* Tablet: icon rail by default */
+@media (max-width: 1023px) and (min-width: 768px) {
+  .sidebar { width: var(--sidebar-rail); }
+  .main-wrap { margin-left: var(--sidebar-rail); }
+  .sidebar-collapse, .sidebar-close, .menu-toggle { display: none; }
+  .sidebar-brand-name,
+  .paper-badge,
+  .nav-label,
+  .toggle-text,
+  .sidebar-asof,
+  .sidebar-note {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+  }
+  .nav-link { justify-content: center; padding-left: 8px; padding-right: 8px; gap: 0; }
+  .sidebar-brand { justify-content: center; }
+  .sidebar-top { flex-direction: column; padding: 12px 8px 8px; }
+  .sidebar .theme-toggle { padding: 6px; }
+  .topbar { padding: 16px 18px 0; }
+}
+
+/* Phone: off-canvas drawer */
+@media (max-width: 767px) {
+  .sidebar {
+    width: min(var(--sidebar-width), 86vw);
+    transform: translateX(-100%);
+    transition: transform 0.2s ease;
+    box-shadow: none;
+  }
+  body.nav-open .sidebar {
+    transform: translateX(0);
+    box-shadow: 8px 0 28px rgba(4, 12, 24, 0.4);
+  }
+  body.nav-open { overflow: hidden; }
+  body.nav-open .sidebar-overlay { display: block; }
+  .main-wrap { margin-left: 0; }
+  .sidebar-collapse { display: none; }
+  .sidebar-close { display: inline-flex; }
+  .menu-toggle { display: inline-flex; }
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    padding: 10px 16px;
+    background: var(--bg);
+    border-bottom: 1px solid var(--line);
+    max-width: none;
+    flex-wrap: wrap;
+  }
+  .topbar .meta { flex-basis: 100%; }
+  .page { padding-top: 14px; }
+  .dash-section, #overview { scroll-margin-top: 84px; }
+}
+
+@media (max-width: 640px) {
+  .report-dl { grid-template-columns: 1fr; gap: 2px 0; }
+  .report-dl dt { margin-top: 8px; }
+}
+
+.is-loading .dash-section .card {
+  position: relative;
+}
+.app-is-error .dash-section { display: none; }
 </style>
 </head>
 <body>
-  <div class="page is-loading" id="app">
-    <header class="header">
-      <div class="brand">
-        <p class="eyebrow">Trader Expert</p>
-        <h1>Daily Dashboard</h1>
+  <div class="shell" id="shell">
+    <button type="button" class="sidebar-overlay" id="sidebarOverlay" tabindex="-1" aria-hidden="true" aria-label="Close menu"></button>
+    <aside class="sidebar" id="sidebar" aria-label="Dashboard navigation">
+      <div class="sidebar-top">
+        <div class="sidebar-brand">
+          <span class="sidebar-brand-name">Trader Expert</span>
+          <span class="paper-badge">Paper</span>
+        </div>
+        <button type="button" class="sidebar-collapse" id="sidebarCollapse" aria-expanded="true" aria-label="Collapse sidebar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 6l-6 6 6 6"/></svg></button>
+        <button type="button" class="sidebar-close" id="sidebarClose" aria-label="Close menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
       </div>
-      <div class="meta">
-        <span class="chip"><span class="k">As of</span> <span id="chip-asof-value">…</span></span>
-        <span class="chip fresh" id="chip-holdings"><span class="k">Holdings</span> <span id="chip-holdings-value">…</span></span>
-        <span class="chip paper">Paper / research only · Not financial advice</span>
+      <nav class="sidebar-nav" aria-label="Sections">
+        <a class="nav-link" href="#overview" aria-label="Overview"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span class="nav-label">Overview</span></a>
+        <a class="nav-link" href="#scanner" aria-label="Scanner"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="M20 20l-3.5-3.5"/><path d="M11 8v6M8 11h6"/></svg><span class="nav-label">Scanner</span></a>
+        <a class="nav-link" href="#opportunities" aria-label="Opportunities"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19V9l5 3 3-7 3 7 5-3v10z"/></svg><span class="nav-label">Opportunities</span></a>
+        <a class="nav-link" href="#regime" aria-label="Regime"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19h16M6 19V9m6 10V5m6 14v-7"/></svg><span class="nav-label">Regime</span></a>
+        <a class="nav-link" href="#portfolio" aria-label="Portfolio Health"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h16v11H4z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span class="nav-label">Portfolio Health</span></a>
+        <a class="nav-link" href="#lists" aria-label="Black Horse / Lists"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12"/><circle cx="4" cy="6" r="1.2" fill="currentColor" stroke="none"/><circle cx="4" cy="12" r="1.2" fill="currentColor" stroke="none"/><circle cx="4" cy="18" r="1.2" fill="currentColor" stroke="none"/></svg><span class="nav-label">Black Horse / Lists</span></a>
+        <a class="nav-link" href="#discovery" aria-label="Discovery"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polygon points="12,7 14.5,12 12,17 9.5,12"/></svg><span class="nav-label">Discovery</span></a>
+        <a class="nav-link" href="#report" aria-label="Report"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h6"/></svg><span class="nav-label">Report</span></a>
+      </nav>
+      <div class="sidebar-bottom">
+        <button type="button" class="theme-toggle" id="themeToggle" aria-pressed="false" aria-label="Switch to light theme">
+          <span class="toggle-track" aria-hidden="true"><span class="toggle-thumb"></span></span>
+          <span class="toggle-text" id="themeLabel">Dark</span>
+        </button>
+        <p class="sidebar-asof" id="sidebar-asof">…</p>
+        <p class="sidebar-note">Paper / research only · Not financial advice</p>
       </div>
-      <button type="button" class="theme-toggle" id="themeToggle" aria-pressed="false" aria-label="Switch to light theme">
-        <span class="toggle-track" aria-hidden="true"><span class="toggle-thumb"></span></span>
-        <span class="toggle-text" id="themeLabel">Dark</span>
-      </button>
-    </header>
+    </aside>
 
-    <p class="headline" id="headline">Loading dashboard data…</p>
+    <div class="main-wrap">
+      <header class="topbar">
+        <button type="button" class="menu-toggle" id="menuToggle" aria-controls="sidebar" aria-expanded="false" aria-label="Open menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7h14M5 12h14M5 17h14"/></svg></button>
+        <h1 class="topbar-title">Daily Dashboard</h1>
+        <div class="meta">
+          <span class="chip"><span class="k">As of</span> <span id="chip-asof-value">…</span></span>
+          <span class="chip fresh" id="chip-holdings"><span class="k">Holdings</span> <span id="chip-holdings-value">…</span></span>
+          <span class="chip paper">Paper / research only · Not financial advice</span>
+        </div>
+      </header>
 
-    <div class="error-card" id="error-card" role="alert"></div>
+      <div class="page is-loading" id="app">
+        <div class="error-card" id="error-card" role="alert"></div>
 
-    <section class="kpis" aria-label="Key figures">
-      <article class="card kpi kpi-score alt">
-        <p class="kpi-label">Portfolio Score</p>
-        <div class="kpi-score-row">
-          <div>
-            <div class="kpi-value"><span id="score-value">—</span><span class="unit">/100</span></div>
-            <div id="score-mode" style="margin-top:10px"></div>
+        <section class="dash-section" id="overview" aria-label="Overview">
+          <p class="headline" id="headline">Loading dashboard data…</p>
+          <div class="kpis" aria-label="Key figures">
+            <article class="card kpi kpi-score alt">
+              <p class="kpi-label">Portfolio Score</p>
+              <div class="kpi-score-row">
+                <div>
+                  <div class="kpi-value"><span id="score-value">—</span><span class="unit">/100</span></div>
+                  <div id="score-mode" style="margin-top:10px"></div>
+                </div>
+                <svg class="gauge" id="score-gauge" viewBox="0 0 120 72" width="120" height="72" role="img" aria-label="Score gauge">
+                  <path d="M14 62 A 46 46 0 0 1 106 62" fill="none" stroke="#8A8F98" stroke-width="8" stroke-linecap="round" opacity="0.28"></path>
+                  <path data-arc="value" d="M14 62 A 46 46 0 0 1 106 62" fill="none" stroke="#F2A541" stroke-width="8" stroke-linecap="round" pathLength="100" stroke-dasharray="0 100"></path>
+                </svg>
+              </div>
+              <p class="kpi-detail" id="score-detail">…</p>
+            </article>
+            <article class="card kpi kpi-regime">
+              <p class="kpi-label">Regime</p>
+              <div class="kpi-value"><span class="state" id="regime-label">…</span></div>
+              <p class="kpi-detail" id="regime-detail">…</p>
+            </article>
+            <article class="card kpi kpi-flags">
+              <p class="kpi-label">Active Flags</p>
+              <div class="flag-pair">
+                <div class="flag-num red"><span id="flag-red">—</span><small>red</small></div>
+                <div class="flag-num amber"><span id="flag-amber">—</span><small>amber</small></div>
+              </div>
+              <p class="kpi-detail" id="flag-detail">…</p>
+            </article>
           </div>
-          <svg class="gauge" id="score-gauge" viewBox="0 0 120 72" width="120" height="72" role="img" aria-label="Score gauge">
-            <path d="M14 62 A 46 46 0 0 1 106 62" fill="none" stroke="#8A8F98" stroke-width="8" stroke-linecap="round" opacity="0.28"></path>
-            <path data-arc="value" d="M14 62 A 46 46 0 0 1 106 62" fill="none" stroke="#F2A541" stroke-width="8" stroke-linecap="round" pathLength="100" stroke-dasharray="0 100"></path>
-          </svg>
-        </div>
-        <p class="kpi-detail" id="score-detail">…</p>
-      </article>
-      <article class="card kpi kpi-regime">
-        <p class="kpi-label">Regime</p>
-        <div class="kpi-value"><span class="state" id="regime-label">…</span></div>
-        <p class="kpi-detail" id="regime-detail">…</p>
-      </article>
-      <article class="card kpi kpi-flags">
-        <p class="kpi-label">Active Flags</p>
-        <div class="flag-pair">
-          <div class="flag-num red"><span id="flag-red">—</span><small>red</small></div>
-          <div class="flag-num amber"><span id="flag-amber">—</span><small>amber</small></div>
-        </div>
-        <p class="kpi-detail" id="flag-detail">…</p>
-      </article>
-    </section>
+        </section>
 
-    <section class="main" aria-label="Main panels">
-      <article class="card scanner">
-        <h2>Scanner</h2>
-        <p class="asof-line" id="scanner-asof">…</p>
-        <p class="section-label">Top movers</p>
-        <div class="table-wrap">
-          <table class="data stack scanner">
-            <thead><tr><th>Ticker</th><th>Move</th><th>Signal</th><th>Status</th></tr></thead>
-            <tbody id="movers-body"></tbody>
-          </table>
-        </div>
-        <p class="section-label" style="margin-top:16px">Unusual activity</p>
-        <div class="table-wrap">
-          <table class="data stack scanner">
-            <thead><tr><th>Ticker</th><th>Rel vol</th><th>Signal</th><th>Status</th></tr></thead>
-            <tbody id="unusual-body"></tbody>
-          </table>
-        </div>
-      </article>
+        <section class="dash-section" id="scanner">
+          <article class="card scanner">
+            <h2>Scanner</h2>
+            <p class="asof-line" id="scanner-asof">…</p>
+            <p class="section-label">Top movers</p>
+            <div class="table-wrap">
+              <table class="data stack scanner">
+                <thead><tr><th>Ticker</th><th>Move</th><th>Signal</th><th>Status</th></tr></thead>
+                <tbody id="movers-body"></tbody>
+              </table>
+            </div>
+            <p class="section-label" style="margin-top:16px">Unusual activity</p>
+            <div class="table-wrap">
+              <table class="data stack scanner">
+                <thead><tr><th>Ticker</th><th>Rel vol</th><th>Signal</th><th>Status</th></tr></thead>
+                <tbody id="unusual-body"></tbody>
+              </table>
+            </div>
+          </article>
+        </section>
 
-      <article class="card opportunities">
-        <h2>Top Opportunities</h2>
-        <p class="asof-line" id="ideas-asof">…</p>
-        <div class="idea-list" id="ideas-list"></div>
-      </article>
+        <section class="dash-section" id="opportunities">
+          <article class="card opportunities">
+            <h2>Top Opportunities</h2>
+            <p class="asof-line" id="ideas-asof">…</p>
+            <div class="idea-list" id="ideas-list"></div>
+          </article>
+        </section>
 
-      <article class="card health">
-        <h2>Portfolio Health</h2>
-        <p class="asof-line" id="health-asof">…</p>
-        <div class="acct-row" id="accounts"></div>
-        <p class="section-label">Biggest gap contributors (share of the gap to 90)</p>
-        <div class="bars" id="gap-bars"></div>
-        <p class="section-label">Improve actions</p>
-        <ul class="actions" id="actions"></ul>
-        <p class="section-label" style="margin-top:16px">Per-list average scores</p>
-        <div class="bars" id="list-bars"></div>
-      </article>
-    </section>
+        <section class="dash-section" id="regime">
+          <article class="card">
+            <h2>Regime</h2>
+            <p class="asof-line" id="regime-section-asof">…</p>
+            <div class="regime-head">
+              <div class="kpi-value"><span class="state" id="regime-section-label">…</span></div>
+            </div>
+            <p class="kpi-detail" id="regime-composite">…</p>
+            <p class="section-label" style="margin-top:16px">Components</p>
+            <div class="bars regime-components" id="regime-components"></div>
+          </article>
+        </section>
 
-    <section class="extras" aria-label="Watchlists and discovery">
-      <article class="card">
-        <h2>Black Horse · top rated</h2>
-        <p class="asof-line" id="bh-asof">…</p>
-        <div class="table-wrap">
-          <table class="data stack bh">
-            <thead><tr><th>Ticker</th><th>Rating</th><th>Notes</th></tr></thead>
-            <tbody id="bh-list"></tbody>
-          </table>
-        </div>
-      </article>
-      <article class="card">
-        <h2>Discovery</h2>
-        <p class="asof-line" id="disc-asof">…</p>
-        <div class="table-wrap">
-          <table class="data stack discover">
-            <thead><tr><th>Ticker</th><th>Move</th><th>Signal</th><th>Why</th></tr></thead>
-            <tbody id="disc-list"></tbody>
-          </table>
-        </div>
-      </article>
-    </section>
+        <section class="dash-section" id="portfolio">
+          <article class="card health">
+            <h2>Portfolio Health</h2>
+            <p class="asof-line" id="health-asof">…</p>
+            <div class="acct-row" id="accounts"></div>
+            <p class="section-label">Biggest gap contributors (share of the gap to 90)</p>
+            <div class="bars" id="gap-bars"></div>
+            <p class="section-label">Improve actions</p>
+            <ul class="actions" id="actions"></ul>
+            <p class="section-label" style="margin-top:16px">Per-list average scores</p>
+            <div class="bars" id="list-bars"></div>
+          </article>
+        </section>
 
-    <footer class="footer">
-      <p id="footer-disclaimer"><strong>Paper / research only. Not financial advice.</strong> No brokerage access; nothing on this page places or recommends a trade.</p>
-      <p id="footer-built"></p>
-      <p><strong>Sources</strong> · <span id="footer-sources"></span></p>
-      <p><strong>Gaps</strong></p>
-      <ul class="gap-list" id="footer-gaps"></ul>
-    </footer>
+        <section class="dash-section" id="lists">
+          <article class="card">
+            <h2>Black Horse / Lists</h2>
+            <p class="asof-line" id="bh-asof">…</p>
+            <div class="table-wrap">
+              <table class="data stack bh">
+                <thead><tr><th>Ticker</th><th>Rating</th><th>Notes</th></tr></thead>
+                <tbody id="bh-list"></tbody>
+              </table>
+            </div>
+          </article>
+        </section>
+
+        <section class="dash-section" id="discovery">
+          <article class="card">
+            <h2>Discovery</h2>
+            <p class="asof-line" id="disc-asof">…</p>
+            <div class="table-wrap">
+              <table class="data stack discover">
+                <thead><tr><th>Ticker</th><th>Move</th><th>Signal</th><th>Why</th></tr></thead>
+                <tbody id="disc-list"></tbody>
+              </table>
+            </div>
+          </article>
+        </section>
+
+        <section class="dash-section" id="report">
+          <article class="card">
+            <h2>Report</h2>
+            <p class="asof-line">Master report summary · paper / research only</p>
+            <dl class="report-dl">
+              <dt>Data date</dt><dd id="report-date">…</dd>
+              <dt>Holdings</dt><dd id="report-holdings">…</dd>
+              <dt>Headline</dt><dd id="report-headline">…</dd>
+              <dt>Generated</dt><dd id="report-generated">…</dd>
+              <dt>Exported</dt><dd id="report-exported">…</dd>
+            </dl>
+            <p class="section-label">Sources</p>
+            <p id="footer-sources">…</p>
+            <p class="section-label" style="margin-top:16px">Gaps</p>
+            <ul class="gap-list" id="footer-gaps"></ul>
+            <p class="section-label" style="margin-top:16px">Notes</p>
+            <ul class="report-list" id="report-notes"></ul>
+          </article>
+        </section>
+
+        <footer class="footer">
+          <p id="footer-disclaimer"><strong>Paper / research only. Not financial advice.</strong> No brokerage access; nothing on this page places or recommends a trade.</p>
+          <p id="footer-built"></p>
+        </footer>
+      </div>
+    </div>
   </div>
   <script>
 (function () {
@@ -971,6 +1367,7 @@ table.data tr:last-child td { border-bottom: 0; }
       text(rNode, regimeLabel, "n/a");
     }
     text($("regime-detail"), regime.detail, "n/a");
+    renderRegimeSection(regime);
 
     text($("flag-red"), flags.red, "n/a");
     text($("flag-amber"), flags.amber, "n/a");
@@ -1020,6 +1417,8 @@ table.data tr:last-child td { border-bottom: 0; }
     text($("footer-built"), built, "n/a");
     text($("footer-sources"), (meta.sources || []).join(" · ") || "n/a", "n/a");
     renderGaps($("footer-gaps"), meta.gaps);
+    renderReport(data);
+    syncOptionalNav(data);
 
     var app = $("app");
     if (app) app.classList.remove("is-loading", "app-is-error");
@@ -1316,7 +1715,266 @@ table.data tr:last-child td { border-bottom: 0; }
       });
   }
 
+
+  var SIDEBAR_KEY = "te-dashboard-sidebar-collapsed";
+  var DESKTOP_MIN = 1024;
+  var PHONE_MAX = 767;
+  var lastFocus = null;
+  var spyObserver = null;
+
+  function isDesktop() { return window.innerWidth >= DESKTOP_MIN; }
+  function isPhone() { return window.innerWidth <= PHONE_MAX; }
+
+  function navLinks() {
+    return Array.prototype.slice.call(document.querySelectorAll(".sidebar-nav .nav-link"));
+  }
+
+  function setActiveLink(id) {
+    navLinks().forEach(function (link) {
+      var match = link.getAttribute("href") === "#" + id;
+      if (match) link.setAttribute("aria-current", "page");
+      else link.removeAttribute("aria-current");
+    });
+  }
+
+  function applyCollapsed(collapsed) {
+    document.documentElement.setAttribute("data-sidebar", collapsed ? "collapsed" : "expanded");
+    var btn = $("sidebarCollapse");
+    if (btn) {
+      btn.setAttribute("aria-expanded", collapsed ? "false" : "true");
+      btn.setAttribute("aria-label", collapsed ? "Expand sidebar" : "Collapse sidebar");
+    }
+  }
+
+  function readCollapsed() {
+    try { return localStorage.getItem(SIDEBAR_KEY) === "1"; } catch (e) { return false; }
+  }
+
+  function writeCollapsed(collapsed) {
+    try { localStorage.setItem(SIDEBAR_KEY, collapsed ? "1" : "0"); } catch (e) {}
+  }
+
+  function isNavOpen() {
+    return document.body.classList.contains("nav-open");
+  }
+
+  function isVisibleEl(el) {
+    if (!el || el.hasAttribute("hidden") || el.getAttribute("aria-hidden") === "true") return false;
+    var cs = window.getComputedStyle(el);
+    if (!cs || cs.display === "none" || cs.visibility === "hidden") return false;
+    var r = el.getBoundingClientRect();
+    return r.width > 0 && r.height > 0;
+  }
+
+  function focusables(root) {
+    if (!root) return [];
+    return Array.prototype.slice.call(root.querySelectorAll('a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])')).filter(isVisibleEl);
+  }
+
+  function setNavOpen(open) {
+    var btn = $("menuToggle");
+    var overlay = $("sidebarOverlay");
+    var sidebar = $("sidebar");
+    if (open) {
+      lastFocus = document.activeElement;
+      document.body.classList.add("nav-open");
+      if (btn) {
+        btn.setAttribute("aria-expanded", "true");
+        btn.setAttribute("aria-label", "Close menu");
+      }
+      if (overlay) overlay.setAttribute("aria-hidden", "false");
+      if (sidebar) sidebar.setAttribute("aria-hidden", "false");
+      var closeBtn = $("sidebarClose");
+      var target = closeBtn || (navLinks()[0]);
+      if (target) setTimeout(function () { target.focus(); }, 0);
+    } else {
+      document.body.classList.remove("nav-open");
+      if (btn) {
+        btn.setAttribute("aria-expanded", "false");
+        btn.setAttribute("aria-label", "Open menu");
+      }
+      if (overlay) overlay.setAttribute("aria-hidden", "true");
+      var restore = lastFocus || btn;
+      if (restore && isPhone()) {
+        try { restore.focus(); } catch (e) {}
+      }
+      lastFocus = null;
+    }
+  }
+
+  function closeMobileNav() {
+    if (isNavOpen()) setNavOpen(false);
+  }
+
+  function onChromeKeydown(ev) {
+    if (!isNavOpen()) return;
+    if (ev.key === "Escape") {
+      ev.preventDefault();
+      closeMobileNav();
+      return;
+    }
+    if (ev.key !== "Tab") return;
+    var list = focusables($("sidebar"));
+    if (!list.length) return;
+    var first = list[0];
+    var last = list[list.length - 1];
+    if (ev.shiftKey && document.activeElement === first) {
+      ev.preventDefault();
+      last.focus();
+    } else if (!ev.shiftKey && document.activeElement === last) {
+      ev.preventDefault();
+      first.focus();
+    }
+  }
+
+  function initChrome() {
+    if (isDesktop()) applyCollapsed(readCollapsed());
+    else applyCollapsed(false);
+
+    var collapse = $("sidebarCollapse");
+    if (collapse) {
+      collapse.addEventListener("click", function () {
+        if (!isDesktop()) return;
+        var next = document.documentElement.getAttribute("data-sidebar") !== "collapsed";
+        applyCollapsed(next);
+        writeCollapsed(next);
+      });
+    }
+
+    var menu = $("menuToggle");
+    if (menu) {
+      menu.setAttribute("aria-expanded", "false");
+      menu.addEventListener("click", function () {
+        setNavOpen(!isNavOpen());
+      });
+    }
+    var closeBtn = $("sidebarClose");
+    if (closeBtn) closeBtn.addEventListener("click", closeMobileNav);
+    var overlay = $("sidebarOverlay");
+    if (overlay) {
+      overlay.setAttribute("aria-hidden", "true");
+      overlay.addEventListener("click", closeMobileNav);
+    }
+    document.addEventListener("keydown", onChromeKeydown);
+
+    navLinks().forEach(function (link) {
+      link.addEventListener("click", function (ev) {
+        var href = link.getAttribute("href") || "";
+        if (href.charAt(0) !== "#") return;
+        var id = href.slice(1);
+        var target = $(id);
+        if (!target) return;
+        ev.preventDefault();
+        setActiveLink(id);
+        target.scrollIntoView({ behavior: "smooth", block: "start" });
+        closeMobileNav();
+      });
+    });
+
+    window.addEventListener("resize", function () {
+      if (!isPhone()) closeMobileNav();
+      if (isDesktop()) applyCollapsed(readCollapsed());
+      else applyCollapsed(false);
+    });
+
+    initScrollSpy();
+  }
+
+  function initScrollSpy() {
+    if (spyObserver) spyObserver.disconnect();
+    var sections = [];
+    navLinks().forEach(function (link) {
+      var href = link.getAttribute("href") || "";
+      if (href.charAt(0) !== "#") return;
+      var el = $(href.slice(1));
+      if (el) sections.push(el);
+    });
+    if (!sections.length || !("IntersectionObserver" in window)) {
+      if (sections[0]) setActiveLink(sections[0].id);
+      return;
+    }
+    var visible = {};
+    spyObserver = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) visible[entry.target.id] = entry.intersectionRatio;
+        else delete visible[entry.target.id];
+      });
+      var best = null;
+      var bestRatio = -1;
+      sections.forEach(function (sec) {
+        var r = visible[sec.id];
+        if (r != null && r >= bestRatio) {
+          best = sec.id;
+          bestRatio = r;
+        }
+      });
+      if (best) setActiveLink(best);
+    }, { root: null, rootMargin: "-15% 0px -55% 0px", threshold: [0, 0.15, 0.35, 0.6, 1] });
+    sections.forEach(function (sec) { spyObserver.observe(sec); });
+    if (sections[0]) setActiveLink(sections[0].id);
+  }
+
+  function syncOptionalNav(data) {
+    var bh = data && data.black_horse && Array.isArray(data.black_horse.items) && data.black_horse.items.length;
+    var link = document.querySelector('.nav-link[href="#lists"]');
+    if (link) {
+      if (bh) link.removeAttribute("hidden");
+      else link.setAttribute("hidden", "");
+    }
+    initScrollSpy();
+  }
+
+  function renderRegimeSection(regime) {
+    regime = regime || {};
+    var label = $("regime-section-label");
+    if (label) {
+      label.className = "state " + band(regimeBand(regime.state || regime.label));
+      text(label, regime.label || regime.state, "n/a");
+    }
+    var bits = [];
+    if (regime.composite_display && regime.composite_display !== "n/a") bits.push("composite " + regime.composite_display);
+    if (regime.prev_display) bits.push("prior " + regime.prev_display);
+    if (regime.prev_state_label || regime.prev_state) bits.push("prior state " + (regime.prev_state_label || regime.prev_state));
+    text($("regime-composite"), bits.length ? bits.join(" · ") : (regime.detail || "n/a"), "n/a");
+    text($("regime-section-asof"), regime.date ? ("As of " + regime.date) : "n/a", "n/a");
+    var root = $("regime-components");
+    if (!root) return;
+    clear(root);
+    var comps = Array.isArray(regime.components) ? regime.components : [];
+    if (!comps.length) {
+      root.appendChild(el("p", "asof-line", "n/a — no regime components in this report"));
+      return;
+    }
+    comps.forEach(function (c) {
+      var val = c && c.value;
+      var n = Number(val);
+      var fillBand = isNaN(n) ? "grey" : (n > 0 ? "green" : (n < 0 ? "red" : "grey"));
+      var width = isNaN(n) ? 0 : Math.min(100, Math.abs(n) * 100);
+      root.appendChild(barRow(c.label || c.key || "n/a", width, fillBand, c.display || (isNaN(n) ? "n/a" : (n >= 0 ? "+" : "") + n.toFixed(2))));
+    });
+  }
+
+  function renderReport(data) {
+    var meta = (data && data.meta) || {};
+    var asof = (data && data.holdings_as_of) || {};
+    text($("report-date"), meta.date_label || meta.date, "n/a");
+    text($("report-generated"), meta.generated_label, "n/a");
+    text($("report-exported"), meta.exported_at, "n/a");
+    text($("report-holdings"), asof.text || asof.fresh_label, "n/a");
+    text($("report-headline"), meta.headline, "n/a");
+    text($("sidebar-asof"), meta.date_label || meta.date, "n/a");
+    var notes = $("report-notes");
+    if (notes) {
+      clear(notes);
+      var list = Array.isArray(meta.notes) ? meta.notes : [];
+      if (!list.length) notes.appendChild(el("li", "", "n/a"));
+      else list.forEach(function (item) { notes.appendChild(el("li", "", item)); });
+    }
+  }
+
+
   initThemeToggle();
+  initChrome();
   load();
 
   if (/[?&]probe=1/.test(location.search)) {

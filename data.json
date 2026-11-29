@@ -7,7 +7,7 @@
     "date_label": "Sat Nov 28, 2026",
     "generated": "2026-11-28T14:50:38",
     "generated_label": "Sat Nov 28, 2026, 2:50 PM ET",
-    "exported_at": "Sat Nov 28, 2026, 6:36 PM ET",
+    "exported_at": "Sat Nov 28, 2026, 9:59 PM ET",
     "headline": "Risk-off regime (-0.43); the portfolio scores 62.6/100, mode IMPROVE; 9 red and 30 amber flags, alert; top discovery KNTK (+9.2%).",
     "disclaimer": "Paper / research only \u00b7 Not financial advice",
     "footer_disclaimer": "Paper / research only. Not financial advice. No brokerage access; nothing on this page places or recommends a trade.",
@@ -52,8 +52,61 @@
     "composite_display": "-0.43",
     "prev_composite": -0.614,
     "prev_display": "-0.61",
+    "prev_state": "risk-off",
+    "prev_state_label": "Risk-off",
+    "prev_date": "2026-11-25",
     "detail": "composite -0.43 (prior -0.61)",
-    "date": "2026-11-27"
+    "date": "2026-11-27",
+    "components": [
+      {
+        "key": "spy_tlt",
+        "label": "SPY / TLT",
+        "value": -0.7,
+        "display": "-0.70"
+      },
+      {
+        "key": "hyg_lqd",
+        "label": "HYG / LQD",
+        "value": -0.86,
+        "display": "-0.86"
+      },
+      {
+        "key": "copper_gold",
+        "label": "Copper / Gold",
+        "value": -0.37,
+        "display": "-0.37"
+      },
+      {
+        "key": "dxy",
+        "label": "DXY",
+        "value": -0.8,
+        "display": "-0.80"
+      },
+      {
+        "key": "vix_term",
+        "label": "VIX term",
+        "value": 0.0,
+        "display": "+0.00"
+      },
+      {
+        "key": "vix_level",
+        "label": "VIX level",
+        "value": -0.57,
+        "display": "-0.57"
+      },
+      {
+        "key": "breadth",
+        "label": "Breadth",
+        "value": 0.9,
+        "display": "+0.90"
+      },
+      {
+        "key": "trend",
+        "label": "Trend",
+        "value": -1.0,
+        "display": "-1.00"
+      }
+    ]
   },
   "flags": {
     "red": 9,
