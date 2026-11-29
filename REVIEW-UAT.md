@@ -4,7 +4,7 @@ Paper/research only. Not financial advice. Served over `python3 -m http.server` 
 
 Reviewed files: `dashboard.html` / `index.html`, `data.json` (schema_version 1, from the 28 Nov 2026 master report). Runner: `/workspace/trading-journal/tools/dashboard/run_review_repo.mjs`. Raw results: `review-results.json`.
 
-Screenshots (re-rendered after the latest pass): `preview-dark.png`, `preview-light.png` (1440×1000), `preview-mobile-dark.png`, `preview-mobile-light.png` (390×1600), `preview-mobile-menu-open.png` (390×1600, drawer open), `preview-regime.png` (Regime section), `preview-fallback-error.png` (missing `data.json`).
+Screenshots (re-rendered after the latest pass): `preview-dark.png`, `preview-light.png` (1440×1000), `preview-mobile-dark.png`, `preview-mobile-light.png` (390×1600), `preview-mobile-menu-open.png` (390×1600, drawer open), `preview-regime.png` (Regime section), `preview-health.png` (Portfolio Health section), `preview-fallback-error.png` (missing `data.json`).
 
 ## 1) Senior Dev + QA + UI/UX
 
@@ -30,8 +30,8 @@ Programmatic DOM-vs-`data.json` check (every displayed mover, unusual-activity r
 | Score and regime | **Pass** | 62.6 / 100, IMPROVE, Risk-off, composite −0.43 (prior −0.61). Matches `data.json` and the Friday report. |
 | Movers and flags | **Pass** | 9 red / 30 amber, alert YES. Top eight official moves and unusual volume (EEMA 6.1x, signal “by 01:00 PM” — the multiple is no longer repeated). Close scan labelled n/a. |
 | Opportunities and rationales | **Pass** | All nine PM Ideas, including LLY 77.7 heroic, DV 73.6 less than history, TOST 73.0, ANET 72.8 stretched, SHEL 71.4 stretched, with official `fit` text. |
-| Portfolio health | **Pass** | UTMA / SEP-IRA weighted scores 62.6, list averages 59.1 / 62.1, coverage 78% / 89%, FSKAX 73.3% and FTIHX 22.4% of the gap, Improve actions. **No account dollar balances** on the page or in `data.json`. |
-| Useful as a paper/research copilot | **Pass** | Data date, holdings freshness (read 2026-11-26, 1 trading day old) and “Paper / research only · Not financial advice” are in the header and footer. Gaps (close, prior score, 13F, sizing, FXNAX) stay n/a. Every DOM value matched `data.json`. |
+| Portfolio health | **Pass** (updated 28 Nov evening) | Official Judge scores stay 62.6 on scored holdings only. Every UTMA and SEP-IRA holding is listed with weight and status. FXNAX shows Bond check 90 (green), not a Judge score, in both accounts. Cash is labelled Cash (MM), not SPAXX. Improve actions are concrete and in plain language. **No account dollar balances** on the page or in `data.json`. |
+| Useful as a paper/research copilot | **Pass** | Data date, holdings freshness (read 2026-11-26, 1 trading day old) and “Paper / research only · Not financial advice” are in the header and footer. Gaps (close, prior score, 13F, sizing) stay n/a. FXNAX is held and is no longer listed as a data gap. Every DOM value matched `data.json`. |
 
 ## Fixes applied in this pass
 
@@ -86,7 +86,7 @@ After the swap, fills use `#D64541` (red), `#2E9E5B` (green) or `#8A8F98` (grey)
 
 ## Remaining known issues
 
-- Official close scan, prior score, sizing/stress and 13F stay n/a (same as the Friday report).
+- Official close scan, prior score, sizing/stress and 13F stay n/a (same as the Friday report). FXNAX is held; it is not a data gap.
 - Desktop 1440×1000 and mobile 390×1600 screenshots still clip content below the fold (vertical scroll only).
 - NTSK sector is n/a in Discovery (source field was NaN).
 - Black Horse ADP notes still contain a company fundamental (“FCF $6.5B”) from the ratings file. That is not an account balance.
@@ -108,3 +108,16 @@ git add .
 git commit -m "Initial trading dashboard (paper/research only)"
 gh repo create ysalem2404/trading-dashboard --private --source . --push
 ```
+
+
+## Portfolio Health and FXNAX pass — 28 Nov 2026 evening
+
+Validated the current Judge math before any score change. FXNAX and cash are held and are excluded from both the numerator and the denominator of the official Judge average. Remaining weights are renormalized to 100% of scored money. They are not scored as 0 and they do not pull 62.6 down. Code path: `judge_pricedin/roadmap.py` `wscore` / `contributions`, and `build_dashboard.py` `account_weighted_scores`. Official scores are unchanged: UTMA 62.63, SEP-IRA 62.63, combined 62.63 (displayed 62.6). Coverage is 78% / 89% / 87.5%. If FXNAX had been scored as 0, the figures would have been 55.06 / 55.98 / 55.84 — that is not how 62.6 is built. Blending the separate Bond check (90) into the headline would have lifted the scores to 65.94 / 65.54 / 65.60 without any equity change, so that mix was left informational only.
+
+The official Judge score stays 62.6. Wording, the holdings table, and a separate Bond check were added so FXNAX cannot be misread as a missing position or a gap.
+
+FXNAX Bond check (not a Judge score): **90 / 100, green**. Parts (0–20): cost 20, yield 16, duration 18, tracking 20, trend and regime 16. Expense ratio 0.025%, 30-day yield 3.91%, duration 3.9 years, AGG yield 4.11%. Total returns through 2026-11-27: FXNAX 1-month +0.54%, 3-month −0.54%, YTD −0.64%, vs 200-day −0.31%; AGG 1-month +0.51%, 3-month −0.58%, YTD −0.33%. Role: bond ballast in the current risk-off regime. Cash is shown as Cash (MM); the holdings file does not name SPAXX.
+
+Improve actions (paper ideas, not trade instructions): Swap INTC into LMT in the UTMA (combined +0.14, UTMA +0.96); Sell FCX in the UTMA for the tax loss and park it in FSKAX (combined +0.05, UTMA +0.32); Keep FXNAX at 10.6% of the SEP-IRA and 10.7% of the UTMA (no change to 62.6); Hold UTMA cash (11.3%) until after Dec 9–11; Keep FSKAX and FTIHX as the core (96% of the 27.4-point scored-sleeve gap).
+
+Re-tested over `http://127.0.0.1:8765/` with Playwright: FXNAX visible in both accounts; every UTMA and SEP-IRA holding listed; DOM-vs-JSON (including `action.text`) passed; no banned words in rendered health text; no overflow at 390 or 1440; no console errors; theme, nav, regime bar colours, fallbacks and XSS still passed. `preview-dark.png` and `preview-health.png` were re-rendered.

@@ -33,7 +33,7 @@ The sample file is generated from the Friday 28 Nov 2026 master report (scores, 
 
 **Included:** scores, modes, priced-in labels, weights as *shares of the gap* and coverage percentages, list averages, tickers, rationales, freshness dates.
 
-**Not included:** account dollar balances (UTMA / SEP-IRA market values and cash). The repo is private, but those figures are still omitted. Coverage is shown as a percentage of account value scored, not as a dollar amount.
+**Not included:** account dollar balances (UTMA / SEP-IRA market values and cash). The repo is private, but those figures are still omitted. Coverage is shown as a percentage of account value in the Judge average, not as a dollar amount. Cash and FXNAX are held and are listed in Portfolio Health; they are left out of the Judge average, not treated as missing. FXNAX has a separate Bond check (not a Judge score).
 
 ## Regenerating `data.json`
 
@@ -49,7 +49,7 @@ python3 /workspace/trading-journal/tools/dashboard/export_data.py --date 2026-11
 
 ## Schema
 
-`schema_version` must be `1`. Required fields: `schema_version`, `meta.date`, `score.value` or `score.display`, `regime.state` or `regime.label`, `flags.red`, `flags.amber`. Optional sections (`scanner`, `ideas`, `accounts`, `gap_contributors`, `actions`, `list_averages`, `black_horse`, `discovery`, `holdings_as_of`, `coverage`, `regime.components`) may be omitted; the page shows **n/a** and does not break. See `data.schema.json`.
+`schema_version` must be `1`. Required fields: `schema_version`, `meta.date`, `score.value` or `score.display`, `regime.state` or `regime.label`, `flags.red`, `flags.amber`. Optional sections (`scanner`, `ideas`, `accounts`, `gap_contributors`, `actions`, `holdings_table`, `bond_checks`, `list_averages`, `black_horse`, `discovery`, `holdings_as_of`, `coverage`, `regime.components`) may be omitted; the page shows **n/a** and does not break. See `data.schema.json`.
 
 If the fetch or parse fails, or a required field is missing, the page shows an error card that says what failed and how to fix it (including the `file://` gotcha).
 
