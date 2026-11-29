@@ -4,7 +4,7 @@ Paper/research only. Not financial advice. Served over `python3 -m http.server` 
 
 Reviewed files: `dashboard.html` / `index.html`, `data.json` (schema_version 1, from the 28 Nov 2026 master report). Runner: `/workspace/trading-journal/tools/dashboard/run_review_repo.mjs`. Raw results: `review-results.json`.
 
-Screenshots (re-rendered after the latest pass): `preview-dark.png`, `preview-light.png` (1440×1000), `preview-mobile-dark.png`, `preview-mobile-light.png` (390×1600), `preview-mobile-menu-open.png` (390×1600, drawer open), `preview-fallback-error.png` (missing `data.json`).
+Screenshots (re-rendered after the latest pass): `preview-dark.png`, `preview-light.png` (1440×1000), `preview-mobile-dark.png`, `preview-mobile-light.png` (390×1600), `preview-mobile-menu-open.png` (390×1600, drawer open), `preview-regime.png` (Regime section), `preview-fallback-error.png` (missing `data.json`).
 
 ## 1) Senior Dev + QA + UI/UX
 
@@ -75,6 +75,14 @@ A dedicated Regime section shows the live label, composite / prior, as-of date, 
 The single theme toggle sits at the bottom of the sidebar with the data date and the paper-only note. Brand at the top is “Trader Expert” plus a small Paper badge. Dark remains the first-load default.
 
 Re-tested over `python3 -m http.server` at `http://127.0.0.1:8765/` with Playwright: no overflow at 1440 / 1024 / 768 / 390 / 360 in both themes; nav clicks scroll to the right section; scroll-spy updates; collapse persists after reload; the mobile drawer opens and closes with Esc, the overlay and keyboard (focus trap + nav click); no console errors; DOM-vs-JSON and fallbacks still pass.
+
+
+
+## Regime bar colour pass — 28 Nov 2026 evening
+
+The Regime component bars were all grey even though the right-hand labels read “red”, “grey” or “green”. Root cause: `renderRegimeSection` called `barRow(name, width, fillBand, valueText)` but `barRow` is `barRow(name, widthPct, valueText, fillBand)`. The colour name was written as the value label, and the numeric display (`-0.70`, `+0.90`, …) was passed as the fill class. `band()` does not recognise those strings, so every fill fell back to `.bar-fill.grey`. List-average, gap-contributor and score-gauge bars already used the correct argument order and were not affected. Also added a `.bar-fill.teal` rule so a teal status would colour correctly if it appears.
+
+After the swap, fills use `#D64541` (red), `#2E9E5B` (green) or `#8A8F98` (grey) according to the sign of the component, and the value column shows the real display figure. Width remains `|value| × 100`. Re-tested in Dark and Light at 1440 and 390: every row’s computed `background-color` and width matched; no console errors; existing overflow, theme, nav, DOM-vs-JSON, fallback and XSS checks still passed.
 
 ## Remaining known issues
 

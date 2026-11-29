@@ -406,6 +406,7 @@ table.data tr:last-child td { border-bottom: 0; }
 .bar-fill.green { background: var(--green); }
 .bar-fill.amber { background: var(--amber); }
 .bar-fill.red { background: var(--red); }
+.bar-fill.teal { background: var(--teal); }
 .bar-fill.grey { background: var(--grey); }
 .bar-val { font-variant-numeric: tabular-nums; font-weight: 650; font-size: 13px; text-align: right; color: var(--ink); }
 
@@ -1950,7 +1951,8 @@ html[data-sidebar="collapsed"] .sidebar-collapse svg { transform: rotate(180deg)
       var n = Number(val);
       var fillBand = isNaN(n) ? "grey" : (n > 0 ? "green" : (n < 0 ? "red" : "grey"));
       var width = isNaN(n) ? 0 : Math.min(100, Math.abs(n) * 100);
-      root.appendChild(barRow(c.label || c.key || "n/a", width, fillBand, c.display || (isNaN(n) ? "n/a" : (n >= 0 ? "+" : "") + n.toFixed(2))));
+      var valueText = c.display || (isNaN(n) ? "n/a" : (n >= 0 ? "+" : "") + n.toFixed(2));
+      root.appendChild(barRow(c.label || c.key || "n/a", width, valueText, fillBand));
     });
   }
 
