@@ -256,10 +256,19 @@
       "type": "array"
     },
     "actions": {
-      "type": "array",
-      "items": {
-        "type": "string"
-      }
+      "type": "array"
+    },
+    "holdings_table": {
+      "type": "array"
+    },
+    "bond_checks": {
+      "type": "object"
+    },
+    "score_explanation": {
+      "type": "object"
+    },
+    "health_paper_label": {
+      "type": "string"
     },
     "list_averages": {
       "type": "array"

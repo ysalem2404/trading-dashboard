@@ -7,8 +7,8 @@
     "date_label": "Sat Nov 28, 2026",
     "generated": "2026-11-28T14:50:38",
     "generated_label": "Sat Nov 28, 2026, 2:50 PM ET",
-    "exported_at": "Sat Nov 28, 2026, 9:59 PM ET",
-    "headline": "Risk-off regime (-0.43); the portfolio scores 62.6/100, mode IMPROVE; 9 red and 30 amber flags, alert; top discovery KNTK (+9.2%).",
+    "exported_at": "Sat Nov 28, 2026, 10:36 PM ET",
+    "headline": "Risk-off regime (\u22120.43). Judge score 62.6/100 on scored holdings (IMPROVE). Cash and FXNAX are held and are not in that average. 9 red and 30 amber flags, alert. Top discovery KNTK (+9.2%).",
     "disclaimer": "Paper / research only \u00b7 Not financial advice",
     "footer_disclaimer": "Paper / research only. Not financial advice. No brokerage access; nothing on this page places or recommends a trade.",
     "sources": [
@@ -17,17 +17,18 @@
       "Copilot premarket: session 2026-11-27, last bar Fri Nov 27 05:00 PM ET",
       "Copilot discover: session 2026-11-27",
       "Copilot close: n/a",
-      "Black Horse ratings: blackhorse-ratings-2026-11-27.json"
+      "Black Horse ratings: blackhorse-ratings-2026-11-27.json",
+      "FXNAX bond check: Judge meta (yield, duration) plus yfinance total returns and expense ratio, prices through 2026-11-27."
     ],
     "gaps": [
       "Close scan: n/a (no official run under signals/runs; the scanner uses the later premarket run). A demo/test close from Sat Nov 28 11:47 AM ET exists but is not the report source.",
       "Prior portfolio score: n/a (first master report; no prior to compare).",
       "Sizing / stress: n/a (input missing).",
-      "13F / smart money: n/a (input missing).",
-      "FXNAX score: n/a (bond fund, excluded from the weighted score)."
+      "13F / smart money: n/a (input missing)."
     ],
     "notes": [
-      "Account dollar balances are intentionally omitted from this file. Scores, weights, coverage and list averages are included."
+      "Account dollar balances are intentionally omitted from this file. Scores, weights, coverage and list averages are included.",
+      "The Judge score (62.6) is the value-weighted mean of Judge-scored holdings only. Cash and FXNAX are held and excluded from that average, not scored as 0."
     ]
   },
   "holdings_as_of": {
@@ -42,7 +43,7 @@
     "value": 62.634,
     "display": "62.6",
     "mode": "IMPROVE",
-    "detail": "IMPROVE; first report; no prior to compare",
+    "detail": "Judge score on scored holdings only. Cash and FXNAX are held and are not in this average. IMPROVE; first report; no prior to compare",
     "prior": null
   },
   "regime": {
@@ -238,7 +239,7 @@
         "Black Horse"
       ],
       "lists_display": "Black Horse",
-      "fit": "fits (defensive beta); trend pillar 18/20, beta 0.39"
+      "fit": "Defensive beta 0.39. Trend 18/20."
     },
     {
       "ticker": "DV",
@@ -250,7 +251,7 @@
         "Black Horse"
       ],
       "lists_display": "Black Horse",
-      "fit": "fits (defensive beta); trend pillar 17/20, beta 0.91"
+      "fit": "Defensive beta 0.91. Trend 17/20."
     },
     {
       "ticker": "TOST",
@@ -263,7 +264,7 @@
         "AI DataCenter"
       ],
       "lists_display": "Black Horse, AI DataCenter",
-      "fit": "against regime (high beta); trend pillar 17/20, beta 1.71"
+      "fit": "High beta 1.71, against this risk-off regime. Trend 17/20."
     },
     {
       "ticker": "ANET",
@@ -276,7 +277,7 @@
         "AI DataCenter"
       ],
       "lists_display": "Black Horse, AI DataCenter",
-      "fit": "against regime (high beta); trend pillar 15/20, beta 1.64"
+      "fit": "High beta 1.64, against this risk-off regime. Trend 15/20."
     },
     {
       "ticker": "SHEL",
@@ -288,7 +289,7 @@
         "Energy"
       ],
       "lists_display": "Energy",
-      "fit": "fits (defensive beta); trend pillar 16/20, beta -0.25"
+      "fit": "Defensive beta -0.25. Trend 16/20."
     },
     {
       "ticker": "LMT",
@@ -300,7 +301,7 @@
         "Defense"
       ],
       "lists_display": "Defense",
-      "fit": "fits (defensive beta); trend pillar 16/20, beta 0.08"
+      "fit": "Defensive beta 0.08. Trend 16/20."
     },
     {
       "ticker": "CVX",
@@ -313,7 +314,7 @@
         "Dividends"
       ],
       "lists_display": "Energy, Dividends",
-      "fit": "fits (defensive beta); trend pillar 17/20, beta 0.45"
+      "fit": "Defensive beta 0.45. Trend 17/20."
     },
     {
       "ticker": "EWW",
@@ -325,7 +326,7 @@
         "Dividends"
       ],
       "lists_display": "Dividends",
-      "fit": "neutral; trend pillar 13/20"
+      "fit": "Neutral on regime. Trend 13/20."
     },
     {
       "ticker": "GD",
@@ -337,7 +338,7 @@
         "Defense"
       ],
       "lists_display": "Defense",
-      "fit": "fits (defensive beta); trend pillar 12/20, beta 0.30"
+      "fit": "Defensive beta 0.30. Trend 12/20."
     }
   ],
   "accounts": [
@@ -348,8 +349,14 @@
       "list_avg": 59.08,
       "list_avg_display": "59.1",
       "coverage": 0.7798,
-      "coverage_display": "78% of account value scored",
+      "coverage_display": "Judge score on 78% of the account",
+      "score_scope": "Cash and FXNAX are held and are not in this average.",
       "unscored": [
+        "Cash (MM)",
+        "FXNAX"
+      ],
+      "excluded_held": [
+        "Cash (MM)",
         "FXNAX"
       ]
     },
@@ -360,8 +367,12 @@
       "list_avg": 62.15,
       "list_avg_display": "62.1",
       "coverage": 0.8938,
-      "coverage_display": "89% of account value scored",
+      "coverage_display": "Judge score on 89% of the account",
+      "score_scope": "FXNAX is held and is not in this average.",
       "unscored": [
+        "FXNAX"
+      ],
+      "excluded_held": [
         "FXNAX"
       ]
     }
@@ -411,12 +422,345 @@
     }
   ],
   "actions": [
-    "Track the funds' trend, valuation and catalyst pillars daily: FSKAX and FTIHX are 96% of the 27.4-point gap, and +1 point on a fund pillar adds 0.96.",
-    "Treat INTC and FCX as a small lever: together 0.44 point of the gap; fixing both to 90 adds +0.44.",
-    "Test paper swaps and fund-mix changes against the method: realistic ones add +0.7; the ceilings (67.0 and 73.6) are extreme concentration and still below 90.",
-    "Watch the market-led path to 70: funds closing 25% of their pillar shortfall gives 69.3; 50% gives 75.8.",
-    "Research step: decide whether bond funds should be scored; FXNAX is excluded today."
+    {
+      "verb": "Swap",
+      "tickers": [
+        "INTC",
+        "LMT"
+      ],
+      "account": "UTMA",
+      "size": "INTC is 2.8% of the UTMA (0.46% of the combined book).",
+      "why": "INTC scores 42.4 and sits 34.6% below its 200-day. LMT scores 69.4 and is already held at 10.4%.",
+      "score_effect": "Combined Judge score +0.14. UTMA Judge score +0.96.",
+      "risk_effect": "Less of a single weak stock.",
+      "source": "Judge scores, INTC 200-day trigger in scenarios.json, holdings weights. Delta uses INTC's scored-sleeve weight times (69.4 \u2212 42.4).",
+      "text": "Swap INTC into LMT in the UTMA. INTC is 2.8% of the UTMA (0.46% of the combined book). INTC scores 42.4 and sits 34.6% below its 200-day. LMT scores 69.4 and is already held at 10.4%. Combined Judge score +0.14. UTMA Judge score +0.96. Less of a single weak stock."
+    },
+    {
+      "verb": "Sell",
+      "tickers": [
+        "FCX",
+        "FSKAX"
+      ],
+      "account": "UTMA",
+      "size": "FCX is 2.6% of the UTMA (0.44% of the combined book).",
+      "why": "FCX scores 53.4 and is -24.49% from cost. FSKAX scores 63.0. The holdings file lists a tax-loss sale of INTC/FCX as an open decision.",
+      "score_effect": "Combined Judge score +0.05. UTMA Judge score +0.32. Fixing INTC and FCX to 90 would add +0.44 combined (roadmap F2).",
+      "risk_effect": "Cuts a small, losing single-stock line. Tax-lot choice stays with you.",
+      "source": "Holdings G/L, Judge scores, roadmap F2.",
+      "text": "Sell FCX in the UTMA for the tax loss and park it in FSKAX. FCX is 2.6% of the UTMA (0.44% of the combined book). FCX scores 53.4 and is -24.49% from cost. FSKAX scores 63.0. The holdings file lists a tax-loss sale of INTC/FCX as an open decision. Combined Judge score +0.05. UTMA Judge score +0.32. Fixing INTC and FCX to 90 would add +0.44 combined (roadmap F2). Cuts a small, losing single-stock line. Tax-lot choice stays with you."
+    },
+    {
+      "verb": "Keep",
+      "tickers": [
+        "FXNAX"
+      ],
+      "account": "SEP-IRA and UTMA",
+      "size": "FXNAX is 10.6% of the SEP-IRA and 10.7% of the UTMA (10.6% of the combined book).",
+      "why": "Bond check 90/100 (green). Expense ratio 0.025%, yield 3.91%, duration 3.9 years. 1-month return 0.54% vs AGG 0.51%; 3-month -0.54% vs AGG -0.58%. It is the bond ballast in this risk-off regime.",
+      "score_effect": "No change to the 62.6 Judge score. FXNAX is held and is not in that average.",
+      "risk_effect": "Keeps the only bond ballast if equities keep sliding.",
+      "source": "Holdings weights, bond check, current risk-off regime.",
+      "text": "Keep FXNAX in the SEP-IRA and UTMA. FXNAX is 10.6% of the SEP-IRA and 10.7% of the UTMA (10.6% of the combined book). Bond check 90/100 (green). Expense ratio 0.025%, yield 3.91%, duration 3.9 years. 1-month return 0.54% vs AGG 0.51%; 3-month -0.54% vs AGG -0.58%. It is the bond ballast in this risk-off regime. No change to the 62.6 Judge score. FXNAX is held and is not in that average. Keeps the only bond ballast if equities keep sliding."
+    },
+    {
+      "verb": "Hold cash",
+      "tickers": [
+        "Cash (MM)"
+      ],
+      "account": "UTMA",
+      "size": "Cash is 11.3% of the UTMA (1.9% of the combined book).",
+      "why": "The holdings file says to hold new cash until after Dec 9\u201311 (FOMC, CPI, funding deadline).",
+      "score_effect": "No change to the 62.6 Judge score. Cash is held and is not in that average.",
+      "risk_effect": "Leaves dry powder in place until those dates pass.",
+      "source": "Holdings file open decisions.",
+      "text": "Hold cash in the UTMA. Cash is 11.3% of the UTMA (1.9% of the combined book). The holdings file says to hold new cash until after Dec 9\u201311 (FOMC, CPI, funding deadline). No change to the 62.6 Judge score. Cash is held and is not in that average. Leaves dry powder in place until those dates pass."
+    },
+    {
+      "verb": "Keep",
+      "tickers": [
+        "FSKAX",
+        "FTIHX"
+      ],
+      "account": "UTMA and SEP-IRA",
+      "size": "FSKAX is 65.0% of the combined book and FTIHX is 18.7%.",
+      "why": "FSKAX scores 63.0 and FTIHX scores 61.3. Together they are 96% of the 27.4-point gap to 90 on the scored sleeve.",
+      "score_effect": "A +1 point move on a fund pillar adds 0.96 to the Judge score. Realistic paper mix changes add +0.7 (roadmap D1). Funds closing 25% / 50% of their pillar shortfall would give 69.3 / 75.8 (market-led, not a trade).",
+      "risk_effect": "These two funds are the core. Mix tweaks do not reach 90.",
+      "source": "Roadmap contributions and scenarios D1, M25, M50.",
+      "text": "Keep FSKAX, FTIHX in the UTMA and SEP-IRA. FSKAX is 65.0% of the combined book and FTIHX is 18.7%. FSKAX scores 63.0 and FTIHX scores 61.3. Together they are 96% of the 27.4-point gap to 90 on the scored sleeve. A +1 point move on a fund pillar adds 0.96 to the Judge score. Realistic paper mix changes add +0.7 (roadmap D1). Funds closing 25% / 50% of their pillar shortfall would give 69.3 / 75.8 (market-led, not a trade). These two funds are the core. Mix tweaks do not reach 90."
+    }
   ],
+  "holdings_table": [
+    {
+      "account": "UTMA",
+      "ticker": "Cash (MM)",
+      "weight": 0.113,
+      "weight_display": "11.3%",
+      "gain_loss": null,
+      "judge_scored": false,
+      "is_bond": false,
+      "is_cash": true,
+      "status": "Cash",
+      "status_band": "teal",
+      "score": null,
+      "score_display": "n/a",
+      "score_kind": "cash",
+      "note": "Held money-market cash. Not scored by Judge. Not in the 62.6 average."
+    },
+    {
+      "account": "UTMA",
+      "ticker": "FSKAX",
+      "weight": 0.39399999999999996,
+      "weight_display": "39.4%",
+      "gain_loss": "-5.79%",
+      "judge_scored": true,
+      "is_bond": false,
+      "is_cash": false,
+      "status": "Judge",
+      "status_band": "amber",
+      "score": 63.0,
+      "score_display": "63.0",
+      "score_kind": "judge",
+      "note": null
+    },
+    {
+      "account": "UTMA",
+      "ticker": "FTIHX",
+      "weight": 0.16,
+      "weight_display": "16.0%",
+      "gain_loss": "-8.44%",
+      "judge_scored": true,
+      "is_bond": false,
+      "is_cash": false,
+      "status": "Judge",
+      "status_band": "amber",
+      "score": 61.3,
+      "score_display": "61.3",
+      "score_kind": "judge",
+      "note": null
+    },
+    {
+      "account": "UTMA",
+      "ticker": "FXNAX",
+      "weight": 0.107,
+      "weight_display": "10.7%",
+      "gain_loss": "+2.19%",
+      "judge_scored": false,
+      "is_bond": true,
+      "is_cash": false,
+      "status": "Bond check green",
+      "status_band": "green",
+      "score": 90.0,
+      "score_display": "90",
+      "score_kind": "bond_check",
+      "note": "Held. Bond ballast. Not scored by Judge. Not in the 62.6 average."
+    },
+    {
+      "account": "UTMA",
+      "ticker": "LMT",
+      "weight": 0.10400000000000001,
+      "weight_display": "10.4%",
+      "gain_loss": "+18.52%",
+      "judge_scored": true,
+      "is_bond": false,
+      "is_cash": false,
+      "status": "Judge",
+      "status_band": "amber",
+      "score": 69.4,
+      "score_display": "69.4",
+      "score_kind": "judge",
+      "note": null
+    },
+    {
+      "account": "UTMA",
+      "ticker": "NVDA",
+      "weight": 0.068,
+      "weight_display": "6.8%",
+      "gain_loss": "-2.81%",
+      "judge_scored": true,
+      "is_bond": false,
+      "is_cash": false,
+      "status": "Judge",
+      "status_band": "amber",
+      "score": 65.0,
+      "score_display": "65.0",
+      "score_kind": "judge",
+      "note": null
+    },
+    {
+      "account": "UTMA",
+      "ticker": "INTC",
+      "weight": 0.027999999999999997,
+      "weight_display": "2.8%",
+      "gain_loss": "-36.67%",
+      "judge_scored": true,
+      "is_bond": false,
+      "is_cash": false,
+      "status": "Judge",
+      "status_band": "red",
+      "score": 42.4,
+      "score_display": "42.4",
+      "score_kind": "judge",
+      "note": null
+    },
+    {
+      "account": "UTMA",
+      "ticker": "FCX",
+      "weight": 0.026000000000000002,
+      "weight_display": "2.6%",
+      "gain_loss": "-24.49%",
+      "judge_scored": true,
+      "is_bond": false,
+      "is_cash": false,
+      "status": "Judge",
+      "status_band": "amber",
+      "score": 53.4,
+      "score_display": "53.4",
+      "score_kind": "judge",
+      "note": null
+    },
+    {
+      "account": "SEP-IRA",
+      "ticker": "FSKAX",
+      "weight": 0.701,
+      "weight_display": "70.1%",
+      "gain_loss": "-5.32%",
+      "judge_scored": true,
+      "is_bond": false,
+      "is_cash": false,
+      "status": "Judge",
+      "status_band": "amber",
+      "score": 63.0,
+      "score_display": "63.0",
+      "score_kind": "judge",
+      "note": null
+    },
+    {
+      "account": "SEP-IRA",
+      "ticker": "FTIHX",
+      "weight": 0.192,
+      "weight_display": "19.2%",
+      "gain_loss": "-9.18%",
+      "judge_scored": true,
+      "is_bond": false,
+      "is_cash": false,
+      "status": "Judge",
+      "status_band": "amber",
+      "score": 61.3,
+      "score_display": "61.3",
+      "score_kind": "judge",
+      "note": null
+    },
+    {
+      "account": "SEP-IRA",
+      "ticker": "FXNAX",
+      "weight": 0.106,
+      "weight_display": "10.6%",
+      "gain_loss": "+0.22%",
+      "judge_scored": false,
+      "is_bond": true,
+      "is_cash": false,
+      "status": "Bond check green",
+      "status_band": "green",
+      "score": 90.0,
+      "score_display": "90",
+      "score_kind": "bond_check",
+      "note": "Held. Bond ballast. Not scored by Judge. Not in the 62.6 average."
+    }
+  ],
+  "bond_checks": {
+    "FXNAX": {
+      "ticker": "FXNAX",
+      "name": "Fidelity U.S. Bond Index",
+      "method": "Bond check (not a Judge score). Five parts, 20 points each: cost, yield vs AGG, duration, tracking vs AGG, trend vs 200-day plus regime-fit. Scaled to 100 if a part is n/a.",
+      "score": 90.0,
+      "score_display": "90",
+      "status": "green",
+      "status_label": "Bond check green",
+      "judge_scored": false,
+      "role": "Ballast against an equity drawdown in the current risk-off regime.",
+      "expense_ratio": 0.00025,
+      "expense_ratio_display": "0.025%",
+      "sec_yield": 0.0391,
+      "sec_yield_display": "3.91%",
+      "duration_years": 3.9,
+      "duration_display": "3.9 years",
+      "benchmark": "AGG",
+      "benchmark_yield_display": "4.11%",
+      "fxnax": {
+        "return_1m": 0.0054,
+        "return_1m_display": "0.54%",
+        "return_3m": -0.0054,
+        "return_3m_display": "-0.54%",
+        "return_ytd": -0.0064,
+        "return_ytd_display": "-0.64%",
+        "vs_200d": -0.0031,
+        "vs_200d_display": "-0.31%",
+        "asof_used": "2026-11-27"
+      },
+      "agg": {
+        "return_1m": 0.0051,
+        "return_1m_display": "0.51%",
+        "return_3m": -0.0058,
+        "return_3m_display": "-0.58%",
+        "return_ytd": -0.0033,
+        "return_ytd_display": "-0.33%",
+        "vs_200d": -0.0016,
+        "vs_200d_display": "-0.16%",
+        "asof_used": "2026-11-27"
+      },
+      "bnd": {
+        "return_1m": 0.0046,
+        "return_1m_display": "0.46%",
+        "return_3m": -0.0054,
+        "return_3m_display": "-0.54%",
+        "return_ytd": -0.0031,
+        "return_ytd_display": "-0.31%",
+        "vs_200d": -0.0016,
+        "vs_200d_display": "-0.16%",
+        "asof_used": "2026-11-27"
+      },
+      "parts": {
+        "cost": 20,
+        "yield": 16,
+        "duration": 18,
+        "tracking": 20,
+        "trend_regime": 16
+      },
+      "prices_through": "2026-11-27",
+      "fetch_error": null,
+      "source": "Judge meta (yield, duration) plus yfinance total returns and expense ratio, prices through 2026-11-27."
+    }
+  },
+  "score_explanation": {
+    "method": "The Judge score is the value-weighted mean of Judge-scored holdings only. Cash and FXNAX are excluded from both the numerator and the denominator. They are not scored as 0 and they do not pull the 62.6 figure down. Remaining weights are renormalized to 100% of scored money.",
+    "utma_judge": 62.63,
+    "sep_judge": 62.63,
+    "combined_judge": 62.63,
+    "utma_coverage": 0.7798,
+    "sep_coverage": 0.8938,
+    "combined_coverage": 0.8746,
+    "fxnax_weight_utma": 0.1072,
+    "fxnax_weight_sep": 0.1062,
+    "fxnax_weight_combined": 0.1064,
+    "cash_weight_utma": 0.113,
+    "cash_weight_combined": 0.019,
+    "counterfactual_fxnax_as_zero": {
+      "utma": 55.06,
+      "sep": 55.98,
+      "combined": 55.84,
+      "note": "If FXNAX had been scored as 0 and left in the average, the scores would have been these. That is not how the 62.6 figure is built."
+    },
+    "what_if_blend_bond_check": {
+      "bond_check_score": 90.0,
+      "utma": 65.94,
+      "sep": 65.54,
+      "combined": 65.6,
+      "note": "Informational only. Mixing the Judge equity rubric with the bond-check rubric would lift the headline without any equity change. That is why the official Judge score stays on scored holdings only, and FXNAX is shown with its own Bond check."
+    }
+  },
+  "health_paper_label": "Paper ideas, not trade instructions. Not financial advice.",
   "list_averages": [
     {
       "list": "UTMA",
