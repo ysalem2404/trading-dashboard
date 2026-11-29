@@ -2,7 +2,7 @@
 
 Paper/research only. **Not financial advice.** No brokerage access; nothing here places or recommends a trade.
 
-A Clean Fintech HTML dashboard that reads all market and book figures from `data.json` in the same folder. The HTML and CSS are static. On load the page runs `fetch('data.json', { cache: 'no-store' })` and renders the score, regime, flags, scanner, opportunities, portfolio health, data date, holdings freshness and the paper-only label.
+A Clean Fintech HTML dashboard that reads all market and book figures from `data.json` in the same folder. The HTML and CSS are static. On load the page runs `fetch('data.json', { cache: 'no-store' })` and renders the score, regime (including components when present), flags, scanner, opportunities, portfolio health, discovery, the report summary, data date, holdings freshness and the paper-only label. A left sidebar jumps to each section.
 
 Intended private repo: `ysalem2404/trading-dashboard`.
 
@@ -49,15 +49,16 @@ python3 /workspace/trading-journal/tools/dashboard/export_data.py --date 2026-11
 
 ## Schema
 
-`schema_version` must be `1`. Required fields: `schema_version`, `meta.date`, `score.value` or `score.display`, `regime.state` or `regime.label`, `flags.red`, `flags.amber`. Optional sections (`scanner`, `ideas`, `accounts`, `gap_contributors`, `actions`, `list_averages`, `black_horse`, `discovery`, `holdings_as_of`, `coverage`) may be omitted; the page shows **n/a** and does not break. See `data.schema.json`.
+`schema_version` must be `1`. Required fields: `schema_version`, `meta.date`, `score.value` or `score.display`, `regime.state` or `regime.label`, `flags.red`, `flags.amber`. Optional sections (`scanner`, `ideas`, `accounts`, `gap_contributors`, `actions`, `list_averages`, `black_horse`, `discovery`, `holdings_as_of`, `coverage`, `regime.components`) may be omitted; the page shows **n/a** and does not break. See `data.schema.json`.
 
 If the fetch or parse fails, or a required field is missing, the page shows an error card that says what failed and how to fix it (including the `file://` gotcha).
 
 ## Layout
 
-- Desktop: three KPI cards, then Scanner / Top Opportunities / Portfolio Health, then Black Horse and Discovery.
-- Tablet (≤1024px): two-column main grid; Portfolio Health spans both columns. Tables stack at ≤800px.
-- Phone (≤640px): a single column; Score is full width, Regime and Flags sit side by side. No page-level horizontal scroll.
+- Desktop (≥1024px): a fixed ~240px left sidebar (collapses to a ~72px icon rail; the collapsed state is saved in `localStorage.te-dashboard-sidebar-collapsed`). The main column scrolls. Nav items jump to Overview, Scanner, Opportunities, Regime, Portfolio Health, Black Horse / Lists (when that data is present), Discovery and Report. The active item is highlighted with a scroll-spy (`aria-current`).
+- Tablet (768–1023px): the sidebar is an icon rail by default. Tables stack at ≤800px.
+- Phone (<768px): the sidebar is hidden behind a 44px hamburger in a sticky top bar and opens as an off-canvas drawer (Esc, overlay click or a nav click closes it; focus is trapped while open). Score is full width; Regime and Flags sit side by side at ≤640px. No page-level horizontal scroll.
+- The theme toggle lives at the bottom of the sidebar (one control). Dark is the default. A small Paper badge sits with the Trader Expert brand in the sidebar.
 
 ## Publish (do this yourself; this folder is only prepared)
 

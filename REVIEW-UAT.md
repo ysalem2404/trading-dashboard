@@ -4,7 +4,7 @@ Paper/research only. Not financial advice. Served over `python3 -m http.server` 
 
 Reviewed files: `dashboard.html` / `index.html`, `data.json` (schema_version 1, from the 28 Nov 2026 master report). Runner: `/workspace/trading-journal/tools/dashboard/run_review_repo.mjs`. Raw results: `review-results.json`.
 
-Screenshots (re-rendered after the fixes below): `preview-dark.png`, `preview-light.png` (1440×1000), `preview-mobile-dark.png`, `preview-mobile-light.png` (390×1600), `preview-fallback-error.png` (missing `data.json`).
+Screenshots (re-rendered after the latest pass): `preview-dark.png`, `preview-light.png` (1440×1000), `preview-mobile-dark.png`, `preview-mobile-light.png` (390×1600), `preview-mobile-menu-open.png` (390×1600, drawer open), `preview-fallback-error.png` (missing `data.json`).
 
 ## 1) Senior Dev + QA + UI/UX
 
@@ -19,6 +19,7 @@ Screenshots (re-rendered after the fixes below): `preview-dark.png`, `preview-li
 | Fallback: missing optional section | **Pass** | Payload without `scanner`, `discovery` or `black_horse` still renders the score and shows **n/a** in the empty modules; the page does not break. |
 | XSS-safe rendering | **Pass** | `<script>` and `<img onerror>` in ticker, rationale and headline render as text (`textContent` / `createElement`). `window.__xss` stays unset; no injected nodes. |
 | Clean Fintech polish | **Pass** (updated 28 Nov evening) | Navy canvas. Dark mode uses slate cards (`#13203A` / `#18284A`) and light text, not white cards. Light mode keeps white / light-grey cards. |
+| Left sidebar navigation | **Pass** (28 Nov evening) | Desktop 240px sidebar (collapses to a 72px rail and persists). Tablet is a rail. Phone uses a 44px hamburger and an off-canvas drawer (Esc, overlay, nav click, focus trap). Scroll-spy sets `aria-current`. |
 
 ## 2) Senior Trader Analyst UAT
 
@@ -60,6 +61,20 @@ Fixes applied:
 - Dark cards are navy/slate (`#13203A` / `#18284A`) with light text (`#F4F7FB`) and AA ink-on-tint badges. Light mode is unchanged (light-grey page, white cards, dark text). The toggle still writes the user’s choice and survives reload.
 
 Re-tested over `python3 -m http.server` at `http://127.0.0.1:8765/` with Playwright, including `colorScheme: "light"` and `"dark"` with empty storage (both must render Dark), toggle → Light then reload, `?theme=light`, no console errors, and overflow at 390 and 1440. Previews were re-rendered after the fix.
+
+
+
+## Sidebar navigation pass — 28 Nov 2026 evening
+
+The dashboard now has a professional left sidebar in the Clean Fintech look (deeper navy in Dark, white in Light) with a teal active indicator.
+
+Nav items (inline SVG icons) scroll smoothly to: Overview, Scanner, Opportunities, Regime, Portfolio Health, Black Horse / Lists (hidden if that data is absent), Discovery, and Report. Each section has an id and `scroll-margin-top`. IntersectionObserver updates the active item (`aria-current="page"`).
+
+A dedicated Regime section shows the live label, composite / prior, as-of date, and the eight real mesh components from the Friday signals file (`SPY / TLT`, `HYG / LQD`, `Copper / Gold`, `DXY`, `VIX term`, `VIX level`, `Breadth`, `Trend`). A Report section lists the data date, holdings freshness, headline, generated / exported times, sources, gaps and notes. No values were invented.
+
+The single theme toggle sits at the bottom of the sidebar with the data date and the paper-only note. Brand at the top is “Trader Expert” plus a small Paper badge. Dark remains the first-load default.
+
+Re-tested over `python3 -m http.server` at `http://127.0.0.1:8765/` with Playwright: no overflow at 1440 / 1024 / 768 / 390 / 360 in both themes; nav clicks scroll to the right section; scroll-spy updates; collapse persists after reload; the mobile drawer opens and closes with Esc, the overlay and keyboard (focus trap + nav click); no console errors; DOM-vs-JSON and fallbacks still pass.
 
 ## Remaining known issues
 
