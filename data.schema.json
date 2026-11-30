@@ -284,6 +284,7 @@
       "description": "Nautilus Engine automation status. Numeric signal fields stay null until the daily run writes a real research signal. Not financial advice.",
       "properties": {
         "status": { "type": "string" },
+        "note": { "type": "string" },
         "engine": { "type": "string" },
         "automation": { "type": "string" },
         "repo": { "type": "string" },
@@ -304,20 +305,14 @@
               "invalidation": { "type": ["string", "number", "null"] },
               "source": { "type": ["string", "null"] },
               "timestamp": { "type": ["string", "null"] },
-              "status": { "type": "string" }
+              "status": { "type": "string" },
+              "active": { "type": "boolean" }
             }
           }
         },
         "health": {
-          "type": "object",
-          "properties": {
-            "strategy": { "type": "string" },
-            "backtest": { "type": "string" },
-            "next_steps": {
-              "type": "array",
-              "items": { "type": "string" }
-            }
-          }
+          "description": "One short status line. An object is accepted for older payloads.",
+          "type": ["string", "object"]
         }
       }
     }

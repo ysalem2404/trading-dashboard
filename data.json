@@ -1037,12 +1037,11 @@
     ]
   },
   "nautilus": {
-    "status": "active",
-    "engine": "Nautilus Engine bot",
+    "status": "waiting for first signal cycle",
+    "note": "Real signals and paper results will appear after the daily 9 AM ET run.",
     "automation": "Daily at 09:00 America/New_York",
     "repo": "https://github.com/ysalem2404/nautilus-integration",
     "mode": "paper / research",
-    "updated": "2026-11-29T23:51:54Z",
     "signals": [
       {
         "symbol": "TSLA",
@@ -1055,7 +1054,8 @@
         "invalidation": null,
         "source": null,
         "timestamp": null,
-        "status": "awaiting first daily run"
+        "status": "not yet active",
+        "active": false
       },
       {
         "symbol": "BTC",
@@ -1068,7 +1068,8 @@
         "invalidation": null,
         "source": null,
         "timestamp": null,
-        "status": "awaiting first daily run"
+        "status": "not yet active",
+        "active": false
       },
       {
         "symbol": "NVDA",
@@ -1081,7 +1082,8 @@
         "invalidation": null,
         "source": null,
         "timestamp": null,
-        "status": "awaiting first daily run"
+        "status": "not yet active",
+        "active": false
       },
       {
         "symbol": "PLTR",
@@ -1094,7 +1096,8 @@
         "invalidation": null,
         "source": null,
         "timestamp": null,
-        "status": "awaiting first daily run"
+        "status": "not yet active",
+        "active": false
       },
       {
         "symbol": "ETH",
@@ -1107,18 +1110,10 @@
         "invalidation": null,
         "source": null,
         "timestamp": null,
-        "status": "awaiting first daily run"
+        "status": "not yet active",
+        "active": false
       }
     ],
-    "health": {
-      "strategy": "ExternalBotStrategy exists (src/strategies/example_strategy.py) and reads get_signal from src/bots/external_bot.py. That function still returns a demo price-bucket signal (BUY / SELL / HOLD). A real Trader Expert signal is not wired.",
-      "backtest": "The backtest runner exists at src/runners/backtest_runner.py (python -m src.runners.backtest_runner) and sets up a SIM venue with a synthetic quote stream. UAT.md has every item unchecked: the runner has not been verified, the real signal is not wired, paper venue credentials are not configured, and risk limits, reconciliation, and the kill switch are untested.",
-      "next_steps": [
-        "Get the backtest runner passing (python -m src.runners.backtest_runner).",
-        "Wire Trader Expert signals into src/bots/external_bot.py, replacing the demo signal.",
-        "Configure the paper venue adapter with paper credentials.",
-        "Test risk limits (max position, daily loss), reconciliation after restart, and the kill switch."
-      ]
-    }
+    "health": "No paper results yet."
   }
 }
