@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect fill='%230B1C33' width='32' height='32' rx='6'/%3E%3Ccircle cx='16' cy='16' r='8' fill='none' stroke='%231A9E9E' stroke-width='2'/%3E%3Cpath d='M16 12v5l3 2' stroke='%23F4F7FB' stroke-width='2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E<rect fill='%230B1C33' width='32' height='32' rx='6'/><circle cx='16' cy='16' r='8' fill='none' stroke='%231A9E9E' stroke-width='2'/><path d='M16 12v5l3 2' stroke='%23F4F7FB' stroke-width='2' fill='none' stroke-linecap='round'/>%3C/svg%3E">
   <title>Midday Copilot Report · Wed Dec 2, 2026</title>
   <script>
   (function () {
@@ -18,9 +18,10 @@
     }
     document.documentElement.setAttribute("data-theme", theme);
   })();
+
   </script>
   <style>
-    :root, html[data-theme="dark"] {
+:root, html[data-theme="dark"] {
       --bg: #0B1C33; --bg-elevated: #12243C; --header-ink: #F4F7FB; --header-muted: #B8C3D0;
       --card: #13203A; --card-alt: #18284A; --ink: #F4F7FB; --muted: #B8C3D0;
       --line: rgba(244, 247, 251, 0.10); --shadow: 0 10px 28px rgba(4, 12, 24, 0.45);
@@ -169,6 +170,77 @@
       .kpi-value { font-size: 22px; }
       .nav-btn { padding: 8px 12px; font-size: 13px; }
     }
+.nav-btn.current { background: var(--teal-bg); color: var(--teal-ink); border-color: var(--teal); }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-bottom: 14px; }
+    .grid-full { margin-bottom: 14px; }
+    .gauge-wrap { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+    .gauge-svg { width: 100%; max-width: 420px; height: auto; display: block; }
+    .gauge-svg .svg-lab { fill: var(--muted); font-size: 11px; font-weight: 700; font-family: inherit; }
+    .gauge-svg .svg-val { fill: var(--ink); font-size: 22px; font-weight: 800; font-family: inherit; }
+    .gauge-svg .svg-sub { fill: var(--muted); font-size: 11px; font-weight: 700; font-family: inherit; }
+    .gauge-caption { margin: 0; font-size: 13px; color: var(--muted); font-weight: 600; text-align: center; }
+    .comp-row { display: grid; grid-template-columns: 110px minmax(0, 1fr) 48px; gap: 8px 10px; align-items: center; padding: 6px 0; }
+    .comp-lab { font-size: 12.5px; font-weight: 700; color: var(--ink); }
+    .comp-track { position: relative; height: 10px; border-radius: 99px; background: var(--chip-bg); overflow: hidden; }
+    .comp-zero { position: absolute; top: 0; bottom: 0; width: 1px; background: var(--chip-line); left: 50%; }
+    .comp-fill { position: absolute; top: 0; height: 100%; border-radius: 99px; }
+    .comp-fill.pos { background: var(--green); }
+    .comp-fill.neg { background: var(--red); }
+    .comp-fill.mut { background: var(--grey); }
+    .comp-val { font-size: 12.5px; font-weight: 800; font-variant-numeric: tabular-nums; text-align: right; }
+    .asset-groups { display: flex; flex-direction: column; gap: 16px; }
+    .asset-group h3 { margin: 0 0 8px; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+    .asset-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 8px; }
+    .asset-card { background: var(--card-alt); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; min-width: 0; }
+    .asset-card .tick { margin: 0; }
+    .sig-row { padding: 10px 0; border-top: 1px solid var(--line); }
+    .sig-row:first-child { border-top: 0; padding-top: 0; }
+    .sig-title { margin: 0; font-size: 13.5px; font-weight: 700; }
+    .sig-detail { margin: 3px 0 0; font-size: 12.5px; color: var(--muted); font-weight: 600; }
+    .read p { margin: 0 0 10px; font-size: 14.5px; font-weight: 600; line-height: 1.5; }
+    .read p:last-child { margin-bottom: 0; }
+    .notes { margin: 10px 0 0; padding: 0 0 0 18px; color: var(--muted); font-size: 13px; }
+    .cand { padding: 16px 16px 14px; border: 1px solid var(--line); border-radius: 14px; background: var(--card-alt); margin-bottom: 12px; }
+    .cand:last-child { margin-bottom: 0; }
+    .cand-top { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 10px 14px; align-items: start; }
+    .rank { display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; border-radius: 10px;
+      background: var(--chip-bg); font-weight: 800; font-variant-numeric: tabular-nums; }
+    .cand-id { min-width: 0; }
+    .cand-id .tick { font-size: 18px; }
+    .cand-id .name { font-size: 13px; white-space: normal; }
+    .cand-metrics { display: flex; flex-wrap: wrap; gap: 6px; justify-content: flex-end; }
+    .metric { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 6px 10px; text-align: right; min-width: 72px; }
+    .metric .k { display: block; font-size: 10px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+    .metric .v { display: block; font-size: 14px; font-weight: 800; font-variant-numeric: tabular-nums; }
+    .chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 0; }
+    .chip { display: inline-flex; align-items: center; padding: 3px 8px; border-radius: 999px; font-size: 11px; font-weight: 700;
+      background: var(--chip-bg); color: var(--ink); border: 1px solid var(--chip-line); }
+    .chip.hi { background: var(--green-bg); color: var(--green-ink); border-color: transparent; }
+    .chip.lo { background: var(--red-bg); color: var(--red-ink); border-color: transparent; }
+    .chip.rs { background: var(--teal-bg); color: var(--teal-ink); border-color: transparent; }
+    .chip.bull { background: var(--green-bg); color: var(--green-ink); border-color: transparent; }
+    .chip.bear { background: var(--red-bg); color: var(--red-ink); border-color: transparent; }
+    .cand-body { margin-top: 12px; display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 12px 18px; }
+    .cand-body h3 { margin: 0 0 4px; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+    .cand-body p { margin: 0; font-size: 13.5px; font-weight: 600; line-height: 1.45; }
+    .spark-wrap { margin-top: 10px; }
+    .spark-svg { width: 100%; height: 48px; display: block; }
+    .bar-chart { width: 100%; height: auto; display: block; overflow: visible; }
+    .bar-chart .svg-lab { fill: var(--muted); font-size: 11px; font-weight: 700; font-family: inherit; }
+    .bar-chart .svg-tick { fill: var(--ink); font-size: 11px; font-weight: 800; font-family: inherit; }
+    .bar-chart .svg-val { fill: var(--ink); font-size: 10px; font-weight: 800; font-family: inherit; }
+    .pos-bar { height: 8px; border-radius: 99px; background: var(--chip-bg); overflow: hidden; margin-top: 8px; position: relative; }
+    .pos-bar .fill { display: block; height: 100%; border-radius: 99px; background: var(--teal); }
+    .pos-lab { display: flex; justify-content: space-between; font-size: 11.5px; font-weight: 700; color: var(--muted); margin-top: 4px; }
+    .score-ring { width: 52px; height: 52px; }
+    @media (max-width: 820px) {
+      .grid-3 { grid-template-columns: 1fr; }
+      .cand-top { grid-template-columns: auto minmax(0, 1fr); }
+      .cand-metrics { grid-column: 1 / -1; justify-content: flex-start; }
+      .cand-body { grid-template-columns: 1fr; }
+      .comp-row { grid-template-columns: 90px minmax(0, 1fr) 44px; }
+    }
+
   </style>
 </head>
 <body>
@@ -177,6 +249,10 @@
       <div class="topbar-left">
         <a class="nav-btn" href="./index.html">← Trading Dashboard</a>
         <a class="nav-btn" href="./mesh.html">Market Atlas</a>
+        <a class="nav-btn current" href="./midday.html" aria-current="page">Midday Report</a>
+        <a class="nav-btn" href="./close.html">Close Regime</a>
+        <a class="nav-btn" href="./discover.html">Discovery Report</a>
+        <a class="nav-btn" href="./daily-report.html">Daily Report</a>
         <button type="button" class="theme-toggle" id="themeToggle" aria-pressed="false" aria-label="Switch to light theme">
           <span class="toggle-track" aria-hidden="true"><span class="toggle-thumb"></span></span>
           <span class="toggle-text" id="themeLabel">Dark</span>
@@ -188,7 +264,7 @@
         <span class="pill a">NEUTRAL (−0.07 vs −0.16)</span>
       </div>
     </div>
-
+    
     <h1 class="headline">QQQ −0.3% on 5.0× volume; regime flips to NEUTRAL</h1>
 
     <div class="kpis" aria-label="Key figures">
@@ -258,6 +334,7 @@
       </section>
     </div>
 
+    
     <footer>Research/paper only. Not financial advice. · Data: Yahoo Finance (10–15m delayed) · Scan 2026-12-02-midday</footer>
   </div>
   <script>
@@ -269,7 +346,7 @@
       if (!btn) return;
       var isLight = currentTheme() === "light";
       btn.setAttribute("aria-pressed", isLight ? "true" : "false");
-      btn.setAttribute("aria-label", isLight ? "Switch to dark theme" : "Switch to light theme");
+      btn.setAttribute("aria-label", isLight ? "Switch to light theme" : "Switch to dark theme");
       var label = document.getElementById("themeLabel");
       if (label) label.textContent = isLight ? "Light" : "Dark";
     }
@@ -286,6 +363,7 @@
     });
     syncToggle();
   })();
+
   </script>
 </body>
 </html>

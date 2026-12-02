@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E<rect fill='%230B1C33' width='32' height='32' rx='6'/><circle cx='16' cy='16' r='8' fill='none' stroke='%231A9E9E' stroke-width='2'/><polygon points='16,10 18.2,15 16,20 13.8,15' fill='%23F4F7FB'/>%3C/svg%3E">
+  <title>Discovery Report · Wed Dec 2, 2026</title>
+  <script>
+  (function () {
+    var KEY = "te-dashboard-theme-v2";
+    var q = new URLSearchParams(location.search).get("theme");
+    var theme;
+    if (q === "light" || q === "dark") {
+      theme = q;
+    } else {
+      try { theme = localStorage.getItem(KEY); } catch (e) { theme = null; }
+      if (theme !== "light" && theme !== "dark") theme = "dark";
+    }
+    document.documentElement.setAttribute("data-theme", theme);
+  })();
+
+  </script>
+  <style>
+:root, html[data-theme="dark"] {
+      --bg: #0B1C33; --bg-elevated: #12243C; --header-ink: #F4F7FB; --header-muted: #B8C3D0;
+      --card: #13203A; --card-alt: #18284A; --ink: #F4F7FB; --muted: #B8C3D0;
+      --line: rgba(244, 247, 251, 0.10); --shadow: 0 10px 28px rgba(4, 12, 24, 0.45);
+      --chip-bg: rgba(244, 247, 251, 0.08); --chip-line: rgba(244, 247, 251, 0.16);
+      --toggle-track: #1A3354; --toggle-thumb: #F4F7FB;
+      --green-bg: #1A3A2A; --green-ink: #7ED9A0; --red-bg: #3A1E1E; --red-ink: #F0A8A6;
+      --amber-bg: #3A2E18; --amber-ink: #F6C77A; --teal-bg: #163838; --teal-ink: #6ED0D0;
+      --grey-bg: #243044; --grey-ink: #C5CDD6;
+      --green: #2E9E5B; --red: #D64541; --amber: #F2A541; --teal: #1A9E9E; --grey: #8A8F98;
+      --radius: 16px; --pad: 24px; color-scheme: dark;
+    }
+    html[data-theme="light"] {
+      --bg: #F2F4F7; --bg-elevated: #FFFFFF; --header-ink: #122033; --header-muted: #5B6573;
+      --card: #FFFFFF; --card-alt: #F0F5F9; --ink: #122033; --muted: #5B6573;
+      --line: rgba(18, 32, 51, 0.10); --shadow: 0 8px 22px rgba(18, 32, 51, 0.08);
+      --chip-bg: rgba(18, 32, 51, 0.05); --chip-line: rgba(18, 32, 51, 0.10);
+      --toggle-track: #D5DCE6; --toggle-thumb: #FFFFFF;
+      --green-bg: #E6F5EC; --green-ink: #1B6B3C; --red-bg: #FBECEC; --red-ink: #9B2D2A;
+      --amber-bg: #FDF3E3; --amber-ink: #8A5A12; --teal-bg: #E4F5F5; --teal-ink: #0E6E6E;
+      --grey-bg: #EEF0F3; --grey-ink: #3E4650; color-scheme: light;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; background: var(--bg); color: var(--ink);
+      font-family: Inter, "IBM Plex Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
+      line-height: 1.45; -webkit-text-size-adjust: 100%; }
+    body { overflow-x: hidden; }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 18px 22px 36px; }
+    a { color: var(--teal-ink); font-weight: 700; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .topbar { display: flex; flex-wrap: wrap; gap: 10px 16px; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+    .topbar-left, .topbar-right { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .nav-btn { display: inline-flex; align-items: center; min-height: 44px; padding: 8px 14px;
+      border: 1px solid var(--chip-line); border-radius: 999px; background: var(--chip-bg);
+      color: var(--ink); font-weight: 700; font-size: 14px; text-decoration: none; }
+    .nav-btn:hover { text-decoration: none; filter: brightness(1.08); }
+    .theme-toggle { display: inline-flex; align-items: center; gap: 8px; min-width: 44px; min-height: 44px; padding: 6px 10px;
+      border: 1px solid var(--chip-line); border-radius: 999px; background: var(--chip-bg); cursor: pointer;
+      color: var(--ink); font-family: inherit; }
+    .theme-toggle:hover { filter: brightness(1.08); }
+    .theme-toggle:focus-visible, .nav-btn:focus-visible, .topbar a:focus-visible { outline: 2px solid var(--teal-ink); outline-offset: 2px; }
+    .toggle-track { position: relative; width: 44px; height: 26px; border-radius: 999px; background: var(--toggle-track); flex: 0 0 auto; }
+    .toggle-thumb { position: absolute; top: 3px; left: 3px; width: 20px; height: 20px; border-radius: 50%; background: var(--toggle-thumb);
+      box-shadow: 0 1px 3px rgba(0,0,0,0.25); transition: transform 0.18s ease; }
+    html[data-theme="light"] .toggle-thumb { transform: translateX(18px); }
+    .toggle-text { font-size: 13px; font-weight: 600; min-width: 36px; }
+    .page-title { margin: 0; font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--teal-ink); font-weight: 800; }
+    .asof { font-size: 13px; color: var(--muted); font-weight: 600; font-variant-numeric: tabular-nums; }
+    .pill { display: inline-flex; align-items: center; font-size: 12px; font-weight: 800; letter-spacing: 0.02em;
+      padding: 6px 12px; border-radius: 999px; white-space: nowrap; }
+    .pill.g { background: var(--green-bg); color: var(--green-ink); }
+    .pill.a { background: var(--amber-bg); color: var(--amber-ink); }
+    .pill.r { background: var(--red-bg); color: var(--red-ink); }
+    .headline { margin: 6px 0 18px; font-size: clamp(1.35rem, 2.4vw, 1.85rem); font-weight: 800;
+      letter-spacing: -0.02em; line-height: 1.25; color: var(--header-ink); }
+    .kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-bottom: 16px; }
+    .kpi, .card, .fut, .callout { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); }
+    .kpi { padding: 14px 16px; min-width: 0; }
+    .kpi-label, .sec-kicker { margin: 0; font-size: 11px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+    .sec-note { font-size: 12px; font-weight: 650; letter-spacing: 0; text-transform: none; color: var(--muted); }
+    .kpi-value { margin: 4px 0 0; font-size: 26px; font-weight: 800; font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
+    .kpi-sub { margin: 2px 0 0; font-size: 13px; font-weight: 700; font-variant-numeric: tabular-nums; }
+    .flags-split { display: flex; align-items: baseline; gap: 8px; }
+    .dot-sep { color: var(--muted); font-weight: 700; }
+    .amb { color: var(--amber); }
+    .pos { color: var(--green); } .neg { color: var(--red); } .mut { color: var(--muted); }
+    .grid-2 { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 14px; margin-bottom: 14px; }
+    .grid-vix { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 14px; margin-bottom: 14px; }
+    .grid-bottom { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 14px; margin-bottom: 14px; }
+    .card { padding: 18px 18px 16px; min-width: 0; }
+    .card h2 { margin: 4px 0 14px; font-size: 17px; font-weight: 800; letter-spacing: -0.01em; }
+    .flag-row { display: grid; grid-template-columns: 58px minmax(0, 1.3fr) 72px minmax(96px, 0.9fr) auto;
+      gap: 8px 10px; align-items: center; padding: 10px 8px; border-top: 1px solid var(--line); }
+    .flag-row:first-of-type { border-top: 0; }
+    .badge { display: inline-flex; justify-content: center; align-items: center; min-width: 54px; height: 22px;
+      border-radius: 999px; font-size: 10px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; }
+    .badge.red { background: var(--red-bg); color: var(--red-ink); }
+    .badge.amber { background: var(--amber-bg); color: var(--amber-ink); }
+    .flag-id { min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+    .tick { font-weight: 800; font-size: 14px; letter-spacing: 0.02em; }
+    .name { display: block; font-size: 11.5px; color: var(--muted); font-weight: 600; line-height: 1.3;
+      overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .flag-ret { font-weight: 800; font-variant-numeric: tabular-nums; text-align: right; font-size: 13.5px; }
+    .vol { display: flex; align-items: center; gap: 8px; min-width: 0; }
+    .vol-track { flex: 1; height: 8px; border-radius: 99px; background: var(--chip-bg); overflow: hidden; min-width: 48px; }
+    .vol-fill { display: block; height: 100%; border-radius: 99px; }
+    .vol-fill.vol-red { background: var(--red); }
+    .vol-fill.vol-amber { background: var(--amber); }
+    .vol-fill.vol-teal { background: var(--teal); }
+    .vol-lab { font-size: 12px; font-weight: 800; font-variant-numeric: tabular-nums; min-width: 36px; }
+    .tag { display: inline-flex; align-items: center; padding: 3px 8px; border-radius: 999px; font-size: 10.5px;
+      font-weight: 700; white-space: nowrap; }
+    .tag-direct { background: var(--teal-bg); color: var(--teal-ink); }
+    .tag-look { background: var(--chip-bg); color: var(--header-ink); border: 1px solid var(--chip-line); }
+    .tag-flow { background: var(--grey-bg); color: var(--grey-ink); }
+    .exp-row { margin-bottom: 12px; }
+    .exp-row:last-child { margin-bottom: 0; }
+    .exp-lab { display: flex; justify-content: space-between; gap: 10px; font-size: 13.5px; font-weight: 700; margin-bottom: 6px; }
+    .exp-pct { font-variant-numeric: tabular-nums; color: var(--header-ink); }
+    .exp-track { height: 10px; border-radius: 99px; background: var(--chip-bg); overflow: hidden; }
+    .exp-fill { display: block; height: 100%; border-radius: 99px; background: linear-gradient(90deg, #1A9E9E, #2E9E5B); }
+    .vix-panel { display: flex; gap: 12px; align-items: stretch; }
+    .vix-wrap { flex: 1; min-width: 0; }
+    .vix-svg { width: 100%; height: auto; display: block; overflow: visible; }
+    .vix-svg .svg-lab { fill: var(--muted); font-size: 10px; font-weight: 700; font-family: inherit; }
+    .vix-svg .svg-val { fill: var(--ink); font-size: 10px; font-weight: 800; font-family: inherit; }
+    .vix-caption { margin: 4px 0 0; font-size: 12px; color: var(--muted); font-weight: 600; text-align: left; }
+    .vvix { flex: 0 0 108px; background: var(--card-alt); border: 1px solid var(--line); border-radius: 14px; padding: 12px; }
+    .mini-name { margin: 4px 0 0; font-size: 11px; color: var(--muted); font-weight: 600; line-height: 1.3; }
+    .futs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+    .fut { padding: 10px 12px; box-shadow: none; }
+    .fut .tick { margin: 0; }
+    .fut-px { margin: 6px 0 0; font-size: 18px; font-weight: 800; font-variant-numeric: tabular-nums; }
+    table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+    th { text-align: left; font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted);
+      border-bottom: 1px solid var(--line); padding: 6px 8px; font-weight: 800; }
+    td { padding: 9px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+    td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; }
+    td .name { margin-top: 1px; }
+    .callouts { display: flex; flex-direction: column; gap: 10px; }
+    .callout { padding: 14px 16px; border-left: 4px solid var(--green); }
+    .callout.inv { border-left-color: var(--red); }
+    .callout h3 { margin: 0 0 6px; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; }
+    .callout.ok h3 { color: var(--green-ink); }
+    .callout.inv h3 { color: var(--red-ink); }
+    .callout.ok { background: color-mix(in srgb, var(--green-bg) 70%, var(--card)); }
+    .callout.inv { background: color-mix(in srgb, var(--red-bg) 70%, var(--card)); }
+    .callout p { margin: 0; font-size: 14px; font-weight: 600; line-height: 1.45; }
+    .empty { margin: 0; color: var(--muted); font-size: 14px; }
+    footer { margin-top: 10px; font-size: 12px; color: var(--muted); }
+    @media (max-width: 820px) {
+      .wrap { padding: 14px 14px 28px; }
+      .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-2, .grid-vix, .grid-bottom { grid-template-columns: 1fr; }
+      .headline { font-size: 1.35rem; margin-bottom: 14px; }
+      .flag-row { grid-template-columns: 54px minmax(0, 1fr) 64px; }
+      .flag-row .vol { grid-column: 1 / -1; }
+      .flag-row .tag { grid-column: 1 / -1; justify-self: start; }
+      .name { white-space: normal; }
+      .vix-panel { flex-direction: column; }
+      .vvix { flex: 1 1 auto; display: grid; grid-template-columns: auto 1fr; gap: 2px 14px; align-items: center; }
+      .vvix .kpi-label { grid-column: 1 / -1; }
+      .futs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .pill { white-space: normal; }
+    }
+    @media (max-width: 420px) {
+      .kpi-value { font-size: 22px; }
+      .nav-btn { padding: 8px 12px; font-size: 13px; }
+    }
+.nav-btn.current { background: var(--teal-bg); color: var(--teal-ink); border-color: var(--teal); }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-bottom: 14px; }
+    .grid-full { margin-bottom: 14px; }
+    .gauge-wrap { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+    .gauge-svg { width: 100%; max-width: 420px; height: auto; display: block; }
+    .gauge-svg .svg-lab { fill: var(--muted); font-size: 11px; font-weight: 700; font-family: inherit; }
+    .gauge-svg .svg-val { fill: var(--ink); font-size: 22px; font-weight: 800; font-family: inherit; }
+    .gauge-svg .svg-sub { fill: var(--muted); font-size: 11px; font-weight: 700; font-family: inherit; }
+    .gauge-caption { margin: 0; font-size: 13px; color: var(--muted); font-weight: 600; text-align: center; }
+    .comp-row { display: grid; grid-template-columns: 110px minmax(0, 1fr) 48px; gap: 8px 10px; align-items: center; padding: 6px 0; }
+    .comp-lab { font-size: 12.5px; font-weight: 700; color: var(--ink); }
+    .comp-track { position: relative; height: 10px; border-radius: 99px; background: var(--chip-bg); overflow: hidden; }
+    .comp-zero { position: absolute; top: 0; bottom: 0; width: 1px; background: var(--chip-line); left: 50%; }
+    .comp-fill { position: absolute; top: 0; height: 100%; border-radius: 99px; }
+    .comp-fill.pos { background: var(--green); }
+    .comp-fill.neg { background: var(--red); }
+    .comp-fill.mut { background: var(--grey); }
+    .comp-val { font-size: 12.5px; font-weight: 800; font-variant-numeric: tabular-nums; text-align: right; }
+    .asset-groups { display: flex; flex-direction: column; gap: 16px; }
+    .asset-group h3 { margin: 0 0 8px; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+    .asset-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 8px; }
+    .asset-card { background: var(--card-alt); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; min-width: 0; }
+    .asset-card .tick { margin: 0; }
+    .sig-row { padding: 10px 0; border-top: 1px solid var(--line); }
+    .sig-row:first-child { border-top: 0; padding-top: 0; }
+    .sig-title { margin: 0; font-size: 13.5px; font-weight: 700; }
+    .sig-detail { margin: 3px 0 0; font-size: 12.5px; color: var(--muted); font-weight: 600; }
+    .read p { margin: 0 0 10px; font-size: 14.5px; font-weight: 600; line-height: 1.5; }
+    .read p:last-child { margin-bottom: 0; }
+    .notes { margin: 10px 0 0; padding: 0 0 0 18px; color: var(--muted); font-size: 13px; }
+    .cand { padding: 16px 16px 14px; border: 1px solid var(--line); border-radius: 14px; background: var(--card-alt); margin-bottom: 12px; }
+    .cand:last-child { margin-bottom: 0; }
+    .cand-top { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 10px 14px; align-items: start; }
+    .rank { display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; border-radius: 10px;
+      background: var(--chip-bg); font-weight: 800; font-variant-numeric: tabular-nums; }
+    .cand-id { min-width: 0; }
+    .cand-id .tick { font-size: 18px; }
+    .cand-id .name { font-size: 13px; white-space: normal; }
+    .cand-metrics { display: flex; flex-wrap: wrap; gap: 6px; justify-content: flex-end; }
+    .metric { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 6px 10px; text-align: right; min-width: 72px; }
+    .metric .k { display: block; font-size: 10px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+    .metric .v { display: block; font-size: 14px; font-weight: 800; font-variant-numeric: tabular-nums; }
+    .chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 0; }
+    .chip { display: inline-flex; align-items: center; padding: 3px 8px; border-radius: 999px; font-size: 11px; font-weight: 700;
+      background: var(--chip-bg); color: var(--ink); border: 1px solid var(--chip-line); }
+    .chip.hi { background: var(--green-bg); color: var(--green-ink); border-color: transparent; }
+    .chip.lo { background: var(--red-bg); color: var(--red-ink); border-color: transparent; }
+    .chip.rs { background: var(--teal-bg); color: var(--teal-ink); border-color: transparent; }
+    .chip.bull { background: var(--green-bg); color: var(--green-ink); border-color: transparent; }
+    .chip.bear { background: var(--red-bg); color: var(--red-ink); border-color: transparent; }
+    .cand-body { margin-top: 12px; display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 12px 18px; }
+    .cand-body h3 { margin: 0 0 4px; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+    .cand-body p { margin: 0; font-size: 13.5px; font-weight: 600; line-height: 1.45; }
+    .spark-wrap { margin-top: 10px; }
+    .spark-svg { width: 100%; height: 48px; display: block; }
+    .bar-chart { width: 100%; height: auto; display: block; overflow: visible; }
+    .bar-chart .svg-lab { fill: var(--muted); font-size: 11px; font-weight: 700; font-family: inherit; }
+    .bar-chart .svg-tick { fill: var(--ink); font-size: 11px; font-weight: 800; font-family: inherit; }
+    .bar-chart .svg-val { fill: var(--ink); font-size: 10px; font-weight: 800; font-family: inherit; }
+    .pos-bar { height: 8px; border-radius: 99px; background: var(--chip-bg); overflow: hidden; margin-top: 8px; position: relative; }
+    .pos-bar .fill { display: block; height: 100%; border-radius: 99px; background: var(--teal); }
+    .pos-lab { display: flex; justify-content: space-between; font-size: 11.5px; font-weight: 700; color: var(--muted); margin-top: 4px; }
+    .score-ring { width: 52px; height: 52px; }
+    @media (max-width: 820px) {
+      .grid-3 { grid-template-columns: 1fr; }
+      .cand-top { grid-template-columns: auto minmax(0, 1fr); }
+      .cand-metrics { grid-column: 1 / -1; justify-content: flex-start; }
+      .cand-body { grid-template-columns: 1fr; }
+      .comp-row { grid-template-columns: 90px minmax(0, 1fr) 44px; }
+    }
+
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="topbar">
+      <div class="topbar-left">
+        <a class="nav-btn" href="./index.html">← Trading Dashboard</a>
+        <a class="nav-btn" href="./mesh.html">Market Atlas</a>
+        <a class="nav-btn" href="./midday.html">Midday Report</a>
+        <a class="nav-btn" href="./close.html">Close Regime</a>
+        <a class="nav-btn current" href="./discover.html" aria-current="page">Discovery Report</a>
+        <a class="nav-btn" href="./daily-report.html">Daily Report</a>
+        <button type="button" class="theme-toggle" id="themeToggle" aria-pressed="false" aria-label="Switch to light theme">
+          <span class="toggle-track" aria-hidden="true"><span class="toggle-thumb"></span></span>
+          <span class="toggle-text" id="themeLabel">Dark</span>
+        </button>
+      </div>
+      <div class="topbar-right">
+        <p class="page-title">Discovery Report</p>
+        <span class="asof">As of 04:55 PM ET</span>
+        
+      </div>
+    </div>
+    
+    <h1 class="headline">Discovery scan as of 2026-12-02 close: 19 new 52-week highs and 9 new lows across 1,355 names; top unlisted candidate BOX (+8.5%, new 52-week high, 3.0x volume), 7 bullish / 3 bearish in the top 10.</h1>
+    <div class="kpis" aria-label="Key figures"><article class="kpi"><p class="kpi-label">Scanned</p><p class="kpi-value">1,355</p><p class="kpi-sub mut">of 1,716 universe</p></article><article class="kpi"><p class="kpi-label">New highs</p><p class="kpi-value">19</p><p class="kpi-sub pos">9 new lows</p></article><article class="kpi"><p class="kpi-label">Breadth up</p><p class="kpi-value">55.5%</p><p class="kpi-sub pos">share of names up</p></article><article class="kpi"><p class="kpi-label">Top 10</p><p class="kpi-value"><span class="flags-split"><span class="pos">7</span><span class="dot-sep">·</span><span class="neg">3</span></span></p><p class="kpi-sub mut">Bullish · Bearish</p></article></div>
+
+    <section class="card grid-full" aria-label="Score and return comparison">
+      <p class="sec-kicker">Visual</p>
+      <h2>Score vs one-day return</h2>
+      <svg class="bar-chart" viewBox="0 0 706 324" role="img" aria-label="Discovery scores and one-day returns"><line x1="508.0" y1="24" x2="508.0" y2="308" stroke="rgba(184,195,208,0.35)" stroke-width="1"/><rect x="64" y="34" width="237.7" height="14" rx="3" fill="#2E9E5B"/><rect x="508.0" y="34" width="66.8" height="14" rx="3" fill="#2E9E5B"/><rect x="64" y="62" width="222.3" height="14" rx="3" fill="#2E9E5B"/><rect x="508.0" y="62" width="107.9" height="14" rx="3" fill="#2E9E5B"/><rect x="64" y="90" width="194.3" height="14" rx="3" fill="#F2A541"/><rect x="420.9" y="90" width="87.1" height="14" rx="3" fill="#D64541"/><rect x="64" y="118" width="171.9" height="14" rx="3" fill="#F2A541"/><rect x="508.0" y="118" width="140.0" height="14" rx="3" fill="#2E9E5B"/><rect x="64" y="146" width="171.6" height="14" rx="3" fill="#F2A541"/><rect x="508.0" y="146" width="51.3" height="14" rx="3" fill="#2E9E5B"/><rect x="64" y="174" width="170.5" height="14" rx="3" fill="#F2A541"/><rect x="386.7" y="174" width="121.3" height="14" rx="3" fill="#D64541"/><rect x="64" y="202" width="166.3" height="14" rx="3" fill="#F2A541"/><rect x="508.0" y="202" width="51.5" height="14" rx="3" fill="#2E9E5B"/><rect x="64" y="230" width="165.2" height="14" rx="3" fill="#F2A541"/><rect x="508.0" y="230" width="59.5" height="14" rx="3" fill="#2E9E5B"/><rect x="64" y="258" width="159.0" height="14" rx="3" fill="#F2A541"/><rect x="508.0" y="258" width="20.1" height="14" rx="3" fill="#2E9E5B"/><rect x="64" y="286" width="134.1" height="14" rx="3" fill="#D64541"/><rect x="451.7" y="286" width="56.3" height="14" rx="3" fill="#D64541"/><text x="204.0" y="16" text-anchor="middle" class="svg-lab">Score (0–100)</text><text x="508.0" y="16" text-anchor="middle" class="svg-lab">1-day return</text><text x="56" y="45" text-anchor="end" class="svg-tick">BOX</text><text x="305.7" y="45" class="svg-val">85</text><text x="578.8" y="45" text-anchor="start" class="svg-val">+8.5%</text><text x="56" y="73" text-anchor="end" class="svg-tick">IRWD</text><text x="290.3" y="73" class="svg-val">79</text><text x="619.9" y="73" text-anchor="start" class="svg-val">+13.7%</text><text x="56" y="101" text-anchor="end" class="svg-tick">GRFS</text><text x="262.3" y="101" class="svg-val">69</text><text x="416.9" y="101" text-anchor="end" class="svg-val">−11.0%</text><text x="56" y="129" text-anchor="end" class="svg-tick">NWL</text><text x="239.9" y="129" class="svg-val">61</text><text x="652.0" y="129" text-anchor="start" class="svg-val">+17.8%</text><text x="56" y="157" text-anchor="end" class="svg-tick">SN</text><text x="239.6" y="157" class="svg-val">61</text><text x="563.3" y="157" text-anchor="start" class="svg-val">+6.5%</text><text x="56" y="185" text-anchor="end" class="svg-tick">M</text><text x="238.5" y="185" class="svg-val">61</text><text x="382.7" y="185" text-anchor="end" class="svg-val">−15.4%</text><text x="56" y="213" text-anchor="end" class="svg-tick">AMRX</text><text x="234.3" y="213" class="svg-val">59</text><text x="563.5" y="213" text-anchor="start" class="svg-val">+6.5%</text><text x="56" y="241" text-anchor="end" class="svg-tick">SG</text><text x="233.2" y="241" class="svg-val">59</text><text x="571.5" y="241" text-anchor="start" class="svg-val">+7.5%</text><text x="56" y="269" text-anchor="end" class="svg-tick">MSI</text><text x="227.0" y="269" class="svg-val">57</text><text x="532.1" y="269" text-anchor="start" class="svg-val">+2.5%</text><text x="56" y="297" text-anchor="end" class="svg-tick">LFST</text><text x="202.1" y="297" class="svg-val">48</text><text x="447.7" y="297" text-anchor="end" class="svg-val">−7.1%</text></svg>
+    </section>
+
+    <section class="card grid-full" aria-label="Top discovery candidates">
+      <p class="sec-kicker">Candidates</p>
+      <h2>Top unlisted names</h2>
+      <p class="sec-note">Discovery score is 0–100 (volume, move z, 52-week high/low, relative strength). Judge is the 0–100 five-pillar quality score when a post-close Judge run is available (1 of 10 names this scan).</p>
+      
+      <article class="cand" aria-label="BOX">
+        <div class="cand-top">
+          <span class="rank">1</span>
+          <div class="cand-id">
+            <span class="tick">BOX</span>
+            <span class="name">Box, Inc.</span>
+            <span class="name">Information Technology · Application Software</span>
+          </div>
+          <div class="cand-metrics">
+            <div class="metric"><span class="k">Score</span><span class="v pos">84.9</span></div><div class="metric"><span class="k">Judge</span><span class="v amb">64</span></div><div class="metric"><span class="k">Last</span><span class="v">49.54</span></div><div class="metric"><span class="k">1D</span><span class="v pos">+8.5%</span></div>
+          </div>
+        </div>
+        <div class="chips"><span class="chip bull">Bullish</span><span class="chip hi">New 52-week high</span><span class="chip rs">RS breakout vs SPY</span><span class="chip">Vol 3.0×</span><span class="chip">Move z=+4.3</span><span class="chip">3m RS vs SPY +46.7%</span></div>
+        <div class="pos-bar" role="img" aria-label="52-week position 100%"><span class="fill" style="width:100.0%"></span></div><div class="pos-lab"><span>52-week low</span><span>100% of range</span><span>High</span></div>
+        <div class="spark-wrap"><svg class="spark-svg" viewBox="0 0 280 48" preserveAspectRatio="none" role="img" aria-label="2-year price"><path d="M 3.0 26.3 L 6.1 29.3 L 9.2 30.1 L 12.2 29.8 L 15.3 31.0 L 18.4 31.1 L 21.5 30.9 L 24.6 28.2 L 27.6 26.5 L 30.7 24.9 L 33.8 28.3 L 36.9 29.5 L 39.9 31.7 L 43.0 32.8 L 46.1 30.6 L 49.2 33.4 L 52.3 33.0 L 55.3 33.5 L 58.4 31.3 L 61.5 31.7 L 64.6 29.7 L 67.7 31.2 L 70.7 20.6 L 73.8 23.2 L 76.9 24.2 L 80.0 26.8 L 83.0 28.1 L 86.1 29.2 L 89.2 28.7 L 92.3 28.9 L 95.4 30.1 L 98.4 30.6 L 101.5 31.3 L 104.6 28.8 L 107.7 28.4 L 110.8 29.3 L 113.8 29.5 L 116.9 29.6 L 120.0 28.5 L 123.1 29.3 L 126.1 28.1 L 129.2 29.9 L 132.3 31.1 L 135.4 32.0 L 138.5 33.1 L 141.5 29.8 L 144.6 32.9 L 147.7 32.8 L 150.8 32.2 L 153.9 34.5 L 156.9 37.3 L 160.0 38.3 L 163.1 40.3 L 166.2 41.6 L 169.2 44.4 L 172.3 43.9 L 175.4 38.8 L 178.5 41.3 L 181.6 42.6 L 184.6 43.8 L 187.7 42.4 L 190.8 45.0 L 193.9 41.6 L 197.0 41.4 L 200.0 39.8 L 203.1 42.3 L 206.2 39.5 L 209.3 35.0 L 212.3 38.5 L 215.4 41.0 L 218.5 41.0 L 221.6 35.7 L 224.7 34.1 L 227.7 33.2 L 230.8 30.8 L 233.9 30.1 L 237.0 27.5 L 240.1 28.7 L 243.1 25.5 L 246.2 25.1 L 249.3 25.7 L 252.4 28.7 L 255.4 27.8 L 258.5 23.4 L 261.6 18.5 L 264.7 12.8 L 267.8 12.4 L 270.8 15.2 L 273.9 11.8 L 277.0 3.0" fill="none" stroke="#2E9E5B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="277.0" cy="3.0" r="2.4" fill="#2E9E5B"/></svg><p class="mini-name">2-year close · +43.9%</p></div>
+        <div class="cand-body">
+          <div>
+            <h3>Thesis / catalyst</h3>
+            <p>Bullish: 3.0x volume, +8.5% (+4.3σ), new 52-week high, relative-strength breakout vs SPY (3-month). Links: theme: XLK, QQQ, CRWD, PLTR, PANW; moves with: IBM 0.58, DIVB 0.51.</p>
+            <p class='mini-name' style='margin-top:8px'>Judge 64/100 (amber) · Quality 17/20 · Trend 18/20 · Growth 7/20 · Valuation 10/20 · Catalyst 11/20.</p>
+          </div>
+          <div>
+            <h3>Sector / mesh</h3>
+            <p>Theme: XLK, QQQ, CRWD, PLTR, PANW · Moves with: IBM 0.58, DIVB 0.51</p>
+            <div class="callouts" style="margin-top:10px">
+              <div class="callout ok"><h3>Confirm</h3><p>Confirms: holds above 49.54 on a follow-through day with volume above 1.5x.</p></div>
+              <div class="callout inv"><h3>Invalidate</h3><p>Invalidates: closes back below the prior close (45.67).</p></div>
+            </div>
+          </div>
+        </div>
+      </article>
+    
+
+      <article class="cand" aria-label="IRWD">
+        <div class="cand-top">
+          <span class="rank">2</span>
+          <div class="cand-id">
+            <span class="tick">IRWD</span>
+            <span class="name">Ironwood Pharmaceuticals, Inc.</span>
+            <span class="name">—</span>
+          </div>
+          <div class="cand-metrics">
+            <div class="metric"><span class="k">Score</span><span class="v pos">79.4</span></div><div class="metric"><span class="k">Judge</span><span class="v mut">—</span></div><div class="metric"><span class="k">Last</span><span class="v">6.15</span></div><div class="metric"><span class="k">1D</span><span class="v pos">+13.7%</span></div>
+          </div>
+        </div>
+        <div class="chips"><span class="chip bull">Bullish</span><span class="chip hi">New 52-week high</span><span class="chip rs">RS breakout vs SPY</span><span class="chip">Vol 2.2×</span><span class="chip">Move z=+4.3</span><span class="chip">3m RS vs SPY +42.9%</span></div>
+        <div class="pos-bar" role="img" aria-label="52-week position 100%"><span class="fill" style="width:100.0%"></span></div><div class="pos-lab"><span>52-week low</span><span>100% of range</span><span>High</span></div>
+        <div class="spark-wrap"><svg class="spark-svg" viewBox="0 0 280 48" preserveAspectRatio="none" role="img" aria-label="2-year price"><path d="M 3.0 22.7 L 6.1 21.4 L 9.2 23.3 L 12.2 14.8 L 15.3 15.5 L 18.4 21.9 L 21.5 21.0 L 24.6 32.1 L 27.6 36.6 L 30.7 34.3 L 33.8 36.3 L 36.9 37.8 L 39.9 37.8 L 43.0 37.9 L 46.1 38.4 L 49.2 39.3 L 52.3 44.5 L 55.3 44.0 L 58.4 42.4 L 61.5 43.5 L 64.6 45.0 L 67.7 44.8 L 70.7 44.8 L 73.8 43.4 L 76.9 44.7 L 80.0 43.6 L 83.0 43.6 L 86.1 43.9 L 89.2 43.7 L 92.3 42.7 L 95.4 43.3 L 98.4 41.2 L 101.5 40.5 L 104.6 39.5 L 107.7 40.9 L 110.8 39.8 L 113.8 39.0 L 116.9 39.6 L 120.0 37.5 L 123.1 37.7 L 126.1 37.1 L 129.2 35.0 L 132.3 35.0 L 135.4 25.8 L 138.5 24.4 L 141.5 21.3 L 144.6 21.7 L 147.7 24.8 L 150.8 25.2 L 153.9 17.0 L 156.9 15.2 L 160.0 8.7 L 163.1 12.5 L 166.2 12.9 L 169.2 13.3 L 172.3 24.1 L 175.4 21.2 L 178.5 23.9 L 181.6 25.1 L 184.6 26.3 L 187.7 23.3 L 190.8 18.9 L 193.9 17.9 L 197.0 18.1 L 200.0 18.0 L 203.1 21.7 L 206.2 19.8 L 209.3 23.3 L 212.3 25.1 L 215.4 22.9 L 218.5 20.4 L 221.6 16.4 L 224.7 17.7 L 227.7 19.9 L 230.8 20.8 L 233.9 18.1 L 237.0 18.6 L 240.1 18.2 L 243.1 18.3 L 246.2 17.3 L 249.3 18.8 L 252.4 15.2 L 255.4 19.5 L 258.5 20.2 L 261.6 21.0 L 264.7 23.3 L 267.8 23.0 L 270.8 14.1 L 273.9 12.8 L 277.0 3.0" fill="none" stroke="#2E9E5B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="277.0" cy="3.0" r="2.4" fill="#2E9E5B"/></svg><p class="mini-name">2-year close · +73.7%</p></div>
+        <div class="cand-body">
+          <div>
+            <h3>Thesis / catalyst</h3>
+            <p>Bullish: 2.3x volume, +13.7% (+4.3σ), new 52-week high, relative-strength breakout vs SPY (3-month). Links: theme: PJP, XLV; moves with: CHYM 0.54, APP 0.53.</p>
+            
+          </div>
+          <div>
+            <h3>Sector / mesh</h3>
+            <p>Theme: PJP, XLV · Moves with: CHYM 0.54, APP 0.53</p>
+            <div class="callouts" style="margin-top:10px">
+              <div class="callout ok"><h3>Confirm</h3><p>Confirms: holds above 6.15 on a follow-through day with volume above 1.5x.</p></div>
+              <div class="callout inv"><h3>Invalidate</h3><p>Invalidates: closes back below the prior close (5.41).</p></div>
+            </div>
+          </div>
+        </div>
+      </article>
+    
+
+      <article class="cand" aria-label="GRFS">
+        <div class="cand-top">
+          <span class="rank">3</span>
+          <div class="cand-id">
+            <span class="tick">GRFS</span>
+            <span class="name">Grifols, S.A.</span>
+            <span class="name">—</span>
+          </div>
+          <div class="cand-metrics">
+            <div class="metric"><span class="k">Score</span><span class="v amb">69.4</span></div><div class="metric"><span class="k">Judge</span><span class="v mut">—</span></div><div class="metric"><span class="k">Last</span><span class="v">6.85</span></div><div class="metric"><span class="k">1D</span><span class="v neg">−11.0%</span></div>
+          </div>
+        </div>
+        <div class="chips"><span class="chip bear">Bearish</span><span class="chip lo">New 52-week low</span><span class="chip">Vol 3.3×</span><span class="chip">Move z=−5.1</span><span class="chip">3m RS vs SPY −9.1%</span></div>
+        <div class="pos-bar" role="img" aria-label="52-week position 2%"><span class="fill" style="width:2.0%"></span></div><div class="pos-lab"><span>52-week low</span><span>2% of range</span><span>High</span></div>
+        <div class="spark-wrap"><svg class="spark-svg" viewBox="0 0 280 48" preserveAspectRatio="none" role="img" aria-label="2-year price"><path d="M 3.0 39.2 L 6.1 39.5 L 9.2 37.1 L 12.2 32.9 L 15.3 32.8 L 18.4 40.9 L 21.5 36.7 L 24.6 42.4 L 27.6 40.3 L 30.7 37.6 L 33.8 37.6 L 36.9 24.2 L 39.9 33.8 L 43.0 32.4 L 46.1 38.3 L 49.2 45.0 L 52.3 41.5 L 55.3 39.7 L 58.4 42.0 L 61.5 38.2 L 64.6 32.9 L 67.7 30.1 L 70.7 28.4 L 73.8 21.1 L 76.9 22.6 L 80.0 23.5 L 83.0 20.5 L 86.1 14.1 L 89.2 11.2 L 92.3 6.2 L 95.4 6.4 L 98.4 3.0 L 101.5 8.7 L 104.6 10.9 L 107.7 8.4 L 110.8 13.4 L 113.8 11.1 L 116.9 10.0 L 120.0 13.4 L 123.1 12.1 L 126.1 14.2 L 129.2 16.0 L 132.3 25.5 L 135.4 24.9 L 138.5 26.4 L 141.5 22.1 L 144.6 18.2 L 147.7 20.6 L 150.8 18.6 L 153.9 17.9 L 156.9 17.3 L 160.0 18.7 L 163.1 17.2 L 166.2 13.9 L 169.2 14.2 L 172.3 17.2 L 175.4 23.3 L 178.5 30.4 L 181.6 32.4 L 184.6 35.3 L 187.7 29.0 L 190.8 24.9 L 193.9 26.1 L 197.0 31.0 L 200.0 29.4 L 203.1 32.2 L 206.2 30.3 L 209.3 32.7 L 212.3 36.8 L 215.4 35.6 L 218.5 36.5 L 221.6 37.6 L 224.7 37.3 L 227.7 31.5 L 230.8 29.0 L 233.9 29.7 L 237.0 29.7 L 240.1 29.1 L 243.1 32.2 L 246.2 31.0 L 249.3 35.6 L 252.4 34.8 L 255.4 36.1 L 258.5 35.1 L 261.6 33.7 L 264.7 33.5 L 267.8 27.9 L 270.8 21.8 L 273.9 21.4 L 277.0 40.9" fill="none" stroke="#D64541" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="277.0" cy="40.9" r="2.4" fill="#D64541"/></svg><p class="mini-name">2-year close · −2.4%</p></div>
+        <div class="cand-body">
+          <div>
+            <h3>Thesis / catalyst</h3>
+            <p>Bearish: 3.3x volume, -11.0% (-5.1σ), new 52-week low. Links: moves with: CQQQX 0.54.</p>
+            
+          </div>
+          <div>
+            <h3>Sector / mesh</h3>
+            <p>Moves with: CQQQX 0.54</p>
+            <div class="callouts" style="margin-top:10px">
+              <div class="callout ok"><h3>Confirm</h3><p>Confirms: stays below 6.85 on above-average volume.</p></div>
+              <div class="callout inv"><h3>Invalidate</h3><p>Invalidates: closes back above the prior close (7.70).</p></div>
+            </div>
+          </div>
+        </div>
+      </article>
+    
+
+      <article class="cand" aria-label="NWL">
+        <div class="cand-top">
+          <span class="rank">4</span>
+          <div class="cand-id">
+            <span class="tick">NWL</span>
+            <span class="name">Newell Brands Inc.</span>
+            <span class="name">Consumer Discretionary · Housewares &amp; Specialties</span>
+          </div>
+          <div class="cand-metrics">
+            <div class="metric"><span class="k">Score</span><span class="v amb">61.4</span></div><div class="metric"><span class="k">Judge</span><span class="v mut">—</span></div><div class="metric"><span class="k">Last</span><span class="v">6.90</span></div><div class="metric"><span class="k">1D</span><span class="v pos">+17.8%</span></div>
+          </div>
+        </div>
+        <div class="chips"><span class="chip bull">Bullish</span><span class="chip">Vol 4.3×</span><span class="chip">Move z=+5.1</span><span class="chip">3m RS vs SPY +18.8%</span></div>
+        <div class="pos-bar" role="img" aria-label="52-week position 100%"><span class="fill" style="width:100.0%"></span></div><div class="pos-lab"><span>52-week low</span><span>100% of range</span><span>High</span></div>
+        <div class="spark-wrap"><svg class="spark-svg" viewBox="0 0 280 48" preserveAspectRatio="none" role="img" aria-label="2-year price"><path d="M 3.0 12.7 L 6.1 3.0 L 9.2 10.5 L 12.2 10.2 L 15.3 10.3 L 18.4 11.9 L 21.5 9.1 L 24.6 8.9 L 27.6 25.7 L 30.7 27.0 L 33.8 27.5 L 36.9 27.5 L 39.9 28.1 L 43.0 28.3 L 46.1 28.4 L 49.2 35.5 L 52.3 36.1 L 55.3 37.5 L 58.4 37.2 L 61.5 36.1 L 64.6 31.2 L 67.7 32.8 L 70.7 35.5 L 73.8 32.2 L 76.9 33.6 L 80.0 34.7 L 83.0 31.4 L 86.1 32.5 L 89.2 32.5 L 92.3 30.9 L 95.4 36.0 L 98.4 34.8 L 101.5 33.2 L 104.6 31.0 L 107.7 28.5 L 110.8 31.1 L 113.8 33.4 L 116.9 34.2 L 120.0 35.3 L 123.1 36.5 L 126.1 35.6 L 129.2 43.8 L 132.3 45.0 L 135.4 44.1 L 138.5 43.5 L 141.5 41.5 L 144.6 40.9 L 147.7 41.4 L 150.8 41.3 L 153.9 40.7 L 156.9 39.1 L 160.0 38.4 L 163.1 38.9 L 166.2 37.4 L 169.2 36.7 L 172.3 37.3 L 175.4 37.0 L 178.5 39.3 L 181.6 42.4 L 184.6 43.2 L 187.7 42.3 L 190.8 39.7 L 193.9 39.3 L 197.0 40.2 L 200.0 37.5 L 203.1 40.2 L 206.2 41.9 L 209.3 43.2 L 212.3 37.2 L 215.4 34.1 L 218.5 29.1 L 221.6 30.8 L 224.7 33.2 L 227.7 32.8 L 230.8 32.5 L 233.9 27.5 L 237.0 27.5 L 240.1 29.6 L 243.1 27.5 L 246.2 27.5 L 249.3 30.1 L 252.4 29.4 L 255.4 32.1 L 258.5 29.6 L 261.6 29.4 L 264.7 31.7 L 267.8 32.7 L 270.8 28.7 L 273.9 28.9 L 277.0 22.6" fill="none" stroke="#2E9E5B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="277.0" cy="22.6" r="2.4" fill="#2E9E5B"/></svg><p class="mini-name">2-year close · −20.4%</p></div>
+        <div class="cand-body">
+          <div>
+            <h3>Thesis / catalyst</h3>
+            <p>Bullish: 4.3x volume, +17.7% (+5.1σ). Links: theme: XLY; moves with: V 0.59, IYT 0.59, VFH 0.58.</p>
+            
+          </div>
+          <div>
+            <h3>Sector / mesh</h3>
+            <p>Theme: XLY · Moves with: V 0.59, IYT 0.59, VFH 0.58</p>
+            <div class="callouts" style="margin-top:10px">
+              <div class="callout ok"><h3>Confirm</h3><p>Confirms: holds above 6.90 on a follow-through day with volume above 1.5x.</p></div>
+              <div class="callout inv"><h3>Invalidate</h3><p>Invalidates: closes back below the prior close (5.86).</p></div>
+            </div>
+          </div>
+        </div>
+      </article>
+    
+
+      <article class="cand" aria-label="SN">
+        <div class="cand-top">
+          <span class="rank">5</span>
+          <div class="cand-id">
+            <span class="tick">SN</span>
+            <span class="name">SharkNinja, Inc.</span>
+            <span class="name">Consumer Discretionary · Household Appliances</span>
+          </div>
+          <div class="cand-metrics">
+            <div class="metric"><span class="k">Score</span><span class="v amb">61.3</span></div><div class="metric"><span class="k">Judge</span><span class="v mut">—</span></div><div class="metric"><span class="k">Last</span><span class="v">256.05</span></div><div class="metric"><span class="k">1D</span><span class="v pos">+6.5%</span></div>
+          </div>
+        </div>
+        <div class="chips"><span class="chip bull">Bullish</span><span class="chip hi">New 52-week high</span><span class="chip rs">RS breakout vs SPY</span><span class="chip">Vol 1.2×</span><span class="chip">Move z=+2.6</span><span class="chip">3m RS vs SPY +49.5%</span></div>
+        <div class="pos-bar" role="img" aria-label="52-week position 100%"><span class="fill" style="width:100.0%"></span></div><div class="pos-lab"><span>52-week low</span><span>100% of range</span><span>High</span></div>
+        <div class="spark-wrap"><svg class="spark-svg" viewBox="0 0 280 48" preserveAspectRatio="none" role="img" aria-label="2-year price"><path d="M 3.0 38.5 L 6.1 38.4 L 9.2 39.4 L 12.2 38.6 L 15.3 37.6 L 18.4 36.9 L 21.5 35.7 L 24.6 35.1 L 27.6 35.1 L 30.7 36.0 L 33.8 37.2 L 36.9 39.1 L 39.9 40.3 L 43.0 40.6 L 46.1 41.6 L 49.2 45.0 L 52.3 44.0 L 55.3 44.0 L 58.4 42.6 L 61.5 42.5 L 64.6 38.1 L 67.7 39.3 L 70.7 40.0 L 73.8 40.6 L 76.9 41.5 L 80.0 39.6 L 83.0 36.6 L 86.1 35.7 L 89.2 34.9 L 92.3 34.1 L 95.4 35.0 L 98.4 33.5 L 101.5 34.7 L 104.6 34.6 L 107.7 34.9 L 110.8 35.0 L 113.8 36.1 L 116.9 37.5 L 120.0 40.1 L 123.1 39.6 L 126.1 39.0 L 129.2 41.5 L 132.3 40.0 L 135.4 41.7 L 138.5 41.0 L 141.5 36.6 L 144.6 35.0 L 147.7 35.1 L 150.8 35.2 L 153.9 34.4 L 156.9 32.9 L 160.0 32.8 L 163.1 34.1 L 166.2 33.8 L 169.2 31.1 L 172.3 31.7 L 175.4 34.9 L 178.5 37.9 L 181.6 37.8 L 184.6 37.8 L 187.7 37.3 L 190.8 34.5 L 193.9 34.3 L 197.0 35.3 L 200.0 35.3 L 203.1 36.7 L 206.2 35.5 L 209.3 33.1 L 212.3 31.8 L 215.4 30.7 L 218.5 28.6 L 221.6 27.2 L 224.7 27.0 L 227.7 27.4 L 230.8 24.7 L 233.9 19.7 L 237.0 18.2 L 240.1 20.2 L 243.1 17.6 L 246.2 21.7 L 249.3 23.1 L 252.4 22.7 L 255.4 20.1 L 258.5 19.1 L 261.6 17.1 L 264.7 16.5 L 267.8 13.9 L 270.8 9.0 L 273.9 10.4 L 277.0 3.0" fill="none" stroke="#2E9E5B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="277.0" cy="3.0" r="2.4" fill="#2E9E5B"/></svg><p class="mini-name">2-year close · +159.0%</p></div>
+        <div class="cand-body">
+          <div>
+            <h3>Thesis / catalyst</h3>
+            <p>Bullish: +6.5% (+2.6σ), new 52-week high, relative-strength breakout vs SPY (3-month). Links: theme: XLY; moves with: IJR 0.72, KLAR 0.70, RSP 0.69.</p>
+            
+          </div>
+          <div>
+            <h3>Sector / mesh</h3>
+            <p>Theme: XLY · Moves with: IJR 0.72, KLAR 0.70, RSP 0.69</p>
+            <div class="callouts" style="margin-top:10px">
+              <div class="callout ok"><h3>Confirm</h3><p>Confirms: holds above 256.05 on a follow-through day with volume above 1.5x.</p></div>
+              <div class="callout inv"><h3>Invalidate</h3><p>Invalidates: closes back below the prior close (240.42).</p></div>
+            </div>
+          </div>
+        </div>
+      </article>
+    
+
+      <article class="cand" aria-label="M">
+        <div class="cand-top">
+          <span class="rank">6</span>
+          <div class="cand-id">
+            <span class="tick">M</span>
+            <span class="name">Macy&#x27;s Inc</span>
+            <span class="name">Consumer Discretionary · Broadline Retail</span>
+          </div>
+          <div class="cand-metrics">
+            <div class="metric"><span class="k">Score</span><span class="v amb">60.9</span></div><div class="metric"><span class="k">Judge</span><span class="v mut">—</span></div><div class="metric"><span class="k">Last</span><span class="v">20.97</span></div><div class="metric"><span class="k">1D</span><span class="v neg">−15.4%</span></div>
+          </div>
+        </div>
+        <div class="chips"><span class="chip bear">Bearish</span><span class="chip">Vol 4.7×</span><span class="chip">Move z=−5.0</span><span class="chip">3m RS vs SPY −3.0%</span></div>
+        <div class="pos-bar" role="img" aria-label="52-week position 46%"><span class="fill" style="width:46.3%"></span></div><div class="pos-lab"><span>52-week low</span><span>46% of range</span><span>High</span></div>
+        <div class="spark-wrap"><svg class="spark-svg" viewBox="0 0 280 48" preserveAspectRatio="none" role="img" aria-label="2-year price"><path d="M 3.0 31.4 L 6.1 30.8 L 9.2 32.6 L 12.2 26.8 L 15.3 31.2 L 18.4 37.2 L 21.5 34.7 L 24.6 32.8 L 27.6 36.6 L 30.7 34.0 L 33.8 35.9 L 36.9 39.1 L 39.9 37.5 L 43.0 38.4 L 46.1 38.9 L 49.2 43.6 L 52.3 43.7 L 55.3 45.0 L 58.4 43.5 L 61.5 43.0 L 64.6 42.0 L 67.7 42.2 L 70.7 43.7 L 73.8 41.0 L 76.9 43.3 L 80.0 43.8 L 83.0 40.1 L 86.1 40.2 L 89.2 40.9 L 92.3 38.1 L 95.4 41.2 L 98.4 38.3 L 101.5 39.0 L 104.6 37.9 L 107.7 28.1 L 110.8 26.7 L 113.8 27.6 L 116.9 25.4 L 120.0 26.0 L 123.1 25.3 L 126.1 23.5 L 129.2 21.3 L 132.3 19.0 L 135.4 22.2 L 138.5 19.9 L 141.5 13.4 L 144.6 9.3 L 147.7 10.6 L 150.8 13.9 L 153.9 10.9 L 156.9 16.4 L 160.0 18.1 L 163.1 19.5 L 166.2 15.6 L 169.2 13.6 L 172.3 18.7 L 175.4 21.6 L 178.5 27.1 L 181.6 24.2 L 184.6 24.5 L 187.7 24.1 L 190.8 21.4 L 193.9 18.4 L 197.0 20.8 L 200.0 21.0 L 203.1 23.5 L 206.2 17.1 L 209.3 14.1 L 212.3 13.0 L 215.4 7.9 L 218.5 3.0 L 221.6 8.5 L 224.7 11.0 L 227.7 8.2 L 230.8 4.5 L 233.9 3.5 L 237.0 8.1 L 240.1 11.5 L 243.1 13.0 L 246.2 10.2 L 249.3 12.3 L 252.4 10.4 L 255.4 10.4 L 258.5 10.4 L 261.6 6.5 L 264.7 6.8 L 267.8 6.8 L 270.8 4.5 L 273.9 7.4 L 277.0 15.4" fill="none" stroke="#D64541" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="277.0" cy="15.4" r="2.4" fill="#D64541"/></svg><p class="mini-name">2-year close · +38.6%</p></div>
+        <div class="cand-body">
+          <div>
+            <h3>Thesis / catalyst</h3>
+            <p>Bearish: 4.7x volume, -15.4% (-5.0σ). Links: theme: XLY; moves with: LZB 0.66, VDIGX 0.64, DIS 0.59.</p>
+            
+          </div>
+          <div>
+            <h3>Sector / mesh</h3>
+            <p>Theme: XLY · Moves with: LZB 0.66, VDIGX 0.64, DIS 0.59</p>
+            <div class="callouts" style="margin-top:10px">
+              <div class="callout ok"><h3>Confirm</h3><p>Confirms: stays below 20.97 on above-average volume.</p></div>
+              <div class="callout inv"><h3>Invalidate</h3><p>Invalidates: closes back above the prior close (24.78).</p></div>
+            </div>
+          </div>
+        </div>
+      </article>
+    
+
+      <article class="cand" aria-label="AMRX">
+        <div class="cand-top">
+          <span class="rank">7</span>
+          <div class="cand-id">
+            <span class="tick">AMRX</span>
+            <span class="name">Amneal Pharmaceuticals, Inc.</span>
+            <span class="name">Health Care · Pharmaceuticals</span>
+          </div>
+          <div class="cand-metrics">
+            <div class="metric"><span class="k">Score</span><span class="v amb">59.4</span></div><div class="metric"><span class="k">Judge</span><span class="v mut">—</span></div><div class="metric"><span class="k">Last</span><span class="v">23.18</span></div><div class="metric"><span class="k">1D</span><span class="v pos">+6.5%</span></div>
+          </div>
+        </div>
+        <div class="chips"><span class="chip bull">Bullish</span><span class="chip hi">New 52-week high</span><span class="chip rs">RS breakout vs SPY</span><span class="chip">Vol 0.9×</span><span class="chip">Move z=+2.6</span><span class="chip">3m RS vs SPY +31.8%</span></div>
+        <div class="pos-bar" role="img" aria-label="52-week position 100%"><span class="fill" style="width:100.0%"></span></div><div class="pos-lab"><span>52-week low</span><span>100% of range</span><span>High</span></div>
+        <div class="spark-wrap"><svg class="spark-svg" viewBox="0 0 280 48" preserveAspectRatio="none" role="img" aria-label="2-year price"><path d="M 3.0 41.5 L 6.1 42.5 L 9.2 43.7 L 12.2 43.3 L 15.3 43.5 L 18.4 43.3 L 21.5 40.7 L 24.6 41.3 L 27.6 43.3 L 30.7 43.4 L 33.8 41.6 L 36.9 40.3 L 39.9 40.6 L 43.0 40.2 L 46.1 42.2 L 49.2 44.5 L 52.3 44.9 L 55.3 44.8 L 58.4 43.8 L 61.5 44.9 L 64.6 44.2 L 67.7 45.0 L 70.7 44.4 L 73.8 43.4 L 76.9 43.1 L 80.0 42.5 L 83.0 41.8 L 86.1 41.8 L 89.2 43.1 L 92.3 42.6 L 95.4 42.7 L 98.4 39.2 L 101.5 38.9 L 104.6 38.8 L 107.7 38.3 L 110.8 38.2 L 113.8 38.0 L 116.9 37.6 L 120.0 36.4 L 123.1 38.0 L 126.1 36.5 L 129.2 35.5 L 132.3 34.0 L 135.4 33.5 L 138.5 32.0 L 141.5 31.9 L 144.6 31.7 L 147.7 30.7 L 150.8 30.0 L 153.9 29.8 L 156.9 29.1 L 160.0 28.2 L 163.1 28.0 L 166.2 25.7 L 169.2 24.0 L 172.3 25.6 L 175.4 29.0 L 178.5 32.1 L 181.6 31.5 L 184.6 32.8 L 187.7 31.5 L 190.8 29.4 L 193.9 30.2 L 197.0 30.3 L 200.0 27.8 L 203.1 31.8 L 206.2 31.3 L 209.3 30.0 L 212.3 25.3 L 215.4 21.1 L 218.5 18.4 L 221.6 19.4 L 224.7 18.8 L 227.7 16.3 L 230.8 14.6 L 233.9 15.4 L 237.0 18.5 L 240.1 16.9 L 243.1 17.8 L 246.2 18.1 L 249.3 20.2 L 252.4 12.7 L 255.4 11.0 L 258.5 12.3 L 261.6 13.3 L 264.7 10.4 L 267.8 7.4 L 270.8 8.0 L 273.9 8.1 L 277.0 3.0" fill="none" stroke="#2E9E5B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="277.0" cy="3.0" r="2.4" fill="#2E9E5B"/></svg><p class="mini-name">2-year close · +171.8%</p></div>
+        <div class="cand-body">
+          <div>
+            <h3>Thesis / catalyst</h3>
+            <p>Bullish: +6.5% (+2.6σ), new 52-week high, relative-strength breakout vs SPY (3-month). Links: theme: XLV, PJP; moves with: DUTY 0.71, FITE 0.67, INFQ 0.67.</p>
+            
+          </div>
+          <div>
+            <h3>Sector / mesh</h3>
+            <p>Theme: XLV, PJP · Moves with: DUTY 0.71, FITE 0.67, INFQ 0.67</p>
+            <div class="callouts" style="margin-top:10px">
+              <div class="callout ok"><h3>Confirm</h3><p>Confirms: holds above 23.18 on a follow-through day with volume above 1.5x.</p></div>
+              <div class="callout inv"><h3>Invalidate</h3><p>Invalidates: closes back below the prior close (21.76).</p></div>
+            </div>
+          </div>
+        </div>
+      </article>
+    
+
+      <article class="cand" aria-label="SG">
+        <div class="cand-top">
+          <span class="rank">8</span>
+          <div class="cand-id">
+            <span class="tick">SG</span>
+            <span class="name">Sweetgreen, Inc.</span>
+            <span class="name">—</span>
+          </div>
+          <div class="cand-metrics">
+            <div class="metric"><span class="k">Score</span><span class="v amb">59.0</span></div><div class="metric"><span class="k">Judge</span><span class="v mut">—</span></div><div class="metric"><span class="k">Last</span><span class="v">14.39</span></div><div class="metric"><span class="k">1D</span><span class="v pos">+7.5%</span></div>
+          </div>
+        </div>
+        <div class="chips"><span class="chip bull">Bullish</span><span class="chip hi">New 52-week high</span><span class="chip rs">RS breakout vs SPY</span><span class="chip">Vol 1.6×</span><span class="chip">Move z=+1.9</span><span class="chip">3m RS vs SPY +117.3%</span></div>
+        <div class="pos-bar" role="img" aria-label="52-week position 100%"><span class="fill" style="width:100.0%"></span></div><div class="pos-lab"><span>52-week low</span><span>100% of range</span><span>High</span></div>
+        <div class="spark-wrap"><svg class="spark-svg" viewBox="0 0 280 48" preserveAspectRatio="none" role="img" aria-label="2-year price"><path d="M 3.0 3.0 L 6.1 5.4 L 9.2 9.1 L 12.2 9.4 L 15.3 7.5 L 18.4 10.2 L 21.5 13.6 L 24.6 9.1 L 27.6 14.4 L 30.7 20.3 L 33.8 23.0 L 36.9 22.3 L 39.9 19.6 L 43.0 20.5 L 46.1 17.9 L 49.2 24.9 L 52.3 24.6 L 55.3 29.5 L 58.4 26.7 L 61.5 28.6 L 64.6 31.9 L 67.7 34.4 L 70.7 34.1 L 73.8 34.0 L 76.9 35.7 L 80.0 33.9 L 83.0 32.6 L 86.1 34.0 L 89.2 33.5 L 92.3 34.5 L 95.4 35.5 L 98.4 38.9 L 101.5 39.7 L 104.6 39.3 L 107.7 40.6 L 110.8 40.4 L 113.8 40.5 L 116.9 40.9 L 120.0 41.2 L 123.1 41.7 L 126.1 41.6 L 129.2 43.0 L 132.3 43.7 L 135.4 43.7 L 138.5 42.8 L 141.5 42.2 L 144.6 41.9 L 147.7 42.1 L 150.8 42.4 L 153.9 41.8 L 156.9 41.0 L 160.0 42.1 L 163.1 43.2 L 166.2 43.8 L 169.2 44.3 L 172.3 43.6 L 175.4 44.0 L 178.5 44.1 L 181.6 44.2 L 184.6 45.0 L 187.7 43.8 L 190.8 43.1 L 193.9 42.4 L 197.0 42.4 L 200.0 42.3 L 203.1 42.3 L 206.2 38.7 L 209.3 39.0 L 212.3 40.9 L 215.4 40.3 L 218.5 39.7 L 221.6 40.8 L 224.7 40.6 L 227.7 42.4 L 230.8 42.9 L 233.9 43.3 L 237.0 43.3 L 240.1 42.7 L 243.1 42.2 L 246.2 42.3 L 249.3 42.4 L 252.4 41.3 L 255.4 39.8 L 258.5 39.0 L 261.6 37.7 L 264.7 38.6 L 267.8 37.1 L 270.8 34.2 L 273.9 35.8 L 277.0 33.0" fill="none" stroke="#2E9E5B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="277.0" cy="33.0" r="2.4" fill="#2E9E5B"/></svg><p class="mini-name">2-year close · −62.6%</p></div>
+        <div class="cand-body">
+          <div>
+            <h3>Thesis / catalyst</h3>
+            <p>Bullish: 1.6x volume, +7.5% (+1.9σ), new 52-week high, relative-strength breakout vs SPY (3-month). Links: moves with: TEM 0.55, LCID 0.53, LAES 0.51.</p>
+            
+          </div>
+          <div>
+            <h3>Sector / mesh</h3>
+            <p>Moves with: TEM 0.55, LCID 0.53, LAES 0.51</p>
+            <div class="callouts" style="margin-top:10px">
+              <div class="callout ok"><h3>Confirm</h3><p>Confirms: holds above 14.39 on a follow-through day with volume above 1.5x.</p></div>
+              <div class="callout inv"><h3>Invalidate</h3><p>Invalidates: closes back below the prior close (13.38).</p></div>
+            </div>
+          </div>
+        </div>
+      </article>
+    
+
+      <article class="cand" aria-label="MSI">
+        <div class="cand-top">
+          <span class="rank">9</span>
+          <div class="cand-id">
+            <span class="tick">MSI</span>
+            <span class="name">Motorola Solutions, Inc.</span>
+            <span class="name">Information Technology · Communications Equipment</span>
+          </div>
+          <div class="cand-metrics">
+            <div class="metric"><span class="k">Score</span><span class="v amb">56.8</span></div><div class="metric"><span class="k">Judge</span><span class="v mut">—</span></div><div class="metric"><span class="k">Last</span><span class="v">560.12</span></div><div class="metric"><span class="k">1D</span><span class="v pos">+2.5%</span></div>
+          </div>
+        </div>
+        <div class="chips"><span class="chip bull">Bullish</span><span class="chip hi">New 52-week high</span><span class="chip rs">RS breakout vs SPY</span><span class="chip">Vol 0.8×</span><span class="chip">Move z=+2.2</span><span class="chip">3m RS vs SPY +20.4%</span></div>
+        <div class="pos-bar" role="img" aria-label="52-week position 100%"><span class="fill" style="width:100.0%"></span></div><div class="pos-lab"><span>52-week low</span><span>100% of range</span><span>High</span></div>
+        <div class="spark-wrap"><svg class="spark-svg" viewBox="0 0 280 48" preserveAspectRatio="none" role="img" aria-label="2-year price"><path d="M 3.0 18.6 L 6.1 22.9 L 9.2 25.7 L 12.2 23.9 L 15.3 27.0 L 18.4 26.1 L 21.5 22.9 L 24.6 23.6 L 27.6 22.2 L 30.7 33.4 L 33.8 33.3 L 36.9 33.4 L 39.9 36.2 L 43.0 34.0 L 46.1 31.9 L 49.2 38.2 L 52.3 33.1 L 55.3 34.5 L 58.4 30.2 L 61.5 35.5 L 64.6 33.3 L 67.7 34.1 L 70.7 34.6 L 73.8 36.1 L 76.9 37.1 L 80.0 35.2 L 83.0 33.2 L 86.1 35.6 L 89.2 34.0 L 92.3 31.3 L 95.4 29.5 L 98.4 23.6 L 101.5 25.3 L 104.6 23.6 L 107.7 21.9 L 110.8 20.8 L 113.8 23.3 L 116.9 26.1 L 120.0 25.1 L 123.1 30.4 L 126.1 28.8 L 129.2 36.8 L 132.3 40.2 L 135.4 43.0 L 138.5 44.9 L 141.5 43.4 L 144.6 45.0 L 147.7 43.5 L 150.8 42.8 L 153.9 42.0 L 156.9 40.2 L 160.0 38.5 L 163.1 37.4 L 166.2 33.2 L 169.2 25.7 L 172.3 22.8 L 175.4 21.4 L 178.5 24.7 L 181.6 25.4 L 184.6 29.6 L 187.7 28.7 L 190.8 29.2 L 193.9 28.9 L 197.0 31.5 L 200.0 30.7 L 203.1 37.9 L 206.2 36.9 L 209.3 35.3 L 212.3 34.7 L 215.4 37.3 L 218.5 38.1 L 221.6 32.6 L 224.7 33.6 L 227.7 36.1 L 230.8 28.9 L 233.9 29.3 L 237.0 23.6 L 240.1 21.8 L 243.1 19.1 L 246.2 23.0 L 249.3 22.7 L 252.4 25.1 L 255.4 27.4 L 258.5 27.2 L 261.6 25.2 L 264.7 19.8 L 267.8 17.7 L 270.8 9.9 L 273.9 8.6 L 277.0 3.0" fill="none" stroke="#2E9E5B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="277.0" cy="3.0" r="2.4" fill="#2E9E5B"/></svg><p class="mini-name">2-year close · +15.0%</p></div>
+        <div class="cand-body">
+          <div>
+            <h3>Thesis / catalyst</h3>
+            <p>Bullish: +2.6% (+2.2σ), new 52-week high, relative-strength breakout vs SPY (3-month). Links: theme: XLK, QQQ; moves with: ENOV 0.57.</p>
+            
+          </div>
+          <div>
+            <h3>Sector / mesh</h3>
+            <p>Theme: XLK, QQQ · Moves with: ENOV 0.57</p>
+            <div class="callouts" style="margin-top:10px">
+              <div class="callout ok"><h3>Confirm</h3><p>Confirms: holds above 560.12 on a follow-through day with volume above 1.5x.</p></div>
+              <div class="callout inv"><h3>Invalidate</h3><p>Invalidates: closes back below the prior close (546.17).</p></div>
+            </div>
+          </div>
+        </div>
+      </article>
+    
+
+      <article class="cand" aria-label="LFST">
+        <div class="cand-top">
+          <span class="rank">10</span>
+          <div class="cand-id">
+            <span class="tick">LFST</span>
+            <span class="name">LifeStance Health Group, Inc.</span>
+            <span class="name">Health Care · Health Care Services</span>
+          </div>
+          <div class="cand-metrics">
+            <div class="metric"><span class="k">Score</span><span class="v neg">47.9</span></div><div class="metric"><span class="k">Judge</span><span class="v mut">—</span></div><div class="metric"><span class="k">Last</span><span class="v">12.88</span></div><div class="metric"><span class="k">1D</span><span class="v neg">−7.1%</span></div>
+          </div>
+        </div>
+        <div class="chips"><span class="chip bear">Bearish</span><span class="chip">Vol 3.9×</span><span class="chip">Move z=−2.9</span><span class="chip">3m RS vs SPY +3.4%</span></div>
+        <div class="pos-bar" role="img" aria-label="52-week position 79%"><span class="fill" style="width:79.3%"></span></div><div class="pos-lab"><span>52-week low</span><span>79% of range</span><span>High</span></div>
+        <div class="spark-wrap"><svg class="spark-svg" viewBox="0 0 280 48" preserveAspectRatio="none" role="img" aria-label="2-year price"><path d="M 3.0 31.0 L 6.1 32.1 L 9.2 32.5 L 12.2 31.1 L 15.3 30.3 L 18.4 29.8 L 21.5 28.9 L 24.6 28.4 L 27.6 29.3 L 30.7 28.9 L 33.8 30.8 L 36.9 28.3 L 39.9 33.4 L 43.0 33.5 L 46.1 33.7 L 49.2 34.2 L 52.3 33.4 L 55.3 36.2 L 58.4 34.5 L 61.5 38.7 L 64.6 37.6 L 67.7 38.2 L 70.7 37.2 L 73.8 37.9 L 76.9 40.5 L 80.0 40.4 L 83.0 41.5 L 86.1 42.4 L 89.2 43.9 L 92.3 44.1 L 95.4 45.0 L 98.4 40.0 L 101.5 38.7 L 104.6 38.8 L 107.7 38.3 L 110.8 40.0 L 113.8 39.3 L 116.9 38.7 L 120.0 38.2 L 123.1 40.5 L 126.1 40.1 L 129.2 41.1 L 132.3 35.6 L 135.4 35.8 L 138.5 34.8 L 141.5 35.2 L 144.6 33.8 L 147.7 33.1 L 150.8 32.4 L 153.9 31.7 L 156.9 31.9 L 160.0 31.4 L 163.1 32.6 L 166.2 33.6 L 169.2 32.7 L 172.3 31.2 L 175.4 31.5 L 178.5 35.5 L 181.6 35.0 L 184.6 35.5 L 187.7 35.1 L 190.8 34.8 L 193.9 33.2 L 197.0 31.1 L 200.0 25.6 L 203.1 29.3 L 206.2 31.3 L 209.3 29.1 L 212.3 30.2 L 215.4 26.5 L 218.5 21.5 L 221.6 17.2 L 224.7 17.6 L 227.7 15.4 L 230.8 16.2 L 233.9 19.6 L 237.0 12.3 L 240.1 10.7 L 243.1 12.0 L 246.2 10.3 L 249.3 9.0 L 252.4 11.0 L 255.4 13.1 L 258.5 13.0 L 261.6 11.8 L 264.7 9.6 L 267.8 7.7 L 270.8 3.0 L 273.9 3.5 L 277.0 9.8" fill="none" stroke="#D64541" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="277.0" cy="9.8" r="2.4" fill="#D64541"/></svg><p class="mini-name">2-year close · +72.7%</p></div>
+        <div class="cand-body">
+          <div>
+            <h3>Thesis / catalyst</h3>
+            <p>Bearish: 3.9x volume, -7.1% (-2.9σ). Links: theme: XLV; moves with: PATH 0.56, NUTX 0.54, VDIGX 0.53.</p>
+            
+          </div>
+          <div>
+            <h3>Sector / mesh</h3>
+            <p>Theme: XLV · Moves with: PATH 0.56, NUTX 0.54, VDIGX 0.53</p>
+            <div class="callouts" style="margin-top:10px">
+              <div class="callout ok"><h3>Confirm</h3><p>Confirms: stays below 12.88 on above-average volume.</p></div>
+              <div class="callout inv"><h3>Invalidate</h3><p>Invalidates: closes back above the prior close (13.87).</p></div>
+            </div>
+          </div>
+        </div>
+      </article>
+    
+    </section>
+    
+    <footer>Research/paper only. Not financial advice. · Data: Yahoo Finance (10–15m delayed) · Scan 2026-12-02-discover</footer>
+  </div>
+  <script>
+  (function () {
+    var KEY = "te-dashboard-theme-v2";
+    function currentTheme() { return document.documentElement.getAttribute("data-theme") === "light" ? "light" : "dark"; }
+    function syncToggle() {
+      var btn = document.getElementById("themeToggle");
+      if (!btn) return;
+      var isLight = currentTheme() === "light";
+      btn.setAttribute("aria-pressed", isLight ? "true" : "false");
+      btn.setAttribute("aria-label", isLight ? "Switch to light theme" : "Switch to dark theme");
+      var label = document.getElementById("themeLabel");
+      if (label) label.textContent = isLight ? "Light" : "Dark";
+    }
+    function setTheme(theme, persist) {
+      if (theme !== "light" && theme !== "dark") return;
+      document.documentElement.setAttribute("data-theme", theme);
+      if (persist) { try { localStorage.setItem(KEY, theme); } catch (e) {} }
+      syncToggle();
+    }
+    var btn = document.getElementById("themeToggle");
+    if (btn) btn.addEventListener("click", function () { setTheme(currentTheme() === "light" ? "dark" : "light", true); });
+    window.addEventListener("storage", function (ev) {
+      if (ev.key === KEY && (ev.newValue === "light" || ev.newValue === "dark")) setTheme(ev.newValue, false);
+    });
+    syncToggle();
+  })();
+
+  </script>
+</body>
+</html>
