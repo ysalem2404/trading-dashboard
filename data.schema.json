@@ -279,40 +279,57 @@
     "discovery": {
       "type": "object"
     },
-    "nautilus": {
+    "insiders": {
       "type": "object",
-      "description": "Nautilus Engine automation status. Numeric signal fields stay null until the daily run writes a real research signal. Not financial advice.",
+      "description": "Material Form 4 signals from master-reports/cache/insiders/ (latest.json or newest dated JSON). quiet=true or signals=[] renders a one-line strip; available=false hides it.",
       "properties": {
-        "status": { "type": "string" },
-        "note": { "type": "string" },
-        "engine": { "type": "string" },
-        "automation": { "type": "string" },
-        "repo": { "type": "string" },
-        "mode": { "type": "string" },
-        "updated": { "type": "string" },
-        "signals": {
-          "type": "array",
-          "items": {
-            "type": "object",
-            "properties": {
-              "symbol": { "type": "string" },
-              "direction": { "type": "string" },
-              "conviction": { "type": ["number", "null"] },
-              "entry": { "type": ["number", "null"] },
-              "stop": { "type": ["number", "null"] },
-              "target": { "type": ["number", "null"] },
-              "size_pct": { "type": ["number", "null"] },
-              "invalidation": { "type": ["string", "number", "null"] },
-              "source": { "type": ["string", "null"] },
-              "timestamp": { "type": ["string", "null"] },
-              "status": { "type": "string" },
-              "active": { "type": "boolean" }
-            }
-          }
+        "available": {
+          "type": "boolean"
         },
-        "health": {
-          "description": "One short status line. An object is accepted for older payloads.",
-          "type": ["string", "object"]
+        "quiet": {
+          "type": "boolean"
+        },
+        "asof": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "window_days": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "source": {
+          "type": "string"
+        },
+        "headline": {
+          "type": "string"
+        },
+        "path": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "signals": {
+          "type": "array"
+        }
+      }
+    },
+    "resources": {
+      "type": "object",
+      "description": "Catalog of reference links for the Resources tab (also in /workspace/trading-journal/resources.html).",
+      "properties": {
+        "title": {
+          "type": "string"
+        },
+        "path": {
+          "type": "string"
+        },
+        "categories": {
+          "type": "array"
         }
       }
     }
