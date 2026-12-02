@@ -3,28 +3,25 @@
   "meta": {
     "brand": "Trader Expert",
     "title": "Daily Dashboard",
-    "date": "2026-11-28",
-    "date_label": "Sat Nov 28, 2026",
-    "generated": "2026-11-28T14:50:38",
-    "generated_label": "Sat Nov 28, 2026, 2:50 PM ET",
-    "exported_at": "Sat Nov 28, 2026, 10:36 PM ET",
-    "headline": "Risk-off regime (\u22120.43). Judge score 62.6/100 on scored holdings (IMPROVE). Cash and FXNAX are held and are not in that average. 9 red and 30 amber flags, alert. Top discovery KNTK (+9.2%).",
+    "date": "2026-12-01",
+    "date_label": "Tue Dec 1, 2026",
+    "generated": "2026-12-01T09:13:19",
+    "generated_label": "Tue Dec 1, 2026, 9:13 AM ET",
+    "exported_at": "Tue Dec 1, 2026, 7:26 PM ET",
+    "headline": "Risk-off regime (\u22120.43). Judge score 62.9/100 on scored holdings (IMPROVE). Cash and FXNAX are held and are not in that average. 9 red and 30 amber flags, alert. Top discovery KNTK (+9.2%).",
     "disclaimer": "Paper / research only \u00b7 Not financial advice",
     "footer_disclaimer": "Paper / research only. Not financial advice. No brokerage access; nothing on this page places or recommends a trade.",
     "sources": [
-      "Master report 2026-11-28 (summary.json, judge, roadmap)",
+      "Master report 2026-12-01 (summary.json, judge, roadmap)",
       "Holdings file owned by Thalassa (read-only at build time)",
-      "Copilot premarket: session 2026-11-27, last bar Fri Nov 27 05:00 PM ET",
-      "Copilot discover: session 2026-11-27",
-      "Copilot close: n/a",
-      "Black Horse ratings: blackhorse-ratings-2026-11-27.json",
+      "Copilot premarket: session 2026-12-01, last bar Tue Dec 01 09:00 AM ET",
+      "Copilot discover: session 2026-12-01",
+      "Copilot close: official run",
+      "Black Horse ratings: blackhorse-ratings-2026-12-01.json",
       "FXNAX bond check: Judge meta (yield, duration) plus yfinance total returns and expense ratio, prices through 2026-11-27."
     ],
     "gaps": [
-      "Close scan: n/a (no official run under signals/runs; the scanner uses the later premarket run). A demo/test close from Sat Nov 28 11:47 AM ET exists but is not the report source.",
-      "Prior portfolio score: n/a (first master report; no prior to compare).",
-      "Sizing / stress: n/a (input missing).",
-      "13F / smart money: n/a (input missing)."
+      "Sizing / stress: n/a (input missing)."
     ],
     "notes": [
       "Account dollar balances are intentionally omitted from this file. Scores, weights, coverage and list averages are included.",
@@ -35,71 +32,71 @@
     "text": "Fidelity read 2026-11-26 12:58 PM ET, priced at the 2026-11-25 close. Pending orders not checked.",
     "read_date": "2026-11-26",
     "priced_date": "2026-11-25",
-    "trading_days_old": 1,
+    "trading_days_old": 3,
     "stale": false,
-    "fresh_label": "1 trading day old \u00b7 read 2026-11-26"
+    "fresh_label": "3 trading days old \u00b7 read 2026-11-26"
   },
   "score": {
-    "value": 62.634,
-    "display": "62.6",
+    "value": 62.9,
+    "display": "62.9",
     "mode": "IMPROVE",
-    "detail": "Judge score on scored holdings only. Cash and FXNAX are held and are not in this average. IMPROVE; first report; no prior to compare",
-    "prior": null
+    "detail": "Judge score on scored holdings only. Cash and FXNAX are held and are not in this average. IMPROVE; +0.1 vs 2026-11-30",
+    "prior": 62.826
   },
   "regime": {
     "state": "risk-off",
     "label": "Risk-off",
-    "composite": -0.426,
-    "composite_display": "-0.43",
-    "prev_composite": -0.614,
-    "prev_display": "-0.61",
+    "composite": -0.418,
+    "composite_display": "-0.42",
+    "prev_composite": -0.426,
+    "prev_display": "-0.43",
     "prev_state": "risk-off",
     "prev_state_label": "Risk-off",
-    "prev_date": "2026-11-25",
-    "detail": "composite -0.43 (prior -0.61)",
-    "date": "2026-11-27",
+    "prev_date": "2026-11-27",
+    "detail": "composite -0.42 (prior -0.43)",
+    "date": "2026-11-30",
     "components": [
       {
         "key": "spy_tlt",
         "label": "SPY / TLT",
-        "value": -0.7,
-        "display": "-0.70"
+        "value": -0.63,
+        "display": "-0.63"
       },
       {
         "key": "hyg_lqd",
         "label": "HYG / LQD",
-        "value": -0.86,
-        "display": "-0.86"
-      },
-      {
-        "key": "copper_gold",
-        "label": "Copper / Gold",
-        "value": -0.37,
-        "display": "-0.37"
-      },
-      {
-        "key": "dxy",
-        "label": "DXY",
         "value": -0.8,
         "display": "-0.80"
       },
       {
+        "key": "copper_gold",
+        "label": "Copper / Gold",
+        "value": -0.67,
+        "display": "-0.67"
+      },
+      {
+        "key": "dxy",
+        "label": "DXY",
+        "value": -0.91,
+        "display": "-0.91"
+      },
+      {
         "key": "vix_term",
         "label": "VIX term",
-        "value": 0.0,
-        "display": "+0.00"
+        "value": 0.3,
+        "display": "+0.30"
       },
       {
         "key": "vix_level",
         "label": "VIX level",
-        "value": -0.57,
-        "display": "-0.57"
+        "value": -0.35,
+        "display": "-0.35"
       },
       {
         "key": "breadth",
         "label": "Breadth",
-        "value": 0.9,
-        "display": "+0.90"
+        "value": 0.72,
+        "display": "+0.72"
       },
       {
         "key": "trend",
@@ -110,120 +107,120 @@
     ]
   },
   "flags": {
-    "red": 9,
-    "amber": 30,
+    "red": 8,
+    "amber": 19,
     "alert": true,
-    "detail": "1 count toward an alert; alert: YES"
+    "detail": "4 count toward an alert; alert: YES"
   },
   "coverage": {
-    "unique": 375,
-    "scanned": 375,
-    "scored": 357
+    "unique": 584,
+    "scanned": 583,
+    "scored": 395
   },
   "scanner": {
     "mode": "premarket",
-    "asof_session": "2026-11-27",
-    "asof_last_bar": "Fri Nov 27 05:00 PM ET",
-    "close_note": "Close scan: n/a",
+    "asof_session": "2026-12-01",
+    "asof_last_bar": "Tue Dec 01 09:00 AM ET",
+    "close_note": "Close scan: official run",
     "movers": [
       {
-        "ticker": "SNDK",
-        "ret": 0.161747,
-        "move": "+16.17%",
-        "signal": "intraday, z=+1.8",
+        "ticker": "CROB",
+        "ret": 0.14306,
+        "move": "+14.31%",
+        "signal": "intraday, z=+3.2",
+        "severity": "red"
+      },
+      {
+        "ticker": "INFQ",
+        "ret": 0.135209,
+        "move": "+13.52%",
+        "signal": "intraday, z=+3.0",
+        "severity": "amber"
+      },
+      {
+        "ticker": "SPIR",
+        "ret": 0.108808,
+        "move": "+10.88%",
+        "signal": "intraday, z=+1.7",
         "severity": "teal"
       },
       {
-        "ticker": "QUCY",
-        "ret": 0.160977,
-        "move": "+16.10%",
+        "ticker": "10Y yield",
+        "ret": 0.083,
+        "move": "+8.30%",
+        "signal": "intraday, z=+2.0",
+        "severity": "amber"
+      },
+      {
+        "ticker": "KNCT",
+        "ret": 0.077889,
+        "move": "+7.79%",
         "signal": "intraday, z=+2.1",
         "severity": "amber"
       },
       {
-        "ticker": "KSTR",
-        "ret": 0.136431,
-        "move": "+13.64%",
-        "signal": "intraday, z=+3.5",
-        "severity": "red"
-      },
-      {
-        "ticker": "BRF",
-        "ret": 0.123149,
-        "move": "+12.31%",
-        "signal": "intraday, z=+2.2",
-        "severity": "amber"
-      },
-      {
-        "ticker": "CNXT",
-        "ret": 0.120239,
-        "move": "+12.02%",
-        "signal": "intraday, z=+3.4",
-        "severity": "red"
-      },
-      {
-        "ticker": "EWZS",
-        "ret": 0.106103,
-        "move": "+10.61%",
-        "signal": "intraday, z=+2.0",
+        "ticker": "MSTR",
+        "ret": 0.076641,
+        "move": "+7.66%",
+        "signal": "intraday, z=+1.6",
         "severity": "teal"
       },
       {
-        "ticker": "FLBR",
-        "ret": 0.100883,
-        "move": "+10.09%",
-        "signal": "intraday, z=+2.8",
+        "ticker": "COIN",
+        "ret": 0.070803,
+        "move": "+7.08%",
+        "signal": "intraday, z=+2.1",
         "severity": "amber"
       },
       {
-        "ticker": "EWZ",
-        "ret": 0.100282,
-        "move": "+10.03%",
-        "signal": "intraday, z=+2.8",
-        "severity": "amber"
+        "ticker": "HOOD",
+        "ret": 0.067821,
+        "move": "+6.78%",
+        "signal": "intraday, z=+1.8",
+        "severity": "teal"
       }
     ],
     "unusual": [
       {
         "ticker": "EEMA",
-        "relvol": 6.07,
-        "relvol_display": "6.1x",
-        "signal": "by 01:00 PM",
+        "relvol": 19.72,
+        "relvol_display": "19.7x",
+        "signal": "by 04:00 PM",
         "severity": "red"
       },
       {
-        "ticker": "EPU",
-        "relvol": 3.22,
+        "ticker": "GDLC",
+        "relvol": 3.27,
+        "relvol_display": "3.3x",
+        "signal": "by 05:30 PM",
+        "severity": "amber"
+      },
+      {
+        "ticker": "DUTY",
+        "relvol": 3.21,
         "relvol_display": "3.2x",
-        "signal": "by 01:00 PM",
-        "severity": "amber"
-      },
-      {
-        "ticker": "AAXJ",
-        "relvol": 2.86,
-        "relvol_display": "2.9x",
-        "signal": "by 01:00 PM",
-        "severity": "amber"
-      },
-      {
-        "ticker": "SNDK",
-        "relvol": 2.76,
-        "relvol_display": "2.8x",
-        "signal": "by 04:45 PM",
+        "signal": "by 11:15 AM",
         "severity": "amber"
       },
       {
         "ticker": "FTAG",
-        "relvol": 2.74,
-        "relvol_display": "2.7x",
-        "signal": "by 09:45 AM",
+        "relvol": 3.02,
+        "relvol_display": "3.0x",
+        "signal": "by 04:00 PM",
         "severity": "amber"
       },
       {
-        "ticker": "ARKQ",
-        "relvol": 2.7,
-        "relvol_display": "2.7x",
-        "signal": "by 01:00 PM",
+        "ticker": "PJP",
+        "relvol": 2.91,
+        "relvol_display": "2.9x",
+        "signal": "by 04:00 PM",
+        "severity": "amber"
+      },
+      {
+        "ticker": "KWHIY",
+        "relvol": 2.85,
+        "relvol_display": "2.9x",
+        "signal": "by 03:45 PM",
         "severity": "amber"
       }
     ]
@@ -293,8 +290,8 @@
     },
     {
       "ticker": "LMT",
-      "score": 69.4,
-      "score_display": "69.4",
+      "score": 69.6,
+      "score_display": "69.6",
       "label": "roughly fair",
       "label_short": "roughly fair",
       "lists": [
@@ -344,10 +341,10 @@
   "accounts": [
     {
       "name": "UTMA",
-      "score": 62.63,
-      "score_display": "62.6",
-      "list_avg": 59.08,
-      "list_avg_display": "59.1",
+      "score": 62.87,
+      "score_display": "62.9",
+      "list_avg": 59.18,
+      "list_avg_display": "59.2",
       "coverage": 0.7798,
       "coverage_display": "Judge score on 78% of the account",
       "score_scope": "Cash and FXNAX are held and are not in this average.",
@@ -362,10 +359,10 @@
     },
     {
       "name": "SEP-IRA",
-      "score": 62.63,
-      "score_display": "62.6",
-      "list_avg": 62.15,
-      "list_avg_display": "62.1",
+      "score": 62.91,
+      "score_display": "62.9",
+      "list_avg": 62.65,
+      "list_avg_display": "62.6",
       "coverage": 0.8938,
       "coverage_display": "Judge score on 89% of the account",
       "score_scope": "FXNAX is held and is not in this average.",
@@ -380,43 +377,43 @@
   "gap_contributors": [
     {
       "ticker": "FSKAX",
-      "score": 63.0,
-      "share": 0.733,
-      "share_display": "73.3%",
-      "gap_points": 20.06
+      "score": 63.1,
+      "share": 0.7374,
+      "share_display": "73.7%",
+      "gap_points": 19.98
     },
     {
       "ticker": "FTIHX",
-      "score": 61.3,
-      "share": 0.224,
-      "share_display": "22.4%",
-      "gap_points": 6.13
+      "score": 62.2,
+      "share": 0.2191,
+      "share_display": "21.9%",
+      "gap_points": 5.94
     },
     {
       "ticker": "LMT",
-      "score": 69.4,
+      "score": 69.6,
       "share": 0.0151,
       "share_display": "1.5%",
       "gap_points": 0.41
     },
     {
       "ticker": "NVDA",
-      "score": 65.0,
-      "share": 0.0119,
+      "score": 64.9,
+      "share": 0.0121,
       "share_display": "1.2%",
       "gap_points": 0.33
     },
     {
       "ticker": "INTC",
-      "score": 42.4,
-      "share": 0.0092,
+      "score": 42.1,
+      "share": 0.0094,
       "share_display": "0.9%",
       "gap_points": 0.25
     },
     {
       "ticker": "FCX",
-      "score": 53.4,
-      "share": 0.0068,
+      "score": 53.2,
+      "share": 0.0069,
       "share_display": "0.7%",
       "gap_points": 0.19
     }
@@ -484,11 +481,11 @@
       ],
       "account": "UTMA and SEP-IRA",
       "size": "FSKAX is 65.0% of the combined book and FTIHX is 18.7%.",
-      "why": "FSKAX scores 63.0 and FTIHX scores 61.3. Together they are 96% of the 27.4-point gap to 90 on the scored sleeve.",
-      "score_effect": "A +1 point move on a fund pillar adds 0.96 to the Judge score. Realistic paper mix changes add +0.7 (roadmap D1). Funds closing 25% / 50% of their pillar shortfall would give 69.3 / 75.8 (market-led, not a trade).",
+      "why": "FSKAX scores 63.0 and FTIHX scores 61.3. Together they are 96% of the 27.1-point gap to 90 on the scored sleeve.",
+      "score_effect": "A +1 point move on a fund pillar adds 0.96 to the Judge score. Realistic paper mix changes add +3.1 (roadmap D1). Funds closing 25% / 50% of their pillar shortfall would give 69.4 / 75.9 (market-led, not a trade).",
       "risk_effect": "These two funds are the core. Mix tweaks do not reach 90.",
       "source": "Roadmap contributions and scenarios D1, M25, M50.",
-      "text": "Keep FSKAX, FTIHX in the UTMA and SEP-IRA. FSKAX is 65.0% of the combined book and FTIHX is 18.7%. FSKAX scores 63.0 and FTIHX scores 61.3. Together they are 96% of the 27.4-point gap to 90 on the scored sleeve. A +1 point move on a fund pillar adds 0.96 to the Judge score. Realistic paper mix changes add +0.7 (roadmap D1). Funds closing 25% / 50% of their pillar shortfall would give 69.3 / 75.8 (market-led, not a trade). These two funds are the core. Mix tweaks do not reach 90."
+      "text": "Keep FSKAX, FTIHX in the UTMA and SEP-IRA. FSKAX is 65.0% of the combined book and FTIHX is 18.7%. FSKAX scores 63.0 and FTIHX scores 61.3. Together they are 96% of the 27.1-point gap to 90 on the scored sleeve. A +1 point move on a fund pillar adds 0.96 to the Judge score. Realistic paper mix changes add +3.1 (roadmap D1). Funds closing 25% / 50% of their pillar shortfall would give 69.4 / 75.9 (market-led, not a trade). These two funds are the core. Mix tweaks do not reach 90."
     }
   ],
   "holdings_table": [
@@ -519,8 +516,8 @@
       "is_cash": false,
       "status": "Judge",
       "status_band": "amber",
-      "score": 63.0,
-      "score_display": "63.0",
+      "score": 63.1,
+      "score_display": "63.1",
       "score_kind": "judge",
       "note": null
     },
@@ -535,8 +532,8 @@
       "is_cash": false,
       "status": "Judge",
       "status_band": "amber",
-      "score": 61.3,
-      "score_display": "61.3",
+      "score": 62.2,
+      "score_display": "62.2",
       "score_kind": "judge",
       "note": null
     },
@@ -567,8 +564,8 @@
       "is_cash": false,
       "status": "Judge",
       "status_band": "amber",
-      "score": 69.4,
-      "score_display": "69.4",
+      "score": 69.6,
+      "score_display": "69.6",
       "score_kind": "judge",
       "note": null
     },
@@ -583,8 +580,8 @@
       "is_cash": false,
       "status": "Judge",
       "status_band": "amber",
-      "score": 65.0,
-      "score_display": "65.0",
+      "score": 64.9,
+      "score_display": "64.9",
       "score_kind": "judge",
       "note": null
     },
@@ -599,8 +596,8 @@
       "is_cash": false,
       "status": "Judge",
       "status_band": "red",
-      "score": 42.4,
-      "score_display": "42.4",
+      "score": 42.1,
+      "score_display": "42.1",
       "score_kind": "judge",
       "note": null
     },
@@ -615,8 +612,8 @@
       "is_cash": false,
       "status": "Judge",
       "status_band": "amber",
-      "score": 53.4,
-      "score_display": "53.4",
+      "score": 53.2,
+      "score_display": "53.2",
       "score_kind": "judge",
       "note": null
     },
@@ -631,8 +628,8 @@
       "is_cash": false,
       "status": "Judge",
       "status_band": "amber",
-      "score": 63.0,
-      "score_display": "63.0",
+      "score": 63.1,
+      "score_display": "63.1",
       "score_kind": "judge",
       "note": null
     },
@@ -647,8 +644,8 @@
       "is_cash": false,
       "status": "Judge",
       "status_band": "amber",
-      "score": 61.3,
-      "score_display": "61.3",
+      "score": 62.2,
+      "score_display": "62.2",
       "score_kind": "judge",
       "note": null
     },
@@ -735,9 +732,9 @@
   },
   "score_explanation": {
     "method": "The Judge score is the value-weighted mean of Judge-scored holdings only. Cash and FXNAX are excluded from both the numerator and the denominator. They are not scored as 0 and they do not pull the 62.6 figure down. Remaining weights are renormalized to 100% of scored money.",
-    "utma_judge": 62.63,
-    "sep_judge": 62.63,
-    "combined_judge": 62.63,
+    "utma_judge": 62.87,
+    "sep_judge": 62.91,
+    "combined_judge": 62.9,
     "utma_coverage": 0.7798,
     "sep_coverage": 0.8938,
     "combined_coverage": 0.8746,
@@ -747,16 +744,16 @@
     "cash_weight_utma": 0.113,
     "cash_weight_combined": 0.019,
     "counterfactual_fxnax_as_zero": {
-      "utma": 55.06,
-      "sep": 55.98,
-      "combined": 55.84,
+      "utma": 55.27,
+      "sep": 56.22,
+      "combined": 56.08,
       "note": "If FXNAX had been scored as 0 and left in the average, the scores would have been these. That is not how the 62.6 figure is built."
     },
     "what_if_blend_bond_check": {
       "bond_check_score": 90.0,
-      "utma": 65.94,
-      "sep": 65.54,
-      "combined": 65.6,
+      "utma": 66.15,
+      "sep": 65.78,
+      "combined": 65.84,
       "note": "Informational only. Mixing the Judge equity rubric with the bond-check rubric would lift the headline without any equity change. That is why the official Judge score stays on scored holdings only, and FXNAX is shown with its own Bond check."
     }
   },
@@ -766,273 +763,2911 @@
       "list": "UTMA",
       "n": 7,
       "scored": 6,
-      "avg": 59.08,
-      "avg_display": "59.1"
+      "avg": 59.18,
+      "avg_display": "59.2"
     },
     {
       "list": "SEP-IRA",
       "n": 3,
       "scored": 2,
-      "avg": 62.15,
-      "avg_display": "62.1"
+      "avg": 62.65,
+      "avg_display": "62.6"
     },
     {
       "list": "Black Horse",
       "n": 49,
       "scored": 46,
-      "avg": 52.92,
+      "avg": 52.86,
       "avg_display": "52.9"
     },
     {
       "list": "Book A",
       "n": 9,
       "scored": 8,
-      "avg": 56.29,
+      "avg": 56.33,
       "avg_display": "56.3"
     },
     {
       "list": "Book B",
       "n": 10,
       "scored": 10,
-      "avg": 51.95,
-      "avg_display": "52.0"
+      "avg": 52.23,
+      "avg_display": "52.2"
     },
     {
       "list": "Planned UTMA mix",
       "n": 20,
       "scored": 17,
-      "avg": 59.76,
-      "avg_display": "59.8"
+      "avg": 59.96,
+      "avg_display": "60.0"
     },
     {
       "list": "AI DataCenter",
       "n": 17,
       "scored": 17,
-      "avg": 57.73,
+      "avg": 57.71,
       "avg_display": "57.7"
     },
     {
       "list": "Added names",
       "n": 3,
       "scored": 3,
-      "avg": 51.67,
-      "avg_display": "51.7"
+      "avg": 51.97,
+      "avg_display": "52.0"
     },
     {
       "list": "Defense",
       "n": 11,
       "scored": 11,
-      "avg": 56.76,
+      "avg": 56.8,
       "avg_display": "56.8"
     },
     {
       "list": "Dividends",
       "n": 20,
       "scored": 16,
-      "avg": 57.73,
-      "avg_display": "57.7"
+      "avg": 57.76,
+      "avg_display": "57.8"
     },
     {
       "list": "Energy",
       "n": 10,
       "scored": 10,
-      "avg": 53.4,
+      "avg": 53.37,
       "avg_display": "53.4"
     },
     {
       "list": "Fintech",
       "n": 9,
       "scored": 9,
-      "avg": 55.2,
+      "avg": 55.24,
       "avg_display": "55.2"
     },
     {
       "list": "HealthCare",
       "n": 13,
       "scored": 13,
-      "avg": 50.6,
-      "avg_display": "50.6"
+      "avg": 50.69,
+      "avg_display": "50.7"
+    },
+    {
+      "list": "Muse (extra)",
+      "n": 209,
+      "scored": 38,
+      "avg": 52.5,
+      "avg_display": "52.5"
     },
     {
       "list": "US Market",
       "n": 17,
       "scored": 13,
-      "avg": 51.05,
-      "avg_display": "51.0"
+      "avg": 51.18,
+      "avg_display": "51.2"
     },
     {
       "list": "YAZ Ind. Ticks",
       "n": 175,
       "scored": 171,
-      "avg": 49.98,
+      "avg": 49.99,
       "avg_display": "50.0"
     },
     {
       "list": "Yaz ETFs",
       "n": 153,
       "scored": 146,
-      "avg": 57.01,
+      "avg": 57.03,
       "avg_display": "57.0"
     }
   ],
   "black_horse": {
-    "asof": "2026-11-27",
-    "items": [
-      {
-        "ticker": "ADP",
-        "stars": 4,
-        "score": 68.6,
-        "score_display": "68.6",
-        "reason": "Strong uptrend: above all MAs (316.72 vs 200d 245.67), RSI 66.5, FCF $6.5B, op margin 27%; extended near 52w high 319.58 - buy pullback"
-      },
-      {
-        "ticker": "BUG",
-        "stars": 4,
-        "score": 58.6,
-        "score_display": "58.6",
-        "reason": "Cyber ETF above 200d (47.62 vs 36.69), reclaimed 20d 46.14, 1y +53%, volume 2x avg; buy on pullback to 46-47"
-      },
-      {
-        "ticker": "PJP",
-        "stars": 4,
-        "score": 61.0,
-        "score_display": "61.0",
-        "reason": "Pharma ETF in steady uptrend: above 20/50/200d (130.72 vs 200d 116.49), 1y +22.7%, near 52w high 132.59; defensive leadership in risk-off tape"
-      }
-    ]
+    "asof": "2026-12-01",
+    "items": []
   },
   "discovery": {
-    "asof": "2026-11-27",
+    "asof": "2026-12-01",
     "candidates": [
       {
-        "ticker": "KNTK",
-        "name": "Kinetik Holdings Inc.",
-        "ret": 0.0925,
-        "move": "+9.2%",
+        "ticker": "SN",
+        "name": "SharkNinja, Inc.",
+        "ret": 0.02,
+        "move": "+2.0%",
         "direction": "bullish",
-        "score": 76.4,
-        "score_display": "76.4",
-        "sector": "Energy",
+        "score": 63.9,
+        "score_display": "63.9",
+        "sector": "Consumer Discretionary",
         "new_high": true,
         "new_low": false,
-        "why": "Bullish: 1.9x volume, +9.3% (+4.7\u03c3), new 52-week high, relative-strength breakout vs SPY (3-month). Links: theme: XLE; moves with: XLE 0.67, DVN 0.66, CQP 0.63."
+        "why": "Bullish: 11.8x volume, +2.0% (+0.8\u03c3), new 52-week high. Links: theme: XLY; moves with: IJR 0.75, FDIS 0.73, VCR 0.73."
       },
       {
-        "ticker": "NTSK",
-        "name": "Netskope, Inc.",
-        "ret": 0.0779,
-        "move": "+7.8%",
+        "ticker": "GTN",
+        "name": "Gray Media, Inc.",
+        "ret": 0.0575,
+        "move": "+5.8%",
         "direction": "bullish",
-        "score": 54.7,
-        "score_display": "54.7",
+        "score": 62.1,
+        "score_display": "62.1",
         "sector": "n/a",
         "new_high": true,
         "new_low": false,
-        "why": "Bullish: +7.8% (+1.7\u03c3), new 52-week high, relative-strength breakout vs SPY (3-month). Links: moves with: BUG 0.91, WCBR 0.91, CIBR 0.85."
+        "why": "Bullish: 2.2x volume, +5.7% (+1.8\u03c3), new 52-week high, relative-strength breakout vs SPY (3-month). Links: moves with: XLC 0.71, VOX 0.69, FCOM 0.68."
       },
       {
-        "ticker": "NPK",
-        "name": "National Presto Industries, Inc",
-        "ret": 0.0298,
-        "move": "+3.0%",
+        "ticker": "PRGS",
+        "name": "Progress Software Corporation",
+        "ret": -0.1429,
+        "move": "-14.3%",
+        "direction": "bearish",
+        "score": 56.1,
+        "score_display": "56.1",
+        "sector": "Information Technology",
+        "new_high": false,
+        "new_low": false,
+        "why": "Bearish: 4.4x volume, -14.3% (-5.4\u03c3). Links: theme: XLK, QQQ, CRWD, PLTR, PANW; moves with: NKE 0.61, VYX 0.60, AGG (held) 0.57."
+      },
+      {
+        "ticker": "R",
+        "name": "Ryder System, Inc.",
+        "ret": 0.032,
+        "move": "+3.2%",
         "direction": "bullish",
-        "score": 50.8,
-        "score_display": "50.8",
+        "score": 54.0,
+        "score_display": "54.0",
         "sector": "Industrials",
         "new_high": true,
         "new_low": false,
-        "why": "Bullish: +3.0% (+1.3\u03c3), new 52-week high, relative-strength breakout vs SPY (3-month). Links: theme: XLI, ITA, PPA, ARKX, RKLB; moves with: PKB 0.65, WAB 0.64, MISL 0.64."
+        "why": "Bullish: +3.2% (+1.6\u03c3), new 52-week high, relative-strength breakout vs SPY (3-month). Links: theme: XLI; moves with: CSX 0.74, BMI 0.68, IYT 0.67."
       },
       {
-        "ticker": "UPBD",
-        "name": "Upbound Group, Inc.",
-        "ret": 0.0529,
-        "move": "+5.3%",
+        "ticker": "VSTS",
+        "name": "Vestis Corporation",
+        "ret": 0.0801,
+        "move": "+8.0%",
         "direction": "bullish",
-        "score": 50.4,
-        "score_display": "50.4",
+        "score": 50.6,
+        "score_display": "50.6",
+        "sector": "Industrials",
+        "new_high": false,
+        "new_low": false,
+        "why": "Bullish: 3.1x volume, +8.0% (+3.7\u03c3). Links: theme: XLI; moves with: PLTR 0.81, EMR 0.77, HOOD 0.77."
+      },
+      {
+        "ticker": "TNL",
+        "name": "Travel   Leisure Co.",
+        "ret": 0.0225,
+        "move": "+2.2%",
+        "direction": "bullish",
+        "score": 49.7,
+        "score_display": "49.7",
         "sector": "Consumer Discretionary",
         "new_high": true,
         "new_low": false,
-        "why": "Bullish: +5.3% (+1.4\u03c3), new 52-week high, relative-strength breakout vs SPY (3-month). Links: theme: XLY; moves with: ITB 0.67, VYX 0.61, IHI 0.55."
+        "why": "Bullish: +2.3% (+1.2\u03c3), new 52-week high, relative-strength breakout vs SPY (3-month). Links: theme: XLY; moves with: JETS 0.82, UAL 0.79, DAL 0.79."
       },
       {
-        "ticker": "CRVL",
-        "name": "CorVel Corp.",
-        "ret": 0.0214,
-        "move": "+2.1%",
-        "direction": "bullish",
-        "score": 49.4,
-        "score_display": "49.4",
-        "sector": "Health Care",
-        "new_high": true,
-        "new_low": false,
-        "why": "Bullish: +2.1% (+1.3\u03c3), new 52-week high, relative-strength breakout vs SPY (3-month). Links: theme: XLV; moves with: DUK 0.57, D 0.56, XLP 0.56."
-      },
-      {
-        "ticker": "WTW",
-        "name": "Willis Towers Watson Public Lim",
-        "ret": 0.0207,
-        "move": "+2.1%",
+        "ticker": "XNCR",
+        "name": "Xencor, Inc.",
+        "ret": 0.0295,
+        "move": "+2.9%",
         "direction": "bullish",
         "score": 49.3,
         "score_display": "49.3",
-        "sector": "Financials",
+        "sector": "Health Care",
         "new_high": true,
         "new_low": false,
-        "why": "Bullish: +2.1% (+1.2\u03c3), new 52-week high, relative-strength breakout vs SPY (3-month). Links: theme: XLF; moves with: DIVB 0.77, ADP 0.72, NSRGY 0.69."
+        "why": "Bullish: 1.5x volume, +3.0% (+0.7\u03c3), new 52-week high, relative-strength breakout vs SPY (3-month). Links: theme: XLV, XBI, PBE; moves with: XBI 0.68, IBB 0.65, DAL 0.64."
       },
       {
-        "ticker": "DV",
-        "name": "DoubleVerify Holdings, Inc.",
-        "ret": 0.0015,
-        "move": "+0.1%",
+        "ticker": "CNR",
+        "name": "Core Natural Resources, Inc.",
+        "ret": -0.1105,
+        "move": "-11.1%",
+        "direction": "bearish",
+        "score": 49.2,
+        "score_display": "49.2",
+        "sector": "Energy",
+        "new_high": false,
+        "new_low": false,
+        "why": "Bearish: 3.5x volume, -11.0% (-4.8\u03c3). Links: theme: XLE; moves with: SGOV 0.54, ARGT 0.52, VOYG 0.51."
+      },
+      {
+        "ticker": "REPL",
+        "name": "Replimune Group, Inc.",
+        "ret": 0.0424,
+        "move": "+4.2%",
         "direction": "bullish",
         "score": 48.3,
         "score_display": "48.3",
-        "sector": "Communication Services",
-        "new_high": false,
+        "sector": "n/a",
+        "new_high": true,
         "new_low": false,
-        "why": "Bullish: 8.2x volume, +0.1% (+0.7\u03c3), within 2% of 52-week high. Links: theme: XLC."
+        "why": "Bullish: +4.2% (+0.8\u03c3), new 52-week high, relative-strength breakout vs SPY (3-month). Links: moves with: AER 0.61, VSAT 0.53, ULCC 0.50."
       },
       {
-        "ticker": "GT",
-        "name": "The Goodyear Tire & Rubber Comp",
-        "ret": -0.0307,
-        "move": "-3.1%",
+        "ticker": "SAFT",
+        "name": "Safety Insurance Group, Inc.",
+        "ret": -0.0066,
+        "move": "-0.7%",
         "direction": "bearish",
-        "score": 28.2,
-        "score_display": "28.2",
-        "sector": "Consumer Discretionary",
-        "new_high": false,
-        "new_low": true,
-        "why": "Bearish: -3.1% (-1.1\u03c3), new 52-week low. Links: theme: XLY; moves with: VFH 0.51, LMND 0.51, XLF 0.50."
-      },
-      {
-        "ticker": "VRTX",
-        "name": "Vertex Pharmaceuticals Incorpor",
-        "ret": -0.0524,
-        "move": "-5.2%",
-        "direction": "bearish",
-        "score": 28.0,
-        "score_display": "28.0",
-        "sector": "Health Care",
-        "new_high": false,
-        "new_low": false,
-        "why": "Bearish: -5.2% (-2.8\u03c3). Links: theme: XLV, XBI, PBE, PJP; moves with: PJP 0.68, FHLC 0.67, XLV 0.66."
-      },
-      {
-        "ticker": "AMSF",
-        "name": "AMERISAFE, Inc.",
-        "ret": -0.0022,
-        "move": "-0.2%",
-        "direction": "bearish",
-        "score": 21.4,
-        "score_display": "21.4",
+        "score": 46.8,
+        "score_display": "46.8",
         "sector": "Financials",
         "new_high": false,
-        "new_low": true,
-        "why": "Bearish: -0.2% (-0.1\u03c3), new 52-week low. Links: theme: XLF; moves with: FJTSY 0.63."
+        "new_low": false,
+        "why": "Bearish: 1.5x volume, -0.7% (-5.9\u03c3), within 2% of 52-week high. Links: theme: XLF; moves with: FLVRX 0.54."
+      }
+    ]
+  },
+  "insiders": {
+    "available": true,
+    "quiet": false,
+    "asof": "2026-12-01",
+    "window_days": 30,
+    "source": "SEC EDGAR Form 4",
+    "headline": "ANT unscheduled sale $280.41M (IPO / offering). Material Form 4 tape: 8 cluster buys (lead COHR); 27 large officer/director buys (largest COHR $51.92M); 101 notable unscheduled sales (largest ANT $280.41M IPO).",
+    "signals": [
+      {
+        "ticker": "COHR",
+        "kind": "cluster_buy",
+        "title": "Cluster buy",
+        "tone": "green",
+        "detail": "COHR: cluster buy \u2014 3 officers/directors bought $53.29M (Anderson James Robert, Digirolomo Enrico, Pagliuca Stephen G)",
+        "value": 53293152.4844,
+        "value_display": "$53,293,152.48",
+        "insiders": null,
+        "insider_name": "Anderson James Robert, Digirolomo Enrico, Pagliuca Stephen G",
+        "role": "Officers/directors",
+        "date": "2026-11-09",
+        "planned_10b5_1": false,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/820318/000089914026001411/0000899140-26-001411-index.html",
+        "lists": [
+          "Muse (extra)"
+        ]
+      },
+      {
+        "ticker": "UPST",
+        "kind": "cluster_buy",
+        "title": "Cluster buy",
+        "tone": "green",
+        "detail": "UPST: cluster buy \u2014 2 officers/directors bought $3.79M (Gu Paul, Girouard Dave)",
+        "value": 3789453.0,
+        "value_display": "$3,789,453.00",
+        "insiders": null,
+        "insider_name": "Gu Paul, Girouard Dave",
+        "role": "Officers/directors",
+        "date": "2026-11-11",
+        "planned_10b5_1": false,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/1647639/000183281226000012/0001832812-26-000012-index.html",
+        "lists": [
+          "YAZ Ind. Ticks"
+        ]
+      },
+      {
+        "ticker": "TSM",
+        "kind": "cluster_buy",
+        "title": "Cluster buy",
+        "tone": "green",
+        "detail": "TSM: cluster buy \u2014 32 officers/directors bought $1.29M (Yuan Lipen, Splinter Michael R, Cao Min, and 29 others)",
+        "value": 1290936.875,
+        "value_display": "$1,290,936.88",
+        "insiders": null,
+        "insider_name": "Yuan Lipen, Splinter Michael R, Cao Min, and 29 others",
+        "role": "Officers/directors",
+        "date": "2026-11-01",
+        "planned_10b5_1": false,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/1046179/000104617926000803/0001046179-26-000803-index.html",
+        "lists": [
+          "US Market",
+          "YAZ Ind. Ticks",
+          "AI DataCenter",
+          "Dividends"
+        ]
+      },
+      {
+        "ticker": "BXMT",
+        "kind": "cluster_buy",
+        "title": "Cluster buy",
+        "tone": "green",
+        "detail": "BXMT: cluster buy \u2014 2 officers/directors bought $1.15M (Johnson Timothy Steven, Nassau Henry N)",
+        "value": 1149642.0,
+        "value_display": "$1,149,642.00",
+        "insiders": null,
+        "insider_name": "Johnson Timothy Steven, Nassau Henry N",
+        "role": "Officers/directors",
+        "date": "2026-11-04",
+        "planned_10b5_1": false,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/1061630/000106163026000102/0001061630-26-000102-index.html",
+        "lists": [
+          "Dividends"
+        ]
+      },
+      {
+        "ticker": "CAT",
+        "kind": "cluster_buy",
+        "title": "Cluster buy",
+        "tone": "green",
+        "detail": "CAT: cluster buy \u2014 2 officers/directors bought $829K (Fish James C Jr, MacLennan David)",
+        "value": 829025.0,
+        "value_display": "$829,025.00",
+        "insiders": null,
+        "insider_name": "Fish James C Jr, MacLennan David",
+        "role": "Officers/directors",
+        "date": "2026-11-02",
+        "planned_10b5_1": false,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/18230/000110465926121809/0001104659-26-121809-index.html",
+        "lists": [
+          "Muse (extra)"
+        ]
+      },
+      {
+        "ticker": "ETN",
+        "kind": "cluster_buy",
+        "title": "Cluster buy",
+        "tone": "green",
+        "detail": "ETN: cluster buy \u2014 4 officers/directors bought $820.5K (Foster David B, Johnson Gerald, Ruiz Sternadt Paulo, and 1 others)",
+        "value": 820479.2,
+        "value_display": "$820,479.20",
+        "insiders": null,
+        "insider_name": "Foster David B, Johnson Gerald, Ruiz Sternadt Paulo, and 1 others",
+        "role": "Officers/directors",
+        "date": "2026-11-16",
+        "planned_10b5_1": false,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/1551182/000110465926132815/0001104659-26-132815-index.html",
+        "lists": [
+          "YAZ Ind. Ticks"
+        ]
+      },
+      {
+        "ticker": "GFS",
+        "kind": "cluster_buy",
+        "title": "Cluster buy",
+        "tone": "green",
+        "detail": "GFS: cluster buy \u2014 2 officers/directors bought $473.7K (Moorthy Ganesh, Lazar Jack R)",
+        "value": 473687.5,
+        "value_display": "$473,687.50",
+        "insiders": null,
+        "insider_name": "Moorthy Ganesh, Lazar Jack R",
+        "role": "Officers/directors",
+        "date": "2026-11-05",
+        "planned_10b5_1": false,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/1709048/000170904826000266/0001709048-26-000266-index.html",
+        "lists": [
+          "YAZ Ind. Ticks"
+        ]
+      },
+      {
+        "ticker": "ENOV",
+        "kind": "cluster_buy",
+        "title": "Cluster buy",
+        "tone": "green",
+        "detail": "ENOV: cluster buy \u2014 3 officers/directors bought $298K (Wienbar Sharon L, Lalor Angela S, Kelly Liam)",
+        "value": 298035.39,
+        "value_display": "$298,035.39",
+        "insiders": null,
+        "insider_name": "Wienbar Sharon L, Lalor Angela S, Kelly Liam",
+        "role": "Officers/directors",
+        "date": "2026-11-06",
+        "planned_10b5_1": false,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/1420800/000119312526472902/0001193125-26-472902-index.html",
+        "lists": [
+          "YAZ Ind. Ticks",
+          "HealthCare"
+        ]
+      },
+      {
+        "ticker": "PLTR",
+        "kind": "large_buy",
+        "title": "Large officer/director buy",
+        "tone": "green",
+        "detail": "PLTR: Director Thiel Peter bought $122.25M in 3 tickets (Rule 10b5-1 plan)",
+        "value": 122253519.3377,
+        "value_display": "$122,253,519.34",
+        "insiders": null,
+        "insider_name": "Thiel Peter",
+        "role": "Director",
+        "date": "2026-11-20",
+        "planned_10b5_1": true,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/1321655/000121106026000012/0001211060-26-000012-index.html",
+        "lists": [
+          "Book B",
+          "YAZ Ind. Ticks"
+        ]
+      },
+      {
+        "ticker": "COHR",
+        "kind": "large_buy",
+        "title": "Large officer/director buy",
+        "tone": "green",
+        "detail": "COHR: Director Pagliuca Stephen G bought $51.92M in 31 tickets",
+        "value": 51918361.468399994,
+        "value_display": "$51,918,361.47",
+        "insiders": null,
+        "insider_name": "Pagliuca Stephen G",
+        "role": "Director",
+        "date": "2026-11-20",
+        "planned_10b5_1": false,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/820318/000089914026001411/0000899140-26-001411-index.html",
+        "lists": [
+          "Muse (extra)"
+        ]
+      },
+      {
+        "ticker": "HOOD",
+        "kind": "large_buy",
+        "title": "Large officer/director buy",
+        "tone": "green",
+        "detail": "HOOD: Director Malka Meyer bought $15M in 2 tickets",
+        "value": 14996970.4642,
+        "value_display": "$14,996,970.46",
+        "insiders": null,
+        "insider_name": "Malka Meyer",
+        "role": "Director",
+        "date": "2026-11-25",
+        "planned_10b5_1": false,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/1783879/000110465926132872/0001104659-26-132872-index.html",
+        "lists": [
+          "YAZ Ind. Ticks"
+        ]
+      },
+      {
+        "ticker": "INTC",
+        "kind": "large_buy",
+        "title": "Large officer/director buy",
+        "tone": "green",
+        "detail": "INTC: CEO Tan Lip Bu bought $9.71M",
+        "value": 9709680.0,
+        "value_display": "$9,709,680.00",
+        "insiders": null,
+        "insider_name": "Tan Lip Bu",
+        "role": "CEO",
+        "date": "2026-11-02",
+        "planned_10b5_1": false,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/50863/000005086326000195/0000050863-26-000195-index.html",
+        "lists": [
+          "UTMA",
+          "Book B",
+          "US Market",
+          "YAZ Ind. Ticks",
+          "AI DataCenter"
+        ]
+      },
+      {
+        "ticker": "ANT",
+        "kind": "large_buy",
+        "title": "Large officer/director buy",
+        "tone": "green",
+        "detail": "ANT: Director Liddell Christopher P bought $5M in 3 tickets",
+        "value": 4999920.0,
+        "value_display": "$4,999,920.00",
+        "insiders": null,
+        "insider_name": "Liddell Christopher P",
+        "role": "Director",
+        "date": "2026-11-20",
+        "planned_10b5_1": false,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/2130357/000122182026000005/0001221820-26-000005-index.html",
+        "lists": [
+          "Black Horse",
+          "AI DataCenter"
+        ]
+      },
+      {
+        "ticker": "USAR",
+        "kind": "large_buy",
+        "title": "Large officer/director buy",
+        "tone": "green",
+        "detail": "USAR: Director Blitzer Michael bought $3M in 3 tickets",
+        "value": 2996645.0,
+        "value_display": "$2,996,645.00",
+        "insiders": null,
+        "insider_name": "Blitzer Michael",
+        "role": "Director",
+        "date": "2026-11-17",
+        "planned_10b5_1": false,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/1970622/000145842326000012/0001458423-26-000012-index.html",
+        "lists": [
+          "Muse (extra)"
+        ]
+      },
+      {
+        "ticker": "UPST",
+        "kind": "large_buy",
+        "title": "Large officer/director buy",
+        "tone": "green",
+        "detail": "UPST: Chief Executive Officer Gu Paul bought $2.84M in 3 tickets",
+        "value": 2838465.0,
+        "value_display": "$2,838,465.00",
+        "insiders": null,
+        "insider_name": "Gu Paul",
+        "role": "Chief Executive Officer",
+        "date": "2026-11-11",
+        "planned_10b5_1": false,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/1647639/000183281226000012/0001832812-26-000012-index.html",
+        "lists": [
+          "YAZ Ind. Ticks"
+        ]
+      },
+      {
+        "ticker": "CVS",
+        "kind": "large_buy",
+        "title": "Large officer/director buy",
+        "tone": "green",
+        "detail": "CVS: EVP and Group President Shah Prem S bought $2M",
+        "value": 2001315.2249999999,
+        "value_display": "$2,001,315.22",
+        "insiders": null,
+        "insider_name": "Shah Prem S",
+        "role": "EVP and Group President",
+        "date": "2026-11-06",
+        "planned_10b5_1": false,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/64803/000006480326000112/0000064803-26-000112-index.html",
+        "lists": [
+          "YAZ Ind. Ticks",
+          "HealthCare"
+        ]
+      },
+      {
+        "ticker": "BXMT",
+        "kind": "large_buy",
+        "title": "Large officer/director buy",
+        "tone": "green",
+        "detail": "BXMT: Chief Executive Officer Johnson Timothy Steven bought $1.04M",
+        "value": 1035351.0,
+        "value_display": "$1,035,351.00",
+        "insiders": null,
+        "insider_name": "Johnson Timothy Steven",
+        "role": "Chief Executive Officer",
+        "date": "2026-11-04",
+        "planned_10b5_1": false,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/1061630/000106163026000102/0001061630-26-000102-index.html",
+        "lists": [
+          "Dividends"
+        ]
+      },
+      {
+        "ticker": "ASTS",
+        "kind": "large_buy",
+        "title": "Large officer/director buy",
+        "tone": "green",
+        "detail": "ASTS: Director Cisneros Adriana bought $1M in 2 tickets",
+        "value": 1000450.0,
+        "value_display": "$1,000,450.00",
+        "insiders": null,
+        "insider_name": "Cisneros Adriana",
+        "role": "Director",
+        "date": "2026-11-20",
+        "planned_10b5_1": false,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/1780312/000110465926131559/0001104659-26-131559-index.html",
+        "lists": [
+          "Black Horse",
+          "YAZ Ind. Ticks"
+        ]
+      },
+      {
+        "ticker": "COHR",
+        "kind": "large_buy",
+        "title": "Large officer/director buy",
+        "tone": "green",
+        "detail": "COHR: CEO Anderson James Robert bought $997.4K",
+        "value": 997400.0,
+        "value_display": "$997,400.00",
+        "insiders": null,
+        "insider_name": "Anderson James Robert",
+        "role": "CEO",
+        "date": "2026-11-09",
+        "planned_10b5_1": false,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/820318/000089914026001276/0000899140-26-001276-index.html",
+        "lists": [
+          "Muse (extra)"
+        ]
+      },
+      {
+        "ticker": "APLD",
+        "kind": "large_buy",
+        "title": "Large officer/director buy",
+        "tone": "green",
+        "detail": "APLD: President Zhang Jason Gechen bought $968.2K",
+        "value": 968250.0,
+        "value_display": "$968,250.00",
+        "insiders": null,
+        "insider_name": "Zhang Jason Gechen",
+        "role": "President",
+        "date": "2026-11-27",
+        "planned_10b5_1": false,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/1144879/000190044526000008/0001900445-26-000008-index.html",
+        "lists": [
+          "Muse (extra)"
+        ]
+      },
+      {
+        "ticker": "UPST",
+        "kind": "large_buy",
+        "title": "Large officer/director buy",
+        "tone": "green",
+        "detail": "UPST: Director Girouard Dave bought $951K",
+        "value": 950988.0,
+        "value_display": "$950,988.00",
+        "insiders": null,
+        "insider_name": "Girouard Dave",
+        "role": "Director",
+        "date": "2026-11-20",
+        "planned_10b5_1": false,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/1647639/000183280526000011/0001832805-26-000011-index.html",
+        "lists": [
+          "YAZ Ind. Ticks"
+        ]
+      },
+      {
+        "ticker": "CAT",
+        "kind": "large_buy",
+        "title": "Large officer/director buy",
+        "tone": "green",
+        "detail": "CAT: Director Fish James C Jr bought $620.4K",
+        "value": 620390.0,
+        "value_display": "$620,390.00",
+        "insiders": null,
+        "insider_name": "Fish James C Jr",
+        "role": "Director",
+        "date": "2026-11-02",
+        "planned_10b5_1": false,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/18230/000110465926121809/0001104659-26-121809-index.html",
+        "lists": [
+          "Muse (extra)"
+        ]
+      },
+      {
+        "ticker": "PLD",
+        "kind": "large_buy",
+        "title": "Large officer/director buy",
+        "tone": "green",
+        "detail": "PLD: Director Kelly Alfred F Jr bought $587.3K",
+        "value": 587349.6,
+        "value_display": "$587,349.60",
+        "insiders": null,
+        "insider_name": "Kelly Alfred F Jr",
+        "role": "Director",
+        "date": "2026-11-18",
+        "planned_10b5_1": false,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/1045609/000119312526468660/0001193125-26-468660-index.html",
+        "lists": [
+          "Muse (extra)"
+        ]
+      },
+      {
+        "ticker": "ETN",
+        "kind": "large_buy",
+        "title": "Large officer/director buy",
+        "tone": "green",
+        "detail": "ETN: See Remarks below. Trabacchin Andrea bought $504.3K",
+        "value": 504256.5,
+        "value_display": "$504,256.50",
+        "insiders": null,
+        "insider_name": "Trabacchin Andrea",
+        "role": "See Remarks below.",
+        "date": "2026-11-25",
+        "planned_10b5_1": false,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/1551182/000110465926132815/0001104659-26-132815-index.html",
+        "lists": [
+          "YAZ Ind. Ticks"
+        ]
+      },
+      {
+        "ticker": "BA",
+        "kind": "large_buy",
+        "title": "Large officer/director buy",
+        "tone": "green",
+        "detail": "BA: Director Johri Akhil bought $500.1K",
+        "value": 500067.0,
+        "value_display": "$500,067.00",
+        "insiders": null,
+        "insider_name": "Johri Akhil",
+        "role": "Director",
+        "date": "2026-11-17",
+        "planned_10b5_1": false,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/12927/000122520826009059/0001225208-26-009059-index.html",
+        "lists": [
+          "YAZ Ind. Ticks"
+        ]
+      },
+      {
+        "ticker": "TSM",
+        "kind": "large_buy",
+        "title": "Large officer/director buy",
+        "tone": "green",
+        "detail": "TSM: Director Burns Ursula M bought $500K",
+        "value": 500039.375,
+        "value_display": "$500,039.38",
+        "insiders": null,
+        "insider_name": "Burns Ursula M",
+        "role": "Director",
+        "date": "2026-11-17",
+        "planned_10b5_1": false,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/1046179/000104617926000803/0001046179-26-000803-index.html",
+        "lists": [
+          "US Market",
+          "YAZ Ind. Ticks",
+          "AI DataCenter",
+          "Dividends"
+        ]
+      },
+      {
+        "ticker": "GFS",
+        "kind": "large_buy",
+        "title": "Large officer/director buy",
+        "tone": "green",
+        "detail": "GFS: Director Lazar Jack R bought $380K",
+        "value": 380000.0,
+        "value_display": "$380,000.00",
+        "insiders": null,
+        "insider_name": "Lazar Jack R",
+        "role": "Director",
+        "date": "2026-11-06",
+        "planned_10b5_1": false,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/1709048/000170904826000266/0001709048-26-000266-index.html",
+        "lists": [
+          "YAZ Ind. Ticks"
+        ]
+      },
+      {
+        "ticker": "JBLU",
+        "kind": "large_buy",
+        "title": "Large officer/director buy",
+        "tone": "green",
+        "detail": "JBLU: Director Mittal Nik bought $323.8K in 2 tickets",
+        "value": 323843.5,
+        "value_display": "$323,843.50",
+        "insiders": null,
+        "insider_name": "Mittal Nik",
+        "role": "Director",
+        "date": "2026-11-03",
+        "planned_10b5_1": false,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/1158463/000115846326000098/0001158463-26-000098-index.html",
+        "lists": [
+          "Muse (extra)"
+        ]
+      },
+      {
+        "ticker": "TSM",
+        "kind": "large_buy",
+        "title": "Large officer/director buy",
+        "tone": "green",
+        "detail": "TSM: VP Lu Lee-Chung bought $302.9K in 2 tickets",
+        "value": 302850.0,
+        "value_display": "$302,850.00",
+        "insiders": null,
+        "insider_name": "Lu Lee-Chung",
+        "role": "VP",
+        "date": "2026-11-20",
+        "planned_10b5_1": false,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/1046179/000211403226000002/0002114032-26-000002-index.html",
+        "lists": [
+          "US Market",
+          "YAZ Ind. Ticks",
+          "AI DataCenter",
+          "Dividends"
+        ]
+      },
+      {
+        "ticker": "TSM",
+        "kind": "large_buy",
+        "title": "Large officer/director buy",
+        "tone": "green",
+        "detail": "TSM: Director Splinter Michael R bought $299.9K",
+        "value": 299880.0,
+        "value_display": "$299,880.00",
+        "insiders": null,
+        "insider_name": "Splinter Michael R",
+        "role": "Director",
+        "date": "2026-11-05",
+        "planned_10b5_1": false,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/1046179/000104617926000734/0001046179-26-000734-index.html",
+        "lists": [
+          "US Market",
+          "YAZ Ind. Ticks",
+          "AI DataCenter",
+          "Dividends"
+        ]
+      },
+      {
+        "ticker": "COHR",
+        "kind": "large_buy",
+        "title": "Large officer/director buy",
+        "tone": "green",
+        "detail": "COHR: Director Digirolomo Enrico bought $222.9K",
+        "value": 222885.0,
+        "value_display": "$222,885.00",
+        "insiders": null,
+        "insider_name": "Digirolomo Enrico",
+        "role": "Director",
+        "date": "2026-11-10",
+        "planned_10b5_1": false,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/820318/000089914026001275/0000899140-26-001275-index.html",
+        "lists": [
+          "Muse (extra)"
+        ]
+      },
+      {
+        "ticker": "CAT",
+        "kind": "large_buy",
+        "title": "Large officer/director buy",
+        "tone": "green",
+        "detail": "CAT: Director MacLennan David bought $208.6K",
+        "value": 208635.0,
+        "value_display": "$208,635.00",
+        "insiders": null,
+        "insider_name": "MacLennan David",
+        "role": "Director",
+        "date": "2026-11-12",
+        "planned_10b5_1": false,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/18230/000110465926127088/0001104659-26-127088-index.html",
+        "lists": [
+          "Muse (extra)"
+        ]
+      },
+      {
+        "ticker": "KTOS",
+        "kind": "large_buy",
+        "title": "Large officer/director buy",
+        "tone": "green",
+        "detail": "KTOS: Director King David Arnold bought $201.1K",
+        "value": 201091.2,
+        "value_display": "$201,091.20",
+        "insiders": null,
+        "insider_name": "King David Arnold",
+        "role": "Director",
+        "date": "2026-11-13",
+        "planned_10b5_1": false,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/1069258/000180386026000005/0001803860-26-000005-index.html",
+        "lists": [
+          "YAZ Ind. Ticks"
+        ]
+      },
+      {
+        "ticker": "BXMT",
+        "kind": "large_buy",
+        "title": "Large officer/director buy",
+        "tone": "green",
+        "detail": "BXMT: Director Nassau Henry N bought $114.3K",
+        "value": 114291.0,
+        "value_display": "$114,291.00",
+        "insiders": null,
+        "insider_name": "Nassau Henry N",
+        "role": "Director",
+        "date": "2026-11-04",
+        "planned_10b5_1": false,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/1061630/000106163026000103/0001061630-26-000103-index.html",
+        "lists": [
+          "Dividends"
+        ]
+      },
+      {
+        "ticker": "ETN",
+        "kind": "large_buy",
+        "title": "Large officer/director buy",
+        "tone": "green",
+        "detail": "ETN: Director Johnson Gerald bought $101.6K",
+        "value": 101645.70000000001,
+        "value_display": "$101,645.70",
+        "insiders": null,
+        "insider_name": "Johnson Gerald",
+        "role": "Director",
+        "date": "2026-11-16",
+        "planned_10b5_1": false,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/1551182/000110465926129068/0001104659-26-129068-index.html",
+        "lists": [
+          "YAZ Ind. Ticks"
+        ]
+      },
+      {
+        "ticker": "ANT",
+        "kind": "unscheduled_sale",
+        "title": "Notable unscheduled sale",
+        "tone": "red",
+        "detail": "ANT: Chief Executive Officer Amodei Dario sold $280.41M, 2% of stake (IPO / offering)",
+        "value": 280405374.0,
+        "value_display": "$280,405,374.00",
+        "insiders": null,
+        "insider_name": "Amodei Dario",
+        "role": "Chief Executive Officer",
+        "date": "2026-11-20",
+        "planned_10b5_1": false,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/2130357/000215794726000004/0002157947-26-000004-index.html",
+        "lists": [
+          "Black Horse",
+          "AI DataCenter"
+        ]
+      },
+      {
+        "ticker": "ANT",
+        "kind": "unscheduled_sale",
+        "title": "Notable unscheduled sale",
+        "tone": "red",
+        "detail": "ANT: President Amodei Daniela sold $280.41M, 2% of stake (IPO / offering)",
+        "value": 280405374.0,
+        "value_display": "$280,405,374.00",
+        "insiders": null,
+        "insider_name": "Amodei Daniela",
+        "role": "President",
+        "date": "2026-11-20",
+        "planned_10b5_1": false,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/2130357/000215812026000003/0002158120-26-000003-index.html",
+        "lists": [
+          "Black Horse",
+          "AI DataCenter"
+        ]
+      },
+      {
+        "ticker": "CHYM",
+        "kind": "unscheduled_sale",
+        "title": "Notable unscheduled sale",
+        "tone": "red",
+        "detail": "CHYM: 10% Owner DST Global Advisors Ltd sold $79.59M in 12 tickets, 4% of stake (not 10b5-1)",
+        "value": 79590772.7744,
+        "value_display": "$79,590,772.77",
+        "insiders": null,
+        "insider_name": "DST Global Advisors Ltd",
+        "role": "10% Owner",
+        "date": "2026-11-06",
+        "planned_10b5_1": false,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/1795586/000119312526454169/0001193125-26-454169-index.html",
+        "lists": [
+          "YAZ Ind. Ticks"
+        ]
+      },
+      {
+        "ticker": "APH",
+        "kind": "unscheduled_sale",
+        "title": "Notable unscheduled sale",
+        "tone": "red",
+        "detail": "APH: President & CEO Norwitt Richard Adam sold $65.95M, 17% of stake (not 10b5-1)",
+        "value": 65945990.0912,
+        "value_display": "$65,945,990.09",
+        "insiders": null,
+        "insider_name": "Norwitt Richard Adam",
+        "role": "President & CEO",
+        "date": "2026-11-02",
+        "planned_10b5_1": false,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/820313/000110465926121973/0001104659-26-121973-index.html",
+        "lists": [
+          "Muse (extra)"
+        ]
+      },
+      {
+        "ticker": "APH",
+        "kind": "unscheduled_sale",
+        "title": "Notable unscheduled sale",
+        "tone": "red",
+        "detail": "APH: President, HES Division Walter Luc sold $42.92M in 3 tickets, 29% of stake (not 10b5-1)",
+        "value": 42918466.572,
+        "value_display": "$42,918,466.57",
+        "insiders": null,
+        "insider_name": "Walter Luc",
+        "role": "President, HES Division",
+        "date": "2026-11-27",
+        "planned_10b5_1": false,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/820313/000110465926132798/0001104659-26-132798-index.html",
+        "lists": [
+          "Muse (extra)"
+        ]
+      },
+      {
+        "ticker": "DIS",
+        "kind": "unscheduled_sale",
+        "title": "Notable unscheduled sale",
+        "tone": "red",
+        "detail": "DIS: Director Iger Robert A sold $39.51M, 58% of stake (not 10b5-1)",
+        "value": 39510457.08,
+        "value_display": "$39,510,457.08",
+        "insiders": null,
+        "insider_name": "Iger Robert A",
+        "role": "Director",
+        "date": "2026-11-18",
+        "planned_10b5_1": false,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/1744489/000162828026075328/0001628280-26-075328-index.html",
+        "lists": [
+          "Muse (extra)"
+        ]
+      },
+      {
+        "ticker": "AAPL",
+        "kind": "unscheduled_sale",
+        "title": "Notable unscheduled sale",
+        "tone": "red",
+        "detail": "AAPL: COO Khan Sabih sold $38.81M in 2 tickets, 5% of stake (not 10b5-1)",
+        "value": 38810200.0,
+        "value_display": "$38,810,200.00",
+        "insiders": null,
+        "insider_name": "Khan Sabih",
+        "role": "COO",
+        "date": "2026-11-25",
+        "planned_10b5_1": false,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/320193/000114036126046128/0001140361-26-046128-index.html",
+        "lists": [
+          "Muse (extra)"
+        ]
+      },
+      {
+        "ticker": "AAPL",
+        "kind": "unscheduled_sale",
+        "title": "Notable unscheduled sale",
+        "tone": "red",
+        "detail": "AAPL: Director Levinson Arthur D sold $31.77M in 2 tickets, 1% of stake (not 10b5-1)",
+        "value": 31765653.36,
+        "value_display": "$31,765,653.36",
+        "insiders": null,
+        "insider_name": "Levinson Arthur D",
+        "role": "Director",
+        "date": "2026-11-16",
+        "planned_10b5_1": false,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/320193/000114036126044773/0001140361-26-044773-index.html",
+        "lists": [
+          "Muse (extra)"
+        ]
+      },
+      {
+        "ticker": "V",
+        "kind": "unscheduled_sale",
+        "title": "Notable unscheduled sale",
+        "tone": "red",
+        "detail": "V: PRESIDENT, TECHNOLOGY Taneja Rajat sold $29.33M in 4 tickets, 13% of stake (not 10b5-1)",
+        "value": 29331400.284,
+        "value_display": "$29,331,400.28",
+        "insiders": null,
+        "insider_name": "Taneja Rajat",
+        "role": "PRESIDENT, TECHNOLOGY",
+        "date": "2026-11-02",
+        "planned_10b5_1": false,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/1403161/000140316126000130/0001403161-26-000130-index.html",
+        "lists": [
+          "Muse (extra)"
+        ]
+      },
+      {
+        "ticker": "CVX",
+        "kind": "unscheduled_sale",
+        "title": "Notable unscheduled sale",
+        "tone": "red",
+        "detail": "CVX: Vice Chairman Nelson Mark A sold $23.57M in 2 tickets, 72% of stake (not 10b5-1)",
+        "value": 23573303.740000002,
+        "value_display": "$23,573,303.74",
+        "insiders": null,
+        "insider_name": "Nelson Mark A",
+        "role": "Vice Chairman",
+        "date": "2026-11-10",
+        "planned_10b5_1": false,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/93410/000009341026000202/0000093410-26-000202-index.html",
+        "lists": [
+          "YAZ Ind. Ticks"
+        ]
+      },
+      {
+        "ticker": "REGN",
+        "kind": "unscheduled_sale",
+        "title": "Notable unscheduled sale",
+        "tone": "red",
+        "detail": "REGN: Director Sing George L sold $19.66M in 7 tickets, 20% of stake (not 10b5-1)",
+        "value": 19662923.340000004,
+        "value_display": "$19,662,923.34",
+        "insiders": null,
+        "insider_name": "Sing George L",
+        "role": "Director",
+        "date": "2026-11-02",
+        "planned_10b5_1": false,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/872589/000122547126000004/0001225471-26-000004-index.html",
+        "lists": [
+          "Muse (extra)"
+        ]
+      },
+      {
+        "ticker": "ALAB",
+        "kind": "unscheduled_sale",
+        "title": "Notable unscheduled sale",
+        "tone": "red",
+        "detail": "ALAB: Chief Executive Officer Mohan Jitendra sold $18.88M in 7 tickets, 2% of stake (not 10b5-1)",
+        "value": 18882166.577,
+        "value_display": "$18,882,166.58",
+        "insiders": null,
+        "insider_name": "Mohan Jitendra",
+        "role": "Chief Executive Officer",
+        "date": "2026-11-16",
+        "planned_10b5_1": false,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/1736297/000199805326000026/0001998053-26-000026-index.html",
+        "lists": [
+          "YAZ Ind. Ticks"
+        ]
+      },
+      {
+        "ticker": "ALAB",
+        "kind": "unscheduled_sale",
+        "title": "Notable unscheduled sale",
+        "tone": "red",
+        "detail": "ALAB: President and COO Gajendra Sanjay sold $18.88M in 7 tickets, 2% of stake (not 10b5-1)",
+        "value": 18882166.577,
+        "value_display": "$18,882,166.58",
+        "insiders": null,
+        "insider_name": "Gajendra Sanjay",
+        "role": "President and COO",
+        "date": "2026-11-16",
+        "planned_10b5_1": false,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/1736297/000199817926000026/0001998179-26-000026-index.html",
+        "lists": [
+          "YAZ Ind. Ticks"
+        ]
+      },
+      {
+        "ticker": "ITW",
+        "kind": "unscheduled_sale",
+        "title": "Notable unscheduled sale",
+        "tone": "red",
+        "detail": "ITW: Director Santi Ernest Scott sold $16M in 3 tickets, 14% of stake (not 10b5-1)",
+        "value": 15998716.5,
+        "value_display": "$15,998,716.50",
+        "insiders": null,
+        "insider_name": "Santi Ernest Scott",
+        "role": "Director",
+        "date": "2026-11-04",
+        "planned_10b5_1": false,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/49826/000004982626000061/0000049826-26-000061-index.html",
+        "lists": [
+          "Muse (extra)"
+        ]
+      },
+      {
+        "ticker": "GD",
+        "kind": "unscheduled_sale",
+        "title": "Notable unscheduled sale",
+        "tone": "red",
+        "detail": "GD: Chairman and CEO Novakovic Phebe N sold $14.53M in 2 tickets, 4% of stake (not 10b5-1)",
+        "value": 14528747.183000002,
+        "value_display": "$14,528,747.18",
+        "insiders": null,
+        "insider_name": "Novakovic Phebe N",
+        "role": "Chairman and CEO",
+        "date": "2026-11-05",
+        "planned_10b5_1": false,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/40533/000122219526000008/0001222195-26-000008-index.html",
+        "lists": [
+          "YAZ Ind. Ticks"
+        ]
+      },
+      {
+        "ticker": "META",
+        "kind": "unscheduled_sale",
+        "title": "Notable unscheduled sale",
+        "tone": "red",
+        "detail": "META: Director Andreessen Marc L sold $12.24M in 7 tickets, 100% of stake (not 10b5-1)",
+        "value": 12244243.780000001,
+        "value_display": "$12,244,243.78",
+        "insiders": null,
+        "insider_name": "Andreessen Marc L",
+        "role": "Director",
+        "date": "2026-11-02",
+        "planned_10b5_1": false,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/1326801/000116007726000013/0001160077-26-000013-index.html",
+        "lists": [
+          "Black Horse",
+          "YAZ Ind. Ticks"
+        ]
+      },
+      {
+        "ticker": "ABBV",
+        "kind": "unscheduled_sale",
+        "title": "Notable unscheduled sale",
+        "tone": "red",
+        "detail": "ABBV: EVP, CHIEF COMMERCIAL OFFICER Stewart Jeffrey Ryan sold $11.93M, 33% of stake (not 10b5-1)",
+        "value": 11925738.4,
+        "value_display": "$11,925,738.40",
+        "insiders": null,
+        "insider_name": "Stewart Jeffrey Ryan",
+        "role": "EVP, CHIEF COMMERCIAL OFFICER",
+        "date": "2026-11-09",
+        "planned_10b5_1": false,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/1551152/000176167526000007/0001761675-26-000007-index.html",
+        "lists": [
+          "Muse (extra)"
+        ]
+      },
+      {
+        "ticker": "STLD",
+        "kind": "unscheduled_sale",
+        "title": "Notable unscheduled sale",
+        "tone": "red",
+        "detail": "STLD: Executive Vice President & CTO Schneider Barry sold $11.60M in 3 tickets, 10% of stake (not 10b5-1)",
+        "value": 11596404.95,
+        "value_display": "$11,596,404.95",
+        "insiders": null,
+        "insider_name": "Schneider Barry",
+        "role": "Executive Vice President & CTO",
+        "date": "2026-11-03",
+        "planned_10b5_1": false,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/1022671/000102267126000159/0001022671-26-000159-index.html",
+        "lists": [
+          "YAZ Ind. Ticks"
+        ]
+      },
+      {
+        "ticker": "GSAT",
+        "kind": "unscheduled_sale",
+        "title": "Notable unscheduled sale",
+        "tone": "red",
+        "detail": "GSAT: VP, Finance & Operations Taylor Timothy Evan sold $11.22M in 3 tickets, 53% of stake (not 10b5-1)",
+        "value": 11217454.92,
+        "value_display": "$11,217,454.92",
+        "insiders": null,
+        "insider_name": "Taylor Timothy Evan",
+        "role": "VP, Finance & Operations",
+        "date": "2026-11-11",
+        "planned_10b5_1": false,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/1366868/000176422526000007/0001764225-26-000007-index.html",
+        "lists": [
+          "Muse (extra)"
+        ]
+      },
+      {
+        "ticker": "UAL",
+        "kind": "unscheduled_sale",
+        "title": "Notable unscheduled sale",
+        "tone": "red",
+        "detail": "UAL: Chief Executive Officer Kirby J Scott sold $10.83M, 11% of stake (not 10b5-1)",
+        "value": 10825062.93,
+        "value_display": "$10,825,062.93",
+        "insiders": null,
+        "insider_name": "Kirby J Scott",
+        "role": "Chief Executive Officer",
+        "date": "2026-11-10",
+        "planned_10b5_1": false,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/100517/000010051726000203/0000100517-26-000203-index.html",
+        "lists": [
+          "Muse (extra)"
+        ]
+      },
+      {
+        "ticker": "PG",
+        "kind": "unscheduled_sale",
+        "title": "Notable unscheduled sale",
+        "tone": "red",
+        "detail": "PG: Chief Financial Officer Schulten Andre sold $10.73M in 2 tickets, 34% of stake (not 10b5-1)",
+        "value": 10732373.0,
+        "value_display": "$10,732,373.00",
+        "insiders": null,
+        "insider_name": "Schulten Andre",
+        "role": "Chief Financial Officer",
+        "date": "2026-11-04",
+        "planned_10b5_1": false,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/80424/000008042426000271/0000080424-26-000271-index.html",
+        "lists": [
+          "Muse (extra)"
+        ]
+      },
+      {
+        "ticker": "MRK",
+        "kind": "unscheduled_sale",
+        "title": "Notable unscheduled sale",
+        "tone": "red",
+        "detail": "MRK: EVP&Pres, Merck Animal Heallth DeLuca Richard R. sold $8.61M, 34% of stake (not 10b5-1)",
+        "value": 8611874.5725,
+        "value_display": "$8,611,874.57",
+        "insiders": null,
+        "insider_name": "DeLuca Richard R.",
+        "role": "EVP&Pres, Merck Animal Heallth",
+        "date": "2026-11-12",
+        "planned_10b5_1": false,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/310158/000031015826000252/0000310158-26-000252-index.html",
+        "lists": [
+          "Muse (extra)"
+        ]
+      },
+      {
+        "ticker": "BLK",
+        "kind": "unscheduled_sale",
+        "title": "Notable unscheduled sale",
+        "tone": "red",
+        "detail": "BLK: Senior Managing Director Lord Rachel sold $8.28M in 2 tickets, 44% of stake (not 10b5-1)",
+        "value": 8282958.709399999,
+        "value_display": "$8,282,958.71",
+        "insiders": null,
+        "insider_name": "Lord Rachel",
+        "role": "Senior Managing Director",
+        "date": "2026-11-09",
+        "planned_10b5_1": false,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/2012383/000201238326003982/0002012383-26-003982-index.html",
+        "lists": [
+          "Yaz ETFs",
+          "YAZ Ind. Ticks",
+          "Fintech"
+        ]
+      },
+      {
+        "ticker": "CHYM",
+        "kind": "unscheduled_sale",
+        "title": "Notable unscheduled sale",
+        "tone": "red",
+        "detail": "CHYM: Director Feuille James sold $8.03M in 5 tickets, 1% of stake (not 10b5-1)",
+        "value": 8025345.13,
+        "value_display": "$8,025,345.13",
+        "insiders": null,
+        "insider_name": "Feuille James",
+        "role": "Director",
+        "date": "2026-11-13",
+        "planned_10b5_1": false,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/1795586/000131821426000011/0001318214-26-000011-index.html",
+        "lists": [
+          "YAZ Ind. Ticks"
+        ]
+      },
+      {
+        "ticker": "REGN",
+        "kind": "unscheduled_sale",
+        "title": "Notable unscheduled sale",
+        "tone": "red",
+        "detail": "REGN: Director Zoghbi Huda Y sold $6.73M, 76% of stake (not 10b5-1)",
+        "value": 6733744.38,
+        "value_display": "$6,733,744.38",
+        "insiders": null,
+        "insider_name": "Zoghbi Huda Y",
+        "role": "Director",
+        "date": "2026-11-03",
+        "planned_10b5_1": false,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/872589/000168164326000008/0001681643-26-000008-index.html",
+        "lists": [
+          "Muse (extra)"
+        ]
+      },
+      {
+        "ticker": "KO",
+        "kind": "unscheduled_sale",
+        "title": "Notable unscheduled sale",
+        "tone": "red",
+        "detail": "KO: Executive Vice President Arroyo Manuel sold $5.72M, 37% of stake (not 10b5-1)",
+        "value": 5723833.5468999995,
+        "value_display": "$5,723,833.55",
+        "insiders": null,
+        "insider_name": "Arroyo Manuel",
+        "role": "Executive Vice President",
+        "date": "2026-11-17",
+        "planned_10b5_1": false,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/21344/000002134426000177/0000021344-26-000177-index.html",
+        "lists": [
+          "Muse (extra)"
+        ]
+      },
+      {
+        "ticker": "CVX",
+        "kind": "unscheduled_sale",
+        "title": "Notable unscheduled sale",
+        "tone": "red",
+        "detail": "CVX: President, New Energies Gustavson Jeff B sold $5.64M, 86% of stake (not 10b5-1)",
+        "value": 5638275.2559,
+        "value_display": "$5,638,275.26",
+        "insiders": null,
+        "insider_name": "Gustavson Jeff B",
+        "role": "President, New Energies",
+        "date": "2026-11-02",
+        "planned_10b5_1": false,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/93410/000009341026000198/0000093410-26-000198-index.html",
+        "lists": [
+          "YAZ Ind. Ticks"
+        ]
+      },
+      {
+        "ticker": "REGN",
+        "kind": "unscheduled_sale",
+        "title": "Notable unscheduled sale",
+        "tone": "red",
+        "detail": "REGN: Director Poon Christine A sold $5.53M in 2 tickets, 34% of stake (not 10b5-1)",
+        "value": 5525789.92,
+        "value_display": "$5,525,789.92",
+        "insiders": null,
+        "insider_name": "Poon Christine A",
+        "role": "Director",
+        "date": "2026-11-02",
+        "planned_10b5_1": false,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/872589/000118901426000009/0001189014-26-000009-index.html",
+        "lists": [
+          "Muse (extra)"
+        ]
+      },
+      {
+        "ticker": "KO",
+        "kind": "unscheduled_sale",
+        "title": "Notable unscheduled sale",
+        "tone": "red",
+        "detail": "KO: Executive Vice President Perez Beatriz R sold $5.46M in 2 tickets, 16% of stake (not 10b5-1)",
+        "value": 5462637.298899999,
+        "value_display": "$5,462,637.30",
+        "insiders": null,
+        "insider_name": "Perez Beatriz R",
+        "role": "Executive Vice President",
+        "date": "2026-11-02",
+        "planned_10b5_1": false,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/21344/000002134426000169/0000021344-26-000169-index.html",
+        "lists": [
+          "Muse (extra)"
+        ]
+      },
+      {
+        "ticker": "KMB",
+        "kind": "unscheduled_sale",
+        "title": "Notable unscheduled sale",
+        "tone": "red",
+        "detail": "KMB: Director Perry Kirk sold $5.24M, 100% of stake (not 10b5-1)",
+        "value": 5240352.1850000005,
+        "value_display": "$5,240,352.19",
+        "insiders": null,
+        "insider_name": "Perry Kirk",
+        "role": "Director",
+        "date": "2026-11-24",
+        "planned_10b5_1": false,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/55785/000122520826009172/0001225208-26-009172-index.html",
+        "lists": [
+          "Muse (extra)"
+        ]
+      },
+      {
+        "ticker": "AMD",
+        "kind": "unscheduled_sale",
+        "title": "Notable unscheduled sale",
+        "tone": "red",
+        "detail": "AMD: Director Denzel Nora sold $5.08M, 10% of stake (not 10b5-1)",
+        "value": 5083920.0,
+        "value_display": "$5,083,920.00",
+        "insiders": null,
+        "insider_name": "Denzel Nora",
+        "role": "Director",
+        "date": "2026-11-11",
+        "planned_10b5_1": false,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/2488/000000248826000193/0000002488-26-000193-index.html",
+        "lists": [
+          "YAZ Ind. Ticks",
+          "AI DataCenter"
+        ]
+      },
+      {
+        "ticker": "GE",
+        "kind": "unscheduled_sale",
+        "title": "Notable unscheduled sale",
+        "tone": "red",
+        "detail": "GE: Vice President Giglietti Robert M. sold $4.92M in 2 tickets, 35% of stake (not 10b5-1)",
+        "value": 4920326.640000001,
+        "value_display": "$4,920,326.64",
+        "insiders": null,
+        "insider_name": "Giglietti Robert M.",
+        "role": "Vice President",
+        "date": "2026-11-04",
+        "planned_10b5_1": false,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/40545/000195306326000011/0001953063-26-000011-index.html",
+        "lists": [
+          "Muse (extra)"
+        ]
+      },
+      {
+        "ticker": "FDX",
+        "kind": "unscheduled_sale",
+        "title": "Notable unscheduled sale",
+        "tone": "red",
+        "detail": "FDX: Interim CFO & Interim CAO Russ Claude F sold $4.90M, 73% of stake (not 10b5-1)",
+        "value": 4897630.1177,
+        "value_display": "$4,897,630.12",
+        "insiders": null,
+        "insider_name": "Russ Claude F",
+        "role": "Interim CFO & Interim CAO",
+        "date": "2026-11-10",
+        "planned_10b5_1": false,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/1048911/000104891126000158/0001048911-26-000158-index.html",
+        "lists": [
+          "Muse (extra)"
+        ]
+      },
+      {
+        "ticker": "GD",
+        "kind": "unscheduled_sale",
+        "title": "Notable unscheduled sale",
+        "tone": "red",
+        "detail": "GD: Senior VP, Gen. Counsel, Sec. Gallopoulos Gregory S sold $4.84M in 2 tickets, 6% of stake (not 10b5-1)",
+        "value": 4842334.842,
+        "value_display": "$4,842,334.84",
+        "insiders": null,
+        "insider_name": "Gallopoulos Gregory S",
+        "role": "Senior VP, Gen. Counsel, Sec.",
+        "date": "2026-11-03",
+        "planned_10b5_1": false,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/40533/000119312526449923/0001193125-26-449923-index.html",
+        "lists": [
+          "YAZ Ind. Ticks"
+        ]
+      },
+      {
+        "ticker": "UAL",
+        "kind": "unscheduled_sale",
+        "title": "Notable unscheduled sale",
+        "tone": "red",
+        "detail": "UAL: EVP HR and Labor Relations Gebo Kate sold $4.78M in 2 tickets, 41% of stake (not 10b5-1)",
+        "value": 4782545.470000001,
+        "value_display": "$4,782,545.47",
+        "insiders": null,
+        "insider_name": "Gebo Kate",
+        "role": "EVP HR and Labor Relations",
+        "date": "2026-11-09",
+        "planned_10b5_1": false,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/100517/000010051726000200/0000100517-26-000200-index.html",
+        "lists": [
+          "Muse (extra)"
+        ]
+      },
+      {
+        "ticker": "TGT",
+        "kind": "unscheduled_sale",
+        "title": "Notable unscheduled sale",
+        "tone": "red",
+        "detail": "TGT: Executive Officer Cornell Brian C sold $4.39M, 17% of stake (not 10b5-1)",
+        "value": 4387735.0,
+        "value_display": "$4,387,735.00",
+        "insiders": null,
+        "insider_name": "Cornell Brian C",
+        "role": "Executive Officer",
+        "date": "2026-11-24",
+        "planned_10b5_1": false,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/27419/000128870926000016/0001288709-26-000016-index.html",
+        "lists": [
+          "Muse (extra)"
+        ]
+      },
+      {
+        "ticker": "DAL",
+        "kind": "unscheduled_sale",
+        "title": "Notable unscheduled sale",
+        "tone": "red",
+        "detail": "DAL: President Carter Peter W sold $4.01M, 11% of stake (not 10b5-1)",
+        "value": 4013450.6500000004,
+        "value_display": "$4,013,450.65",
+        "insiders": null,
+        "insider_name": "Carter Peter W",
+        "role": "President",
+        "date": "2026-11-04",
+        "planned_10b5_1": false,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/27904/000168316826008387/0001683168-26-008387-index.html",
+        "lists": [
+          "Muse (extra)"
+        ]
+      },
+      {
+        "ticker": "REGN",
+        "kind": "unscheduled_sale",
+        "title": "Notable unscheduled sale",
+        "tone": "red",
+        "detail": "REGN: EVP General Counsel and Secret Larosa Joseph J sold $3.80M, 9% of stake (not 10b5-1)",
+        "value": 3802749.9899999998,
+        "value_display": "$3,802,749.99",
+        "insiders": null,
+        "insider_name": "Larosa Joseph J",
+        "role": "EVP General Counsel and Secret",
+        "date": "2026-11-02",
+        "planned_10b5_1": false,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/872589/000123830326000004/0001238303-26-000004-index.html",
+        "lists": [
+          "Muse (extra)"
+        ]
+      },
+      {
+        "ticker": "JNJ",
+        "kind": "unscheduled_sale",
+        "title": "Notable unscheduled sale",
+        "tone": "red",
+        "detail": "JNJ: EVP, Chief Legal Officer Forminard Elizabeth sold $3.72M, 43% of stake (not 10b5-1)",
+        "value": 3717546.0799999996,
+        "value_display": "$3,717,546.08",
+        "insiders": null,
+        "insider_name": "Forminard Elizabeth",
+        "role": "EVP, Chief Legal Officer",
+        "date": "2026-11-12",
+        "planned_10b5_1": false,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/200406/000020040626000199/0000200406-26-000199-index.html",
+        "lists": [
+          "Muse (extra)"
+        ]
+      },
+      {
+        "ticker": "ANF",
+        "kind": "unscheduled_sale",
+        "title": "Notable unscheduled sale",
+        "tone": "red",
+        "detail": "ANF: EVP;Chief Digital&Tech Officer Desai Samir sold $3.65M, 20% of stake (not 10b5-1)",
+        "value": 3649680.0,
+        "value_display": "$3,649,680.00",
+        "insiders": null,
+        "insider_name": "Desai Samir",
+        "role": "EVP;Chief Digital&Tech Officer",
+        "date": "2026-11-27",
+        "planned_10b5_1": false,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/1018840/000122520826009220/0001225208-26-009220-index.html",
+        "lists": [
+          "YAZ Ind. Ticks"
+        ]
+      },
+      {
+        "ticker": "AER",
+        "kind": "unscheduled_sale",
+        "title": "Notable unscheduled sale",
+        "tone": "red",
+        "detail": "AER: Chief Financial Officer Juhas Peter sold $3.50M in 2 tickets, 6% of stake (not 10b5-1)",
+        "value": 3502108.56,
+        "value_display": "$3,502,108.56",
+        "insiders": null,
+        "insider_name": "Juhas Peter",
+        "role": "Chief Financial Officer",
+        "date": "2026-11-10",
+        "planned_10b5_1": false,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/1378789/000095015726001246/0000950157-26-001246-index.html",
+        "lists": [
+          "Muse (extra)"
+        ]
+      },
+      {
+        "ticker": "KO",
+        "kind": "unscheduled_sale",
+        "title": "Notable unscheduled sale",
+        "tone": "red",
+        "detail": "KO: Executive Vice President Quan Nancy sold $3.44M in 2 tickets, 8% of stake (not 10b5-1)",
+        "value": 3438405.6305,
+        "value_display": "$3,438,405.63",
+        "insiders": null,
+        "insider_name": "Quan Nancy",
+        "role": "Executive Vice President",
+        "date": "2026-11-05",
+        "planned_10b5_1": false,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/21344/000002134426000171/0000021344-26-000171-index.html",
+        "lists": [
+          "Muse (extra)"
+        ]
+      },
+      {
+        "ticker": "MPWR",
+        "kind": "unscheduled_sale",
+        "title": "Notable unscheduled sale",
+        "tone": "red",
+        "detail": "MPWR: Director Elmiger Eugen J sold $3.04M, 42% of stake (not 10b5-1)",
+        "value": 3044333.3000000003,
+        "value_display": "$3,044,333.30",
+        "insiders": null,
+        "insider_name": "Elmiger Eugen J",
+        "role": "Director",
+        "date": "2026-11-13",
+        "planned_10b5_1": false,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/1280452/000121465926014455/0001214659-26-014455-index.html",
+        "lists": [
+          "Muse (extra)"
+        ]
+      },
+      {
+        "ticker": "EMR",
+        "kind": "unscheduled_sale",
+        "title": "Notable unscheduled sale",
+        "tone": "red",
+        "detail": "EMR: SVP & Chief Sustain Officer Train Michael H. sold $2.94M, 7% of stake (not 10b5-1)",
+        "value": 2937160.5215999996,
+        "value_display": "$2,937,160.52",
+        "insiders": null,
+        "insider_name": "Train Michael H.",
+        "role": "SVP & Chief Sustain Officer",
+        "date": "2026-11-12",
+        "planned_10b5_1": false,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/32604/000168696326000012/0001686963-26-000012-index.html",
+        "lists": [
+          "Muse (extra)"
+        ]
+      },
+      {
+        "ticker": "TGT",
+        "kind": "unscheduled_sale",
+        "title": "Notable unscheduled sale",
+        "tone": "red",
+        "detail": "TGT: Executive Officer Lee James sold $2.89M, 21% of stake (not 10b5-1)",
+        "value": 2890629.7586,
+        "value_display": "$2,890,629.76",
+        "insiders": null,
+        "insider_name": "Lee James",
+        "role": "Executive Officer",
+        "date": "2026-11-19",
+        "planned_10b5_1": false,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/27419/000194181626000007/0001941816-26-000007-index.html",
+        "lists": [
+          "Muse (extra)"
+        ]
+      },
+      {
+        "ticker": "VSAT",
+        "kind": "unscheduled_sale",
+        "title": "Notable unscheduled sale",
+        "tone": "red",
+        "detail": "VSAT: Chief Accounting Officer FitzGerald Camellia E sold $2.80M, 74% of stake (not 10b5-1)",
+        "value": 2795703.75,
+        "value_display": "$2,795,703.75",
+        "insiders": null,
+        "insider_name": "FitzGerald Camellia E",
+        "role": "Chief Accounting Officer",
+        "date": "2026-11-10",
+        "planned_10b5_1": false,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/797721/000119312526458331/0001193125-26-458331-index.html",
+        "lists": [
+          "YAZ Ind. Ticks"
+        ]
+      },
+      {
+        "ticker": "TXN",
+        "kind": "unscheduled_sale",
+        "title": "Notable unscheduled sale",
+        "tone": "red",
+        "detail": "TXN: Director Hobby Jean M. sold $2.71M, 65% of stake (not 10b5-1)",
+        "value": 2705521.3600000003,
+        "value_display": "$2,705,521.36",
+        "insiders": null,
+        "insider_name": "Hobby Jean M.",
+        "role": "Director",
+        "date": "2026-11-12",
+        "planned_10b5_1": false,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/97476/000164685026000006/0001646850-26-000006-index.html",
+        "lists": [
+          "Muse (extra)"
+        ]
+      },
+      {
+        "ticker": "MSFT",
+        "kind": "unscheduled_sale",
+        "title": "Notable unscheduled sale",
+        "tone": "red",
+        "detail": "MSFT: EVP, Chief Marketing Officer Numoto Takeshi sold $2.65M, 8% of stake (not 10b5-1)",
+        "value": 2655000.0,
+        "value_display": "$2,655,000.00",
+        "insiders": null,
+        "insider_name": "Numoto Takeshi",
+        "role": "EVP, Chief Marketing Officer",
+        "date": "2026-11-10",
+        "planned_10b5_1": false,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/789019/000078901926000234/0000789019-26-000234-index.html",
+        "lists": [
+          "Black Horse",
+          "YAZ Ind. Ticks"
+        ]
+      },
+      {
+        "ticker": "UPST",
+        "kind": "unscheduled_sale",
+        "title": "Notable unscheduled sale",
+        "tone": "red",
+        "detail": "UPST: President, Capital& Enterprise Datta Sanjay sold $2.56M, 16% of stake (not 10b5-1)",
+        "value": 2558855.0,
+        "value_display": "$2,558,855.00",
+        "insiders": null,
+        "insider_name": "Datta Sanjay",
+        "role": "President, Capital& Enterprise",
+        "date": "2026-11-13",
+        "planned_10b5_1": false,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/1647639/000183280826000022/0001832808-26-000022-index.html",
+        "lists": [
+          "YAZ Ind. Ticks"
+        ]
+      },
+      {
+        "ticker": "TLN",
+        "kind": "unscheduled_sale",
+        "title": "Notable unscheduled sale",
+        "tone": "red",
+        "detail": "TLN: SVP & Chief Nuclear Officer Casulli Edward T. sold $2.54M in 2 tickets, 100% of stake (not 10b5-1)",
+        "value": 2541156.0662000002,
+        "value_display": "$2,541,156.07",
+        "insiders": null,
+        "insider_name": "Casulli Edward T.",
+        "role": "SVP & Chief Nuclear Officer",
+        "date": "2026-11-11",
+        "planned_10b5_1": false,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/1622536/000162828026075083/0001628280-26-075083-index.html",
+        "lists": [
+          "Muse (extra)"
+        ]
+      },
+      {
+        "ticker": "WMT",
+        "kind": "unscheduled_sale",
+        "title": "Notable unscheduled sale",
+        "tone": "red",
+        "detail": "WMT: Executive Vice President Bartlett Daniel J sold $2.41M, 3% of stake (not 10b5-1)",
+        "value": 2407104.0,
+        "value_display": "$2,407,104.00",
+        "insiders": null,
+        "insider_name": "Bartlett Daniel J",
+        "role": "Executive Vice President",
+        "date": "2026-11-19",
+        "planned_10b5_1": false,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/104169/000157929926000030/0001579299-26-000030-index.html",
+        "lists": [
+          "Muse (extra)"
+        ]
+      },
+      {
+        "ticker": "DAL",
+        "kind": "unscheduled_sale",
+        "title": "Notable unscheduled sale",
+        "tone": "red",
+        "detail": "DAL: EVP & Pres. - International Bellemare Alain sold $2.41M in 2 tickets, 16% of stake (not 10b5-1)",
+        "value": 2406132.0,
+        "value_display": "$2,406,132.00",
+        "insiders": null,
+        "insider_name": "Bellemare Alain",
+        "role": "EVP & Pres. - International",
+        "date": "2026-11-06",
+        "planned_10b5_1": false,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/27904/000168316826008443/0001683168-26-008443-index.html",
+        "lists": [
+          "Muse (extra)"
+        ]
+      },
+      {
+        "ticker": "SNDK",
+        "kind": "unscheduled_sale",
+        "title": "Notable unscheduled sale",
+        "tone": "red",
+        "detail": "SNDK: VP, Chief Accounting Officer Pokorny Michael sold $2.37M, 16% of stake (not 10b5-1)",
+        "value": 2367206.2464,
+        "value_display": "$2,367,206.25",
+        "insiders": null,
+        "insider_name": "Pokorny Michael",
+        "role": "VP, Chief Accounting Officer",
+        "date": "2026-11-23",
+        "planned_10b5_1": false,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/2023554/000124264826000059/0001242648-26-000059-index.html",
+        "lists": [
+          "YAZ Ind. Ticks"
+        ]
+      },
+      {
+        "ticker": "CL",
+        "kind": "unscheduled_sale",
+        "title": "Notable unscheduled sale",
+        "tone": "red",
+        "detail": "CL: Chief Growth Officer Hazlin John sold $2.32M, 46% of stake (not 10b5-1)",
+        "value": 2317681.3104000003,
+        "value_display": "$2,317,681.31",
+        "insiders": null,
+        "insider_name": "Hazlin John",
+        "role": "Chief Growth Officer",
+        "date": "2026-11-04",
+        "planned_10b5_1": false,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/21665/000122520826008751/0001225208-26-008751-index.html",
+        "lists": [
+          "Muse (extra)"
+        ]
+      },
+      {
+        "ticker": "CL",
+        "kind": "unscheduled_sale",
+        "title": "Notable unscheduled sale",
+        "tone": "red",
+        "detail": "CL: Chairman, President & CEO Wallace Noel R. sold $2.01M, 5% of stake (not 10b5-1)",
+        "value": 2005162.0,
+        "value_display": "$2,005,162.00",
+        "insiders": null,
+        "insider_name": "Wallace Noel R.",
+        "role": "Chairman, President & CEO",
+        "date": "2026-11-05",
+        "planned_10b5_1": false,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/21665/000122520826008755/0001225208-26-008755-index.html",
+        "lists": [
+          "Muse (extra)"
+        ]
+      },
+      {
+        "ticker": "GSAT",
+        "kind": "unscheduled_sale",
+        "title": "Notable unscheduled sale",
+        "tone": "red",
+        "detail": "GSAT: VP & Chief Financial Officer Clary Rebecca sold $2M, 24% of stake (not 10b5-1)",
+        "value": 2002496.925,
+        "value_display": "$2,002,496.93",
+        "insiders": null,
+        "insider_name": "Clary Rebecca",
+        "role": "VP & Chief Financial Officer",
+        "date": "2026-11-10",
+        "planned_10b5_1": false,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/1366868/000157139126000016/0001571391-26-000016-index.html",
+        "lists": [
+          "Muse (extra)"
+        ]
+      },
+      {
+        "ticker": "CL",
+        "kind": "unscheduled_sale",
+        "title": "Notable unscheduled sale",
+        "tone": "red",
+        "detail": "CL: COO, CD, EMEA, APac, Skin Tsourapas Panagiotis sold $1.97M, 69% of stake (not 10b5-1)",
+        "value": 1968708.027,
+        "value_display": "$1,968,708.03",
+        "insiders": null,
+        "insider_name": "Tsourapas Panagiotis",
+        "role": "COO, CD, EMEA, APac, Skin",
+        "date": "2026-11-04",
+        "planned_10b5_1": false,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/21665/000122520826008752/0001225208-26-008752-index.html",
+        "lists": [
+          "Muse (extra)"
+        ]
+      },
+      {
+        "ticker": "DUK",
+        "kind": "unscheduled_sale",
+        "title": "Notable unscheduled sale",
+        "tone": "red",
+        "detail": "DUK: EVP, Chief Pwr Grid Op Officer Batson Scott L. sold $1.96M, 45% of stake (not 10b5-1)",
+        "value": 1955035.5,
+        "value_display": "$1,955,035.50",
+        "insiders": null,
+        "insider_name": "Batson Scott L.",
+        "role": "EVP, Chief Pwr Grid Op Officer",
+        "date": "2026-11-13",
+        "planned_10b5_1": false,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/1326160/000201796426000010/0002017964-26-000010-index.html",
+        "lists": [
+          "YAZ Ind. Ticks"
+        ]
+      },
+      {
+        "ticker": "ANF",
+        "kind": "unscheduled_sale",
+        "title": "Notable unscheduled sale",
+        "tone": "red",
+        "detail": "ANF: EVP and COO Lipesky Scott D. sold $1.82M, 7% of stake (not 10b5-1)",
+        "value": 1817600.0,
+        "value_display": "$1,817,600.00",
+        "insiders": null,
+        "insider_name": "Lipesky Scott D.",
+        "role": "EVP and COO",
+        "date": "2026-11-27",
+        "planned_10b5_1": false,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/1018840/000122520826009222/0001225208-26-009222-index.html",
+        "lists": [
+          "YAZ Ind. Ticks"
+        ]
+      },
+      {
+        "ticker": "NFLX",
+        "kind": "unscheduled_sale",
+        "title": "Notable unscheduled sale",
+        "tone": "red",
+        "detail": "NFLX: Co-CEO Sarandos Theodore A sold $1.81M, 13% of stake (not 10b5-1)",
+        "value": 1808048.9375999998,
+        "value_display": "$1,808,048.94",
+        "insiders": null,
+        "insider_name": "Sarandos Theodore A",
+        "role": "Co-CEO",
+        "date": "2026-11-04",
+        "planned_10b5_1": false,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/1065280/000106528026000322/0001065280-26-000322-index.html",
+        "lists": [
+          "YAZ Ind. Ticks"
+        ]
+      },
+      {
+        "ticker": "NFLX",
+        "kind": "unscheduled_sale",
+        "title": "Notable unscheduled sale",
+        "tone": "red",
+        "detail": "NFLX: Co-CEO Peters Gregory K sold $1.74M, 19% of stake (not 10b5-1)",
+        "value": 1737551.2032,
+        "value_display": "$1,737,551.20",
+        "insiders": null,
+        "insider_name": "Peters Gregory K",
+        "role": "Co-CEO",
+        "date": "2026-11-09",
+        "planned_10b5_1": false,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/1065280/000158310926000006/0001583109-26-000006-index.html",
+        "lists": [
+          "YAZ Ind. Ticks"
+        ]
+      },
+      {
+        "ticker": "UAL",
+        "kind": "unscheduled_sale",
+        "title": "Notable unscheduled sale",
+        "tone": "red",
+        "detail": "UAL: EVP & Chief Financial Officer Leskinen Michael D. sold $1.66M, 31% of stake (not 10b5-1)",
+        "value": 1656311.49,
+        "value_display": "$1,656,311.49",
+        "insiders": null,
+        "insider_name": "Leskinen Michael D.",
+        "role": "EVP & Chief Financial Officer",
+        "date": "2026-11-06",
+        "planned_10b5_1": false,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/100517/000010051726000201/0000100517-26-000201-index.html",
+        "lists": [
+          "Muse (extra)"
+        ]
+      },
+      {
+        "ticker": "DAL",
+        "kind": "unscheduled_sale",
+        "title": "Notable unscheduled sale",
+        "tone": "red",
+        "detail": "DAL: EVP - Global Sales & Distrib Sear Steven M sold $1.58M, 17% of stake (not 10b5-1)",
+        "value": 1580552.44,
+        "value_display": "$1,580,552.44",
+        "insiders": null,
+        "insider_name": "Sear Steven M",
+        "role": "EVP - Global Sales & Distrib",
+        "date": "2026-11-12",
+        "planned_10b5_1": false,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/27904/000168316826008711/0001683168-26-008711-index.html",
+        "lists": [
+          "Muse (extra)"
+        ]
+      },
+      {
+        "ticker": "PG",
+        "kind": "unscheduled_sale",
+        "title": "Notable unscheduled sale",
+        "tone": "red",
+        "detail": "PG: SVP - Chief Accounting Officer Janzaruk Matthew W. sold $1.55M, 88% of stake (not 10b5-1)",
+        "value": 1545077.0,
+        "value_display": "$1,545,077.00",
+        "insiders": null,
+        "insider_name": "Janzaruk Matthew W.",
+        "role": "SVP - Chief Accounting Officer",
+        "date": "2026-11-03",
+        "planned_10b5_1": false,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/80424/000008042426000270/0000080424-26-000270-index.html",
+        "lists": [
+          "Muse (extra)"
+        ]
+      },
+      {
+        "ticker": "META",
+        "kind": "unscheduled_sale",
+        "title": "Notable unscheduled sale",
+        "tone": "red",
+        "detail": "META: Chief Financial Officer Li Susan J sold $1.36M, 12% of stake (not 10b5-1)",
+        "value": 1364874.6300000001,
+        "value_display": "$1,364,874.63",
+        "insiders": null,
+        "insider_name": "Li Susan J",
+        "role": "Chief Financial Officer",
+        "date": "2026-11-15",
+        "planned_10b5_1": false,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/1326801/000095010326017701/0000950103-26-017701-index.html",
+        "lists": [
+          "Black Horse",
+          "YAZ Ind. Ticks"
+        ]
+      },
+      {
+        "ticker": "TSN",
+        "kind": "unscheduled_sale",
+        "title": "Notable unscheduled sale",
+        "tone": "red",
+        "detail": "TSN: Chief Legal & Admin Officer Deckinger Adam S. sold $1.32M, 33% of stake (not 10b5-1)",
+        "value": 1322594.29,
+        "value_display": "$1,322,594.29",
+        "insiders": null,
+        "insider_name": "Deckinger Adam S.",
+        "role": "Chief Legal & Admin Officer",
+        "date": "2026-11-20",
+        "planned_10b5_1": false,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/100493/000162828026075807/0001628280-26-075807-index.html",
+        "lists": [
+          "Black Horse"
+        ]
+      },
+      {
+        "ticker": "REGN",
+        "kind": "unscheduled_sale",
+        "title": "Notable unscheduled sale",
+        "tone": "red",
+        "detail": "REGN: SVP Controller Pitofsky Jason sold $1.32M in 2 tickets, 100% of stake (not 10b5-1)",
+        "value": 1315092.69,
+        "value_display": "$1,315,092.69",
+        "insiders": null,
+        "insider_name": "Pitofsky Jason",
+        "role": "SVP Controller",
+        "date": "2026-11-04",
+        "planned_10b5_1": false,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/872589/000200923626000003/0002009236-26-000003-index.html",
+        "lists": [
+          "Muse (extra)"
+        ]
+      },
+      {
+        "ticker": "INFQ",
+        "kind": "unscheduled_sale",
+        "title": "Notable unscheduled sale",
+        "tone": "red",
+        "detail": "INFQ: Director Maverick Capital Ltd sold $1.28M, 60% of stake (not 10b5-1)",
+        "value": 1277441.2475,
+        "value_display": "$1,277,441.25",
+        "insiders": null,
+        "insider_name": "Maverick Capital Ltd",
+        "role": "Director",
+        "date": "2026-11-25",
+        "planned_10b5_1": false,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/2007825/000101297526001118/0001012975-26-001118-index.html",
+        "lists": [
+          "Muse (extra)"
+        ]
+      },
+      {
+        "ticker": "CVX",
+        "kind": "unscheduled_sale",
+        "title": "Notable unscheduled sale",
+        "tone": "red",
+        "detail": "CVX: Chief Technology & Eng Ofr Booth Thomas Ryder sold $1.27M, 100% of stake (not 10b5-1)",
+        "value": 1272822.0,
+        "value_display": "$1,272,822.00",
+        "insiders": null,
+        "insider_name": "Booth Thomas Ryder",
+        "role": "Chief Technology & Eng Ofr",
+        "date": "2026-11-11",
+        "planned_10b5_1": false,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/93410/000009341026000204/0000093410-26-000204-index.html",
+        "lists": [
+          "YAZ Ind. Ticks"
+        ]
+      },
+      {
+        "ticker": "APLD",
+        "kind": "unscheduled_sale",
+        "title": "Notable unscheduled sale",
+        "tone": "red",
+        "detail": "APLD: Director Nottenburg Richard N sold $1.17M, 80% of stake (not 10b5-1)",
+        "value": 1172812.5,
+        "value_display": "$1,172,812.50",
+        "insiders": null,
+        "insider_name": "Nottenburg Richard N",
+        "role": "Director",
+        "date": "2026-11-27",
+        "planned_10b5_1": false,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/1144879/000116681626000011/0001166816-26-000011-index.html",
+        "lists": [
+          "Muse (extra)"
+        ]
+      },
+      {
+        "ticker": "CRWD",
+        "kind": "unscheduled_sale",
+        "title": "Notable unscheduled sale",
+        "tone": "red",
+        "detail": "CRWD: CHIEF FINANCIAL OFFICER Podbere Burt W. sold $1.11M, 1% of stake (not 10b5-1)",
+        "value": 1110482.1,
+        "value_display": "$1,110,482.10",
+        "insiders": null,
+        "insider_name": "Podbere Burt W.",
+        "role": "CHIEF FINANCIAL OFFICER",
+        "date": "2026-11-02",
+        "planned_10b5_1": false,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/1535527/000177861026000026/0001778610-26-000026-index.html",
+        "lists": [
+          "Book B"
+        ]
+      },
+      {
+        "ticker": "ARM",
+        "kind": "unscheduled_sale",
+        "title": "Notable unscheduled sale",
+        "tone": "red",
+        "detail": "ARM: Chief Architect Grisenthwaite Richard Roy sold $1.04M, 100% of stake (not 10b5-1)",
+        "value": 1039464.8,
+        "value_display": "$1,039,464.80",
+        "insiders": null,
+        "insider_name": "Grisenthwaite Richard Roy",
+        "role": "Chief Architect",
+        "date": "2026-11-17",
+        "planned_10b5_1": false,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/1973239/000197323926000144/0001973239-26-000144-index.html",
+        "lists": [
+          "Muse (extra)"
+        ]
+      },
+      {
+        "ticker": "CVX",
+        "kind": "unscheduled_sale",
+        "title": "Notable unscheduled sale",
+        "tone": "amber",
+        "detail": "CVX: Chief Legal Officer Pate R. Hewitt sold $985.4K, 49% of stake (not 10b5-1)",
+        "value": 985350.9,
+        "value_display": "$985,350.90",
+        "insiders": null,
+        "insider_name": "Pate R. Hewitt",
+        "role": "Chief Legal Officer",
+        "date": "2026-11-23",
+        "planned_10b5_1": false,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/93410/000009341026000206/0000093410-26-000206-index.html",
+        "lists": [
+          "YAZ Ind. Ticks"
+        ]
+      },
+      {
+        "ticker": "ALGT",
+        "kind": "unscheduled_sale",
+        "title": "Notable unscheduled sale",
+        "tone": "amber",
+        "detail": "ALGT: Director Pollard Charles W. sold $930.4K, 38% of stake (not 10b5-1)",
+        "value": 930400.0000000001,
+        "value_display": "$930,400.00",
+        "insiders": null,
+        "insider_name": "Pollard Charles W.",
+        "role": "Director",
+        "date": "2026-11-06",
+        "planned_10b5_1": false,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/1362468/000146705026000001/0001467050-26-000001-index.html",
+        "lists": [
+          "Muse (extra)"
+        ]
+      },
+      {
+        "ticker": "COP",
+        "kind": "unscheduled_sale",
+        "title": "Notable unscheduled sale",
+        "tone": "amber",
+        "detail": "COP: Director McRaven William H. sold $782K, 70% of stake (not 10b5-1)",
+        "value": 782025.4400000001,
+        "value_display": "$782,025.44",
+        "insiders": null,
+        "insider_name": "McRaven William H.",
+        "role": "Director",
+        "date": "2026-11-25",
+        "planned_10b5_1": false,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/1163165/000119312526482117/0001193125-26-482117-index.html",
+        "lists": [
+          "YAZ Ind. Ticks",
+          "Energy"
+        ]
+      },
+      {
+        "ticker": "TLN",
+        "kind": "unscheduled_sale",
+        "title": "Notable unscheduled sale",
+        "tone": "amber",
+        "detail": "TLN: SVP & Chief Accounting Officer Plagens Anthony J sold $685.9K, 27% of stake (not 10b5-1)",
+        "value": 685921.48,
+        "value_display": "$685,921.48",
+        "insiders": null,
+        "insider_name": "Plagens Anthony J",
+        "role": "SVP & Chief Accounting Officer",
+        "date": "2026-11-23",
+        "planned_10b5_1": false,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/1622536/000162828026075858/0001628280-26-075858-index.html",
+        "lists": [
+          "Muse (extra)"
+        ]
+      },
+      {
+        "ticker": "VLTO",
+        "kind": "unscheduled_sale",
+        "title": "Notable unscheduled sale",
+        "tone": "amber",
+        "detail": "VLTO: SVP,  Water Quality Kapity Melissa sold $607.5K, 26% of stake (not 10b5-1)",
+        "value": 607536.76,
+        "value_display": "$607,536.76",
+        "insiders": null,
+        "insider_name": "Kapity Melissa",
+        "role": "SVP,  Water Quality",
+        "date": "2026-11-10",
+        "planned_10b5_1": false,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/1967680/000194955126000008/0001949551-26-000008-index.html",
+        "lists": [
+          "Muse (extra)"
+        ]
+      },
+      {
+        "ticker": "DIS",
+        "kind": "unscheduled_sale",
+        "title": "Notable unscheduled sale",
+        "tone": "amber",
+        "detail": "DIS: Sr EVP and Chief Comm Officer Roeder Paul M sold $597.8K, 100% of stake (not 10b5-1)",
+        "value": 597818.64,
+        "value_display": "$597,818.64",
+        "insiders": null,
+        "insider_name": "Roeder Paul M",
+        "role": "Sr EVP and Chief Comm Officer",
+        "date": "2026-11-18",
+        "planned_10b5_1": false,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/1744489/000162828026075327/0001628280-26-075327-index.html",
+        "lists": [
+          "Muse (extra)"
+        ]
+      },
+      {
+        "ticker": "ANF",
+        "kind": "unscheduled_sale",
+        "title": "Notable unscheduled sale",
+        "tone": "amber",
+        "detail": "ANF: EVP, CFO Ball Robert J. sold $546K, 27% of stake (not 10b5-1)",
+        "value": 546000.0,
+        "value_display": "$546,000.00",
+        "insiders": null,
+        "insider_name": "Ball Robert J.",
+        "role": "EVP, CFO",
+        "date": "2026-11-27",
+        "planned_10b5_1": false,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/1018840/000122520826009219/0001225208-26-009219-index.html",
+        "lists": [
+          "YAZ Ind. Ticks"
+        ]
+      },
+      {
+        "ticker": "EXPD",
+        "kind": "unscheduled_sale",
+        "title": "Notable unscheduled sale",
+        "tone": "amber",
+        "detail": "EXPD: Director Emmert Mark A sold $480.3K, 32% of stake (not 10b5-1)",
+        "value": 480325.0,
+        "value_display": "$480,325.00",
+        "insiders": null,
+        "insider_name": "Emmert Mark A",
+        "role": "Director",
+        "date": "2026-11-16",
+        "planned_10b5_1": false,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/746515/000119312526467148/0001193125-26-467148-index.html",
+        "lists": [
+          "Muse (extra)"
+        ]
+      },
+      {
+        "ticker": "ADP",
+        "kind": "unscheduled_sale",
+        "title": "Notable unscheduled sale",
+        "tone": "amber",
+        "detail": "ADP: Chief Marketing Officer Orihuela Samantha D sold $424.7K in 2 tickets, 71% of stake (not 10b5-1)",
+        "value": 424742.8252,
+        "value_display": "$424,742.83",
+        "insiders": null,
+        "insider_name": "Orihuela Samantha D",
+        "role": "Chief Marketing Officer",
+        "date": "2026-11-20",
+        "planned_10b5_1": false,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/8670/000122520826009120/0001225208-26-009120-index.html",
+        "lists": [
+          "Black Horse",
+          "YAZ Ind. Ticks"
+        ]
+      },
+      {
+        "ticker": "CL",
+        "kind": "unscheduled_sale",
+        "title": "Notable unscheduled sale",
+        "tone": "amber",
+        "detail": "CL: EVP and Controller Malcolm Gregory sold $401.7K, 29% of stake (not 10b5-1)",
+        "value": 401677.0,
+        "value_display": "$401,677.00",
+        "insiders": null,
+        "insider_name": "Malcolm Gregory",
+        "role": "EVP and Controller",
+        "date": "2026-11-10",
+        "planned_10b5_1": false,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/21665/000122520826008888/0001225208-26-008888-index.html",
+        "lists": [
+          "Muse (extra)"
+        ]
+      },
+      {
+        "ticker": "RDDT",
+        "kind": "unscheduled_sale",
+        "title": "Notable unscheduled sale",
+        "tone": "amber",
+        "detail": "RDDT: Director Gale Mary Porter sold $384K, 26% of stake (not 10b5-1)",
+        "value": 384000.0,
+        "value_display": "$384,000.00",
+        "insiders": null,
+        "insider_name": "Gale Mary Porter",
+        "role": "Director",
+        "date": "2026-11-06",
+        "planned_10b5_1": false,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/1713445/000192458126000011/0001924581-26-000011-index.html",
+        "lists": [
+          "Muse (extra)"
+        ]
+      },
+      {
+        "ticker": "VSAT",
+        "kind": "unscheduled_sale",
+        "title": "Notable unscheduled sale",
+        "tone": "amber",
+        "detail": "VSAT: President, New Ventures Kreller Michael R sold $343.1K, 47% of stake (not 10b5-1)",
+        "value": 343125.0,
+        "value_display": "$343,125.00",
+        "insiders": null,
+        "insider_name": "Kreller Michael R",
+        "role": "President, New Ventures",
+        "date": "2026-11-10",
+        "planned_10b5_1": false,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/797721/000119312526458345/0001193125-26-458345-index.html",
+        "lists": [
+          "YAZ Ind. Ticks"
+        ]
+      },
+      {
+        "ticker": "ULCC",
+        "kind": "unscheduled_sale",
+        "title": "Notable unscheduled sale",
+        "tone": "amber",
+        "detail": "ULCC: SVP & CFO Mitchell Mark Christopher sold $332.4K, 38% of stake (not 10b5-1)",
+        "value": 332405.7848,
+        "value_display": "$332,405.78",
+        "insiders": null,
+        "insider_name": "Mitchell Mark Christopher",
+        "role": "SVP & CFO",
+        "date": "2026-11-11",
+        "planned_10b5_1": false,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/1670076/000185438626000006/0001854386-26-000006-index.html",
+        "lists": [
+          "Muse (extra)"
+        ]
+      },
+      {
+        "ticker": "ULCC",
+        "kind": "unscheduled_sale",
+        "title": "Notable unscheduled sale",
+        "tone": "amber",
+        "detail": "ULCC: SVP, Chief Marketing Officer Schroeter Robert sold $262.4K, 35% of stake (not 10b5-1)",
+        "value": 262429.3338,
+        "value_display": "$262,429.33",
+        "insiders": null,
+        "insider_name": "Schroeter Robert",
+        "role": "SVP, Chief Marketing Officer",
+        "date": "2026-11-05",
+        "planned_10b5_1": false,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/1670076/000167747626000004/0001677476-26-000004-index.html",
+        "lists": [
+          "Muse (extra)"
+        ]
+      },
+      {
+        "ticker": "TOST",
+        "kind": "unscheduled_sale",
+        "title": "Notable unscheduled sale",
+        "tone": "amber",
+        "detail": "TOST: Director Chapman-Hughes Susan sold $235K, 47% of stake (not 10b5-1)",
+        "value": 234985.05000000002,
+        "value_display": "$234,985.05",
+        "insiders": null,
+        "insider_name": "Chapman-Hughes Susan",
+        "role": "Director",
+        "date": "2026-11-11",
+        "planned_10b5_1": false,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/1650164/000165016426000231/0001650164-26-000231-index.html",
+        "lists": [
+          "YAZ Ind. Ticks"
+        ]
+      },
+      {
+        "ticker": "ACHR",
+        "kind": "unscheduled_sale",
+        "title": "Notable unscheduled sale",
+        "tone": "amber",
+        "detail": "ACHR: President, Aircraft OEM Lyon Benjamin sold $195.9K, 56% of stake (not 10b5-1)",
+        "value": 195926.066,
+        "value_display": "$195,926.07",
+        "insiders": null,
+        "insider_name": "Lyon Benjamin",
+        "role": "President, Aircraft OEM",
+        "date": "2026-11-16",
+        "planned_10b5_1": false,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/1824502/000187060826000014/0001870608-26-000014-index.html",
+        "lists": [
+          "Muse (extra)"
+        ]
+      },
+      {
+        "ticker": "ACHR",
+        "kind": "unscheduled_sale",
+        "title": "Notable unscheduled sale",
+        "tone": "amber",
+        "detail": "ACHR: Chief Strategy Officer Lentell Eric sold $159.1K, 26% of stake (not 10b5-1)",
+        "value": 159085.804,
+        "value_display": "$159,085.80",
+        "insiders": null,
+        "insider_name": "Lentell Eric",
+        "role": "Chief Strategy Officer",
+        "date": "2026-11-16",
+        "planned_10b5_1": false,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/1824502/000201641626000024/0002016416-26-000024-index.html",
+        "lists": [
+          "Muse (extra)"
+        ]
+      },
+      {
+        "ticker": "ANF",
+        "kind": "unscheduled_sale",
+        "title": "Notable unscheduled sale",
+        "tone": "amber",
+        "detail": "ANF: Director Nunez Arturo sold $136.4K, 27% of stake (not 10b5-1)",
+        "value": 136414.19999999998,
+        "value_display": "$136,414.20",
+        "insiders": null,
+        "insider_name": "Nunez Arturo",
+        "role": "Director",
+        "date": "2026-11-27",
+        "planned_10b5_1": false,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/1018840/000122520826009223/0001225208-26-009223-index.html",
+        "lists": [
+          "YAZ Ind. Ticks"
+        ]
+      },
+      {
+        "ticker": "OKLO",
+        "kind": "unscheduled_sale",
+        "title": "Notable unscheduled sale",
+        "tone": "amber",
+        "detail": "OKLO: VP of Fuel Fabrication Webster Ryan sold $121.4K in 2 tickets, 100% of stake (not 10b5-1)",
+        "value": 121433.9626,
+        "value_display": "$121,433.96",
+        "insiders": null,
+        "insider_name": "Webster Ryan",
+        "role": "VP of Fuel Fabrication",
+        "date": "2026-11-13",
+        "planned_10b5_1": false,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/1849056/000216335426000004/0002163354-26-000004-index.html",
+        "lists": [
+          "YAZ Ind. Ticks"
+        ]
+      },
+      {
+        "ticker": "PCG",
+        "kind": "unscheduled_sale",
+        "title": "Notable unscheduled sale",
+        "tone": "amber",
+        "detail": "PCG: Director Ferguson Iii Mark E sold $114.7K, 81% of stake (not 10b5-1)",
+        "value": 114685.6152,
+        "value_display": "$114,685.62",
+        "insiders": null,
+        "insider_name": "Ferguson Iii Mark E",
+        "role": "Director",
+        "date": "2026-11-11",
+        "planned_10b5_1": false,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/1004980/000162828026073932/0001628280-26-073932-index.html",
+        "lists": [
+          "YAZ Ind. Ticks"
+        ]
+      },
+      {
+        "ticker": "CRCL",
+        "kind": "unscheduled_sale",
+        "title": "Notable unscheduled sale",
+        "tone": "amber",
+        "detail": "CRCL: Director Ostling Danita K sold $97.1K, 33% of stake (not 10b5-1)",
+        "value": 97109.99999999999,
+        "value_display": "$97,110.00",
+        "insiders": null,
+        "insider_name": "Ostling Danita K",
+        "role": "Director",
+        "date": "2026-11-12",
+        "planned_10b5_1": false,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/1876042/000187604226000316/0001876042-26-000316-index.html",
+        "lists": [
+          "YAZ Ind. Ticks"
+        ]
+      },
+      {
+        "ticker": "ULCC",
+        "kind": "unscheduled_sale",
+        "title": "Notable unscheduled sale",
+        "tone": "amber",
+        "detail": "ULCC: VP & CAO Wetzel Josh A sold $37.5K, 29% of stake (not 10b5-1)",
+        "value": 37500.0,
+        "value_display": "$37,500.00",
+        "insiders": null,
+        "insider_name": "Wetzel Josh A",
+        "role": "VP & CAO",
+        "date": "2026-11-06",
+        "planned_10b5_1": false,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/1670076/000191123626000006/0001911236-26-000006-index.html",
+        "lists": [
+          "Muse (extra)"
+        ]
+      },
+      {
+        "ticker": "LEO",
+        "kind": "unscheduled_sale",
+        "title": "Notable unscheduled sale",
+        "tone": "amber",
+        "detail": "LEO: 10% Owner Bank Of America Corp /De/ sold $4.6K, 100% of stake (not 10b5-1)",
+        "value": 4554.855,
+        "value_display": "$4,554.85",
+        "insiders": null,
+        "insider_name": "Bank Of America Corp /De/",
+        "role": "10% Owner",
+        "date": "2026-11-18",
+        "planned_10b5_1": false,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/70858/000007085826000601/0000070858-26-000601-index.html",
+        "lists": []
+      },
+      {
+        "ticker": "DSM",
+        "kind": "unscheduled_sale",
+        "title": "Notable unscheduled sale",
+        "tone": "amber",
+        "detail": "DSM: 10% Owner Bank Of America Corp /De/ sold $3.8K, 100% of stake (not 10b5-1)",
+        "value": 3797.0436,
+        "value_display": "$3,797.04",
+        "insiders": null,
+        "insider_name": "Bank Of America Corp /De/",
+        "role": "10% Owner",
+        "date": "2026-11-18",
+        "planned_10b5_1": false,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/70858/000007085826000600/0000070858-26-000600-index.html",
+        "lists": []
+      },
+      {
+        "ticker": "NBH",
+        "kind": "unscheduled_sale",
+        "title": "Notable unscheduled sale",
+        "tone": "amber",
+        "detail": "NBH: 10% Owner Bank Of America Corp /De/ sold $2.6K in 2 tickets, 100% of stake (not 10b5-1)",
+        "value": 2623.68,
+        "value_display": "$2,623.68",
+        "insiders": null,
+        "insider_name": "Bank Of America Corp /De/",
+        "role": "10% Owner",
+        "date": "2026-11-18",
+        "planned_10b5_1": false,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/70858/000007085826000602/0000070858-26-000602-index.html",
+        "lists": []
+      },
+      {
+        "ticker": "NMS",
+        "kind": "unscheduled_sale",
+        "title": "Notable unscheduled sale",
+        "tone": "amber",
+        "detail": "NMS: 10% Owner Bank Of America Corp /De/ sold $1.9K, 100% of stake (not 10b5-1)",
+        "value": 1945.82,
+        "value_display": "$1,945.82",
+        "insiders": null,
+        "insider_name": "Bank Of America Corp /De/",
+        "role": "10% Owner",
+        "date": "2026-11-18",
+        "planned_10b5_1": false,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/70858/000007085826000604/0000070858-26-000604-index.html",
+        "lists": []
+      },
+      {
+        "ticker": "NMCO",
+        "kind": "unscheduled_sale",
+        "title": "Notable unscheduled sale",
+        "tone": "amber",
+        "detail": "NMCO: 10% Owner Bank Of America Corp /De/ sold $399, 100% of stake (not 10b5-1)",
+        "value": 399.1381,
+        "value_display": "$399.14",
+        "insiders": null,
+        "insider_name": "Bank Of America Corp /De/",
+        "role": "10% Owner",
+        "date": "2026-11-18",
+        "planned_10b5_1": false,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/70858/000007085826000603/0000070858-26-000603-index.html",
+        "lists": []
+      },
+      {
+        "ticker": "FMN",
+        "kind": "unscheduled_sale",
+        "title": "Notable unscheduled sale",
+        "tone": "amber",
+        "detail": "FMN: 10% Owner Bank Of America Corp /De/ sold $121, 100% of stake (not 10b5-1)",
+        "value": 120.72,
+        "value_display": "$120.72",
+        "insiders": null,
+        "insider_name": "Bank Of America Corp /De/",
+        "role": "10% Owner",
+        "date": "2026-11-23",
+        "planned_10b5_1": false,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/70858/000007085826000609/0000070858-26-000609-index.html",
+        "lists": []
+      },
+      {
+        "ticker": "PCAR",
+        "kind": "unscheduled_sale",
+        "title": "Notable unscheduled sale",
+        "tone": "amber",
+        "detail": "PCAR: Executive Chairman Pigott Mark C sold $46, 100% of stake (not 10b5-1)",
+        "value": 46.06042,
+        "value_display": "$46.06",
+        "insiders": null,
+        "insider_name": "Pigott Mark C",
+        "role": "Executive Chairman",
+        "date": "2026-11-04",
+        "planned_10b5_1": false,
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/75362/000122520826008740/0001225208-26-008740-index.html",
+        "lists": [
+          "Muse (extra)"
+        ]
+      }
+    ],
+    "path": "/workspace/trading-journal/master-reports/cache/insiders/latest.json"
+  },
+  "resources": {
+    "title": "Resources",
+    "path": "/workspace/trading-journal/resources.html",
+    "categories": [
+      {
+        "id": "insider",
+        "title": "Insider & Smart-Money Filings",
+        "blurb": "Form 4 insider activity, congressional PTRs, and 13F holders.",
+        "links": [
+          {
+            "id": "edgar-form4",
+            "title": "SEC EDGAR Form 4 Search",
+            "url": "https://www.sec.gov/edgar/search/#/category=form-cat2&forms=4",
+            "blurb": "Official Form 4 full-text search (category: beneficial ownership).",
+            "core": true
+          },
+          {
+            "id": "edgar-company",
+            "title": "SEC EDGAR Company Search",
+            "url": "https://www.sec.gov/edgar/searchedgar/companysearch",
+            "blurb": "Look up a company CIK and all of its filings. Redirects to Search Filings."
+          },
+          {
+            "id": "openinsider",
+            "title": "OpenInsider",
+            "url": "http://openinsider.com/",
+            "blurb": "Clustered open-market Form 4 buys and sales.",
+            "core": true,
+            "note": "Automated check returned HTTP 500 (HTTPS TLS error) on Nov 30, 2026; the site still opens in a regular browser."
+          },
+          {
+            "id": "openinsider-cluster",
+            "title": "OpenInsider \u2014 Latest Cluster Buys",
+            "url": "http://openinsider.com/latest-cluster-buys",
+            "blurb": "Officers and directors buying the same name in a short window.",
+            "note": "Same automated-check limitation as OpenInsider; useful in a human browser."
+          },
+          {
+            "id": "capitol-trades",
+            "title": "Capitol Trades",
+            "url": "https://www.capitoltrades.com/trades",
+            "blurb": "STOCK Act periodic transaction reports, searchable by member and ticker.",
+            "core": true,
+            "note": "Automated check returned HTTP 429 (Vercel security checkpoint) on Nov 30, 2026; opens in a regular browser."
+          },
+          {
+            "id": "house-clerk",
+            "title": "House Clerk Financial Disclosures",
+            "url": "https://disclosures-clerk.house.gov/FinancialDisclosure",
+            "blurb": "Official House PTR PDFs and the Clerk\u2019s disclosure index."
+          },
+          {
+            "id": "senate-efd",
+            "title": "Senate eFD Search",
+            "url": "https://efdsearch.senate.gov/search/",
+            "blurb": "Official Senate electronic financial disclosures (PTR search)."
+          },
+          {
+            "id": "metacap-senate",
+            "title": "MetaCap Senate Trades",
+            "url": "https://metacap.si/politics/trades/senate/",
+            "blurb": "Senate PTR aggregator used in the Congress watch."
+          },
+          {
+            "id": "dataroma",
+            "title": "Dataroma / 13F Tracking",
+            "url": "https://www.dataroma.com/m/home.php",
+            "blurb": "Superinvestor 13F holdings. 13F data is lagged and incomplete."
+          }
+        ]
+      },
+      {
+        "id": "macro",
+        "title": "Macro & Economic Data",
+        "blurb": "FRED series used in the Daily Economic Snapshot, plus the VIX dashboard.",
+        "links": [
+          {
+            "id": "fred",
+            "title": "FRED Economic Data",
+            "url": "https://fred.stlouisfed.org/",
+            "blurb": "St. Louis Fed ALFRED/FRED catalog. The report pulls public CSV series from here.",
+            "core": true
+          },
+          {
+            "id": "fred-dgs10",
+            "title": "FRED 10-Year Treasury Yield (DGS10)",
+            "url": "https://fred.stlouisfed.org/series/DGS10",
+            "blurb": "Daily Treasury yield used in the macro strip."
+          },
+          {
+            "id": "fred-t10y2y",
+            "title": "FRED 10Y\u20132Y Spread (T10Y2Y)",
+            "url": "https://fred.stlouisfed.org/series/T10Y2Y",
+            "blurb": "Yield-curve slope."
+          },
+          {
+            "id": "fred-pcepilfe",
+            "title": "FRED Core PCE (PCEPILFE)",
+            "url": "https://fred.stlouisfed.org/series/PCEPILFE",
+            "blurb": "Core PCE price index (YoY in the snapshot)."
+          },
+          {
+            "id": "fred-unrate",
+            "title": "FRED Unemployment Rate (UNRATE)",
+            "url": "https://fred.stlouisfed.org/series/UNRATE",
+            "blurb": "Civilian unemployment rate (Sahm-style read in the snapshot)."
+          },
+          {
+            "id": "cboe-vix",
+            "title": "Cboe VIX Dashboard",
+            "url": "https://www.cboe.com/tradable-products/vix",
+            "blurb": "VIX term structure and related products. (The underscore URL redirects here.)"
+          }
+        ]
+      },
+      {
+        "id": "screening",
+        "title": "Screening, Charts & Market Data",
+        "blurb": "Quick screens, charts, and a market-weight reference.",
+        "links": [
+          {
+            "id": "finviz-screener",
+            "title": "Finviz Screener",
+            "url": "https://finviz.com/screener.ashx",
+            "blurb": "Equity screener (redirects to the current stocks view).",
+            "core": true
+          },
+          {
+            "id": "finviz-insider",
+            "title": "Finviz Insider Trading",
+            "url": "https://finviz.com/insidertrading.ashx",
+            "blurb": "Optional Form 4 cross-check against EDGAR."
+          },
+          {
+            "id": "tradingview",
+            "title": "TradingView",
+            "url": "https://www.tradingview.com/",
+            "blurb": "Charts and watchlists."
+          },
+          {
+            "id": "yahoo",
+            "title": "Yahoo Finance",
+            "url": "https://finance.yahoo.com/",
+            "blurb": "Quotes, filings, and the price history used by Judge."
+          },
+          {
+            "id": "slickcharts",
+            "title": "Slickcharts S&P 500",
+            "url": "https://www.slickcharts.com/sp500",
+            "blurb": "S&P 500 constituents by index weight."
+          }
+        ]
+      },
+      {
+        "id": "workspace",
+        "title": "Trader Expert Workspace & Repos",
+        "blurb": "Reference only \u2014 research and paper work, not a live brokerage book.",
+        "links": [
+          {
+            "id": "trading-dashboard",
+            "title": "Trading Dashboard repo",
+            "url": "https://github.com/ysalem2404/trading-dashboard",
+            "blurb": "Fetch-based Daily Dashboard (private repo intended). Do not enable GitHub Pages unless Yasser asks."
+          },
+          {
+            "id": "fish-tank",
+            "title": "Fish-Tank Muse lists",
+            "url": "https://github.com/ysalem2404/fish-tank",
+            "blurb": "Source cited in Thalassa\u2019s master file for Muse AI ticker and ETF lists.",
+            "note": "Public GitHub check returned 404 on Nov 30, 2026; the repo is likely private. The URL is the official source cited in the holdings file."
+          }
+        ]
       }
     ]
   },

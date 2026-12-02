@@ -452,57 +452,6 @@ table.data tr:last-child td { border-bottom: 0; }
   color: var(--muted);
   margin: 0 0 8px;
 }
-.decisions { margin-top: 16px; }
-.decisions h2 { font-size: 16px; }
-.decision-list {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 12px;
-}
-.decision-item {
-  margin: 0;
-  padding: 12px;
-  background: var(--card-alt);
-  border-radius: 12px;
-  min-width: 0;
-}
-.decision-title { margin: 0 0 6px; font-weight: 650; color: var(--ink); }
-.decision-item .action-why { font-size: 14px; }
-.decision-item .action-effect { font-size: 13px; }
-.nautilus-section { margin-top: 4px; }
-.nautilus-details {
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  padding: 4px 14px;
-  background: transparent;
-  color: var(--muted);
-  font-size: 13px;
-}
-.nautilus-details summary {
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  min-height: 44px;
-  list-style: none;
-}
-.nautilus-details summary::-webkit-details-marker { display: none; }
-.nautilus-summary-title { color: var(--ink); font-weight: 650; font-size: 14px; }
-.nautilus-summary-status { text-align: right; }
-.nautilus-body { padding: 0 0 12px; }
-.nautilus-body p { margin: 0 0 8px; line-height: 1.45; }
-.nautilus-body a { color: var(--teal-ink); }
-.nautilus-signals { margin: 0; padding-left: 18px; }
-.nautilus-signals li { margin: 0 0 4px; }
-@media (max-width: 800px) {
-  .decision-list { grid-template-columns: 1fr; }
-  .nautilus-details summary { align-items: flex-start; flex-direction: column; gap: 2px; padding: 8px 0; }
-  .nautilus-summary-status { text-align: left; }
-}
 
 .stars { color: var(--amber-ink); font-weight: 650; letter-spacing: 0.04em; white-space: nowrap; }
 .why { color: var(--muted); }
@@ -990,6 +939,130 @@ html[data-sidebar="collapsed"] .sidebar-collapse svg { transform: rotate(180deg)
   position: relative;
 }
 .app-is-error .dash-section { display: none; }
+
+/* Insider Activity (Form 4) strip */
+.insider-strip { margin: 0 0 16px; }
+.insider-strip[hidden] { display: none !important; }
+.insider-strip h2 { margin: 0 0 4px; }
+.insider-headline { margin: 0 0 10px; color: var(--ink); }
+.insider-quiet { margin: 8px 0 0; color: var(--muted); }
+.insider-rows { display: flex; flex-direction: column; gap: 0; }
+.insider-row {
+  display: grid;
+  grid-template-columns: 88px minmax(0, 1fr);
+  gap: 8px 14px;
+  align-items: start;
+  padding: 10px 0 10px 12px;
+  border-top: 1px solid var(--line);
+  box-shadow: inset 3px 0 0 var(--grey);
+}
+.insider-row:first-child { border-top: 0; }
+.insider-row.green { box-shadow: inset 3px 0 0 var(--green); }
+.insider-row.red { box-shadow: inset 3px 0 0 var(--red); }
+.insider-row.amber { box-shadow: inset 3px 0 0 var(--amber); }
+.insider-row.teal { box-shadow: inset 3px 0 0 var(--teal); }
+.insider-ticker {
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  padding-top: 2px;
+}
+.insider-title { margin: 0 0 2px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.insider-meta { color: var(--muted); font-size: 12px; font-weight: 500; }
+.insider-detail { margin: 0; color: var(--ink); font-size: 14px; }
+a.insider-sec { color: var(--teal); font-size: 12px; font-weight: 600; text-decoration: none; margin-left: 8px; }
+a.insider-sec:hover { text-decoration: underline; }
+@media (max-width: 640px) {
+  .insider-row { grid-template-columns: 1fr; padding-left: 12px; }
+}
+
+/* Resources tab / section */
+.resources-card h2, .resources-card h3 { color: var(--ink); }
+.resource-cats { display: flex; flex-direction: column; gap: 22px; }
+.resource-cat h3 {
+  margin: 0 0 4px;
+  font-size: 13px;
+  font-weight: 650;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--teal);
+}
+.resource-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 10px;
+  margin-top: 10px;
+}
+a.resource-card {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  background: var(--card-alt);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 14px 16px;
+  text-decoration: none;
+  min-width: 0;
+}
+a.resource-card:hover { border-color: var(--teal); }
+a.resource-card .name {
+  margin: 0;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+}
+a.resource-card .host {
+  margin: 0;
+  font-size: 12px;
+  color: var(--teal);
+  overflow-wrap: anywhere;
+}
+a.resource-card .blurb {
+  margin: 4px 0 0;
+  font-size: 13px;
+  color: var(--muted);
+}
+a.resource-card .note {
+  margin: 8px 0 0;
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--amber-ink);
+  background: var(--amber-bg);
+  border-radius: 8px;
+  padding: 6px 8px;
+}
+/* External / full-page sidebar links (Space-Vector Mesh) */
+.nav-link-external .nav-label::after {
+  content: "↗";
+  margin-left: 6px;
+  font-size: 11px;
+  font-weight: 700;
+  opacity: 0.65;
+}
+html[data-sidebar="collapsed"] .nav-link-external .nav-label::after {
+  content: none;
+}
+
+/* Collapsed Nautilus note */
+#nautilus-card details {
+  padding: 4px 2px;
+}
+#nautilus-card summary {
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 16px;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+#nautilus-card summary::-webkit-details-marker { display: none; }
+#nautilus-status-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted);
+}
+#nautilus-body { margin-top: 10px; }
+
 </style>
 </head>
 <body>
@@ -1013,7 +1086,8 @@ html[data-sidebar="collapsed"] .sidebar-collapse svg { transform: rotate(180deg)
         <a class="nav-link" href="#lists" aria-label="Black Horse / Lists"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12"/><circle cx="4" cy="6" r="1.2" fill="currentColor" stroke="none"/><circle cx="4" cy="12" r="1.2" fill="currentColor" stroke="none"/><circle cx="4" cy="18" r="1.2" fill="currentColor" stroke="none"/></svg><span class="nav-label">Black Horse / Lists</span></a>
         <a class="nav-link" href="#discovery" aria-label="Discovery"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polygon points="12,7 14.5,12 12,17 9.5,12"/></svg><span class="nav-label">Discovery</span></a>
         <a class="nav-link" href="#report" aria-label="Report"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h6"/></svg><span class="nav-label">Report</span></a>
-        <a class="nav-link" href="#nautilus" aria-label="Nautilus"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="8" width="16" height="10" rx="2"/><path d="M12 8V4M9 4h6"/><circle cx="9" cy="13" r="1" fill="currentColor" stroke="none"/><circle cx="15" cy="13" r="1" fill="currentColor" stroke="none"/></svg><span class="nav-label">Nautilus</span></a>
+        <a class="nav-link" href="#resources" aria-label="Resources"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4h10v16l-5-3-5 3z"/></svg><span class="nav-label">Resources</span></a>
+        <a class="nav-link nav-link-external" href="./mesh.html" aria-label="Space-Vector Mesh (opens full-screen)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7.5" cy="12" r="2.1" fill="currentColor" stroke="none"/><circle cx="16.5" cy="7" r="2.3" fill="currentColor" stroke="none"/><circle cx="17" cy="16.5" r="1.9" fill="currentColor" stroke="none"/><circle cx="11" cy="18.5" r="1.5" fill="currentColor" stroke="none"/><path d="M7.5 12L16.5 7M7.5 12L17 16.5M16.5 7L17 16.5M7.5 12L11 18.5"/></svg><span class="nav-label">Space-Vector Mesh</span></a>
       </nav>
       <div class="sidebar-bottom">
         <button type="button" class="theme-toggle" id="themeToggle" aria-pressed="false" aria-label="Switch to light theme">
@@ -1070,11 +1144,9 @@ html[data-sidebar="collapsed"] .sidebar-collapse svg { transform: rotate(180deg)
               <p class="kpi-detail" id="flag-detail">…</p>
             </article>
           </div>
-          <article class="card decisions" id="decisions" aria-label="Decisions">
-            <h2>Decisions</h2>
-            <p class="asof-line" id="decision-asof">First three actions, in the order they appear in the report.</p>
-            <ol class="decision-list" id="decision-list"></ol>
-          </article>
+          <div id="insider-mount">
+            <section class="card insider-strip" id="insider-activity" hidden data-state="missing" aria-label="Insider Activity (Form 4, 30d)"></section>
+          </div>
         </section>
 
         <section class="dash-section" id="scanner">
@@ -1189,19 +1261,20 @@ html[data-sidebar="collapsed"] .sidebar-collapse svg { transform: rotate(180deg)
           </article>
         </section>
 
-        <section class="dash-section nautilus-section" id="nautilus" aria-label="Nautilus">
-          <details class="nautilus-details">
-            <summary>
-              <span class="nautilus-summary-title">Nautilus</span>
-              <span class="nautilus-summary-status" id="nautilus-summary">…</span>
-            </summary>
-            <div class="nautilus-body">
-              <p id="nautilus-note"></p>
-              <p id="nautilus-health"></p>
-              <ul class="nautilus-signals" id="nautilus-signals"></ul>
-              <p id="nautilus-repo"></p>
-            </div>
-          </details>
+        <section class="dash-section" id="resources" aria-label="Resources">
+          <div id="resources-mount">
+            <article class="card resources-card" id="resources-card"><h2>Resources</h2><p class="asof-line">Direct links to tools and data sources used in the brief and scans. Research/paper only. Not financial advice.</p><div class="resource-cats"><div class="resource-cat"><h3>Insider &amp; Smart-Money Filings</h3><p class="asof-line">Form 4 insider activity, congressional PTRs, and 13F holders.</p><div class="resource-grid"><a class="resource-card" href="https://www.sec.gov/edgar/search/#/category=form-cat2&amp;forms=4" target="_blank" rel="noopener noreferrer"><p class="name">SEC EDGAR Form 4 Search</p><p class="host">sec.gov</p><p class="blurb">Official Form 4 full-text search (category: beneficial ownership).</p></a><a class="resource-card" href="https://www.sec.gov/edgar/searchedgar/companysearch" target="_blank" rel="noopener noreferrer"><p class="name">SEC EDGAR Company Search</p><p class="host">sec.gov</p><p class="blurb">Look up a company CIK and all of its filings. Redirects to Search Filings.</p></a><a class="resource-card" href="http://openinsider.com/" target="_blank" rel="noopener noreferrer"><p class="name">OpenInsider</p><p class="host">openinsider.com</p><p class="blurb">Clustered open-market Form 4 buys and sales.</p><p class="note">Automated check returned HTTP 500 (HTTPS TLS error) on Nov 30, 2026; the site still opens in a regular browser.</p></a><a class="resource-card" href="http://openinsider.com/latest-cluster-buys" target="_blank" rel="noopener noreferrer"><p class="name">OpenInsider — Latest Cluster Buys</p><p class="host">openinsider.com</p><p class="blurb">Officers and directors buying the same name in a short window.</p><p class="note">Same automated-check limitation as OpenInsider; useful in a human browser.</p></a><a class="resource-card" href="https://www.capitoltrades.com/trades" target="_blank" rel="noopener noreferrer"><p class="name">Capitol Trades</p><p class="host">capitoltrades.com</p><p class="blurb">STOCK Act periodic transaction reports, searchable by member and ticker.</p><p class="note">Automated check returned HTTP 429 (Vercel security checkpoint) on Nov 30, 2026; opens in a regular browser.</p></a><a class="resource-card" href="https://disclosures-clerk.house.gov/FinancialDisclosure" target="_blank" rel="noopener noreferrer"><p class="name">House Clerk Financial Disclosures</p><p class="host">disclosures-clerk.house.gov</p><p class="blurb">Official House PTR PDFs and the Clerk’s disclosure index.</p></a><a class="resource-card" href="https://efdsearch.senate.gov/search/" target="_blank" rel="noopener noreferrer"><p class="name">Senate eFD Search</p><p class="host">efdsearch.senate.gov</p><p class="blurb">Official Senate electronic financial disclosures (PTR search).</p></a><a class="resource-card" href="https://metacap.si/politics/trades/senate/" target="_blank" rel="noopener noreferrer"><p class="name">MetaCap Senate Trades</p><p class="host">metacap.si</p><p class="blurb">Senate PTR aggregator used in the Congress watch.</p></a><a class="resource-card" href="https://www.dataroma.com/m/home.php" target="_blank" rel="noopener noreferrer"><p class="name">Dataroma / 13F Tracking</p><p class="host">dataroma.com</p><p class="blurb">Superinvestor 13F holdings. 13F data is lagged and incomplete.</p></a></div></div><div class="resource-cat"><h3>Macro &amp; Economic Data</h3><p class="asof-line">FRED series used in the Daily Economic Snapshot, plus the VIX dashboard.</p><div class="resource-grid"><a class="resource-card" href="https://fred.stlouisfed.org/" target="_blank" rel="noopener noreferrer"><p class="name">FRED Economic Data</p><p class="host">fred.stlouisfed.org</p><p class="blurb">St. Louis Fed ALFRED/FRED catalog. The report pulls public CSV series from here.</p></a><a class="resource-card" href="https://fred.stlouisfed.org/series/DGS10" target="_blank" rel="noopener noreferrer"><p class="name">FRED 10-Year Treasury Yield (DGS10)</p><p class="host">fred.stlouisfed.org</p><p class="blurb">Daily Treasury yield used in the macro strip.</p></a><a class="resource-card" href="https://fred.stlouisfed.org/series/T10Y2Y" target="_blank" rel="noopener noreferrer"><p class="name">FRED 10Y–2Y Spread (T10Y2Y)</p><p class="host">fred.stlouisfed.org</p><p class="blurb">Yield-curve slope.</p></a><a class="resource-card" href="https://fred.stlouisfed.org/series/PCEPILFE" target="_blank" rel="noopener noreferrer"><p class="name">FRED Core PCE (PCEPILFE)</p><p class="host">fred.stlouisfed.org</p><p class="blurb">Core PCE price index (YoY in the snapshot).</p></a><a class="resource-card" href="https://fred.stlouisfed.org/series/UNRATE" target="_blank" rel="noopener noreferrer"><p class="name">FRED Unemployment Rate (UNRATE)</p><p class="host">fred.stlouisfed.org</p><p class="blurb">Civilian unemployment rate (Sahm-style read in the snapshot).</p></a><a class="resource-card" href="https://www.cboe.com/tradable-products/vix" target="_blank" rel="noopener noreferrer"><p class="name">Cboe VIX Dashboard</p><p class="host">cboe.com</p><p class="blurb">VIX term structure and related products. (The underscore URL redirects here.)</p></a></div></div><div class="resource-cat"><h3>Screening, Charts &amp; Market Data</h3><p class="asof-line">Quick screens, charts, and a market-weight reference.</p><div class="resource-grid"><a class="resource-card" href="https://finviz.com/screener.ashx" target="_blank" rel="noopener noreferrer"><p class="name">Finviz Screener</p><p class="host">finviz.com</p><p class="blurb">Equity screener (redirects to the current stocks view).</p></a><a class="resource-card" href="https://finviz.com/insidertrading.ashx" target="_blank" rel="noopener noreferrer"><p class="name">Finviz Insider Trading</p><p class="host">finviz.com</p><p class="blurb">Optional Form 4 cross-check against EDGAR.</p></a><a class="resource-card" href="https://www.tradingview.com/" target="_blank" rel="noopener noreferrer"><p class="name">TradingView</p><p class="host">tradingview.com</p><p class="blurb">Charts and watchlists.</p></a><a class="resource-card" href="https://finance.yahoo.com/" target="_blank" rel="noopener noreferrer"><p class="name">Yahoo Finance</p><p class="host">finance.yahoo.com</p><p class="blurb">Quotes, filings, and the price history used by Judge.</p></a><a class="resource-card" href="https://www.slickcharts.com/sp500" target="_blank" rel="noopener noreferrer"><p class="name">Slickcharts S&amp;P 500</p><p class="host">slickcharts.com</p><p class="blurb">S&amp;P 500 constituents by index weight.</p></a></div></div><div class="resource-cat"><h3>Trader Expert Workspace &amp; Repos</h3><p class="asof-line">Reference only — research and paper work, not a live brokerage book.</p><div class="resource-grid"><a class="resource-card" href="https://github.com/ysalem2404/trading-dashboard" target="_blank" rel="noopener noreferrer"><p class="name">Trading Dashboard repo</p><p class="host">github.com</p><p class="blurb">Fetch-based Daily Dashboard (private repo intended). Do not enable GitHub Pages unless Yasser asks.</p></a><a class="resource-card" href="https://github.com/ysalem2404/fish-tank" target="_blank" rel="noopener noreferrer"><p class="name">Fish-Tank Muse lists</p><p class="host">github.com</p><p class="blurb">Source cited in Thalassa’s master file for Muse AI ticker and ETF lists.</p><p class="note">Public GitHub check returned 404 on Nov 30, 2026; the repo is likely private. The URL is the official source cited in the holdings file.</p></a></div></div></div></article>
+          </div>
+        </section>
+
+        <section class="dash-section" id="nautilus" aria-label="Nautilus">
+          <article class="card" id="nautilus-card" hidden>
+            <details id="nautilus-details">
+              <summary>Nautilus <span id="nautilus-status-label"></span></summary>
+              <p class="asof-line" id="nautilus-note"></p>
+              <div id="nautilus-body"></div>
+            </details>
+          </article>
         </section>
 
         <footer class="footer">
@@ -1469,7 +1542,6 @@ html[data-sidebar="collapsed"] .sidebar-collapse svg { transform: rotate(180deg)
       if (asof.text) holdChip.title = asof.text;
     }
     text($("headline"), meta.headline, "");
-    renderDecisions(actions);
 
     var scoreVal = score.display != null ? score.display : (score.value != null ? Number(score.value).toFixed(1) : "n/a");
     text($("score-value"), scoreVal, "n/a");
@@ -1537,6 +1609,8 @@ html[data-sidebar="collapsed"] .sidebar-collapse svg { transform: rotate(180deg)
     text($("disc-asof"), disc && disc.asof ? ("Scan as of " + disc.asof + " close · top unlisted candidates") : "n/a");
     renderDiscovery($("disc-list"), disc && Array.isArray(disc.candidates) ? disc.candidates : null);
 
+    renderInsiders(data.insiders);
+    renderResources(data.resources);
     renderNautilus(data.nautilus);
 
     text($("footer-disclaimer"), meta.footer_disclaimer, $("footer-disclaimer") && $("footer-disclaimer").textContent);
@@ -1736,70 +1810,6 @@ html[data-sidebar="collapsed"] .sidebar-collapse svg { transform: rotate(180deg)
     if (check.source) root.appendChild(el("p", "kpi-detail", check.source));
   }
 
-  function actionTitle(a) {
-    if (!a || typeof a === "string") return String(a || "n/a");
-    var tickers = Array.isArray(a.tickers) ? a.tickers : [];
-    if (a.verb === "Swap" && tickers.length === 2) {
-      return "Swap " + tickers[0] + " into " + tickers[1] + " in the " + (a.account || "") + ".";
-    }
-    if (a.verb === "Sell" && tickers.length >= 2) {
-      return "Sell " + tickers[0] + " in the " + (a.account || "") + " for the tax loss and park it in " + tickers[1] + ".";
-    }
-    if (a.verb === "Hold cash") return "Hold cash in the " + (a.account || "") + ".";
-    return (a.verb || "Action") + (tickers.length ? " " + tickers.join(", ") : "") + (a.account ? " in the " + a.account : "") + ".";
-  }
-
-  function actionRank(a, index) {
-    if (a && typeof a === "object") {
-      if (a.priority != null && a.priority !== "" && !isNaN(Number(a.priority))) return Number(a.priority);
-      if (a.urgency != null && a.urgency !== "" && !isNaN(Number(a.urgency))) return Number(a.urgency);
-      if (a.severity) {
-        var s = String(a.severity).toLowerCase();
-        if (s === "red") return 0;
-        if (s === "amber") return 1;
-        if (s === "teal") return 2;
-        return 3;
-      }
-    }
-    return index;
-  }
-
-  function topActions(actions, limit) {
-    var ranked = (Array.isArray(actions) ? actions : []).map(function (a, i) {
-      return { item: a, index: i, rank: actionRank(a, i) };
-    });
-    ranked.sort(function (x, y) {
-      if (x.rank !== y.rank) return x.rank - y.rank;
-      return x.index - y.index;
-    });
-    return ranked.slice(0, limit).map(function (row) { return row.item; });
-  }
-
-  function renderDecisions(actions) {
-    var root = $("decision-list");
-    if (!root) return;
-    clear(root);
-    var list = Array.isArray(actions) ? actions : [];
-    if (!list.length) {
-      var empty = el("li", "decision-item", "n/a — no actions in this report");
-      root.appendChild(empty);
-      return;
-    }
-    topActions(list, 3).forEach(function (a) {
-      var li = el("li", "decision-item");
-      if (typeof a === "string") {
-        li.textContent = a;
-        root.appendChild(li);
-        return;
-      }
-      li.appendChild(el("p", "decision-title", actionTitle(a)));
-      if (a.why) li.appendChild(el("p", "action-why", a.why));
-      var effects = [a.score_effect, a.risk_effect].filter(Boolean).join(" ");
-      if (effects) li.appendChild(el("p", "action-effect", effects));
-      root.appendChild(li);
-    });
-  }
-
   function renderActions(root, actions) {
     if (!root) return;
     clear(root);
@@ -1819,7 +1829,18 @@ html[data-sidebar="collapsed"] .sidebar-collapse svg { transform: rotate(180deg)
       li.setAttribute("data-text", a.text || "");
       var lead = el("div", "action-lead");
       lead.appendChild(el("span", "verb", a.verb || "Action"));
-      lead.appendChild(el("span", "", actionTitle(a)));
+      var tickers = Array.isArray(a.tickers) ? a.tickers : [];
+      var title = document.createElement("span");
+      if (a.verb === "Swap" && tickers.length === 2) {
+        title.textContent = "Swap " + tickers[0] + " into " + tickers[1] + " in the " + (a.account || "") + ".";
+      } else if (a.verb === "Sell" && tickers.length >= 2) {
+        title.textContent = "Sell " + tickers[0] + " in the " + (a.account || "") + " for the tax loss and park it in " + tickers[1] + ".";
+      } else if (a.verb === "Hold cash") {
+        title.textContent = "Hold cash in the " + (a.account || "") + ".";
+      } else {
+        title.textContent = ((a.verb || "Action") + (tickers.length ? " " + tickers.join(", ") : "") + (a.account ? " in the " + a.account : "") + ".");
+      }
+      lead.appendChild(title);
       li.appendChild(lead);
       if (a.size) li.appendChild(el("p", "action-why", a.size));
       if (a.why) li.appendChild(el("p", "action-why", a.why));
@@ -2193,6 +2214,155 @@ html[data-sidebar="collapsed"] .sidebar-collapse svg { transform: rotate(180deg)
     if (sections[0]) setActiveLink(sections[0].id);
   }
 
+
+  function renderInsiders(data) {
+    var root = $("insider-activity");
+    if (!root) return;
+    if (!data || !data.available) {
+      root.setAttribute("hidden", "");
+      root.setAttribute("data-state", "missing");
+      clear(root);
+      return;
+    }
+    root.removeAttribute("hidden");
+    clear(root);
+    var asof = data.asof || "n/a";
+    var windowDays = data.window_days || 30;
+    var source = data.source || "SEC EDGAR Form 4";
+    var asofLine = "As of " + asof + " · " + windowDays + "-day window · " + source + " · paper only";
+    var signals = Array.isArray(data.signals) ? data.signals : [];
+    var quiet = data.quiet || !signals.length;
+    root.className = "card insider-strip" + (quiet ? " quiet" : "");
+    root.setAttribute("data-state", quiet ? "quiet" : "active");
+    root.appendChild(el("h2", "", "Insider Activity (Form 4, 30d)"));
+    root.appendChild(el("p", "asof-line", asofLine));
+    if (quiet) {
+      root.appendChild(el("p", "insider-quiet", data.headline || "No material Form 4 activity in the last 30 days."));
+      return;
+    }
+    if (data.headline) root.appendChild(el("p", "insider-headline", data.headline));
+    var rows = el("div", "insider-rows", "");
+    signals.forEach(function (sig) {
+      var tone = band(sig && sig.tone);
+      var row = el("div", "insider-row " + tone, "");
+      var ticker = el("div", "insider-ticker", (sig && sig.ticker) || "n/a");
+      var body = el("div", "insider-body", "");
+      var title = el("p", "insider-title", "");
+      title.appendChild(badge(tone, (sig && sig.title) || "Form 4"));
+      var metaBits = [];
+      if (sig && sig.date) metaBits.push(sig.date);
+      if (sig && sig.value_display) metaBits.push(sig.value_display);
+      if (sig && sig.insiders) metaBits.push(sig.insiders + " insider" + (sig.insiders === 1 ? "" : "s"));
+      if (sig && sig.planned_10b5_1) metaBits.push("10b5-1 (noted)");
+      if (metaBits.length) {
+        var meta = el("span", "insider-meta", metaBits.join(" · "));
+        title.appendChild(document.createTextNode(" "));
+        title.appendChild(meta);
+      }
+      if (sig && sig.sec_url) {
+        var a = document.createElement("a");
+        a.className = "insider-sec";
+        a.href = sig.sec_url;
+        a.target = "_blank";
+        a.rel = "noopener noreferrer";
+        a.textContent = "SEC filing";
+        title.appendChild(document.createTextNode(" "));
+        title.appendChild(a);
+      }
+      body.appendChild(title);
+      if (sig && sig.detail) body.appendChild(el("p", "insider-detail", sig.detail));
+      row.appendChild(ticker);
+      row.appendChild(body);
+      rows.appendChild(row);
+    });
+    root.appendChild(rows);
+  }
+
+  function renderResources(data) {
+    var root = $("resources-mount");
+    if (!root) return;
+    // The section is already baked into the shell from the shared catalog.
+    // If data.json carries a newer catalog, refresh the cards.
+    if (!data || !Array.isArray(data.categories) || !data.categories.length) return;
+    var card = $("resources-card");
+    if (!card) return;
+    var cats = card.querySelector(".resource-cats");
+    if (!cats) return;
+    clear(cats);
+    data.categories.forEach(function (cat) {
+      var wrap = el("div", "resource-cat", "");
+      wrap.appendChild(el("h3", "", (cat && cat.title) || "Resources"));
+      if (cat && cat.blurb) wrap.appendChild(el("p", "asof-line", cat.blurb));
+      var grid = el("div", "resource-grid", "");
+      (cat.links || []).forEach(function (link) {
+        if (!link || !link.url) return;
+        var a = document.createElement("a");
+        a.className = "resource-card";
+        a.href = link.url;
+        a.target = "_blank";
+        a.rel = "noopener noreferrer";
+        a.appendChild(el("p", "name", link.title || link.url));
+        try {
+          var host = new URL(link.url, location.href).hostname.replace(/^www\./, "");
+          a.appendChild(el("p", "host", host));
+        } catch (err) {}
+        if (link.blurb) a.appendChild(el("p", "blurb", link.blurb));
+        if (link.note) a.appendChild(el("p", "note", link.note));
+        grid.appendChild(a);
+      });
+      wrap.appendChild(grid);
+      cats.appendChild(wrap);
+    });
+  }
+
+  function renderNautilus(data) {
+    var card = $("nautilus-card");
+    if (!card) return;
+    if (!data || typeof data !== "object") {
+      card.setAttribute("hidden", "");
+      return;
+    }
+    card.removeAttribute("hidden");
+    var status = data.status || data.health || "waiting";
+    text($("nautilus-status-label"), status, "");
+    var noteBits = [];
+    if (data.note) noteBits.push(data.note);
+    if (data.automation) noteBits.push(data.automation);
+    if (data.mode) noteBits.push(data.mode);
+    text($("nautilus-note"), noteBits.join(" · ") || "Paper / research only. Signals appear after the daily run.", "n/a");
+    var body = $("nautilus-body");
+    if (body) {
+      body.innerHTML = "";
+      if (data.health) body.appendChild(el("p", "asof-line", data.health));
+      var signals = Array.isArray(data.signals) ? data.signals : [];
+      if (signals.length) {
+        var table = document.createElement("table");
+        table.className = "data stack";
+        table.innerHTML = "<thead><tr><th>Symbol</th><th>Direction</th><th>Status</th></tr></thead>";
+        var tb = document.createElement("tbody");
+        signals.forEach(function (sig) {
+          var tr = document.createElement("tr");
+          tr.appendChild(el("td", "", (sig && sig.symbol) || "n/a"));
+          tr.appendChild(el("td", "", (sig && sig.direction) || "n/a"));
+          tr.appendChild(el("td", "", (sig && sig.status) || "n/a"));
+          tb.appendChild(tr);
+        });
+        table.appendChild(tb);
+        body.appendChild(table);
+      }
+      if (data.repo) {
+        var a = document.createElement("a");
+        a.href = data.repo;
+        a.textContent = "Nautilus integration repo";
+        a.rel = "noopener";
+        body.appendChild(a);
+      }
+    }
+    var details = $("nautilus-details");
+    var hasActive = Array.isArray(data.signals) && data.signals.some(function (s) { return s && s.active; });
+    if (details) details.open = !!hasActive;
+  }
+
   function syncOptionalNav(data) {
     var bh = data && data.black_horse && Array.isArray(data.black_horse.items) && data.black_horse.items.length;
     var link = document.querySelector('.nav-link[href="#lists"]');
@@ -2232,62 +2402,6 @@ html[data-sidebar="collapsed"] .sidebar-collapse svg { transform: rotate(180deg)
       var valueText = c.display || (isNaN(n) ? "n/a" : (n >= 0 ? "+" : "") + n.toFixed(2));
       root.appendChild(barRow(c.label || c.key || "n/a", width, valueText, fillBand));
     });
-  }
-
-  function nautilusHealthLine(health) {
-    if (health == null || health === "") return "";
-    if (typeof health === "string") return health;
-    if (typeof health === "object") return health.summary || health.line || "";
-    return String(health);
-  }
-
-  function renderNautilus(n) {
-    var summary = $("nautilus-summary");
-    var note = $("nautilus-note");
-    var health = $("nautilus-health");
-    var list = $("nautilus-signals");
-    var repo = $("nautilus-repo");
-    var details = document.querySelector("#nautilus details");
-    if (details) details.removeAttribute("open");
-
-    if (!n || typeof n !== "object") {
-      text(summary, "n/a", "n/a");
-      text(note, "", "");
-      text(health, "", "");
-      if (list) { clear(list); }
-      if (repo) { clear(repo); }
-      return;
-    }
-
-    text(summary, n.status, "n/a");
-    text(note, n.note, "");
-    var healthLine = nautilusHealthLine(n.health);
-    text(health, healthLine, "");
-    if (list) {
-      clear(list);
-      var signals = Array.isArray(n.signals) ? n.signals : [];
-      if (!signals.length) {
-        list.appendChild(el("li", "", "No signals yet."));
-      } else {
-        signals.forEach(function (s) {
-          s = s || {};
-          var inactive = s.active === false || /not yet active|await|pending/i.test(String(s.status || ""));
-          var label = (s.symbol || "n/a") + " · " + (s.status || (inactive ? "not yet active" : "n/a"));
-          list.appendChild(el("li", "", label));
-        });
-      }
-    }
-    if (repo) {
-      clear(repo);
-      if (n.repo) {
-        var link = el("a");
-        link.href = String(n.repo);
-        link.target = "_blank";
-        link.rel = "noopener noreferrer";
-        link.textContent = String(n.repo).replace(/^https?:\/\//, "");
-        repo.appendChild(link);
-      }
-    }
   }
 
   function renderReport(data) {
