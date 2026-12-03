@@ -326,6 +326,10 @@
       "type": "object",
       "description": "Velocity-gated X Pulse (signals/x_pulse/latest.json): material names, watch_chatter, quiet flag."
     },
+    "from_scratch": {
+      "type": "object",
+      "description": "Daily From-Scratch UTMA + SEP-IRA paper portfolios (signals/from_scratch/latest.json): 5-pillar composite, validity horizon, positions, sleeves, 1Y hypothetical curve, daily delta."
+    },
     "resources": {
       "type": "object",
       "description": "Catalog of reference links for the Resources tab (also in /workspace/trading-journal/resources.html).",

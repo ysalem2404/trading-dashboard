@@ -1299,6 +1299,83 @@ body.chart-modal-open { overflow: hidden; }
 .ob-chip.on { color: var(--teal-ink); background: var(--teal-bg); border-color: var(--teal); }
 .ob-math { margin: 2px 0 0; color: var(--muted); font-size: 12px; }
 .ob-foot { margin: 10px 0 0; color: var(--muted); font-size: 12px; }
+/* From-Scratch portfolios */
+.fs-switch { margin: 6px 0 12px; }
+.fs-kpi tr.fs-active td { background: var(--teal-bg); }
+.fs-kpi td strong { font-size: 16px; }
+.fs-mandate { color: var(--muted); font-size: 13px; margin: 8px 0 14px; }
+.fs-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 14px; }
+.fs-panel { background: var(--card-alt); border: 1px solid var(--line); border-radius: var(--radius, 12px); padding: 12px 14px; min-width: 0; }
+.fs-wide { grid-column: 1 / -1; }
+.fs-svg { width: 100%; height: auto; display: block; }
+.fs-panel .fs-svg[viewBox="0 0 200 120"] { max-width: 240px; margin: 0 auto; }
+.fs-pillars { display: grid; gap: 7px; margin-top: 8px; }
+.fs-pillar { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) 62px; gap: 8px; align-items: center; font-size: 12px; }
+.fs-p-label { color: var(--ink); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.fs-p-track { height: 8px; border-radius: 999px; background: var(--line); overflow: hidden; }
+.fs-p-fill { display: block; height: 100%; background: var(--teal); border-radius: 999px; }
+.fs-p-val { text-align: right; color: var(--muted); font-variant-numeric: tabular-nums; }
+.fs-alloc-bar { display: flex; height: 18px; border-radius: 6px; overflow: hidden; border: 1px solid var(--line); }
+.fs-seg { display: block; height: 100%; }
+.fs-alloc-legend { display: grid; gap: 6px; margin-top: 10px; }
+.fs-leg-row { display: grid; grid-template-columns: 12px minmax(0, 1.3fr) 52px auto minmax(0, 1.2fr); gap: 8px; align-items: center; font-size: 12px; }
+.fs-sw { width: 12px; height: 12px; border-radius: 3px; }
+.fs-leg-name { color: var(--ink); }
+.fs-leg-w { text-align: right; font-weight: 700; font-variant-numeric: tabular-nums; }
+.fs-leg-t { color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.fs-note { color: var(--muted); font-size: 12px; margin: 6px 0 0; }
+.fs-banner { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 16px; margin: 14px 0 10px; padding: 14px 16px; border-radius: var(--radius, 12px); border: 1px solid var(--line); background: var(--card-alt); box-shadow: inset 4px 0 0 var(--teal); }
+.fs-banner.amber { box-shadow: inset 4px 0 0 var(--amber); }
+.fs-banner.red { box-shadow: inset 4px 0 0 var(--red); }
+.fs-ban-k { color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: .06em; }
+.fs-ban-h { font-size: 28px; font-weight: 800; color: var(--teal-ink); }
+.fs-banner.amber .fs-ban-h { color: var(--amber-ink); }
+.fs-banner.red .fs-ban-h { color: var(--red-ink); }
+.fs-ban-mix { color: var(--muted); font-size: 12px; }
+.fs-ban-sus, .fs-ban-inv { margin: 0 0 6px; font-size: 13px; }
+.fs-delta { font-size: 13px; padding: 8px 12px; border: 1px dashed var(--chip-line); border-radius: 8px; margin: 0 0 12px; color: var(--ink); }
+.fs-hold td { vertical-align: top; }
+.fs-hold-wrap { overflow-x: auto !important; }
+.fs-hold { min-width: 980px; }
+.fs-nowrap { white-space: nowrap; }
+.fs-sleeve { min-width: 110px; }
+.fs-sig { min-width: 150px; }
+.fs-sig .badge { white-space: normal; }
+.fs-rets { font-variant-numeric: tabular-nums; font-size: 12px; }
+.fs-rk { color: var(--muted); display: inline-block; width: 30px; }
+.fs-hold .fs-w { font-weight: 700; font-variant-numeric: tabular-nums; }
+.fs-role { color: var(--muted); font-size: 11px; margin-top: 3px; }
+.fs-muted { color: var(--muted); }
+.fs-thesis { min-width: 260px; max-width: 420px; }
+.fs-th { margin: 0 0 4px; font-size: 12px; }
+.fs-sus { margin: 0; font-size: 12px; color: var(--muted); }
+.fs-foot { margin-top: 12px; }
+.fs-foot summary { cursor: pointer; color: var(--teal-ink); font-weight: 600; font-size: 13px; }
+.fs-formula { font-size: 12px; margin: 8px 0 2px; }
+.fs-pre { font-size: 11px; white-space: pre-wrap; word-break: break-word; background: var(--card-alt); border: 1px solid var(--line); border-radius: 8px; padding: 6px 8px; color: var(--muted); margin: 0; }
+.fs-disc { font-size: 12px; color: var(--muted); font-weight: 600; margin: 10px 0 0; }
+@media (max-width: 900px) {
+  .fs-grid { grid-template-columns: minmax(0, 1fr); }
+  .fs-banner { grid-template-columns: minmax(0, 1fr); }
+  .fs-leg-row { grid-template-columns: 12px minmax(0, 1fr) 48px auto; }
+  .fs-leg-t { display: none; }
+  .fs-thesis { max-width: none; min-width: 0; }
+  .fs-hold { min-width: 0; }
+  .fs-kpi-wrap, .fs-hold-wrap { overflow-x: auto !important; }
+  .fs-kpi { min-width: 640px; }
+  table.stack.fs-hold tr { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-areas: "ticker weight" "sleeve hz" "judge rets" "vol sig" "thesis thesis"; gap: 6px 12px; }
+  table.stack.fs-hold td.ticker { grid-area: ticker; }
+  table.stack.fs-hold td.fs-w { grid-area: weight; text-align: right; font-size: 18px; }
+  table.stack.fs-hold td.fs-sleeve { grid-area: sleeve; min-width: 0; }
+  table.stack.fs-hold td.fs-hz { grid-area: hz; justify-self: end; text-align: right; }
+  table.stack.fs-hold td.fs-judge { grid-area: judge; }
+  table.stack.fs-hold td.fs-rets { grid-area: rets; justify-self: end; }
+  table.stack.fs-hold td.fs-vol { grid-area: vol; }
+  table.stack.fs-hold td.fs-sig { grid-area: sig; justify-self: end; min-width: 0; text-align: right; }
+  table.stack.fs-hold td.fs-thesis { grid-area: thesis; }
+  table.stack.fs-hold td.fs-judge::before, table.stack.fs-hold td.fs-vol::before { content: attr(data-label) " "; color: var(--muted); font-size: 11px; margin-right: 4px; }
+}
+
 .xp-watch { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
 @media (max-width: 640px) { .ob-row, .xp-row { grid-template-columns: 1fr; } }
 
@@ -1322,6 +1399,7 @@ body.chart-modal-open { overflow: hidden; }
         <a class="nav-link" href="#opportunities" aria-label="Opportunities"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19V9l5 3 3-7 3 7 5-3v10z"/></svg><span class="nav-label">Opportunities</span></a>
         <a class="nav-link" href="#regime" aria-label="Regime"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19h16M6 19V9m6 10V5m6 14v-7"/></svg><span class="nav-label">Regime</span></a>
         <a class="nav-link" href="#portfolio" aria-label="Portfolio Health"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h16v11H4z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span class="nav-label">Portfolio Health</span></a>
+        <a class="nav-link" href="#from-scratch" aria-label="From-Scratch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M3 12h18"/><circle cx="12" cy="12" r="8"/></svg><span class="nav-label">From-Scratch</span></a>
         <a class="nav-link" href="#lists" aria-label="Black Horse / Lists"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12"/><circle cx="4" cy="6" r="1.2" fill="currentColor" stroke="none"/><circle cx="4" cy="12" r="1.2" fill="currentColor" stroke="none"/><circle cx="4" cy="18" r="1.2" fill="currentColor" stroke="none"/></svg><span class="nav-label">Black Horse / Lists</span></a>
         <a class="nav-link" href="#discovery" aria-label="Discovery"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polygon points="12,7 14.5,12 12,17 9.5,12"/></svg><span class="nav-label">Discovery</span></a>
         <a class="nav-link" href="#report" aria-label="Report"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h6"/></svg><span class="nav-label">Report</span></a>
@@ -1461,6 +1539,14 @@ body.chart-modal-open { overflow: hidden; }
             <ul class="actions" id="actions"></ul>
             <p class="section-label" style="margin-top:16px">Per-list average scores</p>
             <div class="bars" id="list-bars"></div>
+          </article>
+        </section>
+
+        <section class="dash-section" id="from-scratch" aria-label="From-Scratch Portfolios">
+          <article class="card fs-card" id="fs-card">
+            <h2>From-Scratch Portfolios</h2>
+            <p class="asof-line" id="fs-asof">…</p>
+            <div id="fs-root"></div>
           </article>
         </section>
 
@@ -1889,6 +1975,7 @@ body.chart-modal-open { overflow: hidden; }
     renderOppBoard(data.opportunity_board);
     renderInsiders(data.insiders);
     renderXPulse(data.x_pulse);
+    renderFromScratch(data.from_scratch);
     renderResources(data.resources);
     renderNautilus(data.nautilus);
 
@@ -2642,6 +2729,300 @@ body.chart-modal-open { overflow: hidden; }
     var c = data.counts || {};
     var hits = c.layer_hits || {};
     root.appendChild(el("p", "ob-foot", "Layer hits today: Insider " + (hits.insider || 0) + " · Edge " + (hits.edge || 0) + " · X " + (hits.x || 0) + ". Single-layer names appear only as Insider cluster buys or holdings at severe risk. Research/paper only. Not financial advice."));
+  }
+
+  // ---------------------------------------------------------------- From-Scratch portfolios
+  var fsState = { acct: null };
+
+  function fsNum(v, d) {
+    if (v === null || v === undefined || isNaN(Number(v))) return "n/a";
+    return Number(v).toFixed(d === undefined ? 1 : d);
+  }
+
+  function fsPctAbs(v) {
+    if (v === null || v === undefined || isNaN(Number(v))) return "n/a";
+    return (Number(v) * 100).toFixed(1) + "%";
+  }
+
+  function fsHzTone(h) {
+    if (h === "Annual") return "teal";
+    if (h === "Quarterly") return "amber";
+    if (h === "Weekly") return "red";
+    return "grey";
+  }
+
+  function fsSvg(w, h, label) {
+    var s = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    s.setAttribute("viewBox", "0 0 " + w + " " + h);
+    s.setAttribute("role", "img");
+    s.setAttribute("aria-label", label);
+    s.setAttribute("class", "fs-svg");
+    return s;
+  }
+
+  function fsNode(tag, attrs, txt) {
+    var n = document.createElementNS("http://www.w3.org/2000/svg", tag);
+    Object.keys(attrs || {}).forEach(function (k) { n.setAttribute(k, attrs[k]); });
+    if (txt !== undefined) n.textContent = String(txt);
+    return n;
+  }
+
+  function fsGauge(score) {
+    var s = fsSvg(200, 120, "Composite score " + fsNum(score) + " out of 100");
+    var cx = 100, cy = 100, r = 80;
+    function pt(frac) {
+      var a = Math.PI * (1 - frac);
+      return [cx + r * Math.cos(a), cy - r * Math.sin(a)];
+    }
+    var p0 = pt(0), p1 = pt(1);
+    s.appendChild(fsNode("path", { d: "M" + p0[0] + " " + p0[1] + " A" + r + " " + r + " 0 0 1 " + p1[0] + " " + p1[1], fill: "none", stroke: "var(--line)", "stroke-width": "14", "stroke-linecap": "round" }));
+    var t0 = pt(0.9), t1 = pt(0.95);
+    s.appendChild(fsNode("path", { d: "M" + t0[0] + " " + t0[1] + " A" + r + " " + r + " 0 0 1 " + t1[0] + " " + t1[1], fill: "none", stroke: "var(--green)", "stroke-width": "18", opacity: "0.35" }));
+    var f = Math.max(0, Math.min(1, Number(score) / 100));
+    var pe = pt(f);
+    s.appendChild(fsNode("path", { d: "M" + p0[0] + " " + p0[1] + " A" + r + " " + r + " 0 0 1 " + pe[0] + " " + pe[1], fill: "none", stroke: "var(--teal)", "stroke-width": "14", "stroke-linecap": "round" }));
+    s.appendChild(fsNode("text", { x: cx, y: cy - 14, "text-anchor": "middle", "font-size": "34", "font-weight": "800", fill: "var(--ink)" }, fsNum(score)));
+    s.appendChild(fsNode("text", { x: cx, y: cy + 6, "text-anchor": "middle", "font-size": "12", fill: "var(--muted)" }, "/ 100 · target 90–95"));
+    return s;
+  }
+
+  function fsCurve(curve, benchLabel) {
+    var s = fsSvg(960, 230, "1Y hypothetical portfolio vs SPY");
+    if (!curve || !curve.port || curve.port.length < 2) return s;
+    var series = [["Portfolio", curve.port, "var(--teal)", "3"], ["SPY", curve.spy, "var(--muted)", "1.8"]];
+    if (curve.bench) series.push([benchLabel || "Bench", curve.bench, "var(--amber)", "1.6"]);
+    var lo = Infinity, hi = -Infinity;
+    series.forEach(function (sr) { (sr[1] || []).forEach(function (v) { if (v < lo) lo = v; if (v > hi) hi = v; }); });
+    var pad = (hi - lo) * 0.08 || 0.01; lo -= pad; hi += pad;
+    var L = 44, R = 952, T = 14, B = 204, n = curve.port.length;
+    function X(i) { return L + (R - L) * i / (n - 1); }
+    function Y(v) { return B - (B - T) * (v - lo) / (hi - lo); }
+    [lo + pad, 1, hi - pad].forEach(function (g) {
+      if (g < lo || g > hi) return;
+      s.appendChild(fsNode("line", { x1: L, x2: R, y1: Y(g), y2: Y(g), stroke: "var(--line)", "stroke-dasharray": g === 1 ? "0" : "3 4" }));
+      s.appendChild(fsNode("text", { x: L - 6, y: Y(g) + 4, "text-anchor": "end", "font-size": "10", fill: "var(--muted)" }, ((g - 1) * 100 >= 0 ? "+" : "") + ((g - 1) * 100).toFixed(0) + "%"));
+    });
+    series.forEach(function (sr) {
+      var arr = sr[1] || [];
+      if (arr.length < 2) return;
+      var d = "";
+      arr.forEach(function (v, i) { d += (i ? "L" : "M") + X(i).toFixed(1) + " " + Y(v).toFixed(1); });
+      s.appendChild(fsNode("path", { d: d, fill: "none", stroke: sr[2], "stroke-width": sr[3], "stroke-linejoin": "round" }));
+    });
+    var dates = curve.dates || [];
+    if (dates.length) {
+      s.appendChild(fsNode("text", { x: L, y: 224, "font-size": "10", fill: "var(--muted)" }, dates[0]));
+      s.appendChild(fsNode("text", { x: R, y: 224, "text-anchor": "end", "font-size": "10", fill: "var(--muted)" }, dates[dates.length - 1]));
+    }
+    var lx = L + 8;
+    series.forEach(function (sr) {
+      var last = sr[1][sr[1].length - 1];
+      s.appendChild(fsNode("rect", { x: lx, y: T + 2, width: 10, height: 3, fill: sr[2] }));
+      var lbl = sr[0] + " " + ((last - 1) * 100 >= 0 ? "+" : "") + ((last - 1) * 100).toFixed(1) + "%";
+      s.appendChild(fsNode("text", { x: lx + 14, y: T + 7, "font-size": "11", fill: "var(--ink)" }, lbl));
+      lx += 14 + lbl.length * 6.4 + 14;
+    });
+    return s;
+  }
+
+  var FS_COLORS = ["#1A9E9E", "#2E9E5B", "#F2A541", "#5B8DEF", "#B07CF0", "#E06C9F", "#7FC8C8", "#C9B458", "#8A8F98", "#4FB3D9", "#D97F4F", "#6FCF97"];
+
+  function fsAlloc(sleeves) {
+    var wrap = el("div", "fs-alloc", "");
+    var bar = el("div", "fs-alloc-bar", "");
+    var legend = el("div", "fs-alloc-legend", "");
+    (sleeves || []).forEach(function (s, i) {
+      var seg = el("span", "fs-seg", "");
+      seg.style.width = Number(s.weight) + "%";
+      seg.style.background = FS_COLORS[i % FS_COLORS.length];
+      seg.title = s.sleeve + " " + fsNum(s.weight) + "%";
+      bar.appendChild(seg);
+      var row = el("div", "fs-leg-row", "");
+      var sw = el("span", "fs-sw", ""); sw.style.background = FS_COLORS[i % FS_COLORS.length];
+      row.appendChild(sw);
+      row.appendChild(el("span", "fs-leg-name", s.sleeve));
+      row.appendChild(el("span", "fs-leg-w", fsNum(s.weight) + "%"));
+      row.appendChild(badge(fsHzTone(s.horizon), s.horizon));
+      row.appendChild(el("span", "fs-leg-t", (s.tickers || []).join(", ")));
+      legend.appendChild(row);
+    });
+    wrap.appendChild(bar); wrap.appendChild(legend);
+    return wrap;
+  }
+
+  function fsPillars(pillars) {
+    var box = el("div", "fs-pillars", "");
+    (pillars || []).forEach(function (p) {
+      var row = el("div", "fs-pillar", "");
+      row.title = p.formula || "";
+      row.appendChild(el("span", "fs-p-label", p.label));
+      var track = el("span", "fs-p-track", "");
+      var fill = el("span", "fs-p-fill", "");
+      fill.style.width = Math.max(0, Math.min(100, 100 * Number(p.score) / Number(p.max))) + "%";
+      track.appendChild(fill);
+      row.appendChild(track);
+      row.appendChild(el("span", "fs-p-val", fsNum(p.score) + " / " + p.max));
+      box.appendChild(row);
+    });
+    return box;
+  }
+
+  function fsKpiStrip(fs, active, onPick) {
+    var wrap = el("div", "table-wrap fs-kpi-wrap", "");
+    var t = el("table", "data fs-kpi", "");
+    var thead = el("thead"); var hr = el("tr");
+    ["Account", "Composite", "Validity", "Holding / Tactical", "1Y (hyp.)", "Vol", "Max DD", "Avg pair corr"].forEach(function (h) { hr.appendChild(el("th", "", h)); });
+    thead.appendChild(hr); t.appendChild(thead);
+    var tb = el("tbody");
+    ["utma", "sep_ira"].forEach(function (k) {
+      var p = fs.portfolios[k]; if (!p) return;
+      var tr = el("tr", k === active ? "fs-active" : "");
+      tr.style.cursor = "pointer";
+      tr.addEventListener("click", function () { onPick(k); });
+      tr.appendChild(el("td", "", p.short));
+      var c = el("td", ""); c.appendChild(el("strong", "", fsNum(p.composite.score))); c.appendChild(document.createTextNode(" / 100")); tr.appendChild(c);
+      var v = el("td", ""); v.appendChild(badge(fsHzTone(p.validity.horizon), p.validity.horizon)); tr.appendChild(v);
+      var m = p.validity.mix || {};
+      tr.appendChild(el("td", "", fsPctAbs(m.long_term_holding) + " / " + fsPctAbs((m.tactical_sleeve || 0) + (m.short_term_trade || 0))));
+      var r1 = el("td", pctClass(p.stats.ret_1y), fmtPct(p.stats.ret_1y)); tr.appendChild(r1);
+      tr.appendChild(el("td", "", fsPctAbs(p.stats.vol)));
+      tr.appendChild(el("td", "val down", fmtPct(p.stats.max_dd)));
+      tr.appendChild(el("td", "", fsNum(p.stats.avg_pair_corr, 2)));
+      tb.appendChild(tr);
+    });
+    t.appendChild(tb); wrap.appendChild(t);
+    return wrap;
+  }
+
+  function fsHoldings(rows) {
+    var wrap = el("div", "table-wrap fs-hold-wrap", "");
+    var t = el("table", "data stack fs-hold", "");
+    var thead = el("thead"); var hr = el("tr");
+    ["Ticker", "Weight", "Sleeve", "Horizon / Role", "Judge", "1D / 90D / 1Y", "Vol", "Signal", "Thesis · Sustainability"].forEach(function (h) { hr.appendChild(el("th", "", h)); });
+    thead.appendChild(hr); t.appendChild(thead);
+    var tb = el("tbody");
+    (rows || []).forEach(function (r) {
+      var tr = el("tr");
+      var tc = tickerCell(r.ticker, r.name);
+      tc.setAttribute("data-label", "Ticker");
+      tc.appendChild(el("div", "fs-role", r.type));
+      tr.appendChild(tc);
+      function td(lbl, txt, cls) { var d = el("td", cls || "", txt); d.setAttribute("data-label", lbl); tr.appendChild(d); return d; }
+      td("Weight", fsNum(r.weight) + "%", "fs-w");
+      td("Sleeve", r.sleeve, "fs-sleeve");
+      var hz = td("Horizon / Role", "", "fs-nowrap fs-hz");
+      hz.appendChild(badge(fsHzTone(r.horizon), r.horizon));
+      hz.appendChild(el("div", "fs-role", r.role));
+      var j = td("Judge", "", "fs-nowrap fs-judge");
+      if (r.judge === null || r.judge === undefined) j.appendChild(el("span", "fs-muted", "n/a"));
+      else { j.appendChild(el("strong", "", fsNum(r.judge))); if (r.judge_label) j.appendChild(el("div", "fs-role", r.judge_label)); }
+      if (r.type === "Stock" && r.quality) j.appendChild(el("div", "fs-role", "Quality " + r.quality));
+      var rt = td("1D / 90D / 1Y", "", "fs-nowrap fs-rets");
+      [["1D", r.ret_1d], ["90D", r.ret_90d], ["1Y", r.ret_1y]].forEach(function (x) {
+        var line = el("div", "", "");
+        line.appendChild(el("span", "fs-rk", x[0] + " "));
+        line.appendChild(el("span", pctClass(x[1]), fmtPct(x[1])));
+        rt.appendChild(line);
+      });
+      td("Vol", fsPctAbs(r.vol_1y), "fs-nowrap fs-vol");
+      var sg = td("Signal", "", "fs-sig");
+      sg.appendChild(badge((r.pill && r.pill.tone) || "grey", (r.pill && r.pill.text) || "n/a"));
+      var th = td("Thesis · Sustainability", "", "fs-thesis");
+      th.appendChild(el("p", "fs-th", r.thesis));
+      th.appendChild(el("p", "fs-sus", r.sustainability));
+      tb.appendChild(tr);
+    });
+    t.appendChild(tb); wrap.appendChild(t);
+    return wrap;
+  }
+
+  function renderFromScratch(fs) {
+    var root = $("fs-root");
+    if (!root) return;
+    clear(root);
+    if (!fs || !fs.available || !fs.portfolios) {
+      text($("fs-asof"), "From-scratch portfolios unavailable in this build.", "n/a");
+      return;
+    }
+    text($("fs-asof"), "As of " + fs.asof + " close · built daily after the close from live caches · " + (fs.method && fs.method.universe ? fs.method.universe : ""), "n/a");
+    if (!fsState.acct || !fs.portfolios[fsState.acct]) fsState.acct = "utma";
+    function draw() {
+      clear(root);
+      var p = fs.portfolios[fsState.acct];
+      var pills = el("div", "ob-pills fs-switch", "");
+      pills.setAttribute("role", "tablist");
+      ["utma", "sep_ira"].forEach(function (k) {
+        var q = fs.portfolios[k]; if (!q) return;
+        var b = el("button", "ob-pill" + (k === fsState.acct ? " active" : ""), q.label);
+        b.type = "button";
+        b.setAttribute("role", "tab");
+        b.setAttribute("aria-selected", k === fsState.acct ? "true" : "false");
+        b.setAttribute("data-acct", k);
+        b.addEventListener("click", function () { fsState.acct = k; draw(); });
+        pills.appendChild(b);
+      });
+      root.appendChild(pills);
+      root.appendChild(fsKpiStrip(fs, fsState.acct, function (k) { fsState.acct = k; draw(); }));
+      root.appendChild(el("p", "fs-mandate", p.mandate));
+
+      var grid = el("div", "fs-grid", "");
+      var g1 = el("div", "fs-panel", "");
+      g1.appendChild(el("p", "section-label", "Composite score"));
+      g1.appendChild(fsGauge(p.composite.score));
+      g1.appendChild(fsPillars(p.composite.pillars));
+      var g2 = el("div", "fs-panel", "");
+      g2.appendChild(el("p", "section-label", "Sleeve allocation · " + p.mix.stocks + " stocks / " + p.mix.etfs + " ETFs-funds (" + fsNum(p.mix.stock_weight) + "% / " + fsNum(p.mix.etf_weight) + "%)"));
+      g2.appendChild(fsAlloc(p.sleeves));
+      var g3 = el("div", "fs-panel fs-wide", "");
+      g3.appendChild(el("p", "section-label", "1Y hypothetical portfolio vs SPY" + (p.stats.bench_label && p.stats.bench_label !== "SPY" ? " and " + p.stats.bench_label : "")));
+      g3.appendChild(fsCurve(p.curve, p.stats.bench_label));
+      g3.appendChild(el("p", "fs-note", "Hypothetical backtested paper construction — not live performance. Constant target weights, daily rebalanced, total-return closes, no costs or taxes. Sharpe " + fsNum(p.stats.sharpe, 2) + " · vol " + fsPctAbs(p.stats.vol) + " (SPY " + fsPctAbs(p.stats.spy_vol) + ") · max DD " + fmtPct(p.stats.max_dd) + " (SPY " + fmtPct(p.stats.spy_max_dd) + ") · 90D " + fmtPct(p.stats.ret_90d) + " vs SPY " + fmtPct(p.stats.spy_90d) + "."));
+      grid.appendChild(g1); grid.appendChild(g2); grid.appendChild(g3);
+      root.appendChild(grid);
+
+      var v = p.validity || {};
+      var ban = el("div", "fs-banner " + fsHzTone(v.horizon), "");
+      var bl = el("div", "fs-ban-left", "");
+      bl.appendChild(el("div", "fs-ban-k", "Validity horizon"));
+      bl.appendChild(el("div", "fs-ban-h", v.horizon || "n/a"));
+      var mx = v.mix || {};
+      bl.appendChild(el("div", "fs-ban-mix", "Long-Term Holding " + fsPctAbs(mx.long_term_holding) + " · Tactical " + fsPctAbs(mx.tactical_sleeve) + " · Short-Term Trade " + fsPctAbs(mx.short_term_trade)));
+      var br = el("div", "fs-ban-right", "");
+      br.appendChild(el("p", "fs-ban-sus", v.sustainability || ""));
+      var inv = el("p", "fs-ban-inv", "");
+      inv.appendChild(el("strong", "", "Invalidation trigger: "));
+      inv.appendChild(document.createTextNode(v.invalidation || "n/a"));
+      br.appendChild(inv);
+      ban.appendChild(bl); ban.appendChild(br);
+      root.appendChild(ban);
+
+      var d = p.delta || {};
+      var ds = el("div", "fs-delta", "");
+      ds.appendChild(el("strong", "", "Daily delta: "));
+      ds.appendChild(document.createTextNode(d.note || "n/a"));
+      if (d.score_change !== null && d.score_change !== undefined) ds.appendChild(document.createTextNode(" · composite " + (d.score_change >= 0 ? "+" : "") + fsNum(d.score_change, 2) + " pts"));
+      root.appendChild(ds);
+
+      root.appendChild(el("p", "section-label", "Holdings (" + p.positions.length + " positions, weights sum to " + fsNum(p.positions.reduce(function (a, r) { return a + Number(r.weight); }, 0)) + "%) · click a ticker for its 2Y chart"));
+      root.appendChild(fsHoldings(p.positions));
+
+      var foot = el("div", "fs-foot", "");
+      var det = el("details", "", "");
+      det.appendChild(el("summary", "", "Scoring formulas & inputs (auditable)"));
+      (p.composite.pillars || []).forEach(function (pl) {
+        det.appendChild(el("p", "fs-formula", pl.label + " (" + fsNum(pl.score, 2) + "/" + pl.max + "): " + pl.formula));
+        var inp = {};
+        Object.keys(pl.inputs || {}).forEach(function (k) { if (k !== "label") inp[k] = pl.inputs[k]; });
+        det.appendChild(el("pre", "fs-pre", JSON.stringify(inp)));
+      });
+      if (fs.method && fs.method.caveat) det.appendChild(el("p", "fs-formula", "Caveat: " + fs.method.caveat));
+      if (fs.method && fs.method.exclusions) det.appendChild(el("p", "fs-formula", "Exclusions: " + fs.method.exclusions.crypto_rule + "; " + fs.method.exclusions.leveraged_rule + ". Crypto tickers in portfolios: " + ((fs.method.exclusions.crypto_hits_in_portfolios || []).length ? fs.method.exclusions.crypto_hits_in_portfolios.join(", ") : "none") + "."));
+      foot.appendChild(det);
+      foot.appendChild(el("p", "fs-disc", "Research/paper only. Not financial advice."));
+      root.appendChild(foot);
+    }
+    draw();
+    loadDiscoveryCharts();
   }
 
   function renderXPulse(data) {
