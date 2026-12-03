@@ -7,7 +7,7 @@
     "date_label": "Thu Dec 3, 2026",
     "generated": "2026-12-03T09:13:16",
     "generated_label": "Thu Dec 3, 2026, 9:13 AM ET",
-    "exported_at": "Thu Dec 3, 2026, 10:14 AM ET",
+    "exported_at": "Thu Dec 3, 2026, 12:22 PM ET",
     "headline": "Risk-off regime (\u22120.43). Judge score 60.3/100 on scored holdings (IMPROVE). Cash and FXNAX are held and are not in that average. 9 red and 30 amber flags, alert. Top discovery KNTK (+9.2%).",
     "disclaimer": "Paper / research only \u00b7 Not financial advice",
     "footer_disclaimer": "Paper / research only. Not financial advice. No brokerage access; nothing on this page places or recommends a trade.",
@@ -3959,7 +3959,7 @@
   },
   "opportunity_board": {
     "asof": "2026-12-03",
-    "generated": "2026-12-03T10:14:35",
+    "generated": "2026-12-03T12:22:19",
     "weights": {
       "insider": 0.4,
       "edge_discovery": 0.35,
@@ -3970,10 +3970,10 @@
     "counts": {
       "opportunities": 10,
       "red_flags": 5,
-      "conflicts": 2,
+      "conflicts": 0,
       "layer_hits": {
         "insider": 88,
-        "edge": 59,
+        "edge": 58,
         "x": 1
       }
     },
@@ -4267,6 +4267,35 @@
     ],
     "red_flags": [
       {
+        "ticker": "PANW",
+        "name": "Palo Alto Networks, Inc.",
+        "tag": "red_flag",
+        "label": "Single layer",
+        "agreement": "single",
+        "layers": {
+          "insider": true,
+          "edge": false,
+          "x": false,
+          "muse": true
+        },
+        "i": -0.9,
+        "e": 0,
+        "x": 0.0,
+        "m": 1.0,
+        "raw_dir": -36.0,
+        "A": 1.0,
+        "board_score": -46.0,
+        "k": 1,
+        "is_holding": true,
+        "is_black_horse": true,
+        "muse_context": [
+          "holding/Black Horse/Book",
+          "Muse theme/watchlist"
+        ],
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/1327567/000121923126000010/0001219231-26-000010-index.html",
+        "reason": "Insider: unscheduled sale $37.15M"
+      },
+      {
         "ticker": "AAPL",
         "name": "Apple Inc.",
         "tag": "red_flag",
@@ -4381,96 +4410,9 @@
         ],
         "sec_url": "https://www.sec.gov/Archives/edgar/data/8670/000122520826009120/0001225208-26-009120-index.html",
         "reason": "Insider: unscheduled sale $425K"
-      },
-      {
-        "ticker": "ANT",
-        "name": "Anthropic, PBC Class A Common Stock",
-        "tag": "red_flag",
-        "label": "Single layer",
-        "agreement": "single",
-        "layers": {
-          "insider": true,
-          "edge": false,
-          "x": false,
-          "muse": true
-        },
-        "i": -0.9,
-        "e": 0,
-        "x": 0.0,
-        "m": 1.0,
-        "raw_dir": -36.0,
-        "A": 1.0,
-        "board_score": -46.0,
-        "k": 1,
-        "is_holding": false,
-        "is_black_horse": true,
-        "muse_context": [
-          "Black Horse",
-          "Muse theme/watchlist"
-        ],
-        "sec_url": "https://www.sec.gov/Archives/edgar/data/2130357/000215794726000004/0002157947-26-000004-index.html",
-        "reason": "Insider: unscheduled sale $280.41M (IPO/offering)"
       }
     ],
-    "conflicts": [
-      {
-        "ticker": "PANW",
-        "name": "Palo Alto Networks, Inc.",
-        "tag": "conflict",
-        "label": "Conflict / Watch",
-        "agreement": "conflict",
-        "layers": {
-          "insider": true,
-          "edge": true,
-          "x": false,
-          "muse": true
-        },
-        "i": -0.9,
-        "e": 0.45,
-        "x": 0.0,
-        "m": 1.0,
-        "raw_dir": -20.25,
-        "A": 0.65,
-        "board_score": -23.2,
-        "k": 2,
-        "is_holding": true,
-        "is_black_horse": true,
-        "muse_context": [
-          "holding/Black Horse/Book",
-          "Muse theme/watchlist"
-        ],
-        "sec_url": "https://www.sec.gov/Archives/edgar/data/1327567/000121923126000010/0001219231-26-000010-index.html",
-        "reason": "Insider: unscheduled sale $37.15M | Edge: midday scan: PANW up +14.97% (premarket/intraday move), z=+3.7"
-      },
-      {
-        "ticker": "PCAR",
-        "name": "PACCAR Inc",
-        "tag": "conflict",
-        "label": "Conflict / Watch",
-        "agreement": "conflict",
-        "layers": {
-          "insider": true,
-          "edge": true,
-          "x": false,
-          "muse": true
-        },
-        "i": -0.9,
-        "e": 0.45,
-        "x": 0.0,
-        "m": 0.35,
-        "raw_dir": -20.25,
-        "A": 0.65,
-        "board_score": -16.7,
-        "k": 2,
-        "is_holding": false,
-        "is_black_horse": false,
-        "muse_context": [
-          "Muse theme/watchlist"
-        ],
-        "sec_url": "https://www.sec.gov/Archives/edgar/data/75362/000122520826008740/0001225208-26-008740-index.html",
-        "reason": "Insider: unscheduled sale $0K | Edge: midday scan: PCAR up +4.65% (premarket/intraday move), z=+4.6"
-      }
-    ],
+    "conflicts": [],
     "disclaimer": "Research/paper only. Not financial advice.",
     "available": true
   },
@@ -4751,7 +4693,7 @@
   },
   "from_scratch": {
     "asof": "2026-12-03",
-    "generated": "2026-12-03T10:14:47",
+    "generated": "2026-12-03T12:22:24",
     "title": "From-Scratch Portfolios (UTMA + SEP-IRA)",
     "disclaimer": "Research/paper only. Not financial advice.",
     "method": {
@@ -4860,6 +4802,7 @@
           ],
           "leveraged": [],
           "stale": [
+            "ANT",
             "FSKAX",
             "FTIHX",
             "FXNAX",
@@ -4870,7 +4813,7 @@
             "ABBV",
             "ACHR",
             "ADP",
-            "ANT"
+            "PANW"
           ]
         },
         "crypto_hits_in_portfolios": []
@@ -8796,7 +8739,7 @@
   },
   "congress": {
     "available": true,
-    "generated": "2026-12-03T10:14:49",
+    "generated": "2026-12-03T12:22:26",
     "ref_date": "2026-12-03",
     "source": "House Clerk PTR PDFs + Senate eFD (congress/trades.csv knowledge base)",
     "kpis": {
@@ -26219,9 +26162,9 @@
   },
   "bluf": {
     "opportunity_board": {
-      "what": "All 15 board names are single-layer, so this is a watch-list of single catalysts, not confirmed convergence. The lead, APLD (+50), rests on insider alone.",
-      "caveat": "Board leans on Form 4 (88 insider vs 59 edge vs 1 X hits), so it inherits insider-data quirks (lag, option exercises, small-dollar/high-% sales); X contributes almost nothing today and Muse is only a context multiplier, not an independent vote.",
-      "trigger": "Strengthens: a second layer on APLD (Edge score or X velocity \u22652.0\u00d7) or a close above its 50-day on \u22651.5\u00d7 volume. Weakens: follow-on insider selling at AAPL-type red flags or APLD losing its 200-day; any layer flipping sign puts it in Conflicts.",
+      "what": "All 15 board names are single-layer, so this is a watch-list of single catalysts, not confirmed convergence. The lead, APLD (+50), rests on insider alone. Held/paper-book names on the board: PANW.",
+      "caveat": "Board leans on Form 4 (88 insider vs 58 edge vs 1 X hits), so it inherits insider-data quirks (lag, option exercises, small-dollar/high-% sales); X contributes almost nothing today and Muse is only a context multiplier, not an independent vote.",
+      "trigger": "Strengthens: a second layer on APLD (Edge score or X velocity \u22652.0\u00d7) or a close above its 50-day on \u22651.5\u00d7 volume. Weakens: follow-on insider selling at PANW-type red flags or APLD losing its 200-day; any layer flipping sign puts it in Conflicts.",
       "basis": [
         "asof 2026-12-03",
         "10 opps / 5 red flags"
