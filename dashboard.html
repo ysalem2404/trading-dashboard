@@ -1386,6 +1386,38 @@ body.chart-modal-open { overflow: hidden; }
 @media (max-width: 640px) { .ob-row, .xp-row { grid-template-columns: 1fr; } }
 
 </style>
+  <style>
+.bluf { margin: 16px 0 4px; border: 1px solid var(--line); border-left: 4px solid var(--teal); border-radius: 12px; background: var(--card-alt); padding: 12px 16px; }
+.bluf-h { margin: 0 0 8px; font-size: 12px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--teal-ink); }
+.bluf-l { margin: 0 0 7px; font-size: 13.5px; line-height: 1.5; color: var(--ink); }
+.bluf-l:last-child { margin-bottom: 0; }
+.bluf-k { font-weight: 800; color: var(--teal-ink); margin-right: 6px; }
+.congress-alert { display: block; margin: 0 0 12px; padding: 8px 14px; border-radius: 999px; border: 1px solid var(--teal); background: var(--teal-bg); color: var(--teal-ink); font-size: 13px; font-weight: 600; text-decoration: none; }
+.congress-alert[hidden] { display: none; }
+.congress-alert:hover { filter: brightness(1.1); }
+.cg-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; margin: 10px 0 14px; }
+.cg-kpi { border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; background: var(--card-alt); }
+.cg-kpi b { display: block; font-size: 22px; color: var(--teal-ink); }
+.cg-kpi span { font-size: 11px; color: var(--muted); }
+.cg-flow { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin: 8px 0 14px; }
+.cg-flow svg { width: 100%; height: auto; display: block; }
+.cg-tbl-wrap { overflow-x: auto; }
+.cg-tbl { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+.cg-tbl th, .cg-tbl td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.cg-tbl th { color: var(--muted); font-weight: 600; font-size: 11px; white-space: nowrap; }
+.cg-tag { display: inline-block; padding: 1px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; border: 1px solid var(--chip-line); background: var(--chip-bg); margin: 0 4px 2px 0; }
+.cg-tag.hold { background: var(--teal-bg); color: var(--teal-ink); border-color: var(--teal); }
+.cg-buy { color: var(--green-ink); font-weight: 700; } .cg-sell { color: var(--red-ink); font-weight: 700; }
+.cg-small { font-size: 11px; color: var(--muted); }
+@media (max-width: 800px) {
+  .cg-flow { grid-template-columns: minmax(0, 1fr); }
+  .cg-tbl thead { display: none; }
+  .cg-tbl, .cg-tbl tbody, .cg-tbl tr, .cg-tbl td { display: block; width: 100%; }
+  .cg-tbl tr { border: 1px solid var(--line); border-radius: 10px; margin-bottom: 8px; padding: 6px 8px; }
+  .cg-tbl td { border: 0; padding: 2px 0; }
+  .cg-tbl td::before { content: attr(data-label) " · "; color: var(--muted); font-size: 11px; }
+}
+</style>
 </head>
 <body>
   <div class="shell" id="shell">
@@ -1408,6 +1440,7 @@ body.chart-modal-open { overflow: hidden; }
         <a class="nav-link" href="#from-scratch" aria-label="From-Scratch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M3 12h18"/><circle cx="12" cy="12" r="8"/></svg><span class="nav-label">From-Scratch</span></a>
         <a class="nav-link" href="#lists" aria-label="Black Horse / Lists"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12"/><circle cx="4" cy="6" r="1.2" fill="currentColor" stroke="none"/><circle cx="4" cy="12" r="1.2" fill="currentColor" stroke="none"/><circle cx="4" cy="18" r="1.2" fill="currentColor" stroke="none"/></svg><span class="nav-label">Black Horse / Lists</span></a>
         <a class="nav-link" href="#discovery" aria-label="Discovery"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polygon points="12,7 14.5,12 12,17 9.5,12"/></svg><span class="nav-label">Discovery</span></a>
+        <a class="nav-link" href="#congress" aria-label="Congress"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10l9-6 9 6"/><path d="M5 10v8M9.5 10v8M14.5 10v8M19 10v8"/><path d="M3 20h18"/></svg><span class="nav-label">Congress</span></a>
         <a class="nav-link" href="#report" aria-label="Report"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h6"/></svg><span class="nav-label">Report</span></a>
         <a class="nav-link" href="#resources" aria-label="Resources"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4h10v16l-5-3-5 3z"/></svg><span class="nav-label">Resources</span></a>
         <a class="nav-link" href="#nautilus" aria-label="Nautilus"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20c-4.8 0-8-3.2-8-7.2C4 8.2 8 5 12.4 5c3.6 0 6.1 2.2 6.1 5.2 0 2.2-1.5 3.8-3.6 3.8-1.7 0-2.9-1.1-2.9-2.7 0-1.4.9-2.3 2.1-2.3"/><circle cx="12.2" cy="12.2" r="1.15" fill="currentColor" stroke="none"/></svg><span class="nav-label">Nautilus</span></a>
@@ -1443,6 +1476,7 @@ body.chart-modal-open { overflow: hidden; }
 
         <section class="dash-section is-active" id="overview" aria-label="Overview">
           <p class="headline" id="headline">Loading dashboard data…</p>
+          <a class="congress-alert" id="congress-alert" href="#congress" hidden></a>
           <div class="kpis" aria-label="Key figures">
             <article class="card kpi kpi-score alt">
               <p class="kpi-label">Portfolio Score</p>
@@ -1580,6 +1614,14 @@ body.chart-modal-open { overflow: hidden; }
                 <tbody id="disc-list"></tbody>
               </table>
             </div>
+          </article>
+        </section>
+
+        <section class="dash-section" id="congress" aria-label="Congress PTR filings" hidden>
+          <article class="card" id="congress-card">
+            <h2>Congress · House &amp; Senate PTRs</h2>
+            <p class="asof-line" id="cg-asof">…</p>
+            <div id="cg-root"></div>
           </article>
         </section>
 
@@ -1979,10 +2021,16 @@ body.chart-modal-open { overflow: hidden; }
     text($("disc-asof"), disc && disc.asof ? ("Scan as of " + disc.asof + " close · top unlisted candidates") : "n/a");
     renderDiscovery($("disc-list"), disc && Array.isArray(disc.candidates) ? disc.candidates : null, disc && disc.names ? disc.names : {});
 
+    BLUF = data.bluf || {};
     renderOppBoard(data.opportunity_board);
+    blufInto($("opp-board"), BLUF.opportunity_board);
     renderInsiders(data.insiders);
+    blufInto($("insider-activity"), BLUF.insider);
     renderXPulse(data.x_pulse);
+    blufInto($("x-pulse"), BLUF.x_pulse);
     renderFromScratch(data.from_scratch);
+    renderCongress(data.congress);
+    renderCongressAlert(data.congress);
     renderResources(data.resources);
     renderNautilus(data.nautilus);
 
@@ -3047,6 +3095,7 @@ body.chart-modal-open { overflow: hidden; }
       root.appendChild(el("p", "section-label", "Holdings (" + p.positions.length + " positions, weights sum to " + fsNum(p.positions.reduce(function (a, r) { return a + Number(r.weight); }, 0)) + "%) · click a ticker for its 2Y chart"));
       root.appendChild(fsHoldings(p.positions));
 
+      var fsb = blufNode((BLUF.from_scratch || {})[fsState.acct]); if (fsb) root.appendChild(fsb);
       var foot = el("div", "fs-foot", "");
       var det = el("details", "", "");
       det.appendChild(el("summary", "", "Scoring formulas & inputs (auditable)"));
@@ -3064,6 +3113,153 @@ body.chart-modal-open { overflow: hidden; }
     }
     draw();
     loadDiscoveryCharts();
+  }
+
+  // ---------------------------------------------------------------- BLUF + Congress
+  var BLUF = {};
+  function blufNode(b) {
+    if (!b) return null;
+    var box = el("div", "bluf", "");
+    box.setAttribute("role", "note");
+    box.appendChild(el("p", "bluf-h", "BLUF · bottom line up front"));
+    [["What it means", b.what], ["Context & caveat", b.caveat], ["Strengthens / weakens", b.trigger]].forEach(function (r) {
+      if (!r[1]) return;
+      var p = el("p", "bluf-l", "");
+      p.appendChild(el("span", "bluf-k", r[0] + ":"));
+      p.appendChild(document.createTextNode(r[1]));
+      box.appendChild(p);
+    });
+    return box;
+  }
+  function blufInto(root, b) {
+    if (!root) return;
+    var old = root.querySelectorAll(".bluf");
+    for (var i = 0; i < old.length; i++) old[i].parentNode.removeChild(old[i]);
+    if (root.hasAttribute("hidden")) return;
+    var n = blufNode(b);
+    if (n) root.appendChild(n);
+  }
+
+  var cgState = { filter: "all" };
+  function cgMoney(v) {
+    var a = Math.abs(v), s = v < 0 ? "-" : "";
+    if (a >= 1e6) return s + "$" + (a / 1e6).toFixed(2) + "M";
+    if (a >= 1e3) return s + "$" + Math.round(a / 1e3) + "K";
+    return s + "$" + Math.round(a);
+  }
+  function cgFlowSvg(items, title) {
+    var W = 460, rowH = 24, padL = 130, H = items.length * rowH + 28;
+    var ns = "http://www.w3.org/2000/svg";
+    var svg = document.createElementNS(ns, "svg");
+    svg.setAttribute("viewBox", "0 0 " + W + " " + H);
+    svg.setAttribute("role", "img");
+    svg.setAttribute("aria-label", title);
+    var max = 1; items.forEach(function (it) { max = Math.max(max, it.buy, it.sell); });
+    var mid = padL + (W - padL - 10) / 2, half = (W - padL - 10) / 2 - 4;
+    function mk(tag, attrs, txt) { var n = document.createElementNS(ns, tag); Object.keys(attrs).forEach(function (k) { n.setAttribute(k, attrs[k]); }); if (txt !== undefined) n.textContent = txt; return n; }
+    svg.appendChild(mk("line", { x1: mid, x2: mid, y1: 4, y2: H - 20, stroke: "var(--line)" }));
+    items.forEach(function (it, i) {
+      var y = 6 + i * rowH;
+      var lbl = String(it.key).length > 18 ? String(it.key).slice(0, 17) + "…" : String(it.key);
+      svg.appendChild(mk("text", { x: padL - 6, y: y + 13, "text-anchor": "end", "font-size": "11", fill: "var(--ink)" }, lbl));
+      var bw = Math.max(1, it.buy / max * half), sw = Math.max(1, it.sell / max * half);
+      svg.appendChild(mk("rect", { x: mid, y: y + 2, width: bw, height: 8, rx: 2, fill: "var(--green)" }));
+      svg.appendChild(mk("rect", { x: mid - sw, y: y + 11, width: sw, height: 8, rx: 2, fill: "var(--red)" }));
+      svg.appendChild(mk("text", { x: mid + bw + 4, y: y + 9, "font-size": "9", fill: "var(--muted)" }, cgMoney(it.buy)));
+      svg.appendChild(mk("text", { x: mid - sw - 4, y: y + 18, "font-size": "9", "text-anchor": "end", fill: "var(--muted)" }, cgMoney(it.sell)));
+    });
+    svg.appendChild(mk("text", { x: mid + 6, y: H - 6, "font-size": "10", fill: "var(--green-ink)" }, "Buys →"));
+    svg.appendChild(mk("text", { x: mid - 6, y: H - 6, "font-size": "10", "text-anchor": "end", fill: "var(--red-ink)" }, "← Sells"));
+    return svg;
+  }
+  function renderCongressAlert(cg) {
+    var a = $("congress-alert");
+    if (!a) return;
+    if (!cg || !cg.available || !cg.alert) { a.setAttribute("hidden", ""); a.textContent = ""; return; }
+    a.textContent = "🏛 " + cg.alert.text + " → view Congress tab";
+    a.removeAttribute("hidden");
+  }
+  function renderCongress(cg) {
+    var root = $("cg-root");
+    if (!root) return;
+    clear(root);
+    if (!cg || !cg.available) { text($("cg-asof"), "Congress data unavailable in this build.", "n/a"); return; }
+    var k = cg.kpis;
+    text($("cg-asof"), "Knowledge base through " + k.latest_filing + " · window ref " + cg.ref_date + " · " + cg.source + " · paper/research only", "n/a");
+    var kp = el("div", "cg-kpis", "");
+    [[k.total_rows, "rows in KB"], [k.unique_members, "members in KB"], [k.latest_filing, "latest filing"], [k.filings_30d, "filings · 30d"], [k.filings_60d, "filings · 60d"],
+     [k.holdings_hits_30d, "holding / book hits · 30d"], [k.watchlist_hits_30d, "any-list hits · 30d"], [k.committee_overlap_30d, "committee overlaps · 30d"], [k.clusters_30d, "3+ member clusters · 30d"], [k.median_lag_days + "d", "median filing lag"]].forEach(function (x) {
+      var d = el("div", "cg-kpi", ""); d.appendChild(el("b", "", String(x[0]))); d.appendChild(el("span", "", x[1])); kp.appendChild(d);
+    });
+    root.appendChild(kp);
+    if ((cg.clusters || []).length) {
+      root.appendChild(el("p", "asof-line", "3+ member clusters (30d, same ticker & direction): " + cg.clusters.map(function (c) { return c.ticker + " " + c.side.toLowerCase() + " ×" + c.members + (c.bipartisan ? " (bipartisan)" : ""); }).join(" · ")));
+    }
+    root.appendChild(el("p", "section-label", "Net flow · last 30 days (range-midpoint estimates, lagged)"));
+    var fl = el("div", "cg-flow", "");
+    var f1 = el("div", "", ""); f1.appendChild(el("p", "cg-small", "By sector / theme")); f1.appendChild(cgFlowSvg((cg.sector_flow || []).slice(0, 8), "Congress buy vs sell by sector"));
+    var f2 = el("div", "", ""); f2.appendChild(el("p", "cg-small", "Top tickers by gross volume")); f2.appendChild(cgFlowSvg((cg.ticker_flow || []).slice(0, 8), "Congress buy vs sell by ticker"));
+    fl.appendChild(f1); fl.appendChild(f2); root.appendChild(fl);
+    root.appendChild(el("p", "ob-foot", cg.caveat || ""));
+
+    root.appendChild(el("p", "section-label", "Recent filings (newest filing date first)"));
+    var pills = el("div", "ob-pills", ""); root.appendChild(pills);
+    var wrap = el("div", "cg-tbl-wrap", ""); root.appendChild(wrap);
+    var cnt = el("p", "cg-small", ""); root.appendChild(cnt);
+    var FILTERS = [["all", "All Recent"], ["hold", "Holdings / Watchlists"], ["cmte", "Committee Overlap"]];
+    function pass(r) {
+      if (cgState.filter === "hold") return (r.active_lists || []).length || (r.other_lists || []).length;
+      if (cgState.filter === "cmte") return (r.committee_overlap || []).length;
+      return true;
+    }
+    function draw() {
+      clear(pills); clear(wrap);
+      FILTERS.forEach(function (f) {
+        var b = el("button", "ob-pill" + (cgState.filter === f[0] ? " active" : ""), f[1]); b.type = "button";
+        b.setAttribute("aria-pressed", cgState.filter === f[0] ? "true" : "false");
+        b.addEventListener("click", function () { cgState.filter = f[0]; draw(); });
+        pills.appendChild(b);
+      });
+      var rows = (cg.rows || []).filter(pass);
+      var CAP = 150, shown = rows.slice(0, CAP);
+      var t = el("table", "cg-tbl", "");
+      var th = el("thead", "", ""), htr = el("tr", "", "");
+      ["Member", "Ch / Pty", "Committee(s)", "Ticker", "Action", "Amount", "Txn", "Filed", "Lag", "Tag", "Source"].forEach(function (h) { htr.appendChild(el("th", "", h)); });
+      th.appendChild(htr); t.appendChild(th);
+      var tb = el("tbody", "", "");
+      shown.forEach(function (r) {
+        var tr = el("tr", "", "");
+        function td(lbl, node) { var d = el("td", "", ""); d.setAttribute("data-label", lbl); if (typeof node === "string") d.textContent = node; else d.appendChild(node); tr.appendChild(d); return d; }
+        td("Member", r.member + (r.owner && r.owner !== "self" ? " (" + r.owner + ")" : ""));
+        td("Chamber", r.chamber + " · " + r.party);
+        var cm = (r.committees || []).map(function (c) { return c.replace(/^H-|^S-/, ""); });
+        var cd = el("td", "", ""); cd.setAttribute("data-label", "Committees");
+        cm.slice(0, 3).forEach(function (c, i) {
+          var hot = (r.committee_overlap || []).some(function (o) { return o.replace(/^H-|^S-/, "") === c; });
+          cd.appendChild(el("span", "cg-tag" + (hot ? " hold" : ""), c.length > 34 ? c.slice(0, 33) + "…" : c));
+        });
+        tr.appendChild(cd);
+        var tk = el("td", "", ""); tk.setAttribute("data-label", "Ticker");
+        tk.appendChild(el("strong", "", r.ticker)); tk.appendChild(el("div", "cg-small", r.name)); tr.appendChild(tk);
+        var ac = el("td", "", ""); ac.setAttribute("data-label", "Action"); ac.appendChild(el("span", r.side === "Buy" ? "cg-buy" : (r.side === "Sell" ? "cg-sell" : ""), r.side)); tr.appendChild(ac);
+        td("Amount", r.amount_range);
+        td("Txn", r.txn_date); td("Filed", r.filed_date);
+        td("Lag", r.lag_days === null || r.lag_days === undefined ? "n/a" : r.lag_days + "d");
+        var tg = el("td", "", ""); tg.setAttribute("data-label", "Tag");
+        (r.active_lists || []).forEach(function (l) { tg.appendChild(el("span", "cg-tag hold", (l === "Book A" || l === "Book B" ? "Paper " : "Holding · ") + l)); });
+        (r.other_lists || []).forEach(function (l) { tg.appendChild(el("span", "cg-tag", l)); });
+        if (r.sector) tg.appendChild(el("div", "cg-small", r.sector));
+        tr.appendChild(tg);
+        var sc = el("td", "", ""); sc.setAttribute("data-label", "Source");
+        if (r.url && /^https:\/\//.test(r.url)) { var a = el("a", "insider-sec", /efdsearch/.test(r.url) ? "Senate eFD ↗" : "House Clerk PDF ↗"); a.href = r.url; a.target = "_blank"; a.rel = "noopener noreferrer"; sc.appendChild(a); } else sc.textContent = "n/a";
+        tr.appendChild(sc);
+        tb.appendChild(tr);
+      });
+      t.appendChild(tb); wrap.appendChild(t);
+      text(cnt, "Showing " + shown.length + " of " + rows.length + " filings in the last 60 days" + (rows.length > CAP ? " (newest first)" : "") + ".");
+    }
+    draw();
+    var bf = blufNode(BLUF.congress); if (bf) root.appendChild(bf);
   }
 
   function renderXPulse(data) {
