@@ -1,6 +1,7 @@
 ---
 name: excalidraw-diagram
 description: Create Excalidraw diagram JSON files that make visual arguments. Use when the user wants to visualize workflows, architectures, or concepts.
+allowed-tools: Read
 ---
 
 # Excalidraw Diagram Creator
@@ -247,7 +248,7 @@ Each section should be independently understandable: its elements, internal arro
 
 - **Don't generate the entire diagram in one response.** You will hit the output token limit and produce truncated, broken JSON. Even if the diagram is small enough to fit, splitting into sections produces better results.
 - **Don't use a coding agent** to generate the JSON. The agent won't have sufficient context about the skill's rules, and the coordination overhead negates any benefit.
-- **Don't write a Python generator script.** The templating and coordinate math seem helpful but introduce a layer of indirection that makes debugging harder. Hand-crafted JSON with descriptive IDs is more maintainable.
+- **Don't write a Python generator script.** Templating and coordinate math add a layer of indirection that makes debugging harder. Hand-crafted JSON with descriptive IDs is more maintainable.
 
 ---
 
@@ -498,7 +499,7 @@ The loop is done when:
 - No text is clipped, overlapping, or unreadable
 - Arrows route cleanly and connect to the right elements
 - Spacing is consistent and the composition is balanced
-- You'd be comfortable showing it to someone without caveats
+- The diagram is finished work you would show to someone
 
 ### First-Time Setup
 If the render script hasn't been set up yet:
