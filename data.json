@@ -26217,15 +26217,24 @@
     }
   },
   "nautilus": {
-    "status": "waiting for first signal cycle",
-    "note": "Real signals and paper results will appear after the daily 9 AM ET run.",
+    "status": "Signal file 2026-12-03",
+    "signal_date": "2026-12-03",
+    "signal_file": "signals/daily_2026-12-03.json",
+    "generated_at": "2026-12-03T14:35:00Z",
+    "note": "Read from signals/daily_2026-12-03.json, generated 2026-12-03T14:35:00Z. Entry, stop, target, and fills are blank.",
     "automation": "Daily at 09:00 America/New_York",
     "repo": "https://github.com/ysalem2404/nautilus-integration",
     "mode": "paper / research",
+    "source": "Trader Expert (Nautilus Engine owner cycle)",
+    "health": "No paper results.",
     "signals": [
       {
-        "symbol": "TSLA",
-        "direction": "PENDING",
+        "symbol": "AAPL",
+        "instrument_id": "AAPL.SIM",
+        "direction": "HOLD",
+        "confidence": 0.58,
+        "size_hint": "small",
+        "reason": "Trading ~$351 near highs; QuantLogix Buy 69 but short-term mixed/neutral (Pulsar Sell, FXEmpire Neutral). Prefer confirmation above ~352-355 resistance; longer MAs still supportive.",
         "conviction": null,
         "entry": null,
         "stop": null,
@@ -26234,26 +26243,16 @@
         "invalidation": null,
         "source": null,
         "timestamp": null,
-        "status": "not yet active",
-        "active": false
-      },
-      {
-        "symbol": "BTC",
-        "direction": "PENDING",
-        "conviction": null,
-        "entry": null,
-        "stop": null,
-        "target": null,
-        "size_pct": null,
-        "invalidation": null,
-        "source": null,
-        "timestamp": null,
-        "status": "not yet active",
-        "active": false
+        "status": null,
+        "active": null
       },
       {
         "symbol": "NVDA",
-        "direction": "PENDING",
+        "instrument_id": "NVDA.SIM",
+        "direction": "HOLD",
+        "confidence": 0.62,
+        "size_hint": "small",
+        "reason": "Sharp dip to ~$146-152 (-3%+); strong analyst Buy and AI demand but short-term technicals Sell across timeframes. Hold for stabilization above 146-149 support.",
         "conviction": null,
         "entry": null,
         "stop": null,
@@ -26262,12 +26261,16 @@
         "invalidation": null,
         "source": null,
         "timestamp": null,
-        "status": "not yet active",
-        "active": false
+        "status": null,
+        "active": null
       },
       {
-        "symbol": "PLTR",
-        "direction": "PENDING",
+        "symbol": "MSFT",
+        "instrument_id": "MSFT.SIM",
+        "direction": "SELL",
+        "confidence": 0.61,
+        "size_hint": "small",
+        "reason": "Oversold RSI ~29 but persistent short-term sell pressure ~$468-476 below key levels; bearish bias on 4H/daily. Modest reduction or avoid new longs.",
         "conviction": null,
         "entry": null,
         "stop": null,
@@ -26276,12 +26279,16 @@
         "invalidation": null,
         "source": null,
         "timestamp": null,
-        "status": "not yet active",
-        "active": false
+        "status": null,
+        "active": null
       },
       {
-        "symbol": "ETH",
-        "direction": "PENDING",
+        "symbol": "TSLA",
+        "instrument_id": "TSLA.SIM",
+        "direction": "BUY",
+        "confidence": 0.73,
+        "size_hint": "medium",
+        "reason": "Strong multi-timeframe Buy (daily/weekly Strong Buy) ~$418-424; momentum intact above recent lows despite minor pullback. Medium size on continuation.",
         "conviction": null,
         "entry": null,
         "stop": null,
@@ -26290,10 +26297,45 @@
         "invalidation": null,
         "source": null,
         "timestamp": null,
-        "status": "not yet active",
-        "active": false
+        "status": null,
+        "active": null
+      },
+      {
+        "symbol": "LMT",
+        "instrument_id": "LMT.SIM",
+        "direction": "BUY",
+        "confidence": 0.8,
+        "size_hint": "medium",
+        "reason": "Bullish technical setup (Pulsar Buy 84%, strong MAs) at ~$606 with RSI 56 and MACD supportive. Defensive AI/defense tailwind; medium add on strength.",
+        "conviction": null,
+        "entry": null,
+        "stop": null,
+        "target": null,
+        "size_pct": null,
+        "invalidation": null,
+        "source": null,
+        "timestamp": null,
+        "status": null,
+        "active": null
+      },
+      {
+        "symbol": "INTC",
+        "instrument_id": "INTC.SIM",
+        "direction": "HOLD",
+        "confidence": 0.54,
+        "size_hint": "small",
+        "reason": "~ $60.5 with mixed signals (some Sell ratings, analyst upside); Tesla talks supportive but near-term technicals weak. Hold pending clearer recovery above 62.",
+        "conviction": null,
+        "entry": null,
+        "stop": null,
+        "target": null,
+        "size_pct": null,
+        "invalidation": null,
+        "source": null,
+        "timestamp": null,
+        "status": null,
+        "active": null
       }
-    ],
-    "health": "No paper results yet."
+    ]
   }
 }
