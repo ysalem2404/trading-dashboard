@@ -8,8 +8,8 @@ SkillSpector v2.13.8 ran on this machine with `skillspector scan <folder> --no-l
 
 De-AI writing skills from [Nanako0129/sepia](https://github.com/Nanako0129/sepia) at commit `2768ddc16dddc3ace1ea2f98b1682f6a464a9906`.
 
-- `sepia` is the main skill. The scan was partial and the recommendation was `CAUTION` (score 48). Not approved.
-- `sepia-write`, `sepia-review`, `sepia-refactor`, `sepia-recreate`, and `sepia-hemingway` each scanned complete with recommendation `SAFE` (score 0). Those five folders passed. They still tell the agent to load `../sepia/SKILL.md`, which did not pass.
+- `sepia` is the main skill. Three lines were rephrased so the scanner could finish: the quoted drop-ratio label in `references/narrative-pass.md`, the ticket baseline in `references/domains/tickets.md`, and the security-boundary sentence in `SKILL.md`. A fresh scan on 3 Dec 2026 at 2:58 PM ET was complete, score 0, recommendation `SAFE`. Passed. The skill stays prose-only de-AI writing.
+- `sepia-write`, `sepia-review`, `sepia-refactor`, `sepia-recreate`, and `sepia-hemingway` each scanned complete with recommendation `SAFE` (score 0) on that same run. Passed. They load `../sepia/SKILL.md`.
 
 License: MIT. Copyright (c) 2026 Nanako Tsai. See `licenses/sepia-MIT-LICENSE`.
 

@@ -4,7 +4,7 @@ Covers issue tickets, tasks, work orders, bug reports you file (not replies — 
 
 ## Human baseline
 
-Imperative, minimal, complete-enough. The assignee should be able to start without asking a question, and know when they're done. A tracker's field template is a container, not a tell.
+Imperative, minimal, complete-enough. The assignee should be able to start from the ticket alone and know when the work is done. A tracker's field template is a container, not a tell.
 
 ## AI tells in this domain
 

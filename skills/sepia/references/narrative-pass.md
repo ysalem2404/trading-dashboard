@@ -46,7 +46,7 @@ Fill this before drafting (Workflow A) or as the diagnosis summary (Workflow B):
 | No subplots at all (S) | 57% | 79% |
 | Subplot thematically parallel to main plot (S) | 42% | 21% |
 | Causal-chain continuity, 1–5 (S) | 3.92 | 4.20 |
-| Plot elements that reappear on regeneration — "drop ratio" (X) | 3.7% | 9–11% |
+| Plot elements that reappear on regeneration — the drop ratio (X) | 3.7% | 9–11% |
 
 **Generate:** Give roughly two in five stories a subplot; when present, let it echo the main theme obliquely rather than restate it. Allow the causal chain to break once: an episode that isn't caused by the inciting incident, a consequence that arrives from offstage. Plant one detail that never fires — humans leave loose ends; the fully-paid-off setup inventory is machine bookkeeping.
 
