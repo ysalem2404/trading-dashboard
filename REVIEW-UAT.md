@@ -1,6 +1,6 @@
 # Dashboard review and UAT — data.json refactor, 28 Nov 2026
 
-Paper/research only. Not financial advice. Served over `python3 -m http.server` at `http://127.0.0.1:8765/` and exercised with Playwright-core against system Chrome.
+Paper trading and research only. Not financial advice. Agents do not trade through Fidelity and have no brokerage order path. Served over `python3 -m http.server` at `http://127.0.0.1:8765/` and exercised with Playwright-core against system Chrome.
 
 Reviewed files: `dashboard.html` / `index.html`, `data.json` (schema_version 1, from the 28 Nov 2026 master report). Runner: `/workspace/trading-journal/tools/dashboard/run_review_repo.mjs`. Raw results: `review-results.json`.
 
@@ -102,11 +102,9 @@ python3 -m http.server 8080
 # regenerate data from a later master report, then refresh the browser
 python3 /workspace/trading-journal/tools/dashboard/export_data.py --date YYYY-MM-DD --data-out /workspace/trading-journal/dashboard-repo/data.json
 
-# publish (do this yourself; this review did not init or push)
-git init
-git add .
-git commit -m "Initial trading dashboard (paper/research only)"
-gh repo create ysalem2404/trading-dashboard --private --source . --push
+# The repo is public and GitHub Pages is on. Do not recreate it as private.
+# https://github.com/ysalem2404/trading-dashboard
+# https://ysalem2404.github.io/trading-dashboard/
 ```
 
 

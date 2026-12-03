@@ -1,10 +1,10 @@
 # Trader Expert — Daily Dashboard
 
-Paper/research only. **Not financial advice.** No brokerage access; nothing here places or recommends a trade.
+Paper trading and research only. **Not financial advice.** Agents do not trade through Fidelity and have no brokerage order path. Nothing here places or recommends a trade.
 
 A Clean Fintech HTML dashboard that reads all market and book figures from `data.json` in the same folder. The HTML and CSS are static. On load the page runs `fetch('data.json', { cache: 'no-store' })` and renders the score, regime (including components when present), flags, scanner, opportunities, portfolio health, discovery (company/ETF names plus a clickable 2-year price chart for every Discovery ticker), the report summary, data date, holdings freshness and the paper-only label. A left sidebar jumps to each section, including a standing **Resources** tab (SEC EDGAR Form 4, OpenInsider, Finviz, Capitol Trades, FRED, and the other brief sources) and a one-click **Market Atlas** link (`mesh.html`) that opens the full-screen interactive constellation in the same tab — the best way to view it on iPad Safari. A **Midday Report** link (`midday.html`) sits under **Market Atlas**, followed by **Close Regime** (`close.html`) and **Discovery Report** (`discover.html`), then **Daily Report**. Those report pages are regenerated from the latest copilot midday, close, and discovery runs on every export. An **Insider Activity (Form 4, 30d)** strip on Overview shows material cluster buys, large officer/director purchases, or notable unscheduled sales when the insider cache is present, and stays hidden or one-line when quiet.
 
-Intended private repo: `ysalem2404/trading-dashboard`.
+Public repo: [`ysalem2404/trading-dashboard`](https://github.com/ysalem2404/trading-dashboard). GitHub Pages is on at [https://ysalem2404.github.io/trading-dashboard/](https://ysalem2404.github.io/trading-dashboard/).
 
 ## Open it locally
 
@@ -33,7 +33,7 @@ The sample file is generated from the Friday 28 Nov 2026 master report (scores, 
 
 **Included:** scores, modes, priced-in labels, weights as *shares of the gap* and coverage percentages, list averages, tickers, rationales, freshness dates.
 
-**Not included:** account dollar balances (UTMA / SEP-IRA market values and cash). The repo is private, but those figures are still omitted. Coverage is shown as a percentage of account value in the Judge average, not as a dollar amount. Cash and FXNAX are held and are listed in Portfolio Health; they are left out of the Judge average, not treated as missing. FXNAX has a separate Bond check (not a Judge score).
+**Not included:** account dollar balances (UTMA / SEP-IRA market values and cash). The repo is public, and those figures are still omitted. Coverage is shown as a percentage of account value in the Judge average, not as a dollar amount. Cash and FXNAX are held and are listed in Portfolio Health; they are left out of the Judge average, not treated as missing. FXNAX has a separate Bond check (not a Judge score).
 
 ## Regenerating `data.json`
 
@@ -60,15 +60,11 @@ If the fetch or parse fails, or a required field is missing, the page shows an e
 - Phone (<768px): the sidebar is hidden behind a 44px hamburger in a sticky top bar and opens as an off-canvas drawer (Esc, overlay click or a nav click closes it; focus is trapped while open). Score is full width; Regime and Flags sit side by side at ≤640px. No page-level horizontal scroll.
 - The theme toggle lives at the bottom of the sidebar (one control). Dark is the default. A small Paper badge sits with the Trader Expert brand in the sidebar.
 
-## Publish (do this yourself; this folder is only prepared)
+## Publish
 
-```bash
-cd /workspace/trading-journal/dashboard-repo
-python3 -m http.server 8080   # sanity-check at http://127.0.0.1:8080/
-git init
-git add .
-git commit -m "Initial trading dashboard (paper/research only)"
-gh repo create ysalem2404/trading-dashboard --private --source . --push
-```
+The repository is already public, and GitHub Pages is already on:
 
-Then enable GitHub Pages on the `main` branch if you want the hosted URL.
+- https://github.com/ysalem2404/trading-dashboard
+- https://ysalem2404.github.io/trading-dashboard/
+
+Do not recreate it as a private repository. This tree has no Fidelity or other brokerage order path. Nautilus output here is paper signals only. There is no market-order example in this repository.
