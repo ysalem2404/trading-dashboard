@@ -8724,7 +8724,7 @@
             "id": "trading-dashboard",
             "title": "Trading Dashboard repo",
             "url": "https://github.com/ysalem2404/trading-dashboard",
-            "blurb": "Fetch-based Daily Dashboard (private repo intended). Do not enable GitHub Pages unless Yasser asks."
+            "blurb": "Public repo. GitHub Pages is on. Paper trading and research only. Agents do not trade through Fidelity and have no brokerage order path."
           },
           {
             "id": "fish-tank",
