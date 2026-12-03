@@ -1274,6 +1274,34 @@ body.chart-modal-open { overflow: hidden; }
   .ticker-name { max-width: 100%; }
 }
 
+/* Opportunity Board + X Pulse (Overview) */
+.ob-pills { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 8px; }
+.ob-pill { font: inherit; font-size: 13px; font-weight: 600; color: var(--ink); background: var(--chip-bg); border: 1px solid var(--chip-line); border-radius: 999px; padding: 6px 14px; cursor: pointer; }
+.ob-pill.active.green { background: var(--green-bg); color: var(--green-ink); border-color: var(--green); }
+.ob-pill.active.red { background: var(--red-bg); color: var(--red-ink); border-color: var(--red); }
+.ob-pill.active.amber { background: var(--amber-bg); color: var(--amber-ink); border-color: var(--amber); }
+.ob-rows { display: flex; flex-direction: column; }
+.ob-row, .xp-row { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 8px 14px; padding: 10px 0 10px 12px; border-top: 1px solid var(--line); box-shadow: inset 3px 0 0 var(--grey); }
+.ob-row:first-child, .xp-row:first-child { border-top: 0; }
+.ob-row.green, .xp-row.green { box-shadow: inset 3px 0 0 var(--green); }
+.ob-row.red, .xp-row.red { box-shadow: inset 3px 0 0 var(--red); }
+.ob-row.amber, .xp-row.amber { box-shadow: inset 3px 0 0 var(--amber); }
+.xp-row.teal { box-shadow: inset 3px 0 0 var(--teal); }
+.ob-ticker { font-weight: 700; letter-spacing: -0.02em; font-size: 16px; }
+.ob-name { color: var(--muted); font-size: 12px; overflow: hidden; text-overflow: ellipsis; }
+.ob-score { display: inline-block; margin-top: 4px; padding: 2px 10px; border-radius: 999px; font-weight: 700; font-size: 13px; }
+.ob-score.green { background: var(--green-bg); color: var(--green-ink); }
+.ob-score.red { background: var(--red-bg); color: var(--red-ink); }
+.ob-score.amber { background: var(--amber-bg); color: var(--amber-ink); }
+.xp-vel { display: inline-block; margin-top: 2px; font-size: 20px; font-weight: 800; color: var(--teal-ink); }
+.ob-chips { margin: 0 0 4px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.ob-chip { font-size: 11px; font-weight: 600; color: var(--muted); border: 1px solid var(--chip-line); border-radius: 999px; padding: 1px 8px; }
+.ob-chip.on { color: var(--teal-ink); background: var(--teal-bg); border-color: var(--teal); }
+.ob-math { margin: 2px 0 0; color: var(--muted); font-size: 12px; }
+.ob-foot { margin: 10px 0 0; color: var(--muted); font-size: 12px; }
+.xp-watch { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+@media (max-width: 640px) { .ob-row, .xp-row { grid-template-columns: 1fr; } }
+
 </style>
 </head>
 <body>
@@ -1359,8 +1387,14 @@ body.chart-modal-open { overflow: hidden; }
               <p class="kpi-detail" id="flag-detail">…</p>
             </article>
           </div>
+          <div id="opp-mount">
+            <section class="card insider-strip opp-board" id="opp-board" hidden aria-label="Opportunity Board"></section>
+          </div>
           <div id="insider-mount">
             <section class="card insider-strip" id="insider-activity" hidden data-state="missing" aria-label="Insider Activity (Form 4, 30d)"></section>
+          </div>
+          <div id="xpulse-mount">
+            <section class="card insider-strip x-pulse" id="x-pulse" hidden aria-label="X Pulse"></section>
           </div>
         </section>
 
@@ -1852,7 +1886,9 @@ body.chart-modal-open { overflow: hidden; }
     text($("disc-asof"), disc && disc.asof ? ("Scan as of " + disc.asof + " close · top unlisted candidates") : "n/a");
     renderDiscovery($("disc-list"), disc && Array.isArray(disc.candidates) ? disc.candidates : null, disc && disc.names ? disc.names : {});
 
+    renderOppBoard(data.opportunity_board);
     renderInsiders(data.insiders);
+    renderXPulse(data.x_pulse);
     renderResources(data.resources);
     renderNautilus(data.nautilus);
 
@@ -2490,7 +2526,8 @@ body.chart-modal-open { overflow: hidden; }
     }
     if (data.headline) root.appendChild(el("p", "insider-headline", data.headline));
     var rows = el("div", "insider-rows", "");
-    signals.forEach(function (sig) {
+    var INSIDER_CAP = 10;
+    signals.slice(0, INSIDER_CAP).forEach(function (sig) {
       var tone = band(sig && sig.tone);
       var row = el("div", "insider-row " + tone, "");
       var ticker = el("div", "insider-ticker", (sig && sig.ticker) || "n/a");
@@ -2524,6 +2561,160 @@ body.chart-modal-open { overflow: hidden; }
       rows.appendChild(row);
     });
     root.appendChild(rows);
+    if (signals.length > INSIDER_CAP) {
+      root.appendChild(el("p", "ob-foot", "Showing top " + INSIDER_CAP + " of " + signals.length + " material Form 4 signals (cluster buys first, then large buys, then notable unscheduled sales). Full list: SEC EDGAR Form 4 and the Daily Master Report."));
+    }
+  }
+
+  function fmtPct(v) {
+    if (v === null || v === undefined || isNaN(Number(v))) return "n/a";
+    var n = Number(v) * 100;
+    return (n >= 0 ? "+" : "") + n.toFixed(1) + "%";
+  }
+
+  function renderOppBoard(data) {
+    var root = $("opp-board");
+    if (!root) return;
+    clear(root);
+    if (!data || !data.available) { root.setAttribute("hidden", ""); return; }
+    root.removeAttribute("hidden");
+    root.appendChild(el("h2", "", "Opportunity Board"));
+    root.appendChild(el("p", "asof-line", "As of " + (data.asof || "n/a") + " · weighted 4-layer score: Insider 40% · Edge/Discovery 35% · X Pulse 15% · Muse 10% · paper only"));
+    var groups = [
+      ["opportunities", "Opportunities", "green"],
+      ["red_flags", "Red Flags", "red"],
+      ["conflicts", "Conflicts", "amber"]
+    ];
+    var pills = el("div", "ob-pills", "");
+    var list = el("div", "ob-rows", "");
+    var active = null;
+    groups.forEach(function (g) { if (active === null && (data[g[0]] || []).length) active = g[0]; });
+    if (active === null) active = "opportunities";
+    function draw() {
+      clear(list);
+      var items = data[active] || [];
+      if (!items.length) {
+        list.appendChild(el("p", "insider-quiet", "No names clear the board threshold in this bucket today."));
+        return;
+      }
+      items.forEach(function (r) {
+        var tone = r.tag === "opportunity" ? "green" : (r.tag === "red_flag" ? "red" : "amber");
+        var row = el("div", "ob-row " + tone, "");
+        var left = el("div", "ob-left", "");
+        left.appendChild(el("div", "ob-ticker", r.ticker));
+        left.appendChild(el("div", "ob-name", r.name || ""));
+        var sc = el("span", "ob-score " + tone, (r.board_score > 0 ? "+" : "") + Number(r.board_score).toFixed(0));
+        left.appendChild(sc);
+        var body = el("div", "ob-body", "");
+        var chips = el("p", "ob-chips", "");
+        [["insider", "Insider"], ["edge", "Edge"], ["x", "X"], ["muse", "Muse"]].forEach(function (c) {
+          var on = r.layers && r.layers[c[0]];
+          chips.appendChild(el("span", "ob-chip" + (on ? " on" : ""), c[1]));
+        });
+        chips.appendChild(badge(tone, r.label || ""));
+        if (r.is_holding) chips.appendChild(badge("teal", "Holding / Book"));
+        body.appendChild(chips);
+        body.appendChild(el("p", "insider-detail", r.reason || ""));
+        body.appendChild(el("p", "ob-math", "i " + r.i + " · e " + r.e + " · x " + r.x + " · m " + r.m + " · Raw " + r.raw_dir + " × A " + r.A));
+        if (r.sec_url) {
+          var a = document.createElement("a");
+          a.className = "insider-sec"; a.href = r.sec_url; a.target = "_blank"; a.rel = "noopener noreferrer";
+          a.textContent = "SEC filing";
+          body.lastChild.appendChild(document.createTextNode(" "));
+          body.lastChild.appendChild(a);
+        }
+        row.appendChild(left); row.appendChild(body);
+        list.appendChild(row);
+      });
+    }
+    function drawPills() {
+      clear(pills);
+      groups.forEach(function (g) {
+        var n = (data[g[0]] || []).length;
+        var b = el("button", "ob-pill " + g[2] + (g[0] === active ? " active" : ""), g[1] + " " + n);
+        b.type = "button";
+        b.addEventListener("click", function () { active = g[0]; drawPills(); draw(); });
+        pills.appendChild(b);
+      });
+    }
+    drawPills(); draw();
+    root.appendChild(pills); root.appendChild(list);
+    var c = data.counts || {};
+    var hits = c.layer_hits || {};
+    root.appendChild(el("p", "ob-foot", "Layer hits today: Insider " + (hits.insider || 0) + " · Edge " + (hits.edge || 0) + " · X " + (hits.x || 0) + ". Single-layer names appear only as Insider cluster buys or holdings at severe risk. Research/paper only. Not financial advice."));
+  }
+
+  function renderXPulse(data) {
+    var root = $("x-pulse");
+    if (!root) return;
+    clear(root);
+    if (!data || !data.available) { root.setAttribute("hidden", ""); return; }
+    root.removeAttribute("hidden");
+    root.appendChild(el("h2", "", "X Pulse"));
+    root.appendChild(el("p", "asof-line", "As of " + (data.asof || "n/a") + " · what X users are buying / adding / watching · velocity-gated (v ≥ 2.0×, ≥ 3 quality authors) · public X posts"));
+    var mat = Array.isArray(data.material) ? data.material : [];
+    if (!mat.length) root.appendChild(el("p", "insider-quiet", data.headline || "Quiet: nothing cleared the velocity gate."));
+    else root.appendChild(el("p", "insider-headline", data.headline || ""));
+    function readTone(r) {
+      var t = String(r || "");
+      if (t.indexOf("Crowding") === 0) return "amber";
+      if (t.indexOf("Bearish") === 0) return "red";
+      if (t.indexOf("Confirming") === 0) return "green";
+      return "teal";
+    }
+    function overlap(o) {
+      if (o === "Holding / Listed") return "Holding";
+      if (o === "Mesh-Linked") return "Mesh";
+      return "Discovery";
+    }
+    function card(r, below) {
+      var tone = below ? "grey" : readTone(r.read);
+      var row = el("div", "xp-row " + tone, "");
+      var left = el("div", "xp-left", "");
+      left.appendChild(el("div", "ob-ticker", r.ticker));
+      left.appendChild(el("div", "xp-vel", Number(r.velocity).toFixed(1) + "×"));
+      left.appendChild(el("div", "ob-name", r.count_24h + " vs " + r.avg_7d_daily + "/day"));
+      var body = el("div", "ob-body", "");
+      var chips = el("p", "ob-chips", "");
+      chips.appendChild(badge("teal", overlap(r.overlap)));
+      if (!below) chips.appendChild(badge(tone, r.read));
+      else chips.appendChild(badge("grey", "Below gate"));
+      chips.appendChild(el("span", "ob-chip on", "1D " + fmtPct(r.ret1d)));
+      chips.appendChild(el("span", "ob-chip", "5D " + fmtPct(r.ret5d)));
+      if (r.relvol) chips.appendChild(el("span", "ob-chip", "Vol " + Number(r.relvol).toFixed(2) + "×"));
+      chips.appendChild(el("span", "ob-chip", r.quality_authors + " quality authors"));
+      body.appendChild(chips);
+      if (r.snippet) {
+        body.appendChild(el("p", "insider-detail", "“" + r.snippet + "”"));
+        var m = el("p", "ob-math", "");
+        m.appendChild(document.createTextNode("@" + (r.post_author || "x") + " (" + (r.post_followers || 0) + " followers, " + (r.post_likes || 0) + " likes) "));
+        if (r.post_url && String(r.post_url).indexOf("https://x.com/") === 0) {
+          var a = document.createElement("a");
+          a.className = "insider-sec"; a.href = r.post_url; a.target = "_blank"; a.rel = "noopener noreferrer";
+          a.textContent = "View on X";
+          m.appendChild(a);
+        }
+        body.appendChild(m);
+      } else if (r.gate_note) {
+        body.appendChild(el("p", "ob-math", r.gate_note + " (" + (r.spam_posts_in_sample || 0) + " of " + (r.sample_posts || 0) + " sampled posts were spam/promo)"));
+      }
+      row.appendChild(left); row.appendChild(body);
+      return row;
+    }
+    var rows = el("div", "ob-rows", "");
+    mat.forEach(function (r) { rows.appendChild(card(r, false)); });
+    root.appendChild(rows);
+    var w = Array.isArray(data.watch_chatter) ? data.watch_chatter : [];
+    if (w.length) {
+      root.appendChild(el("p", "section-label", "Watch-chatter (below gate, actual velocity shown)"));
+      var wl = el("div", "xp-watch", "");
+      w.forEach(function (r) {
+        wl.appendChild(el("span", "ob-chip on", r.ticker + " " + Number(r.velocity).toFixed(2) + "×"));
+      });
+      root.appendChild(wl);
+    }
+    var meth = data.method || {};
+    root.appendChild(el("p", "ob-foot", "Checked " + (meth.tickers_checked || 0) + " tickers with " + (meth.x_calls || 0) + " X reads; velocity = last full UTC day ÷ mean of 5 prior full days. X search is spam-heavy, so a spike alone never creates an Opportunity Board entry. Research/paper only. Not financial advice."));
   }
 
   function renderResources(data) {

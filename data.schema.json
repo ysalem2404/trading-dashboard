@@ -318,6 +318,14 @@
         }
       }
     },
+    "opportunity_board": {
+      "type": "object",
+      "description": "Weighted 4-layer Opportunity Board (signals/opportunity_board/latest.json): opportunities, red_flags, conflicts."
+    },
+    "x_pulse": {
+      "type": "object",
+      "description": "Velocity-gated X Pulse (signals/x_pulse/latest.json): material names, watch_chatter, quiet flag."
+    },
     "resources": {
       "type": "object",
       "description": "Catalog of reference links for the Resources tab (also in /workspace/trading-journal/resources.html).",
