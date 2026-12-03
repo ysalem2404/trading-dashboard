@@ -596,7 +596,8 @@ table.data tr:last-child td { border-bottom: 0; }
 .app-is-error .kpis,
 .app-is-error .main,
 .app-is-error .extras,
-.app-is-error .dash-section { display: none; }
+.app-is-error .dash-section,
+.app-is-error #app > .dash-section.is-active { display: none; }
 .error-card h2 { margin: 0 0 8px; font-size: 22px; }
 .error-card p { margin: 0 0 10px; }
 .error-card code, .error-fix {
@@ -817,6 +818,10 @@ html[data-sidebar="collapsed"] .sidebar-collapse svg { transform: rotate(180deg)
 
 .dash-section { margin-bottom: 16px; scroll-margin-top: 24px; }
 #overview { scroll-margin-top: 24px; }
+/* Discrete in-page tabs: only the active sidebar section is visible. */
+#app > .dash-section { display: none; }
+#app > .dash-section.is-active { display: block; }
+#app > .dash-section[hidden] { display: none; }
 
 .regime-head {
   display: flex;
@@ -938,7 +943,8 @@ html[data-sidebar="collapsed"] .sidebar-collapse svg { transform: rotate(180deg)
 .is-loading .dash-section .card {
   position: relative;
 }
-.app-is-error .dash-section { display: none; }
+.app-is-error .dash-section,
+.app-is-error #app > .dash-section.is-active { display: none; }
 
 /* Insider Activity (Form 4) strip */
 .insider-strip { margin: 0 0 16px; }
@@ -1404,6 +1410,7 @@ body.chart-modal-open { overflow: hidden; }
         <a class="nav-link" href="#discovery" aria-label="Discovery"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polygon points="12,7 14.5,12 12,17 9.5,12"/></svg><span class="nav-label">Discovery</span></a>
         <a class="nav-link" href="#report" aria-label="Report"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h6"/></svg><span class="nav-label">Report</span></a>
         <a class="nav-link" href="#resources" aria-label="Resources"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4h10v16l-5-3-5 3z"/></svg><span class="nav-label">Resources</span></a>
+        <a class="nav-link" href="#nautilus" aria-label="Nautilus"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20c-4.8 0-8-3.2-8-7.2C4 8.2 8 5 12.4 5c3.6 0 6.1 2.2 6.1 5.2 0 2.2-1.5 3.8-3.6 3.8-1.7 0-2.9-1.1-2.9-2.7 0-1.4.9-2.3 2.1-2.3"/><circle cx="12.2" cy="12.2" r="1.15" fill="currentColor" stroke="none"/></svg><span class="nav-label">Nautilus</span></a>
         <a class="nav-link nav-link-external" href="./mesh.html" aria-label="Market Atlas (opens full-screen)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7.5" cy="12" r="2.1" fill="currentColor" stroke="none"/><circle cx="16.5" cy="7" r="2.3" fill="currentColor" stroke="none"/><circle cx="17" cy="16.5" r="1.9" fill="currentColor" stroke="none"/><circle cx="11" cy="18.5" r="1.5" fill="currentColor" stroke="none"/><path d="M7.5 12L16.5 7M7.5 12L17 16.5M16.5 7L17 16.5M7.5 12L11 18.5"/></svg><span class="nav-label">Market Atlas</span></a>
         <a class="nav-link nav-link-external" href="./midday.html" aria-label="Midday Report (opens full page)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 8v4.5l3 1.5"/></svg><span class="nav-label">Midday Report</span></a>
         <a class="nav-link nav-link-external" href="./close.html" aria-label="Close Regime (opens full page)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 17h16"/><path d="M6 17a6 6 0 0 1 12 0"/><path d="M12 7v-2M7.5 9.5L6 8M16.5 9.5L18 8"/></svg><span class="nav-label">Close Regime</span></a>
@@ -1434,7 +1441,7 @@ body.chart-modal-open { overflow: hidden; }
       <div class="page is-loading" id="app">
         <div class="error-card" id="error-card" role="alert"></div>
 
-        <section class="dash-section" id="overview" aria-label="Overview">
+        <section class="dash-section is-active" id="overview" aria-label="Overview">
           <p class="headline" id="headline">Loading dashboard data…</p>
           <div class="kpis" aria-label="Key figures">
             <article class="card kpi kpi-score alt">
@@ -1476,7 +1483,7 @@ body.chart-modal-open { overflow: hidden; }
           </div>
         </section>
 
-        <section class="dash-section" id="scanner">
+        <section class="dash-section" id="scanner" hidden>
           <article class="card scanner">
             <h2>Scanner</h2>
             <p class="asof-line" id="scanner-asof">…</p>
@@ -1497,7 +1504,7 @@ body.chart-modal-open { overflow: hidden; }
           </article>
         </section>
 
-        <section class="dash-section" id="opportunities">
+        <section class="dash-section" id="opportunities" hidden>
           <article class="card opportunities">
             <h2>Top Opportunities</h2>
             <p class="asof-line" id="ideas-asof">…</p>
@@ -1505,7 +1512,7 @@ body.chart-modal-open { overflow: hidden; }
           </article>
         </section>
 
-        <section class="dash-section" id="regime">
+        <section class="dash-section" id="regime" hidden>
           <article class="card">
             <h2>Regime</h2>
             <p class="asof-line" id="regime-section-asof">…</p>
@@ -1518,7 +1525,7 @@ body.chart-modal-open { overflow: hidden; }
           </article>
         </section>
 
-        <section class="dash-section" id="portfolio">
+        <section class="dash-section" id="portfolio" hidden>
           <article class="card health">
             <h2>Portfolio Health</h2>
             <p class="asof-line" id="health-asof">…</p>
@@ -1542,7 +1549,7 @@ body.chart-modal-open { overflow: hidden; }
           </article>
         </section>
 
-        <section class="dash-section" id="from-scratch" aria-label="From-Scratch Portfolios">
+        <section class="dash-section" id="from-scratch" aria-label="From-Scratch Portfolios" hidden>
           <article class="card fs-card" id="fs-card">
             <h2>From-Scratch Portfolios</h2>
             <p class="asof-line" id="fs-asof">…</p>
@@ -1550,7 +1557,7 @@ body.chart-modal-open { overflow: hidden; }
           </article>
         </section>
 
-        <section class="dash-section" id="lists">
+        <section class="dash-section" id="lists" hidden>
           <article class="card">
             <h2>Black Horse / Lists</h2>
             <p class="asof-line" id="bh-asof">…</p>
@@ -1563,7 +1570,7 @@ body.chart-modal-open { overflow: hidden; }
           </article>
         </section>
 
-        <section class="dash-section" id="discovery">
+        <section class="dash-section" id="discovery" hidden>
           <article class="card">
             <h2>Discovery</h2>
             <p class="asof-line" id="disc-asof">…</p>
@@ -1576,7 +1583,7 @@ body.chart-modal-open { overflow: hidden; }
           </article>
         </section>
 
-        <section class="dash-section" id="report">
+        <section class="dash-section" id="report" hidden>
           <article class="card">
             <h2>Report</h2>
             <p class="asof-line">Master report summary · paper / research only</p>
@@ -1596,13 +1603,13 @@ body.chart-modal-open { overflow: hidden; }
           </article>
         </section>
 
-        <section class="dash-section" id="resources" aria-label="Resources">
+        <section class="dash-section" id="resources" aria-label="Resources" hidden>
           <div id="resources-mount">
             <article class="card resources-card" id="resources-card"><h2>Resources</h2><p class="asof-line">Direct links to tools and data sources used in the brief and scans. Research/paper only. Not financial advice.</p><div class="resource-cats"><div class="resource-cat"><h3>Insider &amp; Smart-Money Filings</h3><p class="asof-line">Form 4 insider activity, congressional PTRs, and 13F holders.</p><div class="resource-grid"><a class="resource-card" href="https://www.sec.gov/edgar/search/#/category=form-cat2&amp;forms=4" target="_blank" rel="noopener noreferrer"><p class="name">SEC EDGAR Form 4 Search</p><p class="host">sec.gov</p><p class="blurb">Official Form 4 full-text search (category: beneficial ownership).</p></a><a class="resource-card" href="https://www.sec.gov/edgar/searchedgar/companysearch" target="_blank" rel="noopener noreferrer"><p class="name">SEC EDGAR Company Search</p><p class="host">sec.gov</p><p class="blurb">Look up a company CIK and all of its filings. Redirects to Search Filings.</p></a><a class="resource-card" href="http://openinsider.com/" target="_blank" rel="noopener noreferrer"><p class="name">OpenInsider</p><p class="host">openinsider.com</p><p class="blurb">Clustered open-market Form 4 buys and sales.</p><p class="note">Automated check returned HTTP 500 (HTTPS TLS error) on Nov 30, 2026; the site still opens in a regular browser.</p></a><a class="resource-card" href="http://openinsider.com/latest-cluster-buys" target="_blank" rel="noopener noreferrer"><p class="name">OpenInsider — Latest Cluster Buys</p><p class="host">openinsider.com</p><p class="blurb">Officers and directors buying the same name in a short window.</p><p class="note">Same automated-check limitation as OpenInsider; useful in a human browser.</p></a><a class="resource-card" href="https://www.capitoltrades.com/trades" target="_blank" rel="noopener noreferrer"><p class="name">Capitol Trades</p><p class="host">capitoltrades.com</p><p class="blurb">STOCK Act periodic transaction reports, searchable by member and ticker.</p><p class="note">Automated check returned HTTP 429 (Vercel security checkpoint) on Nov 30, 2026; opens in a regular browser.</p></a><a class="resource-card" href="https://disclosures-clerk.house.gov/FinancialDisclosure" target="_blank" rel="noopener noreferrer"><p class="name">House Clerk Financial Disclosures</p><p class="host">disclosures-clerk.house.gov</p><p class="blurb">Official House PTR PDFs and the Clerk’s disclosure index.</p></a><a class="resource-card" href="https://efdsearch.senate.gov/search/" target="_blank" rel="noopener noreferrer"><p class="name">Senate eFD Search</p><p class="host">efdsearch.senate.gov</p><p class="blurb">Official Senate electronic financial disclosures (PTR search).</p></a><a class="resource-card" href="https://metacap.si/politics/trades/senate/" target="_blank" rel="noopener noreferrer"><p class="name">MetaCap Senate Trades</p><p class="host">metacap.si</p><p class="blurb">Senate PTR aggregator used in the Congress watch.</p></a><a class="resource-card" href="https://www.dataroma.com/m/home.php" target="_blank" rel="noopener noreferrer"><p class="name">Dataroma / 13F Tracking</p><p class="host">dataroma.com</p><p class="blurb">Superinvestor 13F holdings. 13F data is lagged and incomplete.</p></a></div></div><div class="resource-cat"><h3>Macro &amp; Economic Data</h3><p class="asof-line">FRED series used in the Daily Economic Snapshot, plus the VIX dashboard.</p><div class="resource-grid"><a class="resource-card" href="https://fred.stlouisfed.org/" target="_blank" rel="noopener noreferrer"><p class="name">FRED Economic Data</p><p class="host">fred.stlouisfed.org</p><p class="blurb">St. Louis Fed ALFRED/FRED catalog. The report pulls public CSV series from here.</p></a><a class="resource-card" href="https://fred.stlouisfed.org/series/DGS10" target="_blank" rel="noopener noreferrer"><p class="name">FRED 10-Year Treasury Yield (DGS10)</p><p class="host">fred.stlouisfed.org</p><p class="blurb">Daily Treasury yield used in the macro strip.</p></a><a class="resource-card" href="https://fred.stlouisfed.org/series/T10Y2Y" target="_blank" rel="noopener noreferrer"><p class="name">FRED 10Y–2Y Spread (T10Y2Y)</p><p class="host">fred.stlouisfed.org</p><p class="blurb">Yield-curve slope.</p></a><a class="resource-card" href="https://fred.stlouisfed.org/series/PCEPILFE" target="_blank" rel="noopener noreferrer"><p class="name">FRED Core PCE (PCEPILFE)</p><p class="host">fred.stlouisfed.org</p><p class="blurb">Core PCE price index (YoY in the snapshot).</p></a><a class="resource-card" href="https://fred.stlouisfed.org/series/UNRATE" target="_blank" rel="noopener noreferrer"><p class="name">FRED Unemployment Rate (UNRATE)</p><p class="host">fred.stlouisfed.org</p><p class="blurb">Civilian unemployment rate (Sahm-style read in the snapshot).</p></a><a class="resource-card" href="https://www.cboe.com/tradable-products/vix" target="_blank" rel="noopener noreferrer"><p class="name">Cboe VIX Dashboard</p><p class="host">cboe.com</p><p class="blurb">VIX term structure and related products. (The underscore URL redirects here.)</p></a></div></div><div class="resource-cat"><h3>Screening, Charts &amp; Market Data</h3><p class="asof-line">Quick screens, charts, and a market-weight reference.</p><div class="resource-grid"><a class="resource-card" href="https://finviz.com/screener.ashx" target="_blank" rel="noopener noreferrer"><p class="name">Finviz Screener</p><p class="host">finviz.com</p><p class="blurb">Equity screener (redirects to the current stocks view).</p></a><a class="resource-card" href="https://finviz.com/insidertrading.ashx" target="_blank" rel="noopener noreferrer"><p class="name">Finviz Insider Trading</p><p class="host">finviz.com</p><p class="blurb">Optional Form 4 cross-check against EDGAR.</p></a><a class="resource-card" href="https://www.tradingview.com/" target="_blank" rel="noopener noreferrer"><p class="name">TradingView</p><p class="host">tradingview.com</p><p class="blurb">Charts and watchlists.</p></a><a class="resource-card" href="https://finance.yahoo.com/" target="_blank" rel="noopener noreferrer"><p class="name">Yahoo Finance</p><p class="host">finance.yahoo.com</p><p class="blurb">Quotes, filings, and the price history used by Judge.</p></a><a class="resource-card" href="https://www.slickcharts.com/sp500" target="_blank" rel="noopener noreferrer"><p class="name">Slickcharts S&amp;P 500</p><p class="host">slickcharts.com</p><p class="blurb">S&amp;P 500 constituents by index weight.</p></a></div></div><div class="resource-cat"><h3>Trader Expert Workspace &amp; Repos</h3><p class="asof-line">Reference only — research and paper work, not a live brokerage book.</p><div class="resource-grid"><a class="resource-card" href="https://github.com/ysalem2404/trading-dashboard" target="_blank" rel="noopener noreferrer"><p class="name">Trading Dashboard repo</p><p class="host">github.com</p><p class="blurb">Fetch-based Daily Dashboard (private repo intended). Do not enable GitHub Pages unless Yasser asks.</p></a><a class="resource-card" href="https://github.com/ysalem2404/fish-tank" target="_blank" rel="noopener noreferrer"><p class="name">Fish-Tank Muse lists</p><p class="host">github.com</p><p class="blurb">Source cited in Thalassa’s master file for Muse AI ticker and ETF lists.</p><p class="note">Public GitHub check returned 404 on Nov 30, 2026; the repo is likely private. The URL is the official source cited in the holdings file.</p></a></div></div></div></article>
           </div>
         </section>
 
-        <section class="dash-section" id="nautilus" aria-label="Nautilus">
+        <section class="dash-section" id="nautilus" aria-label="Nautilus" hidden>
           <article class="card" id="nautilus-card" hidden>
             <details id="nautilus-details">
               <summary>Nautilus <span id="nautilus-status-label"></span></summary>
@@ -2391,7 +2398,16 @@ body.chart-modal-open { overflow: hidden; }
   var DESKTOP_MIN = 1024;
   var PHONE_MAX = 767;
   var lastFocus = null;
-  var spyObserver = null;
+  var DEFAULT_TAB = "overview";
+  var TAB_ALIASES = {
+    holdings: "portfolio",
+    health: "portfolio",
+    actions: "portfolio",
+    "black-horse": "lists",
+    blackhorse: "lists",
+    fromscratch: "from-scratch",
+    from_scratch: "from-scratch"
+  };
 
   function isDesktop() { return window.innerWidth >= DESKTOP_MIN; }
   function isPhone() { return window.innerWidth <= PHONE_MAX; }
@@ -2402,10 +2418,65 @@ body.chart-modal-open { overflow: hidden; }
 
   function setActiveLink(id) {
     navLinks().forEach(function (link) {
-      var match = link.getAttribute("href") === "#" + id;
+      var href = link.getAttribute("href") || "";
+      if (href.charAt(0) !== "#") {
+        link.removeAttribute("aria-current");
+        return;
+      }
+      var match = href === "#" + id;
       if (match) link.setAttribute("aria-current", "page");
       else link.removeAttribute("aria-current");
     });
+  }
+
+  function pageSections() {
+    return Array.prototype.slice.call(document.querySelectorAll("#app > .dash-section"));
+  }
+
+  function isPageTab(id) {
+    return pageSections().some(function (sec) { return sec.id === id; });
+  }
+
+  function canonicalTab(raw) {
+    var id = String(raw || "").replace(/^#/, "").trim();
+    if (!id) return null;
+    if (TAB_ALIASES[id]) id = TAB_ALIASES[id];
+    return isPageTab(id) ? id : null;
+  }
+
+  function resolveTab(raw) {
+    return canonicalTab(raw) || DEFAULT_TAB;
+  }
+
+  function scrollMainToTop() {
+    var wrap = document.querySelector(".main-wrap");
+    if (wrap) wrap.scrollTop = 0;
+    var page = $("app");
+    if (page) page.scrollTop = 0;
+    if (window.scrollTo) window.scrollTo(0, 0);
+    document.documentElement.scrollTop = 0;
+    document.body.scrollTop = 0;
+  }
+
+  function showTab(raw) {
+    var tabId = resolveTab(raw);
+    pageSections().forEach(function (sec) {
+      var on = sec.id === tabId;
+      if (on) {
+        sec.classList.add("is-active");
+        sec.removeAttribute("hidden");
+      } else {
+        sec.classList.remove("is-active");
+        sec.setAttribute("hidden", "");
+      }
+    });
+    setActiveLink(tabId);
+    scrollMainToTop();
+    return tabId;
+  }
+
+  function applyHashTab() {
+    showTab(location.hash ? location.hash.slice(1) : DEFAULT_TAB);
   }
 
   function applyCollapsed(collapsed) {
@@ -2528,19 +2599,23 @@ body.chart-modal-open { overflow: hidden; }
     }
     document.addEventListener("keydown", onChromeKeydown);
 
-    navLinks().forEach(function (link) {
-      link.addEventListener("click", function (ev) {
-        var href = link.getAttribute("href") || "";
-        if (href.charAt(0) !== "#") return;
-        var id = href.slice(1);
-        var target = $(id);
-        if (!target) return;
-        ev.preventDefault();
-        setActiveLink(id);
-        target.scrollIntoView({ behavior: "smooth", block: "start" });
-        closeMobileNav();
-      });
+    document.addEventListener("click", function (ev) {
+      var a = ev.target && ev.target.closest ? ev.target.closest("a[href]") : null;
+      if (!a) return;
+      var href = a.getAttribute("href") || "";
+      if (href.charAt(0) !== "#") return;
+      var id = canonicalTab(href.slice(1));
+      if (!id) return;
+      ev.preventDefault();
+      closeMobileNav();
+      if ((location.hash || "") === "#" + id) {
+        showTab(id);
+        return;
+      }
+      location.hash = id;
     });
+
+    window.addEventListener("hashchange", applyHashTab);
 
     window.addEventListener("resize", function () {
       if (!isPhone()) closeMobileNav();
@@ -2548,41 +2623,7 @@ body.chart-modal-open { overflow: hidden; }
       else applyCollapsed(false);
     });
 
-    initScrollSpy();
-  }
-
-  function initScrollSpy() {
-    if (spyObserver) spyObserver.disconnect();
-    var sections = [];
-    navLinks().forEach(function (link) {
-      var href = link.getAttribute("href") || "";
-      if (href.charAt(0) !== "#") return;
-      var el = $(href.slice(1));
-      if (el) sections.push(el);
-    });
-    if (!sections.length || !("IntersectionObserver" in window)) {
-      if (sections[0]) setActiveLink(sections[0].id);
-      return;
-    }
-    var visible = {};
-    spyObserver = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (entry.isIntersecting) visible[entry.target.id] = entry.intersectionRatio;
-        else delete visible[entry.target.id];
-      });
-      var best = null;
-      var bestRatio = -1;
-      sections.forEach(function (sec) {
-        var r = visible[sec.id];
-        if (r != null && r >= bestRatio) {
-          best = sec.id;
-          bestRatio = r;
-        }
-      });
-      if (best) setActiveLink(best);
-    }, { root: null, rootMargin: "-15% 0px -55% 0px", threshold: [0, 0.15, 0.35, 0.6, 1] });
-    sections.forEach(function (sec) { spyObserver.observe(sec); });
-    if (sections[0]) setActiveLink(sections[0].id);
+    applyHashTab();
   }
 
 
@@ -3190,7 +3231,12 @@ body.chart-modal-open { overflow: hidden; }
       if (bh) link.removeAttribute("hidden");
       else link.setAttribute("hidden", "");
     }
-    initScrollSpy();
+    var nau = data && data.nautilus;
+    var nauLink = document.querySelector('.nav-link[href="#nautilus"]');
+    if (nauLink) {
+      if (nau) nauLink.removeAttribute("hidden");
+      else nauLink.setAttribute("hidden", "");
+    }
   }
 
   function renderRegimeSection(regime) {
