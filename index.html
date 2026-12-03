@@ -1628,7 +1628,8 @@ body.chart-modal-open { overflow: hidden; }
         <section class="dash-section" id="report" hidden>
           <article class="card">
             <h2>Report</h2>
-            <p class="asof-line">Master report summary · paper / research only</p>
+            <p class="asof-line">Paper / research only. Figures below are the last export.</p>
+            <p class="asof-line" id="report-voice">The next brief and the BLUF lines are written only after <a href="./report-voice.md">report-voice.md</a>. That file starts at <code>skills/sepia/SKILL.md</code>. <code>export_data.py</code> is not in this checkout, so this tab was not regenerated.</p>
             <dl class="report-dl">
               <dt>Data date</dt><dd id="report-date">…</dd>
               <dt>Holdings</dt><dd id="report-holdings">…</dd>
@@ -3372,6 +3373,20 @@ body.chart-modal-open { overflow: hidden; }
     });
   }
 
+  function nautilusStub(data) {
+    var signals = Array.isArray(data.signals) ? data.signals : [];
+    var live = signals.some(function (s) {
+      if (!s) return false;
+      if (s.active) return true;
+      var dir = s.direction ? String(s.direction).toUpperCase() : "";
+      return dir && dir !== "PENDING";
+    });
+    if (live) return false;
+    var blob = ((data.status || "") + " " + (data.health || "") + " " + (data.note || "")).toLowerCase();
+    if (blob.indexOf("waiting") !== -1 || blob.indexOf("no paper results") !== -1 || blob.indexOf("not yet") !== -1) return true;
+    return signals.length > 0;
+  }
+
   function renderNautilus(data) {
     var card = $("nautilus-card");
     if (!card) return;
@@ -3380,10 +3395,15 @@ body.chart-modal-open { overflow: hidden; }
       return;
     }
     card.removeAttribute("hidden");
-    var status = data.status || data.health || "waiting";
+    var stub = nautilusStub(data);
+    var status = stub ? "stale export" : (data.status || data.health || "waiting");
     text($("nautilus-status-label"), status, "");
     var noteBits = [];
-    if (data.note) noteBits.push(data.note);
+    if (stub) {
+      noteBits.push("The file still says it is waiting for the first 9:00 America/New_York cycle, and the rows are still inactive. This page does not read nautilus-integration. export_data.py is not in this checkout, so these rows were left as exported.");
+    } else if (data.note) {
+      noteBits.push(data.note);
+    }
     if (data.automation) noteBits.push(data.automation);
     if (data.mode) noteBits.push(data.mode);
     text($("nautilus-note"), noteBits.join(" · ") || "Paper / research only. Signals appear after the daily run.", "n/a");
