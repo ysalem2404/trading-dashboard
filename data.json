@@ -7,7 +7,7 @@
     "date_label": "Wed Dec 2, 2026",
     "generated": "2026-12-02T09:10:41",
     "generated_label": "Wed Dec 2, 2026, 9:10 AM ET",
-    "exported_at": "Wed Dec 2, 2026, 11:30 PM ET",
+    "exported_at": "Thu Dec 3, 2026, 12:17 AM ET",
     "headline": "Risk-off regime (\u22120.43). Judge score 60.3/100 on scored holdings (IMPROVE). Cash and FXNAX are held and are not in that average. 9 red and 30 amber flags, alert. Top discovery KNTK (+9.2%).",
     "disclaimer": "Paper / research only \u00b7 Not financial advice",
     "footer_disclaimer": "Paper / research only. Not financial advice. No brokerage access; nothing on this page places or recommends a trade.",
@@ -3635,7 +3635,7 @@
   },
   "opportunity_board": {
     "asof": "2026-12-02",
-    "generated": "2026-12-02T23:30:19",
+    "generated": "2026-12-03T00:17:45",
     "weights": {
       "insider": 0.4,
       "edge_discovery": 0.35,
@@ -3644,8 +3644,8 @@
     },
     "formula": "RawDir=40i+35e+15x; BoardScore=clamp(RawDir*A+sign(RawDir)*10m,-100,100)",
     "counts": {
-      "opportunities": 9,
-      "red_flags": 0,
+      "opportunities": 10,
+      "red_flags": 5,
       "conflicts": 0,
       "layer_hits": {
         "insider": 84,
@@ -3655,6 +3655,35 @@
     },
     "x_pulse_quiet": false,
     "opportunities": [
+      {
+        "ticker": "INTC",
+        "name": "Intel Corporation",
+        "tag": "opportunity",
+        "label": "Single layer",
+        "agreement": "single",
+        "layers": {
+          "insider": true,
+          "edge": false,
+          "x": false,
+          "muse": true
+        },
+        "i": 0.75,
+        "e": 0,
+        "x": 0.0,
+        "m": 1.0,
+        "raw_dir": 30.0,
+        "A": 1.0,
+        "board_score": 40.0,
+        "k": 1,
+        "is_holding": true,
+        "is_black_horse": false,
+        "muse_context": [
+          "holding/Black Horse/Book",
+          "Muse theme/watchlist"
+        ],
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/50863/000005086326000195/0000050863-26-000195-index.html",
+        "reason": "Insider: officer/director buy $9.71M"
+      },
       {
         "ticker": "APLD",
         "name": "Applied Digital Corporation",
@@ -3676,6 +3705,7 @@
         "board_score": 50.0,
         "k": 1,
         "is_holding": false,
+        "is_black_horse": true,
         "muse_context": [
           "Black Horse",
           "Muse theme/watchlist"
@@ -3704,6 +3734,7 @@
         "board_score": 50.0,
         "k": 1,
         "is_holding": false,
+        "is_black_horse": true,
         "muse_context": [
           "Black Horse",
           "Muse theme/watchlist",
@@ -3733,12 +3764,100 @@
         "board_score": 50.0,
         "k": 1,
         "is_holding": false,
+        "is_black_horse": true,
         "muse_context": [
           "Black Horse",
           "Muse theme/watchlist"
         ],
         "sec_url": "https://www.sec.gov/Archives/edgar/data/820318/000089914026001411/0000899140-26-001411-index.html",
         "reason": "Insider: cluster buy $53.29M"
+      },
+      {
+        "ticker": "ASTS",
+        "name": "AST SpaceMobile, Inc.",
+        "tag": "opportunity",
+        "label": "Single layer",
+        "agreement": "single",
+        "layers": {
+          "insider": true,
+          "edge": false,
+          "x": false,
+          "muse": true
+        },
+        "i": 0.75,
+        "e": 0,
+        "x": 0.0,
+        "m": 1.0,
+        "raw_dir": 30.0,
+        "A": 1.0,
+        "board_score": 40.0,
+        "k": 1,
+        "is_holding": false,
+        "is_black_horse": true,
+        "muse_context": [
+          "Black Horse",
+          "Muse theme/watchlist"
+        ],
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/1780312/000110465926131559/0001104659-26-131559-index.html",
+        "reason": "Insider: officer/director buy $1.00M"
+      },
+      {
+        "ticker": "PLD",
+        "name": "Prologis, Inc.",
+        "tag": "opportunity",
+        "label": "Single layer",
+        "agreement": "single",
+        "layers": {
+          "insider": true,
+          "edge": false,
+          "x": false,
+          "muse": true
+        },
+        "i": 0.75,
+        "e": 0,
+        "x": 0.0,
+        "m": 1.0,
+        "raw_dir": 30.0,
+        "A": 1.0,
+        "board_score": 40.0,
+        "k": 1,
+        "is_holding": false,
+        "is_black_horse": true,
+        "muse_context": [
+          "Black Horse",
+          "Muse theme/watchlist"
+        ],
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/1045609/000119312526468660/0001193125-26-468660-index.html",
+        "reason": "Insider: officer/director buy $587K"
+      },
+      {
+        "ticker": "USAR",
+        "name": "USA Rare Earth, Inc.",
+        "tag": "opportunity",
+        "label": "Single layer",
+        "agreement": "single",
+        "layers": {
+          "insider": true,
+          "edge": false,
+          "x": false,
+          "muse": true
+        },
+        "i": 0.75,
+        "e": 0,
+        "x": 0.0,
+        "m": 1.0,
+        "raw_dir": 30.0,
+        "A": 1.0,
+        "board_score": 40.0,
+        "k": 1,
+        "is_holding": false,
+        "is_black_horse": true,
+        "muse_context": [
+          "Black Horse",
+          "Muse theme/watchlist"
+        ],
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/1970622/000145842326000012/0001458423-26-000012-index.html",
+        "reason": "Insider: officer/director buy $3.00M"
       },
       {
         "ticker": "BXMT",
@@ -3761,6 +3880,7 @@
         "board_score": 43.5,
         "k": 1,
         "is_holding": false,
+        "is_black_horse": false,
         "muse_context": [
           "Muse theme/watchlist"
         ],
@@ -3788,6 +3908,7 @@
         "board_score": 43.5,
         "k": 1,
         "is_holding": false,
+        "is_black_horse": false,
         "muse_context": [
           "Muse theme/watchlist"
         ],
@@ -3815,95 +3936,161 @@
         "board_score": 43.5,
         "k": 1,
         "is_holding": false,
+        "is_black_horse": false,
         "muse_context": [
           "Muse theme/watchlist"
         ],
         "sec_url": "https://www.sec.gov/Archives/edgar/data/1551182/000110465926132815/0001104659-26-132815-index.html",
         "reason": "Insider: cluster buy $820K"
-      },
-      {
-        "ticker": "GFS",
-        "name": "GLOBALFOUNDRIES Inc.",
-        "tag": "opportunity",
-        "label": "Single layer",
-        "agreement": "single",
-        "layers": {
-          "insider": true,
-          "edge": false,
-          "x": false,
-          "muse": true
-        },
-        "i": 1.0,
-        "e": 0,
-        "x": 0.0,
-        "m": 0.35,
-        "raw_dir": 40.0,
-        "A": 1.0,
-        "board_score": 43.5,
-        "k": 1,
-        "is_holding": false,
-        "muse_context": [
-          "Muse theme/watchlist"
-        ],
-        "sec_url": "https://www.sec.gov/Archives/edgar/data/1709048/000170904826000266/0001709048-26-000266-index.html",
-        "reason": "Insider: cluster buy $474K"
-      },
-      {
-        "ticker": "TSM",
-        "name": "Taiwan Semiconductor Manufacturing Company Limited",
-        "tag": "opportunity",
-        "label": "Single layer",
-        "agreement": "single",
-        "layers": {
-          "insider": true,
-          "edge": false,
-          "x": false,
-          "muse": true
-        },
-        "i": 1.0,
-        "e": 0,
-        "x": 0.0,
-        "m": 0.35,
-        "raw_dir": 40.0,
-        "A": 1.0,
-        "board_score": 43.5,
-        "k": 1,
-        "is_holding": false,
-        "muse_context": [
-          "Muse theme/watchlist"
-        ],
-        "sec_url": "https://www.sec.gov/Archives/edgar/data/1046179/000104617926000803/0001046179-26-000803-index.html",
-        "reason": "Insider: cluster buy $1.22M"
-      },
-      {
-        "ticker": "UPST",
-        "name": "Upstart Holdings, Inc.",
-        "tag": "opportunity",
-        "label": "Single layer",
-        "agreement": "single",
-        "layers": {
-          "insider": true,
-          "edge": false,
-          "x": false,
-          "muse": true
-        },
-        "i": 1.0,
-        "e": 0,
-        "x": 0.0,
-        "m": 0.35,
-        "raw_dir": 40.0,
-        "A": 1.0,
-        "board_score": 43.5,
-        "k": 1,
-        "is_holding": false,
-        "muse_context": [
-          "Muse theme/watchlist"
-        ],
-        "sec_url": "https://www.sec.gov/Archives/edgar/data/1647639/000183281226000012/0001832812-26-000012-index.html",
-        "reason": "Insider: cluster buy $3.79M"
       }
     ],
-    "red_flags": [],
+    "red_flags": [
+      {
+        "ticker": "CRWD",
+        "name": "CrowdStrike Holdings, Inc.",
+        "tag": "red_flag",
+        "label": "Single layer",
+        "agreement": "single",
+        "layers": {
+          "insider": true,
+          "edge": false,
+          "x": false,
+          "muse": true
+        },
+        "i": -0.6,
+        "e": 0,
+        "x": 0.0,
+        "m": 1.0,
+        "raw_dir": -24.0,
+        "A": 1.0,
+        "board_score": -34.0,
+        "k": 1,
+        "is_holding": true,
+        "is_black_horse": true,
+        "muse_context": [
+          "holding/Black Horse/Book",
+          "Muse theme/watchlist"
+        ],
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/1535527/000177861026000026/0001778610-26-000026-index.html",
+        "reason": "Insider: unscheduled sale $1.11M"
+      },
+      {
+        "ticker": "AAPL",
+        "name": "Apple Inc.",
+        "tag": "red_flag",
+        "label": "Single layer",
+        "agreement": "single",
+        "layers": {
+          "insider": true,
+          "edge": false,
+          "x": false,
+          "muse": true
+        },
+        "i": -0.9,
+        "e": 0,
+        "x": 0.0,
+        "m": 1.0,
+        "raw_dir": -36.0,
+        "A": 1.0,
+        "board_score": -46.0,
+        "k": 1,
+        "is_holding": false,
+        "is_black_horse": true,
+        "muse_context": [
+          "Black Horse",
+          "Muse theme/watchlist"
+        ],
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/320193/000114036126046128/0001140361-26-046128-index.html",
+        "reason": "Insider: unscheduled sale $38.81M"
+      },
+      {
+        "ticker": "ABBV",
+        "name": "AbbVie Inc.",
+        "tag": "red_flag",
+        "label": "Single layer",
+        "agreement": "single",
+        "layers": {
+          "insider": true,
+          "edge": false,
+          "x": false,
+          "muse": true
+        },
+        "i": -0.9,
+        "e": 0,
+        "x": 0.0,
+        "m": 1.0,
+        "raw_dir": -36.0,
+        "A": 1.0,
+        "board_score": -46.0,
+        "k": 1,
+        "is_holding": false,
+        "is_black_horse": true,
+        "muse_context": [
+          "Black Horse",
+          "Muse theme/watchlist"
+        ],
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/1551152/000176167526000007/0001761675-26-000007-index.html",
+        "reason": "Insider: unscheduled sale $11.93M"
+      },
+      {
+        "ticker": "ACHR",
+        "name": "Archer Aviation Inc.",
+        "tag": "red_flag",
+        "label": "Single layer",
+        "agreement": "single",
+        "layers": {
+          "insider": true,
+          "edge": false,
+          "x": false,
+          "muse": true
+        },
+        "i": -0.9,
+        "e": 0,
+        "x": 0.0,
+        "m": 1.0,
+        "raw_dir": -36.0,
+        "A": 1.0,
+        "board_score": -46.0,
+        "k": 1,
+        "is_holding": false,
+        "is_black_horse": true,
+        "muse_context": [
+          "Black Horse",
+          "Muse theme/watchlist"
+        ],
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/1824502/000187060826000014/0001870608-26-000014-index.html",
+        "reason": "Insider: unscheduled sale $196K"
+      },
+      {
+        "ticker": "ADP",
+        "name": "Automatic Data Processing, Inc.",
+        "tag": "red_flag",
+        "label": "Single layer",
+        "agreement": "single",
+        "layers": {
+          "insider": true,
+          "edge": false,
+          "x": false,
+          "muse": true
+        },
+        "i": -0.9,
+        "e": 0,
+        "x": 0.0,
+        "m": 1.0,
+        "raw_dir": -36.0,
+        "A": 1.0,
+        "board_score": -46.0,
+        "k": 1,
+        "is_holding": false,
+        "is_black_horse": true,
+        "muse_context": [
+          "Black Horse",
+          "Muse theme/watchlist"
+        ],
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/8670/000122520826009120/0001225208-26-009120-index.html",
+        "reason": "Insider: unscheduled sale $425K"
+      }
+    ],
     "conflicts": [],
     "disclaimer": "Research/paper only. Not financial advice.",
     "available": true
