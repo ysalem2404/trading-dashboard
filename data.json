@@ -7,7 +7,7 @@
     "date_label": "Thu Dec 3, 2026",
     "generated": "2026-12-03T09:13:16",
     "generated_label": "Thu Dec 3, 2026, 9:13 AM ET",
-    "exported_at": "Thu Dec 3, 2026, 12:22 PM ET",
+    "exported_at": "Thu Dec 3, 2026, 2:20 PM ET",
     "headline": "Risk-off regime (\u22120.43). Judge score 60.3/100 on scored holdings (IMPROVE). Cash and FXNAX are held and are not in that average. 9 red and 30 amber flags, alert. Top discovery KNTK (+9.2%).",
     "disclaimer": "Paper / research only \u00b7 Not financial advice",
     "footer_disclaimer": "Paper / research only. Not financial advice. No brokerage access; nothing on this page places or recommends a trade.",
@@ -3959,7 +3959,7 @@
   },
   "opportunity_board": {
     "asof": "2026-12-03",
-    "generated": "2026-12-03T12:22:19",
+    "generated": "2026-12-03T14:20:34",
     "weights": {
       "insider": 0.4,
       "edge_discovery": 0.35,
@@ -3973,7 +3973,7 @@
       "conflicts": 0,
       "layer_hits": {
         "insider": 88,
-        "edge": 58,
+        "edge": 55,
         "x": 1
       }
     },
@@ -4693,7 +4693,7 @@
   },
   "from_scratch": {
     "asof": "2026-12-03",
-    "generated": "2026-12-03T12:22:24",
+    "generated": "2026-12-03T14:20:38",
     "title": "From-Scratch Portfolios (UTMA + SEP-IRA)",
     "disclaimer": "Research/paper only. Not financial advice.",
     "method": {
@@ -8739,7 +8739,7 @@
   },
   "congress": {
     "available": true,
-    "generated": "2026-12-03T12:22:26",
+    "generated": "2026-12-03T14:20:39",
     "ref_date": "2026-12-03",
     "source": "House Clerk PTR PDFs + Senate eFD (congress/trades.csv knowledge base)",
     "kpis": {
@@ -26163,7 +26163,7 @@
   "bluf": {
     "opportunity_board": {
       "what": "All 15 board names are single-layer, so this is a watch-list of single catalysts, not confirmed convergence. The lead, APLD (+50), rests on insider alone. Held/paper-book names on the board: PANW.",
-      "caveat": "Board leans on Form 4 (88 insider vs 58 edge vs 1 X hits), so it inherits insider-data quirks (lag, option exercises, small-dollar/high-% sales); X contributes almost nothing today and Muse is only a context multiplier, not an independent vote.",
+      "caveat": "Board leans on Form 4 (88 insider vs 55 edge vs 1 X hits), so it inherits insider-data quirks (lag, option exercises, small-dollar/high-% sales); X contributes almost nothing today and Muse is only a context multiplier, not an independent vote.",
       "trigger": "Strengthens: a second layer on APLD (Edge score or X velocity \u22652.0\u00d7) or a close above its 50-day on \u22651.5\u00d7 volume. Weakens: follow-on insider selling at PANW-type red flags or APLD losing its 200-day; any layer flipping sign puts it in Conflicts.",
       "basis": [
         "asof 2026-12-03",
