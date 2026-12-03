@@ -47,6 +47,12 @@ python3 /workspace/trading-journal/tools/dashboard/export_data.py --date 2026-11
 
 `build_dashboard.py` accepts the same `--data-out` and `--repo-out` flags.
 
+That script is not in this checkout. Do not type scores, flag counts, or Nautilus rows into `data.json` in its place. The Nautilus panel says so when the payload is still the pre-cycle stub.
+
+## Brief and BLUF voice
+
+Before a new sentence in `daily-report.html`, `midday.html`, `close.html`, `discover.html`, or the `bluf` and `meta.headline` strings, read `report-voice.md`. It starts at `skills/sepia/SKILL.md` (write). Paper only. No Fidelity order. No second morning signal writer.
+
 ## Schema
 
 `schema_version` must be `1`. Required fields: `schema_version`, `meta.date`, `score.value` or `score.display`, `regime.state` or `regime.label`, `flags.red`, `flags.amber`. Optional sections (`scanner`, `ideas`, `accounts`, `gap_contributors`, `actions`, `holdings_table`, `bond_checks`, `list_averages`, `black_horse`, `discovery`, `holdings_as_of`, `coverage`, `regime.components`) may be omitted; the page shows **n/a** and does not break. See `data.schema.json`.
