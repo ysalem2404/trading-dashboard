@@ -1068,6 +1068,20 @@ html[data-sidebar="collapsed"] .nav-link-external .nav-label::after {
   color: var(--muted);
 }
 #nautilus-body { margin-top: 10px; }
+#nautilus-body td.nau-short {
+  white-space: nowrap;
+  overflow-wrap: normal;
+  word-break: keep-all;
+  width: 1%;
+}
+@media (max-width: 800px) {
+  #nautilus-body table.stack td::before {
+    content: attr(data-label) " · ";
+    color: var(--muted);
+    font-size: 11px;
+  }
+  #nautilus-body td.nau-short { width: auto; }
+}
 
 </style>
   <style>
@@ -3372,6 +3386,11 @@ body.chart-modal-open { overflow: hidden; }
     });
   }
 
+  function nautilusText(value) {
+    if (value === null || value === undefined || value === "") return "n/a";
+    return String(value);
+  }
+
   function renderNautilus(data) {
     var card = $("nautilus-card");
     if (!card) return;
@@ -3381,6 +3400,9 @@ body.chart-modal-open { overflow: hidden; }
     }
     card.removeAttribute("hidden");
     var status = data.status || data.health || "waiting";
+    if (data.signal_date && String(status).indexOf(String(data.signal_date)) === -1) {
+      status = "Signal file " + data.signal_date;
+    }
     text($("nautilus-status-label"), status, "");
     var noteBits = [];
     if (data.note) noteBits.push(data.note);
@@ -3395,13 +3417,22 @@ body.chart-modal-open { overflow: hidden; }
       if (signals.length) {
         var table = document.createElement("table");
         table.className = "data stack";
-        table.innerHTML = "<thead><tr><th>Symbol</th><th>Direction</th><th>Status</th></tr></thead>";
+        table.innerHTML = "<thead><tr><th>Instrument</th><th>Side</th><th>Confidence</th><th>Size</th><th>Reason</th></tr></thead>";
         var tb = document.createElement("tbody");
         signals.forEach(function (sig) {
+          sig = sig || {};
           var tr = document.createElement("tr");
-          tr.appendChild(el("td", "", (sig && sig.symbol) || "n/a"));
-          tr.appendChild(el("td", "", (sig && sig.direction) || "n/a"));
-          tr.appendChild(el("td", "", (sig && sig.status) || "n/a"));
+          var size = sig.size_hint != null && sig.size_hint !== "" ? sig.size_hint : sig.size_pct;
+          function cell(label, value, cls) {
+            var td = el("td", cls || "", nautilusText(value));
+            td.setAttribute("data-label", label);
+            return td;
+          }
+          tr.appendChild(cell("Instrument", sig.instrument_id || sig.symbol, "nau-short"));
+          tr.appendChild(cell("Side", sig.direction, "nau-short"));
+          tr.appendChild(cell("Confidence", sig.confidence, "nau-short"));
+          tr.appendChild(cell("Size", size, "nau-short"));
+          tr.appendChild(cell("Reason", sig.reason));
           tb.appendChild(tr);
         });
         table.appendChild(tb);
@@ -3417,7 +3448,7 @@ body.chart-modal-open { overflow: hidden; }
     }
     var details = $("nautilus-details");
     var hasActive = Array.isArray(data.signals) && data.signals.some(function (s) { return s && s.active; });
-    if (details) details.open = !!hasActive;
+    if (details) details.open = !!hasActive || !!data.signal_date;
   }
 
   function syncOptionalNav(data) {
