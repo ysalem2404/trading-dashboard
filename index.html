@@ -1438,7 +1438,45 @@ body.chart-modal-open { overflow: hidden; }
 .nau-kpi { border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; background: var(--card-alt); }
 .nau-kpi b { display: block; font-size: 22px; color: var(--teal-ink); }
 .nau-kpi span { font-size: 11px; color: var(--muted); }
-#nautilus-card .nau-flat { margin: 8px 0 0; }
+#nautilus-card .nau-flat {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 10px;
+  margin: 12px 0 0;
+  padding: 10px 12px;
+  background: var(--amber-bg);
+  border: 1px solid color-mix(in srgb, var(--amber) 35%, transparent);
+  border-left: 3px solid var(--amber);
+  border-radius: 10px;
+}
+#nautilus-card .nau-flat-label {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--amber-ink);
+  flex: 0 0 auto;
+}
+#nautilus-card .nau-flat-tickers {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+#nautilus-card .nau-flat-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--chip-line);
+  background: color-mix(in srgb, var(--card) 70%, transparent);
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 650;
+  letter-spacing: 0.02em;
+  line-height: 1.3;
+}
 #nautilus-card details.nau-more { margin-top: 10px; padding: 0; }
 #nautilus-card details.nau-more summary {
   cursor: pointer;
@@ -1767,7 +1805,7 @@ table.scanner td.price, table.scanner td.pe, table.scanner td.peg {
           <article class="card" id="nautilus-card" hidden>
             <details id="nautilus-details">
               <summary>Nautilus <span id="nautilus-status-label"></span></summary>
-              <p class="asof-line" id="nautilus-framing">Decision support. You place trades manually; nothing auto-executes.</p>
+              <p class="asof-line" id="nautilus-framing">Setup levels for the current trade-prep idea (entry / stop / target), not a long-term hold call. You decide and place trades manually; nothing auto-executes.</p>
               <p class="asof-line" id="nautilus-note"></p>
               <div id="nautilus-body"></div>
             </details>
@@ -3746,7 +3784,7 @@ table.scanner td.price, table.scanner td.pe, table.scanner td.peg {
       statusLabel = "waiting";
     }
     text($("nautilus-status-label"), statusLabel, "");
-    var framing = "Decision support. You place trades manually; nothing auto-executes.";
+    var framing = "Setup levels for the current trade-prep idea (entry / stop / target), not a long-term hold call. You decide and place trades manually; nothing auto-executes.";
     text($("nautilus-framing"), framing, framing);
     var health = "Engine path checked on a simulated venue; live venues are unverified.";
     if (data.health && String(data.health).length <= 140) health = String(data.health);
@@ -3810,7 +3848,14 @@ table.scanner td.price, table.scanner td.pe, table.scanner td.peg {
         body.appendChild(wrap);
       }
       if (flat.length) {
-        body.appendChild(el("p", "asof-line nau-flat", "Flat / no setup: " + flat.join(", ")));
+        var callout = el("div", "nau-flat", "");
+        callout.appendChild(el("strong", "nau-flat-label", "No setup"));
+        var chips = el("span", "nau-flat-tickers", "");
+        flat.forEach(function (name) {
+          chips.appendChild(el("span", "nau-flat-chip", name));
+        });
+        callout.appendChild(chips);
+        body.appendChild(callout);
       }
       var extra = document.createElement("details");
       extra.className = "nau-more";
