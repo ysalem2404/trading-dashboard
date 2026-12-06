@@ -3773,7 +3773,7 @@ table.scanner td.price, table.scanner td.pe, table.scanner td.peg {
       var name = sig.symbol || (sig.instrument_id ? String(sig.instrument_id).split(".")[0] : "");
       if (!name) return;
       if (nauIsActionable(sig)) setups.push(sig);
-      else flat.push(name);
+      else flat.push(sig);
     });
     var statusLabel = "no setup";
     if (setups.length === 1) {
@@ -3851,8 +3851,13 @@ table.scanner td.price, table.scanner td.pe, table.scanner td.peg {
         var callout = el("div", "nau-flat", "");
         callout.appendChild(el("strong", "nau-flat-label", "No setup"));
         var chips = el("span", "nau-flat-tickers", "");
-        flat.forEach(function (name) {
-          chips.appendChild(el("span", "nau-flat-chip", name));
+        flat.forEach(function (sig) {
+          var name = typeof sig === "string" ? sig : (sig.symbol || (sig.instrument_id ? String(sig.instrument_id).split(".")[0] : ""));
+          var chip = el("span", "nau-flat-chip", name);
+          var origin = "";
+          if (sig && typeof sig === "object") origin = sig.origin_label || sig.signal_origin || sig.origin || "";
+          if (origin) chip.setAttribute("title", String(origin));
+          chips.appendChild(chip);
         });
         callout.appendChild(chips);
         body.appendChild(callout);
@@ -3864,6 +3869,7 @@ table.scanner td.price, table.scanner td.pe, table.scanner td.peg {
       if (data.updated) bits.push("Updated " + nauTs(data.updated));
       if (data.automation) bits.push(data.automation);
       if (bits.length) extra.appendChild(el("p", "asof-line", bits.join(" · ")));
+      if (data.universe_summary) extra.appendChild(el("p", "asof-line", String(data.universe_summary)));
       setups.forEach(function (sig) {
         if (sig.reason) extra.appendChild(el("p", "asof-line", (sig.symbol || "") + " — " + String(sig.reason)));
       });

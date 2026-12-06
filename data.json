@@ -37,7 +37,7 @@
     "priced_date": null,
     "trading_days_old": 2,
     "stale": false,
-    "fresh_label": "2 trading days old \u00b7 read 2026-12-02"
+    "fresh_label": "2 trading days old · read 2026-12-02"
   },
   "score": {
     "value": 60.965,
@@ -127,7 +127,7 @@
     "close_note": "Close scan: official run",
     "valuation_asof": "2026-12-04",
     "valuation_asof_label": "Fri Dec 4, 2026 close",
-    "valuation_rule": "Valuation is a majority vote of three signals: (1) PEG \u2014 under 1.0 Undervalued, 1.0-2.0 Fair, over 2.0 Overvalued; (2) forward P/E versus the sector median of this list, or the SPDR sector ETF if fewer than 3 peers \u2014 more than 20% cheaper Undervalued, within 20% Fair, more than 20% richer Overvalued; (3) the latest Judge priced-in label \u2014 priced for less than history favors Undervalued, roughly fair or stretched is Fair, heroic favors Overvalued. Ties go to Fair. Two or more missing inputs read as Insufficient data. Hover a status to see which signals drove the call. ETFs show fund P/E when published and PEG as n/a. Negative earnings show NM. Crypto shows n/a for P/E and PEG and a status of N/A (crypto). Decision support for trades you place manually. Not financial advice.",
+    "valuation_rule": "Valuation is a majority vote of three signals: (1) PEG — under 1.0 Undervalued, 1.0-2.0 Fair, over 2.0 Overvalued; (2) forward P/E versus the sector median of this list, or the SPDR sector ETF if fewer than 3 peers — more than 20% cheaper Undervalued, within 20% Fair, more than 20% richer Overvalued; (3) the latest Judge priced-in label — priced for less than history favors Undervalued, roughly fair or stretched is Fair, heroic favors Overvalued. Ties go to Fair. Two or more missing inputs read as Insufficient data. Hover a status to see which signals drove the call. ETFs show fund P/E when published and PEG as n/a. Negative earnings show NM. Crypto shows n/a for P/E and PEG and a status of N/A (crypto). Decision support for trades you place manually. Not financial advice.",
     "valuation_counts": {
       "Undervalued": 1,
       "Fair": 1,
@@ -156,7 +156,7 @@
         "valuation_band": "grey",
         "valuation_drivers": [
           "PEG NM (negative earnings)",
-          "fwd P/E 69.2 vs list sector median 28.6 (+142%) \u2192 Overvalued",
+          "fwd P/E 69.2 vs list sector median 28.6 (+142%) → Overvalued",
           "Judge priced-in unavailable"
         ]
       },
@@ -229,7 +229,7 @@
         "valuation_drivers": [
           "PEG NM (negative earnings)",
           "Fwd P/E unavailable",
-          "Judge priced-in: heroic \u2192 Overvalued"
+          "Judge priced-in: heroic → Overvalued"
         ]
       },
       {
@@ -253,7 +253,7 @@
         "valuation_drivers": [
           "PEG NM (negative earnings)",
           "Fwd P/E unavailable",
-          "Judge priced-in: priced for less than history \u2192 Undervalued"
+          "Judge priced-in: priced for less than history → Undervalued"
         ]
       },
       {
@@ -275,9 +275,9 @@
         "valuation": "Overvalued",
         "valuation_band": "red",
         "valuation_drivers": [
-          "PEG 2.68 (Yahoo) \u2192 Overvalued",
-          "fwd P/E 8.8 vs list sector median 28.6 (-69%) \u2192 Undervalued",
-          "Judge priced-in: heroic \u2192 Overvalued"
+          "PEG 2.68 (Yahoo) → Overvalued",
+          "fwd P/E 8.8 vs list sector median 28.6 (-69%) → Undervalued",
+          "Judge priced-in: heroic → Overvalued"
         ]
       },
       {
@@ -299,8 +299,8 @@
         "valuation": "Undervalued",
         "valuation_band": "green",
         "valuation_drivers": [
-          "PEG 0.01 (Yahoo) \u2192 Undervalued",
-          "fwd P/E 11.5 vs list sector median 28.6 (-60%) \u2192 Undervalued",
+          "PEG 0.01 (Yahoo) → Undervalued",
+          "fwd P/E 11.5 vs list sector median 28.6 (-60%) → Undervalued",
           "Judge priced-in unavailable"
         ]
       },
@@ -323,9 +323,9 @@
         "valuation": "Fair",
         "valuation_band": "amber",
         "valuation_drivers": [
-          "PEG 1.50 (Yahoo) \u2192 Fair",
-          "fwd P/E 45.7 vs list sector median 28.6 (+60%) \u2192 Overvalued",
-          "Judge priced-in: priced for less than history \u2192 Undervalued"
+          "PEG 1.50 (Yahoo) → Fair",
+          "fwd P/E 45.7 vs list sector median 28.6 (+60%) → Overvalued",
+          "Judge priced-in: priced for less than history → Undervalued"
         ]
       }
     ],
@@ -446,7 +446,7 @@
         "valuation_band": "grey",
         "valuation_drivers": [
           "PEG NM (negative earnings)",
-          "fwd P/E 69.2 vs list sector median 28.6 (+142%) \u2192 Overvalued",
+          "fwd P/E 69.2 vs list sector median 28.6 (+142%) → Overvalued",
           "Judge priced-in unavailable"
         ]
       },
@@ -471,7 +471,7 @@
         "valuation_drivers": [
           "PEG NM (negative earnings)",
           "Fwd P/E unavailable",
-          "Judge priced-in: heroic \u2192 Overvalued"
+          "Judge priced-in: heroic → Overvalued"
         ]
       }
     ]
@@ -501,9 +501,9 @@
       "valuation": "Undervalued",
       "valuation_band": "green",
       "valuation_drivers": [
-        "PEG 0.02 (Yahoo) \u2192 Undervalued",
-        "fwd P/E 3.9 vs XLV 31.7 (-88%) \u2192 Undervalued",
-        "Judge priced-in: roughly fair \u2192 Fair"
+        "PEG 0.02 (Yahoo) → Undervalued",
+        "fwd P/E 3.9 vs XLV 31.7 (-88%) → Undervalued",
+        "Judge priced-in: roughly fair → Fair"
       ]
     },
     {
@@ -530,8 +530,8 @@
       "valuation": "Fair",
       "valuation_band": "amber",
       "valuation_drivers": [
-        "PEG 1.24 (Yahoo) \u2192 Fair",
-        "fwd P/E 27.9 vs XLV 31.7 (-12%) \u2192 Fair",
+        "PEG 1.24 (Yahoo) → Fair",
+        "fwd P/E 27.9 vs XLV 31.7 (-12%) → Fair",
         "Judge priced-in unavailable"
       ]
     },
@@ -559,9 +559,9 @@
       "valuation": "Fair",
       "valuation_band": "amber",
       "valuation_drivers": [
-        "PEG 0.34 (Yahoo) \u2192 Undervalued",
-        "fwd P/E 8.1 vs list sector median 8.7 (-7%) \u2192 Fair",
-        "Judge priced-in: roughly fair \u2192 Fair"
+        "PEG 0.34 (Yahoo) → Undervalued",
+        "fwd P/E 8.1 vs list sector median 8.7 (-7%) → Fair",
+        "Judge priced-in: roughly fair → Fair"
       ]
     },
     {
@@ -589,9 +589,9 @@
       "valuation": "Undervalued",
       "valuation_band": "green",
       "valuation_drivers": [
-        "PEG 0.07 (Yahoo) \u2192 Undervalued",
-        "fwd P/E 18.1 vs XLK 24.7 (-27%) \u2192 Undervalued",
-        "Judge priced-in: priced for less than history \u2192 Undervalued"
+        "PEG 0.07 (Yahoo) → Undervalued",
+        "fwd P/E 18.1 vs XLK 24.7 (-27%) → Undervalued",
+        "Judge priced-in: priced for less than history → Undervalued"
       ]
     },
     {
@@ -619,8 +619,8 @@
       "valuation": "Fair",
       "valuation_band": "amber",
       "valuation_drivers": [
-        "PEG 1.25 (Yahoo) \u2192 Fair",
-        "fwd P/E 32.5 vs XLK 24.7 (+31%) \u2192 Overvalued",
+        "PEG 1.25 (Yahoo) → Fair",
+        "fwd P/E 32.5 vs XLK 24.7 (+31%) → Overvalued",
         "Judge priced-in unavailable"
       ]
     },
@@ -648,9 +648,9 @@
       "valuation": "Fair",
       "valuation_band": "amber",
       "valuation_drivers": [
-        "PEG 4.10 (Yahoo) \u2192 Overvalued",
-        "fwd P/E 18.8 vs XLI 26.9 (-30%) \u2192 Undervalued",
-        "Judge priced-in: roughly fair \u2192 Fair"
+        "PEG 4.10 (Yahoo) → Overvalued",
+        "fwd P/E 18.8 vs XLI 26.9 (-30%) → Undervalued",
+        "Judge priced-in: roughly fair → Fair"
       ]
     },
     {
@@ -677,9 +677,9 @@
       "valuation": "Fair",
       "valuation_band": "amber",
       "valuation_drivers": [
-        "PEG 0.15 (Yahoo) \u2192 Undervalued",
-        "fwd P/E 8.7 vs list sector median 8.7 (+0%) \u2192 Fair",
-        "Judge priced-in: stretched \u2192 Fair"
+        "PEG 0.15 (Yahoo) → Undervalued",
+        "fwd P/E 8.7 vs list sector median 8.7 (+0%) → Fair",
+        "Judge priced-in: stretched → Fair"
       ]
     },
     {
@@ -706,8 +706,8 @@
       "valuation": "Fair",
       "valuation_band": "amber",
       "valuation_drivers": [
-        "PEG 0.73 (Yahoo) \u2192 Undervalued",
-        "fwd P/E 12.9 vs list sector median 8.7 (+48%) \u2192 Overvalued",
+        "PEG 0.73 (Yahoo) → Undervalued",
+        "fwd P/E 12.9 vs list sector median 8.7 (+48%) → Overvalued",
         "Judge priced-in unavailable"
       ]
     },
@@ -764,16 +764,16 @@
       "valuation": "Overvalued",
       "valuation_band": "red",
       "valuation_drivers": [
-        "PEG 2.24 (Yahoo) \u2192 Overvalued",
-        "fwd P/E 186.4 vs XLI 26.9 (+592%) \u2192 Overvalued",
-        "Judge priced-in: priced for less than history \u2192 Undervalued"
+        "PEG 2.24 (Yahoo) → Overvalued",
+        "fwd P/E 186.4 vs XLI 26.9 (+592%) → Overvalued",
+        "Judge priced-in: priced for less than history → Undervalued"
       ]
     }
   ],
   "ideas_valuation": {
     "valuation_asof": "2026-12-04",
     "valuation_asof_label": "Fri Dec 4, 2026 close",
-    "valuation_rule": "Valuation is a majority vote of three signals: (1) PEG \u2014 under 1.0 Undervalued, 1.0-2.0 Fair, over 2.0 Overvalued; (2) forward P/E versus the sector median of this list, or the SPDR sector ETF if fewer than 3 peers \u2014 more than 20% cheaper Undervalued, within 20% Fair, more than 20% richer Overvalued; (3) the latest Judge priced-in label \u2014 priced for less than history favors Undervalued, roughly fair or stretched is Fair, heroic favors Overvalued. Ties go to Fair. Two or more missing inputs read as Insufficient data. Hover a status to see which signals drove the call. ETFs show fund P/E when published and PEG as n/a. Negative earnings show NM. Crypto shows n/a for P/E and PEG and a status of N/A (crypto). Decision support for trades you place manually. Not financial advice.",
+    "valuation_rule": "Valuation is a majority vote of three signals: (1) PEG — under 1.0 Undervalued, 1.0-2.0 Fair, over 2.0 Overvalued; (2) forward P/E versus the sector median of this list, or the SPDR sector ETF if fewer than 3 peers — more than 20% cheaper Undervalued, within 20% Fair, more than 20% richer Overvalued; (3) the latest Judge priced-in label — priced for less than history favors Undervalued, roughly fair or stretched is Fair, heroic favors Overvalued. Ties go to Fair. Two or more missing inputs read as Insufficient data. Hover a status to see which signals drove the call. ETFs show fund P/E when published and PEG as n/a. Negative earnings show NM. Crypto shows n/a for P/E and PEG and a status of N/A (crypto). Decision support for trades you place manually. Not financial advice.",
     "valuation_counts": {
       "Undervalued": 2,
       "Fair": 6,
@@ -876,7 +876,7 @@
       "why": "INTC scores 42.4 and sits 34.6% below its 200-day. LMT scores 69.4 and is already held at 10.4%.",
       "score_effect": "Combined Judge score +0.14. UTMA Judge score +0.96.",
       "risk_effect": "Less of a single weak stock.",
-      "source": "Judge scores, INTC 200-day trigger in scenarios.json, holdings weights. Delta uses INTC's scored-sleeve weight times (69.4 \u2212 42.4).",
+      "source": "Judge scores, INTC 200-day trigger in scenarios.json, holdings weights. Delta uses INTC's scored-sleeve weight times (69.4 − 42.4).",
       "text": "Swap INTC into LMT in the UTMA. INTC is 2.8% of the UTMA (0.46% of the combined book). INTC scores 42.4 and sits 34.6% below its 200-day. LMT scores 69.4 and is already held at 10.4%. Combined Judge score +0.14. UTMA Judge score +0.96. Less of a single weak stock."
     },
     {
@@ -913,11 +913,11 @@
       ],
       "account": "UTMA",
       "size": "Cash is 11.3% of the UTMA (1.9% of the combined book).",
-      "why": "The holdings file says to hold new cash until after Dec 9\u201311 (FOMC, CPI, funding deadline).",
+      "why": "The holdings file says to hold new cash until after Dec 9–11 (FOMC, CPI, funding deadline).",
       "score_effect": "No change to the 62.6 Judge score. Cash is held and is not in that average.",
       "risk_effect": "Leaves dry powder in place until those dates pass.",
       "source": "Holdings file open decisions.",
-      "text": "Hold cash in the UTMA. Cash is 11.3% of the UTMA (1.9% of the combined book). The holdings file says to hold new cash until after Dec 9\u201311 (FOMC, CPI, funding deadline). No change to the 62.6 Judge score. Cash is held and is not in that average. Leaves dry powder in place until those dates pass."
+      "text": "Hold cash in the UTMA. Cash is 11.3% of the UTMA (1.9% of the combined book). The holdings file says to hold new cash until after Dec 9–11 (FOMC, CPI, funding deadline). No change to the 62.6 Judge score. Cash is held and is not in that average. Leaves dry powder in place until those dates pass."
     },
     {
       "verb": "Keep",
@@ -1313,7 +1313,7 @@
     "asof": "2026-12-03",
     "valuation_asof": "2026-12-04",
     "valuation_asof_label": "Fri Dec 4, 2026 close",
-    "valuation_rule": "Valuation is a majority vote of three signals: (1) PEG \u2014 under 1.0 Undervalued, 1.0-2.0 Fair, over 2.0 Overvalued; (2) forward P/E versus the sector median of this list, or the SPDR sector ETF if fewer than 3 peers \u2014 more than 20% cheaper Undervalued, within 20% Fair, more than 20% richer Overvalued; (3) the latest Judge priced-in label \u2014 priced for less than history favors Undervalued, roughly fair or stretched is Fair, heroic favors Overvalued. Ties go to Fair. Two or more missing inputs read as Insufficient data. Hover a status to see which signals drove the call. ETFs show fund P/E when published and PEG as n/a. Negative earnings show NM. Crypto shows n/a for P/E and PEG and a status of N/A (crypto). Decision support for trades you place manually. Not financial advice.",
+    "valuation_rule": "Valuation is a majority vote of three signals: (1) PEG — under 1.0 Undervalued, 1.0-2.0 Fair, over 2.0 Overvalued; (2) forward P/E versus the sector median of this list, or the SPDR sector ETF if fewer than 3 peers — more than 20% cheaper Undervalued, within 20% Fair, more than 20% richer Overvalued; (3) the latest Judge priced-in label — priced for less than history favors Undervalued, roughly fair or stretched is Fair, heroic favors Overvalued. Ties go to Fair. Two or more missing inputs read as Insufficient data. Hover a status to see which signals drove the call. ETFs show fund P/E when published and PEG as n/a. Negative earnings show NM. Crypto shows n/a for P/E and PEG and a status of N/A (crypto). Decision support for trades you place manually. Not financial advice.",
     "valuation_counts": {
       "Undervalued": 3,
       "Fair": 19,
@@ -1341,8 +1341,8 @@
         "valuation": "Fair",
         "valuation_band": "amber",
         "valuation_drivers": [
-          "PEG 1.87 (Yahoo) \u2192 Fair",
-          "fwd P/E 28.8 vs list sector median 25.1 (+15%) \u2192 Fair",
+          "PEG 1.87 (Yahoo) → Fair",
+          "fwd P/E 28.8 vs list sector median 25.1 (+15%) → Fair",
           "Judge priced-in n/a (n/a: financial company, EV/FCF DCF not meaningful)"
         ]
       },
@@ -1365,8 +1365,8 @@
         "valuation": "Fair",
         "valuation_band": "amber",
         "valuation_drivers": [
-          "PEG 2.06 (Yahoo) \u2192 Overvalued",
-          "fwd P/E 25.1 vs list sector median 25.1 (+0%) \u2192 Fair",
+          "PEG 2.06 (Yahoo) → Overvalued",
+          "fwd P/E 25.1 vs list sector median 25.1 (+0%) → Fair",
           "Judge priced-in n/a (n/a: financial company, EV/FCF DCF not meaningful)"
         ]
       },
@@ -1389,9 +1389,9 @@
         "valuation": "Fair",
         "valuation_band": "amber",
         "valuation_drivers": [
-          "PEG 6.96 (Yahoo) \u2192 Overvalued",
-          "fwd P/E 17.9 vs list sector median 17.9 (+0%) \u2192 Fair",
-          "Judge priced-in: roughly fair \u2192 Fair"
+          "PEG 6.96 (Yahoo) → Overvalued",
+          "fwd P/E 17.9 vs list sector median 17.9 (+0%) → Fair",
+          "Judge priced-in: roughly fair → Fair"
         ]
       },
       {
@@ -1413,9 +1413,9 @@
         "valuation": "Fair",
         "valuation_band": "amber",
         "valuation_drivers": [
-          "PEG 2.28 (Yahoo) \u2192 Overvalued",
-          "fwd P/E 23.7 vs list sector median 26.2 (-10%) \u2192 Fair",
-          "Judge priced-in: roughly fair \u2192 Fair"
+          "PEG 2.28 (Yahoo) → Overvalued",
+          "fwd P/E 23.7 vs list sector median 26.2 (-10%) → Fair",
+          "Judge priced-in: roughly fair → Fair"
         ]
       },
       {
@@ -1437,9 +1437,9 @@
         "valuation": "Fair",
         "valuation_band": "amber",
         "valuation_drivers": [
-          "PEG 1.14 (Yahoo) \u2192 Fair",
-          "fwd P/E 21.6 vs list sector median 26.2 (-17%) \u2192 Fair",
-          "Judge priced-in: stretched \u2192 Fair"
+          "PEG 1.14 (Yahoo) → Fair",
+          "fwd P/E 21.6 vs list sector median 26.2 (-17%) → Fair",
+          "Judge priced-in: stretched → Fair"
         ]
       },
       {
@@ -1461,9 +1461,9 @@
         "valuation": "Overvalued",
         "valuation_band": "red",
         "valuation_drivers": [
-          "PEG 4.07 (Yahoo) \u2192 Overvalued",
-          "fwd P/E 23.8 vs XLU 18.5 (+29%) \u2192 Overvalued",
-          "Judge priced-in: heroic \u2192 Overvalued"
+          "PEG 4.07 (Yahoo) → Overvalued",
+          "fwd P/E 23.8 vs XLU 18.5 (+29%) → Overvalued",
+          "Judge priced-in: heroic → Overvalued"
         ]
       },
       {
@@ -1486,8 +1486,8 @@
         "valuation_band": "amber",
         "valuation_drivers": [
           "PEG n/a (ETF)",
-          "P/E 41.9 vs list sector median 26.2 (+60%) \u2192 Overvalued",
-          "Judge priced-in (look-through): stretched \u2192 Fair"
+          "P/E 41.9 vs list sector median 26.2 (+60%) → Overvalued",
+          "Judge priced-in (look-through): stretched → Fair"
         ]
       },
       {
@@ -1510,8 +1510,8 @@
         "valuation_band": "amber",
         "valuation_drivers": [
           "PEG n/a (ETF)",
-          "P/E 33.1 vs list sector median 26.2 (+26%) \u2192 Overvalued",
-          "Judge priced-in (look-through): stretched \u2192 Fair"
+          "P/E 33.1 vs list sector median 26.2 (+26%) → Overvalued",
+          "Judge priced-in (look-through): stretched → Fair"
         ]
       },
       {
@@ -1533,7 +1533,7 @@
         "valuation": "Insufficient data",
         "valuation_band": "grey",
         "valuation_drivers": [
-          "PEG 2.30 (Yahoo) \u2192 Overvalued",
+          "PEG 2.30 (Yahoo) → Overvalued",
           "Fwd P/E unavailable",
           "Judge priced-in n/a (n/a: financial company, EV/FCF DCF not meaningful)"
         ]
@@ -1557,9 +1557,9 @@
         "valuation": "Fair",
         "valuation_band": "amber",
         "valuation_drivers": [
-          "PEG 0.60 (Yahoo) \u2192 Undervalued",
-          "fwd P/E 15.2 vs XLC 15.6 (-3%) \u2192 Fair",
-          "Judge priced-in: stretched \u2192 Fair"
+          "PEG 0.60 (Yahoo) → Undervalued",
+          "fwd P/E 15.2 vs XLC 15.6 (-3%) → Fair",
+          "Judge priced-in: stretched → Fair"
         ]
       },
       {
@@ -1581,9 +1581,9 @@
         "valuation": "Fair",
         "valuation_band": "amber",
         "valuation_drivers": [
-          "PEG 2.31 (Yahoo) \u2192 Overvalued",
-          "fwd P/E 20.8 vs list sector median 23.3 (-11%) \u2192 Fair",
-          "Judge priced-in: stretched \u2192 Fair"
+          "PEG 2.31 (Yahoo) → Overvalued",
+          "fwd P/E 20.8 vs list sector median 23.3 (-11%) → Fair",
+          "Judge priced-in: stretched → Fair"
         ]
       },
       {
@@ -1606,8 +1606,8 @@
         "valuation_band": "red",
         "valuation_drivers": [
           "PEG n/a (ETF)",
-          "P/E 29.8 vs list sector median 17.9 (+67%) \u2192 Overvalued",
-          "Judge priced-in (look-through): heroic \u2192 Overvalued"
+          "P/E 29.8 vs list sector median 17.9 (+67%) → Overvalued",
+          "Judge priced-in (look-through): heroic → Overvalued"
         ]
       },
       {
@@ -1630,8 +1630,8 @@
         "valuation_band": "amber",
         "valuation_drivers": [
           "PEG n/a (ETF)",
-          "P/E 18.5 vs XLU 18.5 (-0%) \u2192 Fair",
-          "Judge priced-in (look-through): heroic \u2192 Overvalued"
+          "P/E 18.5 vs XLU 18.5 (-0%) → Fair",
+          "Judge priced-in (look-through): heroic → Overvalued"
         ]
       },
       {
@@ -1653,9 +1653,9 @@
         "valuation": "Overvalued",
         "valuation_band": "red",
         "valuation_drivers": [
-          "PEG 4.68 (Yahoo) \u2192 Overvalued",
-          "fwd P/E 23.3 vs list sector median 23.3 (+0%) \u2192 Fair",
-          "Judge priced-in: heroic \u2192 Overvalued"
+          "PEG 4.68 (Yahoo) → Overvalued",
+          "fwd P/E 23.3 vs list sector median 23.3 (+0%) → Fair",
+          "Judge priced-in: heroic → Overvalued"
         ]
       },
       {
@@ -1677,9 +1677,9 @@
         "valuation": "Overvalued",
         "valuation_band": "red",
         "valuation_drivers": [
-          "PEG 204.32 (Yahoo) \u2192 Overvalued",
-          "fwd P/E 19.4 vs list sector median 23.3 (-17%) \u2192 Fair",
-          "Judge priced-in: heroic \u2192 Overvalued"
+          "PEG 204.32 (Yahoo) → Overvalued",
+          "fwd P/E 19.4 vs list sector median 23.3 (-17%) → Fair",
+          "Judge priced-in: heroic → Overvalued"
         ]
       },
       {
@@ -1701,9 +1701,9 @@
         "valuation": "Fair",
         "valuation_band": "amber",
         "valuation_drivers": [
-          "PEG 2.46 (Yahoo) \u2192 Overvalued",
-          "fwd P/E 28.7 vs list sector median 26.2 (+10%) \u2192 Fair",
-          "Judge priced-in: stretched \u2192 Fair"
+          "PEG 2.46 (Yahoo) → Overvalued",
+          "fwd P/E 28.7 vs list sector median 26.2 (+10%) → Fair",
+          "Judge priced-in: stretched → Fair"
         ]
       },
       {
@@ -1726,8 +1726,8 @@
         "valuation_band": "red",
         "valuation_drivers": [
           "PEG NM (negative earnings)",
-          "fwd P/E 205.5 vs list sector median 26.2 (+684%) \u2192 Overvalued",
-          "Judge priced-in: heroic \u2192 Overvalued"
+          "fwd P/E 205.5 vs list sector median 26.2 (+684%) → Overvalued",
+          "Judge priced-in: heroic → Overvalued"
         ]
       },
       {
@@ -1749,9 +1749,9 @@
         "valuation": "Overvalued",
         "valuation_band": "red",
         "valuation_drivers": [
-          "PEG 2.24 (Yahoo) \u2192 Overvalued",
-          "fwd P/E 186.4 vs list sector median 23.3 (+699%) \u2192 Overvalued",
-          "Judge priced-in: priced for less than history \u2192 Undervalued"
+          "PEG 2.24 (Yahoo) → Overvalued",
+          "fwd P/E 186.4 vs list sector median 23.3 (+699%) → Overvalued",
+          "Judge priced-in: priced for less than history → Undervalued"
         ]
       },
       {
@@ -1774,8 +1774,8 @@
         "valuation_band": "red",
         "valuation_drivers": [
           "PEG NM (negative earnings)",
-          "fwd P/E 1493.1 vs list sector median 26.2 (+5599%) \u2192 Overvalued",
-          "Judge priced-in: heroic \u2192 Overvalued"
+          "fwd P/E 1493.1 vs list sector median 26.2 (+5599%) → Overvalued",
+          "Judge priced-in: heroic → Overvalued"
         ]
       },
       {
@@ -1797,9 +1797,9 @@
         "valuation": "Fair",
         "valuation_band": "amber",
         "valuation_drivers": [
-          "PEG 1.29 (Yahoo) \u2192 Fair",
-          "fwd P/E 14.6 vs list sector median 26.2 (-44%) \u2192 Undervalued",
-          "Judge priced-in: heroic \u2192 Overvalued"
+          "PEG 1.29 (Yahoo) → Fair",
+          "fwd P/E 14.6 vs list sector median 26.2 (-44%) → Undervalued",
+          "Judge priced-in: heroic → Overvalued"
         ]
       },
       {
@@ -1821,9 +1821,9 @@
         "valuation": "Undervalued",
         "valuation_band": "green",
         "valuation_drivers": [
-          "PEG 0.94 (Yahoo) \u2192 Undervalued",
-          "fwd P/E 15.1 vs XLE 13.9 (+9%) \u2192 Fair",
-          "Judge priced-in: priced for less than history \u2192 Undervalued"
+          "PEG 0.94 (Yahoo) → Undervalued",
+          "fwd P/E 15.1 vs XLE 13.9 (+9%) → Fair",
+          "Judge priced-in: priced for less than history → Undervalued"
         ]
       },
       {
@@ -1845,9 +1845,9 @@
         "valuation": "Overvalued",
         "valuation_band": "red",
         "valuation_drivers": [
-          "PEG 15.47 (Yahoo) \u2192 Overvalued",
-          "fwd P/E 94.8 vs list sector median 26.2 (+262%) \u2192 Overvalued",
-          "Judge priced-in: stretched \u2192 Fair"
+          "PEG 15.47 (Yahoo) → Overvalued",
+          "fwd P/E 94.8 vs list sector median 26.2 (+262%) → Overvalued",
+          "Judge priced-in: stretched → Fair"
         ]
       },
       {
@@ -1870,8 +1870,8 @@
         "valuation_band": "red",
         "valuation_drivers": [
           "PEG n/a (ETF)",
-          "P/E 27.7 vs list sector median 17.9 (+55%) \u2192 Overvalued",
-          "Judge priced-in (look-through): heroic \u2192 Overvalued"
+          "P/E 27.7 vs list sector median 17.9 (+55%) → Overvalued",
+          "Judge priced-in (look-through): heroic → Overvalued"
         ]
       },
       {
@@ -1893,9 +1893,9 @@
         "valuation": "Fair",
         "valuation_band": "amber",
         "valuation_drivers": [
-          "PEG 6.67 (Yahoo) \u2192 Overvalued",
-          "fwd P/E 23.6 vs XLP 26.6 (-11%) \u2192 Fair",
-          "Judge priced-in: stretched \u2192 Fair"
+          "PEG 6.67 (Yahoo) → Overvalued",
+          "fwd P/E 23.6 vs XLP 26.6 (-11%) → Fair",
+          "Judge priced-in: stretched → Fair"
         ]
       },
       {
@@ -1918,8 +1918,8 @@
         "valuation_band": "amber",
         "valuation_drivers": [
           "PEG n/a (ETF)",
-          "P/E 28.0 vs list sector median 17.9 (+57%) \u2192 Overvalued",
-          "Judge priced-in (look-through): stretched \u2192 Fair"
+          "P/E 28.0 vs list sector median 17.9 (+57%) → Overvalued",
+          "Judge priced-in (look-through): stretched → Fair"
         ]
       },
       {
@@ -1941,9 +1941,9 @@
         "valuation": "Undervalued",
         "valuation_band": "green",
         "valuation_drivers": [
-          "PEG 7.16 (Yahoo) \u2192 Overvalued",
-          "fwd P/E 14.1 vs list sector median 17.9 (-21%) \u2192 Undervalued",
-          "Judge priced-in: priced for less than history \u2192 Undervalued"
+          "PEG 7.16 (Yahoo) → Overvalued",
+          "fwd P/E 14.1 vs list sector median 17.9 (-21%) → Undervalued",
+          "Judge priced-in: priced for less than history → Undervalued"
         ]
       },
       {
@@ -1966,8 +1966,8 @@
         "valuation_band": "amber",
         "valuation_drivers": [
           "PEG n/a (ETF)",
-          "P/E 24.7 vs XLY 25.1 (-1%) \u2192 Fair",
-          "Judge priced-in (look-through): roughly fair \u2192 Fair"
+          "P/E 24.7 vs XLY 25.1 (-1%) → Fair",
+          "Judge priced-in (look-through): roughly fair → Fair"
         ]
       },
       {
@@ -1989,9 +1989,9 @@
         "valuation": "Fair",
         "valuation_band": "amber",
         "valuation_drivers": [
-          "PEG 0.94 (Yahoo) \u2192 Undervalued",
-          "fwd P/E 34.3 vs XLRE 31.0 (+11%) \u2192 Fair",
-          "Judge priced-in: heroic \u2192 Overvalued"
+          "PEG 0.94 (Yahoo) → Undervalued",
+          "fwd P/E 34.3 vs XLRE 31.0 (+11%) → Fair",
+          "Judge priced-in: heroic → Overvalued"
         ]
       },
       {
@@ -2013,9 +2013,9 @@
         "valuation": "Fair",
         "valuation_band": "amber",
         "valuation_drivers": [
-          "PEG 9.00 (Yahoo) \u2192 Overvalued",
-          "fwd P/E 18.1 vs XLP 26.6 (-32%) \u2192 Undervalued",
-          "Judge priced-in: stretched \u2192 Fair"
+          "PEG 9.00 (Yahoo) → Overvalued",
+          "fwd P/E 18.1 vs XLP 26.6 (-32%) → Undervalued",
+          "Judge priced-in: stretched → Fair"
         ]
       },
       {
@@ -2037,9 +2037,9 @@
         "valuation": "Undervalued",
         "valuation_band": "green",
         "valuation_drivers": [
-          "PEG 0.37 (Yahoo) \u2192 Undervalued",
-          "fwd P/E 19.9 vs list sector median 26.2 (-24%) \u2192 Undervalued",
-          "Judge priced-in: priced for less than history \u2192 Undervalued"
+          "PEG 0.37 (Yahoo) → Undervalued",
+          "fwd P/E 19.9 vs list sector median 26.2 (-24%) → Undervalued",
+          "Judge priced-in: priced for less than history → Undervalued"
         ]
       },
       {
@@ -2061,9 +2061,9 @@
         "valuation": "Fair",
         "valuation_band": "amber",
         "valuation_drivers": [
-          "PEG 6.04 (Yahoo) \u2192 Overvalued",
-          "fwd P/E 24.8 vs list sector median 23.3 (+6%) \u2192 Fair",
-          "Judge priced-in: stretched \u2192 Fair"
+          "PEG 6.04 (Yahoo) → Overvalued",
+          "fwd P/E 24.8 vs list sector median 23.3 (+6%) → Fair",
+          "Judge priced-in: stretched → Fair"
         ]
       },
       {
@@ -2085,9 +2085,9 @@
         "valuation": "Overvalued",
         "valuation_band": "red",
         "valuation_drivers": [
-          "PEG 2.59 (Yahoo) \u2192 Overvalued",
-          "fwd P/E 27.5 vs list sector median 17.9 (+54%) \u2192 Overvalued",
-          "Judge priced-in: stretched \u2192 Fair"
+          "PEG 2.59 (Yahoo) → Overvalued",
+          "fwd P/E 27.5 vs list sector median 17.9 (+54%) → Overvalued",
+          "Judge priced-in: stretched → Fair"
         ]
       },
       {
@@ -2109,8 +2109,8 @@
         "valuation": "Fair",
         "valuation_band": "amber",
         "valuation_drivers": [
-          "PEG 30.89 (Yahoo) \u2192 Overvalued",
-          "fwd P/E 15.5 vs list sector median 25.1 (-38%) \u2192 Undervalued",
+          "PEG 30.89 (Yahoo) → Overvalued",
+          "fwd P/E 15.5 vs list sector median 25.1 (-38%) → Undervalued",
           "Judge priced-in n/a (n/a: financial company, EV/FCF DCF not meaningful)"
         ]
       }
@@ -2130,7 +2130,7 @@
         "sector": "Information Technology",
         "new_high": true,
         "new_low": false,
-        "why": "Bullish: 3.9x volume, +15.1% (+6.0\u03c3), new 52-week high, relative-strength breakout vs SPY (3-month). Links: theme: XLK, QQQ, CRWD, PLTR, PANW; moves with: VEEV 0.55, CRM 0.52."
+        "why": "Bullish: 3.9x volume, +15.1% (+6.0σ), new 52-week high, relative-strength breakout vs SPY (3-month). Links: theme: XLK, QQQ, CRWD, PLTR, PANW; moves with: VEEV 0.55, CRM 0.52."
       },
       {
         "ticker": "ATRC",
@@ -2143,7 +2143,7 @@
         "sector": "n/a",
         "new_high": true,
         "new_low": false,
-        "why": "Bullish: 3.6x volume, +23.9% (+8.8\u03c3), new 52-week high, relative-strength breakout vs SPY (3-month). Links: moves with: S 0.61."
+        "why": "Bullish: 3.6x volume, +23.9% (+8.8σ), new 52-week high, relative-strength breakout vs SPY (3-month). Links: moves with: S 0.61."
       },
       {
         "ticker": "FRHC",
@@ -2156,7 +2156,7 @@
         "sector": "n/a",
         "new_high": false,
         "new_low": false,
-        "why": "Bearish: 9.2x volume, -25.4% (-9.0\u03c3). Links: moves with: ETH-USD 0.50."
+        "why": "Bearish: 9.2x volume, -25.4% (-9.0σ). Links: moves with: ETH-USD 0.50."
       },
       {
         "ticker": "ETON",
@@ -2169,7 +2169,7 @@
         "sector": "n/a",
         "new_high": true,
         "new_low": false,
-        "why": "Bullish: 2.0x volume, +6.9% (+1.5\u03c3), new 52-week high, relative-strength breakout vs SPY (3-month). Links: theme: PJP, XLV; moves with: SERV 0.66, FLY 0.66, ONDS 0.62."
+        "why": "Bullish: 2.0x volume, +6.9% (+1.5σ), new 52-week high, relative-strength breakout vs SPY (3-month). Links: theme: PJP, XLV; moves with: SERV 0.66, FLY 0.66, ONDS 0.62."
       },
       {
         "ticker": "DRH",
@@ -2182,7 +2182,7 @@
         "sector": "Real Estate",
         "new_high": true,
         "new_low": false,
-        "why": "Bullish: +2.5% (+1.8\u03c3), new 52-week high, relative-strength breakout vs SPY (3-month). Links: theme: XLRE; moves with: AVUV 0.63, IJR 0.61, CPS 0.59."
+        "why": "Bullish: +2.5% (+1.8σ), new 52-week high, relative-strength breakout vs SPY (3-month). Links: theme: XLRE; moves with: AVUV 0.63, IJR 0.61, CPS 0.59."
       },
       {
         "ticker": "AHR",
@@ -2195,7 +2195,7 @@
         "sector": "Real Estate",
         "new_high": true,
         "new_low": false,
-        "why": "Bullish: 1.8x volume, +2.2% (+1.4\u03c3), new 52-week high, relative-strength breakout vs SPY (3-month). Links: theme: XLRE; moves with: XLRE 0.64, SPG 0.64, MCD 0.54."
+        "why": "Bullish: 1.8x volume, +2.2% (+1.4σ), new 52-week high, relative-strength breakout vs SPY (3-month). Links: theme: XLRE; moves with: XLRE 0.64, SPG 0.64, MCD 0.54."
       },
       {
         "ticker": "FLYW",
@@ -2208,7 +2208,7 @@
         "sector": "n/a",
         "new_high": true,
         "new_low": false,
-        "why": "Bullish: 1.6x volume, +4.1% (+1.5\u03c3), new 52-week high, relative-strength breakout vs SPY (3-month). Links: moves with: XYZ 0.84, TREE 0.77, PNQI 0.74."
+        "why": "Bullish: 1.6x volume, +4.1% (+1.5σ), new 52-week high, relative-strength breakout vs SPY (3-month). Links: moves with: XYZ 0.84, TREE 0.77, PNQI 0.74."
       },
       {
         "ticker": "AXTA",
@@ -2221,7 +2221,7 @@
         "sector": "Materials",
         "new_high": true,
         "new_low": false,
-        "why": "Bullish: 2.0x volume, +2.0% (+1.0\u03c3), new 52-week high, relative-strength breakout vs SPY (3-month). Links: theme: XLB; moves with: VCR 0.75, XLY 0.75, FDIS 0.75."
+        "why": "Bullish: 2.0x volume, +2.0% (+1.0σ), new 52-week high, relative-strength breakout vs SPY (3-month). Links: theme: XLB; moves with: VCR 0.75, XLY 0.75, FDIS 0.75."
       },
       {
         "ticker": "DEI",
@@ -2234,7 +2234,7 @@
         "sector": "Real Estate",
         "new_high": false,
         "new_low": true,
-        "why": "Bearish: 3.1x volume, -4.3% (-1.9\u03c3), new 52-week low. Links: theme: XLRE; moves with: ITB 0.75, NEE 0.69, LZB 0.69."
+        "why": "Bearish: 3.1x volume, -4.3% (-1.9σ), new 52-week low. Links: theme: XLRE; moves with: ITB 0.75, NEE 0.69, LZB 0.69."
       },
       {
         "ticker": "WHR",
@@ -2247,7 +2247,7 @@
         "sector": "Consumer Discretionary",
         "new_high": false,
         "new_low": true,
-        "why": "Bearish: 2.1x volume, -10.0% (-2.8\u03c3), new 52-week low. Links: theme: XLY; moves with: ITB 0.76, LOW 0.73, CNM 0.68."
+        "why": "Bearish: 2.1x volume, -10.0% (-2.8σ), new 52-week low. Links: theme: XLY; moves with: ITB 0.76, LOW 0.73, CNM 0.68."
       }
     ],
     "names": {
@@ -2325,7 +2325,7 @@
         "kind": "cluster_buy",
         "title": "Cluster buy",
         "tone": "green",
-        "detail": "COHR: cluster buy \u2014 3 officers/directors bought $53.29M (Anderson James Robert, Digirolomo Enrico, Pagliuca Stephen G)",
+        "detail": "COHR: cluster buy — 3 officers/directors bought $53.29M (Anderson James Robert, Digirolomo Enrico, Pagliuca Stephen G)",
         "value": 53293152.4844,
         "value_display": "$53,293,152.48",
         "insiders": null,
@@ -2343,7 +2343,7 @@
         "kind": "cluster_buy",
         "title": "Cluster buy",
         "tone": "green",
-        "detail": "UPST: cluster buy \u2014 2 officers/directors bought $3.79M (Gu Paul, Girouard Dave)",
+        "detail": "UPST: cluster buy — 2 officers/directors bought $3.79M (Gu Paul, Girouard Dave)",
         "value": 3789453.0,
         "value_display": "$3,789,453.00",
         "insiders": null,
@@ -2361,7 +2361,7 @@
         "kind": "cluster_buy",
         "title": "Cluster buy",
         "tone": "green",
-        "detail": "APLD: cluster buy \u2014 2 officers/directors bought $1.24M (Zhang Jason Gechen, Miller Douglas S)",
+        "detail": "APLD: cluster buy — 2 officers/directors bought $1.24M (Zhang Jason Gechen, Miller Douglas S)",
         "value": 1244050.0,
         "value_display": "$1,244,050.00",
         "insiders": null,
@@ -2379,7 +2379,7 @@
         "kind": "cluster_buy",
         "title": "Cluster buy",
         "tone": "green",
-        "detail": "TSM: cluster buy \u2014 32 officers/directors bought $1.22M (Splinter Michael R, Cao Min, Chin Yung-Pei, and 29 others)",
+        "detail": "TSM: cluster buy — 32 officers/directors bought $1.22M (Splinter Michael R, Cao Min, Chin Yung-Pei, and 29 others)",
         "value": 1219446.875,
         "value_display": "$1,219,446.88",
         "insiders": null,
@@ -2400,7 +2400,7 @@
         "kind": "cluster_buy",
         "title": "Cluster buy",
         "tone": "green",
-        "detail": "BXMT: cluster buy \u2014 2 officers/directors bought $1.15M (Johnson Timothy Steven, Nassau Henry N)",
+        "detail": "BXMT: cluster buy — 2 officers/directors bought $1.15M (Johnson Timothy Steven, Nassau Henry N)",
         "value": 1149642.0,
         "value_display": "$1,149,642.00",
         "insiders": null,
@@ -2418,7 +2418,7 @@
         "kind": "cluster_buy",
         "title": "Cluster buy",
         "tone": "green",
-        "detail": "KRT: cluster buy \u2014 2 officers/directors bought $1.14M (Guo Jian, Yu Alan)",
+        "detail": "KRT: cluster buy — 2 officers/directors bought $1.14M (Guo Jian, Yu Alan)",
         "value": 1142978.3233999999,
         "value_display": "$1,142,978.32",
         "insiders": null,
@@ -2436,7 +2436,7 @@
         "kind": "cluster_buy",
         "title": "Cluster buy",
         "tone": "green",
-        "detail": "UPBD: cluster buy \u2014 4 officers/directors bought $897.8K (Karam Fahmi, Young Scott A., Jain Charu, and 1 others)",
+        "detail": "UPBD: cluster buy — 4 officers/directors bought $897.8K (Karam Fahmi, Young Scott A., Jain Charu, and 1 others)",
         "value": 897828.15,
         "value_display": "$897,828.15",
         "insiders": null,
@@ -2454,7 +2454,7 @@
         "kind": "cluster_buy",
         "title": "Cluster buy",
         "tone": "green",
-        "detail": "ETN: cluster buy \u2014 4 officers/directors bought $820.5K (Foster David B, Johnson Gerald, Ruiz Sternadt Paulo, and 1 others)",
+        "detail": "ETN: cluster buy — 4 officers/directors bought $820.5K (Foster David B, Johnson Gerald, Ruiz Sternadt Paulo, and 1 others)",
         "value": 820479.2,
         "value_display": "$820,479.20",
         "insiders": null,
@@ -2472,7 +2472,7 @@
         "kind": "cluster_buy",
         "title": "Cluster buy",
         "tone": "green",
-        "detail": "GFS: cluster buy \u2014 2 officers/directors bought $473.7K (Moorthy Ganesh, Lazar Jack R)",
+        "detail": "GFS: cluster buy — 2 officers/directors bought $473.7K (Moorthy Ganesh, Lazar Jack R)",
         "value": 473687.5,
         "value_display": "$473,687.50",
         "insiders": null,
@@ -2490,7 +2490,7 @@
         "kind": "cluster_buy",
         "title": "Cluster buy",
         "tone": "green",
-        "detail": "ENOV: cluster buy \u2014 3 officers/directors bought $298K (Wienbar Sharon L, Lalor Angela S, Kelly Liam)",
+        "detail": "ENOV: cluster buy — 3 officers/directors bought $298K (Wienbar Sharon L, Lalor Angela S, Kelly Liam)",
         "value": 298035.39,
         "value_display": "$298,035.39",
         "insiders": null,
@@ -5359,7 +5359,7 @@
         "valuation_drivers": [
           "PEG NM (negative earnings)",
           "Fwd P/E unavailable",
-          "Judge priced-in: heroic \u2192 Overvalued"
+          "Judge priced-in: heroic → Overvalued"
         ]
       },
       {
@@ -5403,9 +5403,9 @@
         "valuation": "Fair",
         "valuation_band": "amber",
         "valuation_drivers": [
-          "PEG 3.92 (Yahoo) \u2192 Overvalued",
-          "fwd P/E 15.5 vs list sector median 19.6 (-21%) \u2192 Undervalued",
-          "Judge priced-in: stretched \u2192 Fair"
+          "PEG 3.92 (Yahoo) → Overvalued",
+          "fwd P/E 15.5 vs list sector median 19.6 (-21%) → Undervalued",
+          "Judge priced-in: stretched → Fair"
         ]
       },
       {
@@ -5449,9 +5449,9 @@
         "valuation": "Undervalued",
         "valuation_band": "green",
         "valuation_drivers": [
-          "PEG 0.12 (Yahoo) \u2192 Undervalued",
-          "fwd P/E 6.6 vs list sector median 19.6 (-66%) \u2192 Undervalued",
-          "Judge priced-in: roughly fair \u2192 Fair"
+          "PEG 0.12 (Yahoo) → Undervalued",
+          "fwd P/E 6.6 vs list sector median 19.6 (-66%) → Undervalued",
+          "Judge priced-in: roughly fair → Fair"
         ]
       },
       {
@@ -5497,7 +5497,7 @@
         "valuation_drivers": [
           "PEG NM (negative earnings)",
           "Fwd P/E unavailable",
-          "Judge priced-in: heroic \u2192 Overvalued"
+          "Judge priced-in: heroic → Overvalued"
         ]
       },
       {
@@ -5541,9 +5541,9 @@
         "valuation": "Fair",
         "valuation_band": "amber",
         "valuation_drivers": [
-          "PEG 2.48 (Yahoo) \u2192 Overvalued",
-          "fwd P/E 35.6 vs XLRE 31.0 (+15%) \u2192 Fair",
-          "Judge priced-in: stretched \u2192 Fair"
+          "PEG 2.48 (Yahoo) → Overvalued",
+          "fwd P/E 35.6 vs XLRE 31.0 (+15%) → Fair",
+          "Judge priced-in: stretched → Fair"
         ]
       },
       {
@@ -5589,7 +5589,7 @@
         "valuation_drivers": [
           "PEG NM (negative earnings)",
           "Fwd P/E unavailable",
-          "Judge priced-in: heroic \u2192 Overvalued"
+          "Judge priced-in: heroic → Overvalued"
         ]
       },
       {
@@ -5633,8 +5633,8 @@
         "valuation_band": "amber",
         "valuation_drivers": [
           "PEG NM (negative earnings)",
-          "fwd P/E 8.6 vs XLRE 31.0 (-72%) \u2192 Undervalued",
-          "Judge priced-in: heroic \u2192 Overvalued"
+          "fwd P/E 8.6 vs XLRE 31.0 (-72%) → Undervalued",
+          "Judge priced-in: heroic → Overvalued"
         ]
       },
       {
@@ -5678,7 +5678,7 @@
         "valuation_band": "grey",
         "valuation_drivers": [
           "PEG NM (negative earnings)",
-          "fwd P/E 8.1 vs XLV 31.7 (-74%) \u2192 Undervalued",
+          "fwd P/E 8.1 vs XLV 31.7 (-74%) → Undervalued",
           "Judge priced-in unavailable"
         ]
       },
@@ -5722,8 +5722,8 @@
         "valuation": "Fair",
         "valuation_band": "amber",
         "valuation_drivers": [
-          "PEG 2.50 (Yahoo) \u2192 Overvalued",
-          "fwd P/E 20.8 vs XLI 26.9 (-23%) \u2192 Undervalued",
+          "PEG 2.50 (Yahoo) → Overvalued",
+          "fwd P/E 20.8 vs XLI 26.9 (-23%) → Undervalued",
           "Judge priced-in unavailable"
         ]
       },
@@ -5768,7 +5768,7 @@
         "valuation_band": "grey",
         "valuation_drivers": [
           "PEG unavailable",
-          "fwd P/E 14.9 vs list sector median 19.6 (-24%) \u2192 Undervalued",
+          "fwd P/E 14.9 vs list sector median 19.6 (-24%) → Undervalued",
           "Judge priced-in unavailable"
         ]
       }
@@ -5815,9 +5815,9 @@
         "valuation": "Overvalued",
         "valuation_band": "red",
         "valuation_drivers": [
-          "PEG 15.47 (Yahoo) \u2192 Overvalued",
-          "fwd P/E 94.8 vs list sector median 19.6 (+384%) \u2192 Overvalued",
-          "Judge priced-in: stretched \u2192 Fair"
+          "PEG 15.47 (Yahoo) → Overvalued",
+          "fwd P/E 94.8 vs list sector median 19.6 (+384%) → Overvalued",
+          "Judge priced-in: stretched → Fair"
         ]
       },
       {
@@ -5861,9 +5861,9 @@
         "valuation": "Overvalued",
         "valuation_band": "red",
         "valuation_drivers": [
-          "PEG 3.92 (Yahoo) \u2192 Overvalued",
-          "fwd P/E 32.7 vs list sector median 19.6 (+67%) \u2192 Overvalued",
-          "Judge priced-in: heroic \u2192 Overvalued"
+          "PEG 3.92 (Yahoo) → Overvalued",
+          "fwd P/E 32.7 vs list sector median 19.6 (+67%) → Overvalued",
+          "Judge priced-in: heroic → Overvalued"
         ]
       },
       {
@@ -5907,9 +5907,9 @@
         "valuation": "Fair",
         "valuation_band": "amber",
         "valuation_drivers": [
-          "PEG 6.96 (Yahoo) \u2192 Overvalued",
-          "fwd P/E 17.9 vs XLV 31.7 (-44%) \u2192 Undervalued",
-          "Judge priced-in: roughly fair \u2192 Fair"
+          "PEG 6.96 (Yahoo) → Overvalued",
+          "fwd P/E 17.9 vs XLV 31.7 (-44%) → Undervalued",
+          "Judge priced-in: roughly fair → Fair"
         ]
       },
       {
@@ -5955,7 +5955,7 @@
         "valuation_drivers": [
           "PEG NM (negative earnings)",
           "Fwd P/E unavailable",
-          "Judge priced-in: heroic \u2192 Overvalued"
+          "Judge priced-in: heroic → Overvalued"
         ]
       },
       {
@@ -5999,9 +5999,9 @@
         "valuation": "Overvalued",
         "valuation_band": "red",
         "valuation_drivers": [
-          "PEG 2.28 (Yahoo) \u2192 Overvalued",
-          "fwd P/E 23.7 vs list sector median 19.6 (+21%) \u2192 Overvalued",
-          "Judge priced-in: roughly fair \u2192 Fair"
+          "PEG 2.28 (Yahoo) → Overvalued",
+          "fwd P/E 23.7 vs list sector median 19.6 (+21%) → Overvalued",
+          "Judge priced-in: roughly fair → Fair"
         ]
       }
     ],
@@ -6010,7 +6010,7 @@
     "available": true,
     "valuation_asof": "2026-12-04",
     "valuation_asof_label": "Fri Dec 4, 2026 close",
-    "valuation_rule": "Valuation is a majority vote of three signals: (1) PEG \u2014 under 1.0 Undervalued, 1.0-2.0 Fair, over 2.0 Overvalued; (2) forward P/E versus the sector median of this list, or the SPDR sector ETF if fewer than 3 peers \u2014 more than 20% cheaper Undervalued, within 20% Fair, more than 20% richer Overvalued; (3) the latest Judge priced-in label \u2014 priced for less than history favors Undervalued, roughly fair or stretched is Fair, heroic favors Overvalued. Ties go to Fair. Two or more missing inputs read as Insufficient data. Hover a status to see which signals drove the call. ETFs show fund P/E when published and PEG as n/a. Negative earnings show NM. Crypto shows n/a for P/E and PEG and a status of N/A (crypto). Decision support for trades you place manually. Not financial advice.",
+    "valuation_rule": "Valuation is a majority vote of three signals: (1) PEG — under 1.0 Undervalued, 1.0-2.0 Fair, over 2.0 Overvalued; (2) forward P/E versus the sector median of this list, or the SPDR sector ETF if fewer than 3 peers — more than 20% cheaper Undervalued, within 20% Fair, more than 20% richer Overvalued; (3) the latest Judge priced-in label — priced for less than history favors Undervalued, roughly fair or stretched is Fair, heroic favors Overvalued. Ties go to Fair. Two or more missing inputs read as Insufficient data. Hover a status to see which signals drove the call. ETFs show fund P/E when published and PEG as n/a. Negative earnings show NM. Crypto shows n/a for P/E and PEG and a status of N/A (crypto). Decision support for trades you place manually. Not financial advice.",
     "valuation_counts": {
       "Undervalued": 1,
       "Fair": 5,
@@ -6115,7 +6115,7 @@
         "x_score": 0.0,
         "gate_velocity": false,
         "gate_authors": true,
-        "snippet": "Current market thoughts \ud83d\udc40\n\nA very solid week, and we're seeing a nice pullback today which looks rather healthy.\n\nI have no concerns as this is likely subwave 2 playing out.\n\nI'll repeat myself. \n\nI'm dollar cost averaging into $NBIS, $ASTS",
+        "snippet": "Current market thoughts 👀\n\nA very solid week, and we're seeing a nice pullback today which looks rather healthy.\n\nI have no concerns as this is likely subwave 2 playing out.\n\nI'll repeat myself. \n\nI'm dollar cost averaging into $NBIS, $ASTS",
         "post_url": "https://x.com/EchoAnalysis/status/2128877674110107706",
         "post_author": "EchoAnalysis",
         "post_followers": 37946,
@@ -6151,7 +6151,7 @@
         "x_score": 0.0,
         "gate_velocity": false,
         "gate_authors": true,
-        "snippet": "Watchlist for Thursday, 12/3\n\n$PLTR\n$TSLA\n$RKLB\n$DELL\n$BE\n$NBIS\n\nCaught $TSLA for 30\u201340%. $RKLB chopped and finished flat.\n\nThat selloff into the close looks like another buying opportunity. Futures are already green.\n\nPrice action has clea",
+        "snippet": "Watchlist for Thursday, 12/3\n\n$PLTR\n$TSLA\n$RKLB\n$DELL\n$BE\n$NBIS\n\nCaught $TSLA for 30–40%. $RKLB chopped and finished flat.\n\nThat selloff into the close looks like another buying opportunity. Futures are already green.\n\nPrice action has clea",
         "post_url": "https://x.com/enrichtrades/status/2128338153211625511",
         "post_author": "enrichtrades",
         "post_followers": 37494,
@@ -6223,7 +6223,7 @@
         "x_score": 0.0,
         "gate_velocity": false,
         "gate_authors": true,
-        "snippet": "We\u2019re in the middle of a real AI supercycle.  \nMost people are still chasing chips that already corrected hard.\n\nPhase already passed** (from highs):  \nSemiconductors: $NVDA -38% \u00b7 $AMD -30%+ \u00b7 $INTC -57% \u00b7 $ARM -61%\n\nRotating now:  \nHBM + ",
+        "snippet": "We’re in the middle of a real AI supercycle.  \nMost people are still chasing chips that already corrected hard.\n\nPhase already passed** (from highs):  \nSemiconductors: $NVDA -38% · $AMD -30%+ · $INTC -57% · $ARM -61%\n\nRotating now:  \nHBM + ",
         "post_url": "https://x.com/b_brito/status/2129046837097296206",
         "post_author": "b_brito",
         "post_followers": 4256,
@@ -6259,7 +6259,7 @@
         "x_score": 0.0,
         "gate_velocity": false,
         "gate_authors": true,
-        "snippet": "AI STOCKS ARE CRACKING. THE MARKET IS ROTATING.\n\nSemiconductors are losing momentum while healthcare, energy and small caps show relative strength.\n\nTHURSDAY TRADE / FADE MAP \u2022 DEC 03\n\n\ud83d\udfe2 TRADE\n$SNOW $FIVE $AMGN $LLY $XLV $XLE $IWM\n\ud83d\udd34 FADE\n$N",
+        "snippet": "AI STOCKS ARE CRACKING. THE MARKET IS ROTATING.\n\nSemiconductors are losing momentum while healthcare, energy and small caps show relative strength.\n\nTHURSDAY TRADE / FADE MAP • DEC 03\n\n🟢 TRADE\n$SNOW $FIVE $AMGN $LLY $XLV $XLE $IWM\n🔴 FADE\n$N",
         "post_url": "https://x.com/TMA_MarketIntel/status/2128318986916114568",
         "post_author": "TMA_MarketIntel",
         "post_followers": 2726,
@@ -8155,7 +8155,7 @@
       },
       "sep_ira": {
         "account": "sep_ira",
-        "label": "SEP-IRA (Age 55\u201359.5 Runway)",
+        "label": "SEP-IRA (Age 55–59.5 Runway)",
         "short": "SEP-IRA",
         "mandate": "Owner age 48, withdrawals from 55-59.5 (7-11 yr runway), tax-deferred: balanced growth + drawdown defense, 65-75% equity, 25-35% bond/cash ballast.",
         "composite": {
@@ -10165,7 +10165,7 @@
           },
           {
             "id": "openinsider-cluster",
-            "title": "OpenInsider \u2014 Latest Cluster Buys",
+            "title": "OpenInsider — Latest Cluster Buys",
             "url": "http://openinsider.com/latest-cluster-buys",
             "blurb": "Officers and directors buying the same name in a short window.",
             "note": "Same automated-check limitation as OpenInsider; useful in a human browser."
@@ -10182,7 +10182,7 @@
             "id": "house-clerk",
             "title": "House Clerk Financial Disclosures",
             "url": "https://disclosures-clerk.house.gov/FinancialDisclosure",
-            "blurb": "Official House PTR PDFs and the Clerk\u2019s disclosure index."
+            "blurb": "Official House PTR PDFs and the Clerk’s disclosure index."
           },
           {
             "id": "senate-efd",
@@ -10224,7 +10224,7 @@
           },
           {
             "id": "fred-t10y2y",
-            "title": "FRED 10Y\u20132Y Spread (T10Y2Y)",
+            "title": "FRED 10Y–2Y Spread (T10Y2Y)",
             "url": "https://fred.stlouisfed.org/series/T10Y2Y",
             "blurb": "Yield-curve slope."
           },
@@ -10289,7 +10289,7 @@
       {
         "id": "workspace",
         "title": "Trader Expert Workspace & Repos",
-        "blurb": "Reference only \u2014 research and paper work, not a live brokerage book.",
+        "blurb": "Reference only — research and paper work, not a live brokerage book.",
         "links": [
           {
             "id": "trading-dashboard",
@@ -10301,7 +10301,7 @@
             "id": "fish-tank",
             "title": "Fish-Tank Muse lists",
             "url": "https://github.com/ysalem2404/fish-tank",
-            "blurb": "Source cited in Thalassa\u2019s master file for Muse AI ticker and ETF lists.",
+            "blurb": "Source cited in Thalassa’s master file for Muse AI ticker and ETF lists.",
             "note": "Public GitHub check returned 404 on Nov 30, 2026; the repo is likely private. The URL is the official source cited in the holdings file."
           }
         ]
@@ -10586,7 +10586,7 @@
       }
     ],
     "alert": {
-      "text": "Congress (30d): CRWD sell (paper Book B); INTC sell (UTMA/paper Book B); LMT sell (UTMA) +5 more \u00b7 3+ member clusters: WBD sell (7), NVDA sell (4), GOOGL sell (3)",
+      "text": "Congress (30d): CRWD sell (paper Book B); INTC sell (UTMA/paper Book B); LMT sell (UTMA) +5 more · 3+ member clusters: WBD sell (7), NVDA sell (4), GOOGL sell (3)",
       "holding_hits": 15,
       "clusters": 7
     },
@@ -27938,15 +27938,15 @@
     "opportunity_board": {
       "what": "All 15 board names are single-layer, so this is a watch-list of single catalysts, not confirmed convergence. The lead, APLD (+50), rests on insider alone. Held/paper-book names on the board: PANW.",
       "caveat": "Board leans on Form 4 (92 insider vs 50 edge vs 0 X hits), so it inherits insider-data quirks (lag, option exercises, small-dollar/high-% sales); X contributes almost nothing today and Muse is only a context multiplier, not an independent vote.",
-      "trigger": "Strengthens: a second layer on APLD (Edge score or X velocity \u22652.0\u00d7) or a close above its 50-day on \u22651.5\u00d7 volume. Weakens: follow-on insider selling at PANW-type red flags or APLD losing its 200-day; any layer flipping sign puts it in Conflicts.",
+      "trigger": "Strengthens: a second layer on APLD (Edge score or X velocity ≥2.0×) or a close above its 50-day on ≥1.5× volume. Weakens: follow-on insider selling at PANW-type red flags or APLD losing its 200-day; any layer flipping sign puts it in Conflicts.",
       "basis": [
         "asof 2026-12-05",
         "10 opps / 5 red flags"
       ]
     },
     "insider": {
-      "what": "PLTR: Director Thiel Peter bought $122,253,519 on 2026-11-20 \u2014 bought under a pre-set Rule 10b5-1 plan, so timing says little about current conviction. PANW: Director Goetz James J sold $37,145,432 (unscheduled, 15% of the holder's stake).",
-      "caveat": "125 of 164 signals are sales, and most are small relative to holdings (Nov\u2013Dec is a typical window for tax, bonus and post-earnings selling). Dollar size and % of stake can disagree (e.g. ADP: $424,742 but 71% of stake); Form 4 shows what was done, not why, and the 10b5-1 flag only tells us if it was pre-scheduled.",
+      "what": "PLTR: Director Thiel Peter bought $122,253,519 on 2026-11-20 — bought under a pre-set Rule 10b5-1 plan, so timing says little about current conviction. PANW: Director Goetz James J sold $37,145,432 (unscheduled, 15% of the holder's stake).",
+      "caveat": "125 of 164 signals are sales, and most are small relative to holdings (Nov–Dec is a typical window for tax, bonus and post-earnings selling). Dollar size and % of stake can disagree (e.g. ADP: $424,742 but 71% of stake); Form 4 shows what was done, not why, and the 10b5-1 flag only tells us if it was pre-scheduled.",
       "trigger": "Strengthens: a second PLTR officer/director buy within ~2 weeks, or price holding above the insider's cost on rising volume. Weakens: PLTR insiders selling within 90 days, or repeated unscheduled sales at PANW (3+ insiders).",
       "basis": [
         "39 buy signals",
@@ -27956,30 +27956,30 @@
     "x_pulse": {
       "what": "Nothing cleared the velocity gate: chatter is at baseline, which is a non-signal rather than a bearish one.",
       "caveat": "Only 15 tickers were sampled via public X posts (X strips cashtags), so a quiet board means no confirmed spike among them, not none elsewhere.",
-      "trigger": "Strengthens: a name reaching \u22652.0\u00d7 velocity with \u22653 independent quality authors. Weakens: velocity driven by one account or promo spam.",
+      "trigger": "Strengthens: a name reaching ≥2.0× velocity with ≥3 independent quality authors. Weakens: velocity driven by one account or promo spam.",
       "basis": []
     },
     "from_scratch": {
       "utma": {
-        "what": "UTMA reads Quarterly validity \u2014 90% equity, 46% Annual-horizon, cluster 14%. UTMA is a long-runway growth sleeve (higher equity/cluster tolerance): vol 14.0% vs 8.5% in the other account, so growth/cyclical tilt drives the difference.",
-        "caveat": "The 1Y curve is a look-ahead fit (today's picks scored on the same year), so +27% vs SPY +8% is not a forecast; composite 96.14 sits above the 90\u201395 target because pillar caps are lenient \u2014 it measures construction fit, not expected return.",
-        "trigger": "Strengthens: regime stays out of RISK-OFF and Annual-horizon weight stays \u226570% (now 46%). Weakens: VIX close >25 or SPY below its 200-day ($732.42) for 5 sessions \u2192 re-underwrite.",
+        "what": "UTMA reads Quarterly validity — 90% equity, 46% Annual-horizon, cluster 14%. UTMA is a long-runway growth sleeve (higher equity/cluster tolerance): vol 14.0% vs 8.5% in the other account, so growth/cyclical tilt drives the difference.",
+        "caveat": "The 1Y curve is a look-ahead fit (today's picks scored on the same year), so +27% vs SPY +8% is not a forecast; composite 96.14 sits above the 90–95 target because pillar caps are lenient — it measures construction fit, not expected return.",
+        "trigger": "Strengthens: regime stays out of RISK-OFF and Annual-horizon weight stays ≥70% (now 46%). Weakens: VIX close >25 or SPY below its 200-day ($732.42) for 5 sessions → re-underwrite.",
         "basis": [
           "composite 96.14"
         ]
       },
       "sep_ira": {
-        "what": "SEP-IRA reads Quarterly validity \u2014 70% equity, 66% Annual-horizon, cluster 4%. SEP-IRA is a drawdown-aware runway sleeve (more bond/cash ballast, lower vol): vol 8.5% vs 14.0% in the other account, so defensive tilt drives the difference.",
-        "caveat": "The 1Y curve is a look-ahead fit (today's picks scored on the same year), so +19% vs 60/40 SPY/AGG +4% is not a forecast; composite 93.49 is within target \u2014 it measures construction fit, not expected return.",
-        "trigger": "Strengthens: regime stays out of RISK-OFF and Annual-horizon weight stays \u226570% (now 66%). Weakens: VIX close >25 or SPY below its 200-day ($732.42) for 5 sessions \u2192 re-underwrite.",
+        "what": "SEP-IRA reads Quarterly validity — 70% equity, 66% Annual-horizon, cluster 4%. SEP-IRA is a drawdown-aware runway sleeve (more bond/cash ballast, lower vol): vol 8.5% vs 14.0% in the other account, so defensive tilt drives the difference.",
+        "caveat": "The 1Y curve is a look-ahead fit (today's picks scored on the same year), so +19% vs 60/40 SPY/AGG +4% is not a forecast; composite 93.49 is within target — it measures construction fit, not expected return.",
+        "trigger": "Strengthens: regime stays out of RISK-OFF and Annual-horizon weight stays ≥70% (now 66%). Weakens: VIX close >25 or SPY below its 200-day ($732.42) for 5 sessions → re-underwrite.",
         "basis": [
           "composite 93.49"
         ]
       }
     },
     "congress": {
-      "what": "Sells outnumber buys 239 to 134 over 30d, but 19% of rows come from 4 large single-account filings (e.g. William R. Keating's Focus Partners IRA \u2014 43 lines, one filing: a managed-account rebalance/wipe, not conviction). Closest to real signal: WBD sell by 7 members (bipartisan).",
-      "caveat": "Median trade-to-filing lag is 35 days (73% \u226525d), amounts are ranges (midpoints used), and many filings are spouse/trust accounts the member may not direct. Holding/list hits (15) cover CRWD, INTC, LMT, NVDA, PANW, PLTR; CRWD, PANW, PLTR, XLE hit only paper Book A/B list names (not real UTMA/SEP-IRA positions).",
+      "what": "Sells outnumber buys 239 to 134 over 30d, but 19% of rows come from 4 large single-account filings (e.g. William R. Keating's Focus Partners IRA — 43 lines, one filing: a managed-account rebalance/wipe, not conviction). Closest to real signal: WBD sell by 7 members (bipartisan).",
+      "caveat": "Median trade-to-filing lag is 35 days (73% ≥25d), amounts are ranges (midpoints used), and many filings are spouse/trust accounts the member may not direct. Holding/list hits (15) cover CRWD, INTC, LMT, NVDA, PANW, PLTR; CRWD, PANW, PLTR, XLE hit only paper Book A/B list names (not real UTMA/SEP-IRA positions).",
       "trigger": "Strengthens: 3+ independent members, bipartisan, buying the same name within a ~2-week window, ideally with committee jurisdiction (now 32 overlap rows). Weakens: the filing is a one-day multi-ticker sweep, a spouse/trust account, or price has already moved >10% since the trade date.",
       "basis": [
         "373 filings 30d",
@@ -27988,13 +27988,15 @@
     }
   },
   "nautilus": {
-    "status": "fresh trade-prep setups (Sun Dec 6; equities at Fri Dec 4 close, crypto at live spot); order/fill path tested on the simulated venue",
-    "updated": "2026-12-06T11:36:19-05:00",
+    "status": "no setup",
+    "updated": "2026-12-06T13:30:13-05:00",
     "health": "Engine path checked on a simulated venue; live venues are unverified.",
     "note": "Decision support. You place trades manually; nothing auto-executes.",
     "mode": "decision support - manual execution by Yasser; nothing auto-executed",
     "repo": "https://github.com/ysalem2404/nautilus-integration",
     "automation": "Weekdays 09:00 and 16:30 America/New_York",
+    "universe_summary": "20 names (cap 20). Pinned (from earlier scanner): TSLA, NVDA, PLTR, BTC, ETH. Scanner: S, PATH, ARBE, BITX, NNE, FTNT, ORCL, RR, FLKR, BNKD, FLCH, ARQQ. Muse Dark Horse fills: CHTR, AMTM, FLO (ranked by lab score among 251 Dark Horse tickers + 17 Dark Horse ETFs). Muse files: /workspace/muse-lists/latest-tickers.md and latest-etfs.md (as_of 2026-12-04 17:02 ET; same size as fish-tank lists/muse-tickers.md). Scanner asof_session 2026-12-04. AAPL/MSFT/INTC/LMT were not auto-added.",
+    "universe_file": "signals/universe_2026-12-06.json",
     "signals": [
       {
         "symbol": "TSLA",
@@ -28005,13 +28007,19 @@
         "target": null,
         "size_pct": null,
         "invalidation": "Turns constructive on a close above 424.76 (Dec 3 close); turns bearish on a close below 408.35 (Dec 4 low).",
-        "source": "nautilus-integration/signals/daily_2026-12-06.json @f1358f6; price: Fri Dec 4 close, Yahoo Finance cross-checked (CNBC / Investing.com / MLQ.ai)",
-        "timestamp": "2026-12-06T11:33:58-05:00",
+        "source": "nautilus-integration/signals/daily_2026-12-06.json; universe from signals/universe_2026-12-06.json (pinned list + dashboard scanner + Muse AI Dark Horse); views from Trader Expert regime (risk-off, Dec 4). Default FLAT; scanner/Muse membership is not a setup.",
+        "timestamp": "2026-12-06T13:29:53-05:00",
         "status": "trade prep - not executed (manual decision)",
         "active": true,
         "reason": "Dec 5 file was BUY only on strength above the 410-425 pivot; Dec 4 close 410.65 (-3.3%) sits at the bottom of that range amid an AI/tech sell-off, so the entry condition is unmet. Stand aside (FLAT).",
         "price_asof": "2026-12-04T16:00:00-05:00",
-        "atr14": 19.18
+        "atr14": 19.18,
+        "signal_origin": "pinned",
+        "origins": [
+          "pinned",
+          "dark_horse"
+        ],
+        "origin_label": "pinned (from earlier scanner)"
       },
       {
         "symbol": "NVDA",
@@ -28022,13 +28030,19 @@
         "target": null,
         "size_pct": null,
         "invalidation": "Constructive on a close above 146.10 (Dec 3 low, reclaimed); bearish on a close below 136.51 (Dec 4 low).",
-        "source": "nautilus-integration/signals/daily_2026-12-06.json @f1358f6; price: Fri Dec 4 close, Yahoo Finance cross-checked (CNBC / Investing.com / MLQ.ai)",
-        "timestamp": "2026-12-06T11:33:58-05:00",
+        "source": "nautilus-integration/signals/daily_2026-12-06.json; universe from signals/universe_2026-12-06.json (pinned list + dashboard scanner + Muse AI Dark Horse); views from Trader Expert regime (risk-off, Dec 4). Default FLAT; scanner/Muse membership is not a setup.",
+        "timestamp": "2026-12-06T13:29:53-05:00",
         "status": "trade prep - not executed (manual decision)",
         "active": true,
         "reason": "Fell 7.8% on Dec 4 on a Semafor report of a delayed 10-Q and OpenAI revenue worries; falling-knife, ATR14 is 9.4% of price. Stay FLAT until it stabilizes.",
         "price_asof": "2026-12-04T16:00:00-05:00",
-        "atr14": 13.02
+        "atr14": 13.02,
+        "signal_origin": "pinned",
+        "origins": [
+          "pinned",
+          "dark_horse"
+        ],
+        "origin_label": "pinned (from earlier scanner)"
       },
       {
         "symbol": "PLTR",
@@ -28039,115 +28053,385 @@
         "target": null,
         "size_pct": null,
         "invalidation": "Constructive on a close above 184.89 (Dec 3 high); bearish on a close below 176.82 (Dec 4 low).",
-        "source": "nautilus-integration/signals/daily_2026-12-06.json @f1358f6; price: Fri Dec 4 close, Yahoo Finance cross-checked (CNBC / Investing.com / MLQ.ai)",
-        "timestamp": "2026-12-06T11:33:58-05:00",
+        "source": "nautilus-integration/signals/daily_2026-12-06.json; universe from signals/universe_2026-12-06.json (pinned list + dashboard scanner + Muse AI Dark Horse); views from Trader Expert regime (risk-off, Dec 4). Default FLAT; scanner/Muse membership is not a setup.",
+        "timestamp": "2026-12-06T13:29:53-05:00",
         "status": "trade prep - not executed (manual decision)",
         "active": true,
-        "reason": "Not covered by the Dec 5 file; -2.1% on Dec 4 in the AI sell-off, held up better than NVDA. Dashboard shows only a Thiel Form 4 buy under a 10b5-1 plan (low signal). Thin evidence, so FLAT.",
+        "reason": "Not covered by a fresh Trader Expert setup; -2.1% on Dec 4 in the AI sell-off, held up better than NVDA. Dashboard shows only a Thiel Form 4 buy under a 10b5-1 plan (low signal). Thin evidence, so FLAT.",
         "price_asof": "2026-12-04T16:00:00-05:00",
-        "atr14": 9.29
-      },
-      {
-        "symbol": "AAPL",
-        "direction": "FLAT",
-        "conviction": 0.5,
-        "entry": 345.87,
-        "stop": null,
-        "target": null,
-        "size_pct": null,
-        "invalidation": "Constructive on a close above 351.72 (Dec 1 high); bearish on a close below 343.72.",
-        "source": "nautilus-integration/signals/daily_2026-12-06.json @f1358f6; price: Fri Dec 4 close, Yahoo Finance cross-checked (CNBC / Investing.com / MLQ.ai)",
-        "timestamp": "2026-12-06T11:33:58-05:00",
-        "status": "trade prep - not executed (manual decision)",
-        "active": true,
-        "reason": "Closed 345.87 (-0.3%), the most resilient name in a tech sell-off, just above 343.72 support (Dec 3 low). File view was HOLD; no edge to add.",
-        "price_asof": "2026-12-04T16:00:00-05:00",
-        "atr14": 7.34
-      },
-      {
-        "symbol": "LMT",
-        "direction": "LONG",
-        "conviction": 0.7,
-        "entry": 627.11,
-        "stop": 605.24,
-        "target": 670.84,
-        "size_pct": 3.5,
-        "invalidation": "Exit/invalid on a close below the stop 605.24 (1.5x ATR14) or below 597.29 (Dec 2 low).",
-        "source": "nautilus-integration/signals/daily_2026-12-06.json @f1358f6; price: Fri Dec 4 close, Yahoo Finance cross-checked (CNBC / Investing.com / MLQ.ai)",
-        "timestamp": "2026-12-06T11:33:58-05:00",
-        "status": "trade prep - not executed (manual decision)",
-        "active": true,
-        "reason": "Dec 5 file BUY kept (trimmed 0.76 to 0.70 as entry is at the top of its range): defence closed 627.11 (+1.4%), three straight higher closes while tech sold off; X pulse flagged LMT mentions 2.4x (Dec 2). Already about 10.3% of the UTMA per the dashboard holdings table, so adding is a concentration decision for you. Judge score 72.0 (green).",
-        "price_asof": "2026-12-04T16:00:00-05:00",
-        "atr14": 14.58
-      },
-      {
-        "symbol": "MSFT",
-        "direction": "FLAT",
-        "conviction": 0.5,
-        "entry": 450.0,
-        "stop": null,
-        "target": null,
-        "size_pct": null,
-        "invalidation": "Constructive on a close above 470.31 (Dec 3 high); bearish on a close below 446.13 (Dec 4 low).",
-        "source": "nautilus-integration/signals/daily_2026-12-06.json @f1358f6; price: Fri Dec 4 close, Yahoo Finance cross-checked (CNBC / Investing.com / MLQ.ai)",
-        "timestamp": "2026-12-06T11:33:58-05:00",
-        "status": "trade prep - not executed (manual decision)",
-        "active": true,
-        "reason": "Fell 3.7% to 450.00 (Dec 4) with the AI complex; file HOLD pending reclaim of resistance, which has not happened. FLAT.",
-        "price_asof": "2026-12-04T16:00:00-05:00",
-        "atr14": 16.36
-      },
-      {
-        "symbol": "INTC",
-        "direction": "FLAT",
-        "conviction": 0.4,
-        "entry": 58.51,
-        "stop": null,
-        "target": null,
-        "size_pct": null,
-        "invalidation": "Constructive on a close above 63.92 (Dec 3 high); bearish on a close below 57.68 (Dec 4 low).",
-        "source": "nautilus-integration/signals/daily_2026-12-06.json @f1358f6; price: Fri Dec 4 close, Yahoo Finance cross-checked (CNBC / Investing.com / MLQ.ai)",
-        "timestamp": "2026-12-06T11:33:58-05:00",
-        "status": "trade prep - not executed (manual decision)",
-        "active": true,
-        "reason": "Fell 7.2% to 58.51 on Dec 4 (chips sold on OpenAI revenue report); file wanted confirmation above 62-64 and price is now below it. ATR14 is 7.7% of price. FLAT.",
-        "price_asof": "2026-12-04T16:00:00-05:00",
-        "atr14": 4.53
+        "atr14": 9.29,
+        "signal_origin": "pinned",
+        "origins": [
+          "pinned",
+          "dark_horse"
+        ],
+        "origin_label": "pinned (from earlier scanner)"
       },
       {
         "symbol": "BTC",
         "direction": "FLAT",
         "conviction": 0.35,
-        "entry": 46817.41,
+        "entry": 45940.75,
         "stop": null,
         "target": null,
         "size_pct": null,
         "invalidation": "Constructive on a daily close above 53,000 (21Shares realized-price support-turned-resistance); bearish on a break below 40,810 (Dec 5 UTC-day low).",
-        "source": "nautilus-integration/signals/daily_2026-12-06.json @f1358f6; price: Coinbase Exchange spot BTC-USD (Sun Dec 6, 11:33 AM ET)",
-        "timestamp": "2026-12-06T11:33:58-05:00",
+        "source": "nautilus-integration/signals/daily_2026-12-06.json; universe from signals/universe_2026-12-06.json (pinned list + dashboard scanner + Muse AI Dark Horse); views from Trader Expert regime (risk-off, Dec 4). Default FLAT; scanner/Muse membership is not a setup.",
+        "timestamp": "2026-12-06T13:29:53-05:00",
         "status": "trade prep - not executed (manual decision)",
         "active": true,
-        "reason": "Spot has bounced about 8.8% off Saturday's UTC close (43,023) after the roughly 25% weekly drop (NSA/CISA cryptography advisory, record capitulation day, $3.6B liquidations, ETF outflows; Fed hike odds ~90%+ for Dec 9). A bounce inside a downtrend is not a verified base, so no long; shorting after a flush is not supported either. FLAT.",
-        "price_asof": "2026-12-06T11:33:58-05:00",
-        "atr14": 3912.02
+        "reason": "Spot has bounced about 6.8% off Saturday's UTC close (43,023) after the roughly 25% weekly drop (NSA/CISA cryptography advisory, record capitulation day, $3.6B liquidations, ETF outflows; Fed hike odds ~90%+ for Dec 9). A bounce inside a downtrend is not a verified base, so no long; shorting after a flush is not supported either. FLAT.",
+        "price_asof": "2026-12-06T13:29:53-05:00",
+        "atr14": 3912.02,
+        "signal_origin": "pinned",
+        "origins": [
+          "pinned"
+        ],
+        "origin_label": "pinned (from earlier scanner)"
       },
       {
         "symbol": "ETH",
         "direction": "FLAT",
         "conviction": 0.3,
-        "entry": 1454.43,
+        "entry": 1437.19,
         "stop": null,
         "target": null,
         "size_pct": null,
         "invalidation": "Constructive on a daily close above 1,611.60 (Dec 3 close); bearish on a break below 1,242.22 (Dec 5 UTC-day low).",
-        "source": "nautilus-integration/signals/daily_2026-12-06.json @f1358f6; price: Coinbase Exchange spot ETH-USD (Sun Dec 6, 11:33 AM ET)",
-        "timestamp": "2026-12-06T11:33:58-05:00",
+        "source": "nautilus-integration/signals/daily_2026-12-06.json; universe from signals/universe_2026-12-06.json (pinned list + dashboard scanner + Muse AI Dark Horse); views from Trader Expert regime (risk-off, Dec 4). Default FLAT; scanner/Muse membership is not a setup.",
+        "timestamp": "2026-12-06T13:29:53-05:00",
         "status": "trade prep - not executed (manual decision)",
         "active": true,
-        "reason": "Spot is up about 9.5% from Saturday's UTC close (1,328) but still follows BTC after the crash (Dec 5 UTC range 1,242-1,428); ETF outflows and macro (weak payrolls, likely Dec 9 hike) weigh. Thin evidence of a bottom; FLAT.",
-        "price_asof": "2026-12-06T11:33:58-05:00",
-        "atr14": 113.32
+        "reason": "Spot is up about 8.2% from Saturday's UTC close (1,328) but still follows BTC after the crash (Dec 5 UTC range 1,242-1,428); ETF outflows and macro (weak payrolls, likely Dec 9 hike) weigh. Thin evidence of a bottom; FLAT.",
+        "price_asof": "2026-12-06T13:29:53-05:00",
+        "atr14": 113.32,
+        "signal_origin": "pinned",
+        "origins": [
+          "pinned"
+        ],
+        "origin_label": "pinned (from earlier scanner)"
+      },
+      {
+        "symbol": "S",
+        "direction": "FLAT",
+        "conviction": 0.3,
+        "entry": 31.89,
+        "stop": null,
+        "target": null,
+        "size_pct": null,
+        "invalidation": "A setup would be needed first. A close back below 26.58 (Dec 3 close) would treat Friday as a failed spike; a close holding above 31.89 (Dec 4 close) would be the first confirmation line, not a go-ahead.",
+        "source": "nautilus-integration/signals/daily_2026-12-06.json; universe from signals/universe_2026-12-06.json (pinned list + dashboard scanner + Muse AI Dark Horse); views from Trader Expert regime (risk-off, Dec 4). Default FLAT; scanner/Muse membership is not a setup.",
+        "timestamp": "2026-12-06T13:29:53-05:00",
+        "status": "trade prep - not executed (manual decision)",
+        "active": true,
+        "reason": "Scanner flagged a +19.98% Friday move (z=+4.2). A one-day spike in a risk-off tape is not a verified long setup, so FLAT.",
+        "price_asof": "2026-12-04T16:00:00-05:00",
+        "atr14": 1.8,
+        "signal_origin": "scanner",
+        "origins": [
+          "scanner",
+          "dark_horse"
+        ]
+      },
+      {
+        "symbol": "PATH",
+        "direction": "FLAT",
+        "conviction": 0.3,
+        "entry": 10.44,
+        "stop": null,
+        "target": null,
+        "size_pct": null,
+        "invalidation": "Constructive on a close back above 11.41 (Dec 3 close); bearish on a close below 10.04 (Dec 4 low).",
+        "source": "nautilus-integration/signals/daily_2026-12-06.json; universe from signals/universe_2026-12-06.json (pinned list + dashboard scanner + Muse AI Dark Horse); views from Trader Expert regime (risk-off, Dec 4). Default FLAT; scanner/Muse membership is not a setup.",
+        "timestamp": "2026-12-06T13:29:53-05:00",
+        "status": "trade prep - not executed (manual decision)",
+        "active": true,
+        "reason": "Scanner flagged -8.50% on Friday (z=-2.5). A down day in a risk-off tape is not a short setup by itself, so FLAT.",
+        "price_asof": "2026-12-04T16:00:00-05:00",
+        "atr14": 0.7339,
+        "signal_origin": "scanner",
+        "origins": [
+          "scanner"
+        ]
+      },
+      {
+        "symbol": "ARBE",
+        "direction": "FLAT",
+        "conviction": 0.3,
+        "entry": 0.3877,
+        "stop": null,
+        "target": null,
+        "size_pct": null,
+        "invalidation": "Constructive on a close back above 0.4488 (Dec 3 close); bearish on a close below 0.3644 (Dec 4 low, Nasdaq).",
+        "source": "nautilus-integration/signals/daily_2026-12-06.json; universe from signals/universe_2026-12-06.json (pinned list + dashboard scanner + Muse AI Dark Horse); views from Trader Expert regime (risk-off, Dec 4). Default FLAT; scanner/Muse membership is not a setup.",
+        "timestamp": "2026-12-06T13:29:53-05:00",
+        "status": "trade prep - not executed (manual decision)",
+        "active": true,
+        "reason": "Scanner flagged about -13.6% with unusual volume; also on the Muse Dark Horse list. Sub-dollar name, thin evidence, so FLAT.",
+        "price_asof": "2026-12-04T16:00:00-05:00",
+        "atr14": 0.0422,
+        "signal_origin": "scanner",
+        "origins": [
+          "scanner",
+          "dark_horse"
+        ]
+      },
+      {
+        "symbol": "BITX",
+        "direction": "FLAT",
+        "conviction": 0.3,
+        "entry": 6.16,
+        "stop": null,
+        "target": null,
+        "size_pct": null,
+        "invalidation": "Constructive on a close back above 7.20 (Dec 3 close); bearish on a close below 5.815 (Dec 4 low).",
+        "source": "nautilus-integration/signals/daily_2026-12-06.json; universe from signals/universe_2026-12-06.json (pinned list + dashboard scanner + Muse AI Dark Horse); views from Trader Expert regime (risk-off, Dec 4). Default FLAT; scanner/Muse membership is not a setup.",
+        "timestamp": "2026-12-06T13:29:53-05:00",
+        "status": "trade prep - not executed (manual decision)",
+        "active": true,
+        "reason": "2x Bitcoin Strategy ETF; scanner flagged -14.44% with unusual volume, tracking the crypto flush. Same stance as BTC: a bounce inside a downtrend is not a verified setup, so FLAT.",
+        "price_asof": "2026-12-04T16:00:00-05:00",
+        "atr14": 1.14,
+        "signal_origin": "scanner",
+        "origins": [
+          "scanner"
+        ]
+      },
+      {
+        "symbol": "NNE",
+        "direction": "FLAT",
+        "conviction": 0.3,
+        "entry": 8.57,
+        "stop": null,
+        "target": null,
+        "size_pct": null,
+        "invalidation": "Constructive on a close back above 9.96 (Dec 3 close); bearish on a close below 8.56 (Dec 4 low).",
+        "source": "nautilus-integration/signals/daily_2026-12-06.json; universe from signals/universe_2026-12-06.json (pinned list + dashboard scanner + Muse AI Dark Horse); views from Trader Expert regime (risk-off, Dec 4). Default FLAT; scanner/Muse membership is not a setup.",
+        "timestamp": "2026-12-06T13:29:53-05:00",
+        "status": "trade prep - not executed (manual decision)",
+        "active": true,
+        "reason": "Scanner flagged about -14.0%; also on the Muse Dark Horse list. No Trader Expert setup, risk-off default, so FLAT.",
+        "price_asof": "2026-12-04T16:00:00-05:00",
+        "atr14": 0.942,
+        "signal_origin": "scanner",
+        "origins": [
+          "scanner",
+          "dark_horse"
+        ]
+      },
+      {
+        "symbol": "FTNT",
+        "direction": "FLAT",
+        "conviction": 0.3,
+        "entry": 178.25,
+        "stop": null,
+        "target": null,
+        "size_pct": null,
+        "invalidation": "A setup would be needed first. A close back below 164.58 (Dec 3 close) would treat Friday as a failed bounce; a close holding above 178.25 (Dec 4 close) would be the first confirmation line, not a go-ahead.",
+        "source": "nautilus-integration/signals/daily_2026-12-06.json; universe from signals/universe_2026-12-06.json (pinned list + dashboard scanner + Muse AI Dark Horse); views from Trader Expert regime (risk-off, Dec 4). Default FLAT; scanner/Muse membership is not a setup.",
+        "timestamp": "2026-12-06T13:29:53-05:00",
+        "status": "trade prep - not executed (manual decision)",
+        "active": true,
+        "reason": "Scanner flagged +8.31% on Friday (z=+1.9); also on the Muse Dark Horse list. A one-day bounce in a risk-off tape is not a verified long, so FLAT.",
+        "price_asof": "2026-12-04T16:00:00-05:00",
+        "atr14": 8.35,
+        "signal_origin": "scanner",
+        "origins": [
+          "scanner",
+          "dark_horse"
+        ]
+      },
+      {
+        "symbol": "ORCL",
+        "direction": "FLAT",
+        "conviction": 0.3,
+        "entry": 97.52,
+        "stop": null,
+        "target": null,
+        "size_pct": null,
+        "invalidation": "Constructive on a close back above 107.69 (Dec 3 close); bearish on a close below 96.66 (Dec 4 low).",
+        "source": "nautilus-integration/signals/daily_2026-12-06.json; universe from signals/universe_2026-12-06.json (pinned list + dashboard scanner + Muse AI Dark Horse); views from Trader Expert regime (risk-off, Dec 4). Default FLAT; scanner/Muse membership is not a setup.",
+        "timestamp": "2026-12-06T13:29:53-05:00",
+        "status": "trade prep - not executed (manual decision)",
+        "active": true,
+        "reason": "Scanner flagged -9.44% (z=-1.9); also on the Muse Dark Horse list. Software sell-off in a risk-off tape, no Trader Expert setup, so FLAT.",
+        "price_asof": "2026-12-04T16:00:00-05:00",
+        "atr14": 7.52,
+        "signal_origin": "scanner",
+        "origins": [
+          "scanner",
+          "dark_horse"
+        ]
+      },
+      {
+        "symbol": "RR",
+        "direction": "FLAT",
+        "conviction": 0.3,
+        "entry": 0.7001,
+        "stop": null,
+        "target": null,
+        "size_pct": null,
+        "invalidation": "Constructive on a close back above 0.8031 (Dec 3 close, CNBC/Nasdaq); bearish on a close below 0.70 (Dec 4 low).",
+        "source": "nautilus-integration/signals/daily_2026-12-06.json; universe from signals/universe_2026-12-06.json (pinned list + dashboard scanner + Muse AI Dark Horse); views from Trader Expert regime (risk-off, Dec 4). Default FLAT; scanner/Muse membership is not a setup.",
+        "timestamp": "2026-12-06T13:29:53-05:00",
+        "status": "trade prep - not executed (manual decision)",
+        "active": true,
+        "reason": "Scanner flagged about -12.8%; also on the Muse Dark Horse list. Sub-dollar name, thin evidence, so FLAT.",
+        "price_asof": "2026-12-04T16:00:00-05:00",
+        "atr14": 0.0849,
+        "signal_origin": "scanner",
+        "origins": [
+          "scanner",
+          "dark_horse"
+        ]
+      },
+      {
+        "symbol": "FLKR",
+        "direction": "FLAT",
+        "conviction": 0.3,
+        "entry": 49.19,
+        "stop": null,
+        "target": null,
+        "size_pct": null,
+        "invalidation": "Constructive on a close back above 51.58 (Dec 3 close); bearish on a close below 48.655 (Dec 4 low).",
+        "source": "nautilus-integration/signals/daily_2026-12-06.json; universe from signals/universe_2026-12-06.json (pinned list + dashboard scanner + Muse AI Dark Horse); views from Trader Expert regime (risk-off, Dec 4). Default FLAT; scanner/Muse membership is not a setup.",
+        "timestamp": "2026-12-06T13:29:53-05:00",
+        "status": "trade prep - not executed (manual decision)",
+        "active": true,
+        "reason": "Scanner unusual-volume list (4.71x relvol), Franklin FTSE South Korea ETF. A volume spike alone is not a setup, so FLAT.",
+        "price_asof": "2026-12-04T16:00:00-05:00",
+        "atr14": 2.43,
+        "signal_origin": "scanner",
+        "origins": [
+          "scanner"
+        ]
+      },
+      {
+        "symbol": "BNKD",
+        "direction": "FLAT",
+        "conviction": 0.3,
+        "entry": 40.65,
+        "stop": null,
+        "target": null,
+        "size_pct": null,
+        "invalidation": "A setup would be needed first. A close back below 39.32 (Dec 3 close) would fade Friday's up-day; a close holding above 40.65 (Dec 4 close) would be the first confirmation line, not a go-ahead.",
+        "source": "nautilus-integration/signals/daily_2026-12-06.json; universe from signals/universe_2026-12-06.json (pinned list + dashboard scanner + Muse AI Dark Horse); views from Trader Expert regime (risk-off, Dec 4). Default FLAT; scanner/Muse membership is not a setup.",
+        "timestamp": "2026-12-06T13:29:53-05:00",
+        "status": "trade prep - not executed (manual decision)",
+        "active": true,
+        "reason": "Scanner unusual-volume list (4.66x relvol), MicroSectors U.S. Big Banks -3x. Inverse/levered product; a volume spike is not a setup, so FLAT.",
+        "price_asof": "2026-12-04T16:00:00-05:00",
+        "atr14": 1.69,
+        "signal_origin": "scanner",
+        "origins": [
+          "scanner"
+        ]
+      },
+      {
+        "symbol": "FLCH",
+        "direction": "FLAT",
+        "conviction": 0.3,
+        "entry": 18.46,
+        "stop": null,
+        "target": null,
+        "size_pct": null,
+        "invalidation": "Constructive on a close back above 18.67 (Dec 3 close); bearish on a close below 18.44 (Dec 4 low).",
+        "source": "nautilus-integration/signals/daily_2026-12-06.json; universe from signals/universe_2026-12-06.json (pinned list + dashboard scanner + Muse AI Dark Horse); views from Trader Expert regime (risk-off, Dec 4). Default FLAT; scanner/Muse membership is not a setup.",
+        "timestamp": "2026-12-06T13:29:53-05:00",
+        "status": "trade prep - not executed (manual decision)",
+        "active": true,
+        "reason": "Scanner unusual-volume list (3.89x relvol), Franklin FTSE China ETF. A volume spike alone is not a setup, so FLAT.",
+        "price_asof": "2026-12-04T16:00:00-05:00",
+        "atr14": 0.3086,
+        "signal_origin": "scanner",
+        "origins": [
+          "scanner"
+        ]
+      },
+      {
+        "symbol": "ARQQ",
+        "direction": "FLAT",
+        "conviction": 0.3,
+        "entry": 23.92,
+        "stop": null,
+        "target": null,
+        "size_pct": null,
+        "invalidation": "Constructive on a close back above 26.05 (Dec 3 close); bearish on a close below 23.30 (Dec 4 low).",
+        "source": "nautilus-integration/signals/daily_2026-12-06.json; universe from signals/universe_2026-12-06.json (pinned list + dashboard scanner + Muse AI Dark Horse); views from Trader Expert regime (risk-off, Dec 4). Default FLAT; scanner/Muse membership is not a setup.",
+        "timestamp": "2026-12-06T13:29:53-05:00",
+        "status": "trade prep - not executed (manual decision)",
+        "active": true,
+        "reason": "Scanner unusual-volume list (3.54x relvol); also on the Muse Dark Horse list. No Trader Expert setup, so FLAT.",
+        "price_asof": "2026-12-04T16:00:00-05:00",
+        "atr14": 3.23,
+        "signal_origin": "scanner",
+        "origins": [
+          "scanner",
+          "dark_horse"
+        ]
+      },
+      {
+        "symbol": "CHTR",
+        "direction": "FLAT",
+        "conviction": 0.3,
+        "entry": 150.29,
+        "stop": null,
+        "target": null,
+        "size_pct": null,
+        "invalidation": "Constructive on a close back above 150.97 (Dec 3 close); bearish on a close below 146.67 (Dec 4 low).",
+        "source": "nautilus-integration/signals/daily_2026-12-06.json; universe from signals/universe_2026-12-06.json (pinned list + dashboard scanner + Muse AI Dark Horse); views from Trader Expert regime (risk-off, Dec 4). Default FLAT; scanner/Muse membership is not a setup.",
+        "timestamp": "2026-12-06T13:29:53-05:00",
+        "status": "trade prep - not executed (manual decision)",
+        "active": true,
+        "reason": "Filled from the Muse AI Dark Horse list (DH Tier 1, lab score 93.0). Mid-November Muse notes were WATCH and are weeks stale; they are not a current setup. Risk-off default, so FLAT.",
+        "price_asof": "2026-12-04T16:00:00-05:00",
+        "atr14": 7.29,
+        "signal_origin": "dark_horse",
+        "origins": [
+          "dark_horse"
+        ]
+      },
+      {
+        "symbol": "AMTM",
+        "direction": "FLAT",
+        "conviction": 0.3,
+        "entry": 25.7,
+        "stop": null,
+        "target": null,
+        "size_pct": null,
+        "invalidation": "A setup would be needed first. A close back below 24.97 (Dec 3 close) would fade Friday's up-day; a close holding above 25.70 (Dec 4 close) would be the first confirmation line, not a go-ahead.",
+        "source": "nautilus-integration/signals/daily_2026-12-06.json; universe from signals/universe_2026-12-06.json (pinned list + dashboard scanner + Muse AI Dark Horse); views from Trader Expert regime (risk-off, Dec 4). Default FLAT; scanner/Muse membership is not a setup.",
+        "timestamp": "2026-12-06T13:29:53-05:00",
+        "status": "trade prep - not executed (manual decision)",
+        "active": true,
+        "reason": "Filled from the Muse AI Dark Horse list (DH Tier 1, lab score 86.8). Muse notes already marked the mid-November setup invalidated / FLIPPED. No current setup, so FLAT.",
+        "price_asof": "2026-12-04T16:00:00-05:00",
+        "atr14": 1.21,
+        "signal_origin": "dark_horse",
+        "origins": [
+          "dark_horse"
+        ]
+      },
+      {
+        "symbol": "FLO",
+        "direction": "FLAT",
+        "conviction": 0.3,
+        "entry": 4.53,
+        "stop": null,
+        "target": null,
+        "size_pct": null,
+        "invalidation": "A setup would be needed first. A close back below 4.46 (Dec 3 close) would fade Friday's up-day; a close holding above 4.53 (Dec 4 close) would be the first confirmation line, not a go-ahead.",
+        "source": "nautilus-integration/signals/daily_2026-12-06.json; universe from signals/universe_2026-12-06.json (pinned list + dashboard scanner + Muse AI Dark Horse); views from Trader Expert regime (risk-off, Dec 4). Default FLAT; scanner/Muse membership is not a setup.",
+        "timestamp": "2026-12-06T13:29:53-05:00",
+        "status": "trade prep - not executed (manual decision)",
+        "active": true,
+        "reason": "Filled from the Muse AI Dark Horse list (DH Tier 1, lab score 86.7). Muse notes list it as uncarded; that is not a setup. Risk-off default, so FLAT.",
+        "price_asof": "2026-12-04T16:00:00-05:00",
+        "atr14": 0.3507,
+        "signal_origin": "dark_horse",
+        "origins": [
+          "dark_horse"
+        ]
       }
     ]
   }
