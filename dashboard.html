@@ -1438,34 +1438,36 @@ body.chart-modal-open { overflow: hidden; }
 .nau-kpi { border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; background: var(--card-alt); }
 .nau-kpi b { display: block; font-size: 22px; color: var(--teal-ink); }
 .nau-kpi span { font-size: 11px; color: var(--muted); }
-table.nautilus td.nau-reason { color: var(--muted); font-size: 12px; font-weight: 450; line-height: 1.45; max-width: 28rem; white-space: normal; }
-table.nautilus td.nau-atr { font-size: 12px; color: var(--muted); white-space: nowrap; }
-table.nautilus td.nau-unverified { color: var(--muted); font-style: italic; }
+#nautilus-card .nau-flat { margin: 8px 0 0; }
+#nautilus-card details.nau-more { margin-top: 10px; padding: 0; }
+#nautilus-card details.nau-more summary {
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted);
+  list-style: disclosure-closed;
+  display: list-item;
+}
+table.nautilus td.nau-inval { color: var(--muted); font-size: 12px; font-weight: 450; line-height: 1.45; max-width: 22rem; white-space: normal; }
 @media (max-width: 800px) {
   table.stack.nautilus tr {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     grid-template-areas:
       "symbol direction"
-      "status conviction"
-      "entry stop"
-      "target size"
-      "atr inval"
-      "updated updated"
-      "reason reason";
+      "conviction entry"
+      "stop target"
+      "size size"
+      "inval inval";
     gap: 6px 12px;
   }
   table.stack.nautilus td.nau-symbol { grid-area: symbol; font-weight: 650; }
   table.stack.nautilus td.nau-dir { grid-area: direction; justify-self: end; }
-  table.stack.nautilus td.nau-status { grid-area: status; }
-  table.stack.nautilus td.nau-conv { grid-area: conviction; justify-self: end; text-align: right; }
-  table.stack.nautilus td.nau-entry { grid-area: entry; }
-  table.stack.nautilus td.nau-stop { grid-area: stop; justify-self: end; text-align: right; }
-  table.stack.nautilus td.nau-target { grid-area: target; }
-  table.stack.nautilus td.nau-size { grid-area: size; justify-self: end; text-align: right; }
-  table.stack.nautilus td.nau-atr { grid-area: atr; }
-  table.stack.nautilus td.nau-inval { grid-area: inval; }
-  table.stack.nautilus td.nau-updated { grid-area: updated; }
-  table.stack.nautilus td.nau-reason { grid-area: reason; max-width: none; }
+  table.stack.nautilus td.nau-conv { grid-area: conviction; }
+  table.stack.nautilus td.nau-entry { grid-area: entry; justify-self: end; text-align: right; }
+  table.stack.nautilus td.nau-stop { grid-area: stop; }
+  table.stack.nautilus td.nau-target { grid-area: target; justify-self: end; text-align: right; }
+  table.stack.nautilus td.nau-size { grid-area: size; }
+  table.stack.nautilus td.nau-inval { grid-area: inval; max-width: none; }
   table.stack.nautilus td::before { content: attr(data-label) " \00b7 "; color: var(--muted); font-size: 11px; }
   table.stack.nautilus td.nau-symbol::before { content: none; }
 }
@@ -1765,7 +1767,7 @@ table.scanner td.price, table.scanner td.pe, table.scanner td.peg {
           <article class="card" id="nautilus-card" hidden>
             <details id="nautilus-details">
               <summary>Nautilus <span id="nautilus-status-label"></span></summary>
-              <p class="asof-line" id="nautilus-framing">Decision support for trades you place manually. Nothing is auto-executed.</p>
+              <p class="asof-line" id="nautilus-framing">Decision support. You place trades manually; nothing auto-executes.</p>
               <p class="asof-line" id="nautilus-note"></p>
               <div id="nautilus-body"></div>
             </details>
@@ -3700,6 +3702,23 @@ table.scanner td.price, table.scanner td.pe, table.scanner td.peg {
     return "grey";
   }
 
+  function nauIsActionable(sig) {
+    var d = String((sig && (sig.direction || sig.side)) || "").toUpperCase();
+    return d === "LONG" || d === "SHORT" || d === "BUY" || d === "SELL";
+  }
+
+  function nauSide(sig) {
+    var d = String((sig && (sig.direction || sig.side)) || "").toUpperCase();
+    if (d === "BUY") return "LONG";
+    if (d === "SELL") return "SHORT";
+    return d || "—";
+  }
+
+  function nauConf(sig) {
+    if (sig.conviction !== null && sig.conviction !== undefined && sig.conviction !== "") return sig.conviction;
+    return sig.confidence;
+  }
+
   function renderNautilus(data) {
     var card = $("nautilus-card");
     if (!card) return;
@@ -3708,19 +3727,33 @@ table.scanner td.price, table.scanner td.pe, table.scanner td.peg {
       return;
     }
     card.removeAttribute("hidden");
-    var status = data.status || data.health || "waiting";
-    text($("nautilus-status-label"), status, "");
-    var noteBits = [];
-    if (data.note) noteBits.push(data.note);
-    if (data.automation) noteBits.push(data.automation);
-    if (data.mode) noteBits.push(data.mode);
-    if (data.updated) noteBits.push("Updated " + nauTs(data.updated));
-    var framing = "Decision support for trades you place manually. Nothing is auto-executed.";
-    text($("nautilus-note"), noteBits.join(" · ") || framing, "n/a");
+    var signals = Array.isArray(data.signals) ? data.signals : [];
+    var setups = [];
+    var flat = [];
+    signals.forEach(function (sig) {
+      sig = sig || {};
+      var name = sig.symbol || (sig.instrument_id ? String(sig.instrument_id).split(".")[0] : "");
+      if (!name) return;
+      if (nauIsActionable(sig)) setups.push(sig);
+      else flat.push(name);
+    });
+    var statusLabel = "no setup";
+    if (setups.length === 1) {
+      statusLabel = (nauSide(setups[0]) + " " + (setups[0].symbol || "")).trim();
+    } else if (setups.length > 1) {
+      statusLabel = setups.length + " setups";
+    } else if (!flat.length) {
+      statusLabel = "waiting";
+    }
+    text($("nautilus-status-label"), statusLabel, "");
+    var framing = "Decision support. You place trades manually; nothing auto-executes.";
+    text($("nautilus-framing"), framing, framing);
+    var health = "Engine path checked on a simulated venue; live venues are unverified.";
+    if (data.health && String(data.health).length <= 140) health = String(data.health);
+    text($("nautilus-note"), health, health);
     var body = $("nautilus-body");
     if (body) {
       body.innerHTML = "";
-      if (data.health) body.appendChild(el("p", "asof-line", data.health));
       var pr = data.paper_results;
       if (pr && typeof pr === "object") {
         var kpis = el("div", "nau-kpis", "");
@@ -3737,14 +3770,13 @@ table.scanner td.price, table.scanner td.pe, table.scanner td.peg {
         kpi("Max DD", nauPct(pr.max_dd_pct, true));
         body.appendChild(kpis);
       }
-      var signals = Array.isArray(data.signals) ? data.signals : [];
-      if (signals.length) {
+      if (setups.length) {
         var wrap = el("div", "table-wrap", "");
         var table = document.createElement("table");
         table.className = "data stack nautilus";
-        table.innerHTML = "<thead><tr><th>Symbol</th><th>Direction</th><th>Status</th><th>Conviction</th><th>Entry</th><th>Stop</th><th>Target</th><th>Size %</th><th>ATR</th><th>Invalidation</th><th>Updated</th><th>Reason</th></tr></thead>";
+        table.innerHTML = "<thead><tr><th>Symbol</th><th>Side</th><th>Confidence</th><th>Entry</th><th>Stop</th><th>Target</th><th>Size</th><th>Invalidation</th></tr></thead>";
         var tb = document.createElement("tbody");
-        signals.forEach(function (sig) {
+        setups.forEach(function (sig) {
           sig = sig || {};
           var tr = document.createElement("tr");
           function td(cls, label, node) {
@@ -3756,42 +3788,41 @@ table.scanner td.price, table.scanner td.pe, table.scanner td.peg {
             return d;
           }
           td("nau-symbol", "Symbol", sig.symbol || "—");
-          var dir = sig.direction || "—";
-          var dirCell = td("nau-dir", "Direction", "");
-          if (dir === "—") dirCell.textContent = "—";
-          else dirCell.appendChild(pill(nauDirBand(dir), dir));
-          td("nau-status", "Status", sig.status || "—");
-          td("nau-conv", "Conviction", nauFmt(sig.conviction));
-          function levelCell(cls, label, value, kind) {
-            var shown = nauLevel(value, kind);
-            var cell = td(cls, label, shown);
-            if (shown === "unverified") cell.className = (cell.className ? cell.className + " " : "") + "nau-unverified";
-            return cell;
+          var side = nauSide(sig);
+          var sideCell = td("nau-dir", "Side", "");
+          if (side === "—") sideCell.textContent = "—";
+          else sideCell.appendChild(pill(nauDirBand(side), side));
+          td("nau-conv", "Confidence", nauFmt(nauConf(sig)));
+          function levelShown(value, kind) {
+            if (value === null || value === undefined || value === "") return "—";
+            return kind === "pct" ? nauPct(value, false) : nauFmt(value);
           }
-          levelCell("nau-entry", "Entry", sig.entry);
-          levelCell("nau-stop", "Stop", sig.stop);
-          levelCell("nau-target", "Target", sig.target);
-          levelCell("nau-size", "Size %", sig.size_pct, "pct");
-          var atrShown = (sig.atr14 === null || sig.atr14 === undefined || sig.atr14 === "") ? "—" : nauFmt(sig.atr14);
-          td("nau-atr", "ATR", atrShown);
-          td("nau-inval", "Invalidation", (sig.invalidation === null || sig.invalidation === undefined || sig.invalidation === "") ? "—" : String(sig.invalidation));
-          td("nau-updated", "Updated", nauTs(sig.price_asof || sig.updated || sig.timestamp));
-          var reason = (sig.reason === null || sig.reason === undefined || sig.reason === "") ? "—" : String(sig.reason);
-          var reasonCell = td("nau-reason", "Reason", reason);
-          if (reason === "—") reasonCell.className = (reasonCell.className ? reasonCell.className + " " : "") + "nau-unverified";
+          td("nau-entry", "Entry", levelShown(sig.entry));
+          td("nau-stop", "Stop", levelShown(sig.stop));
+          td("nau-target", "Target", levelShown(sig.target));
+          td("nau-size", "Size", levelShown(sig.size_pct, "pct"));
+          var inv = (sig.invalidation === null || sig.invalidation === undefined || sig.invalidation === "") ? "—" : String(sig.invalidation);
+          td("nau-inval", "Invalidation", inv);
           tb.appendChild(tr);
         });
         table.appendChild(tb);
         wrap.appendChild(table);
         body.appendChild(wrap);
       }
-      if (data.repo) {
-        var a = document.createElement("a");
-        a.href = data.repo;
-        a.textContent = "Nautilus integration repo";
-        a.rel = "noopener";
-        body.appendChild(a);
+      if (flat.length) {
+        body.appendChild(el("p", "asof-line nau-flat", "Flat / no setup: " + flat.join(", ")));
       }
+      var extra = document.createElement("details");
+      extra.className = "nau-more";
+      extra.appendChild(el("summary", "", "Details"));
+      var bits = [];
+      if (data.updated) bits.push("Updated " + nauTs(data.updated));
+      if (data.automation) bits.push(data.automation);
+      if (bits.length) extra.appendChild(el("p", "asof-line", bits.join(" · ")));
+      setups.forEach(function (sig) {
+        if (sig.reason) extra.appendChild(el("p", "asof-line", (sig.symbol || "") + " — " + String(sig.reason)));
+      });
+      if (extra.childNodes.length > 1) body.appendChild(extra);
     }
     var details = $("nautilus-details");
     if (details) details.open = true;

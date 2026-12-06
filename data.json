@@ -27990,8 +27990,8 @@
   "nautilus": {
     "status": "fresh trade-prep setups (Sun Dec 6; equities at Fri Dec 4 close, crypto at live spot); order/fill path tested on the simulated venue",
     "updated": "2026-12-06T11:36:19-05:00",
-    "health": "nautilus_trader 1.231.0; tests pass; smoke backtests run; a BUY order and fill were verified on the simulated venue after a Quantity bug fix (884d33e). Backtests use synthetic prices, so they show the plumbing works, not an edge. Live venues unverified.",
-    "note": "Decision support for trades Yasser places manually; nothing auto-executes. 1 LONG (LMT), 8 FLAT. Equities priced at the Fri Dec 4 close (markets closed Sunday), cross-checked across two sources; BTC/ETH at Coinbase spot, 11:33 AM ET Sun Dec 6. Trader Expert regime is Risk-off (-0.37, Dec 4), so names default to FLAT where evidence is thin. Stops/targets use 1.5x/3x ATR14, size = 5% x conviction. LMT is already ~10.3% of the UTMA, so an add is a concentration call. Weekday 9:00 AM and 4:30 PM ET routines missed Dec 3-4 (usage limit); next scheduled run Mon Dec 7.",
+    "health": "Engine path checked on a simulated venue; live venues are unverified.",
+    "note": "Decision support. You place trades manually; nothing auto-executes.",
     "mode": "decision support - manual execution by Yasser; nothing auto-executed",
     "repo": "https://github.com/ysalem2404/nautilus-integration",
     "automation": "Weekdays 09:00 and 16:30 America/New_York",
