@@ -47,6 +47,14 @@ python3 /workspace/trading-journal/tools/dashboard/export_data.py --date 2026-11
 
 `build_dashboard.py` accepts the same `--data-out` and `--repo-out` flags.
 
+## Nautilus panel
+
+`export_data.py` is not in this checkout. `tools/read_nautilus_signals.py` reads the newest `signals/daily_YYYY-MM-DD.json` from nautilus-integration and replaces the `nautilus` object in `data.json`. Side, confidence, size hint, and reason are copied. Entry, stop, target, size percent, and fills stay blank. The script does not write a morning signal file, call a broker, or run `nautilus_trader`.
+
+```bash
+python3 tools/read_nautilus_signals.py --signals-dir /path/to/nautilus-integration/signals --data data.json
+```
+
 ## Schema
 
 `schema_version` must be `1`. Required fields: `schema_version`, `meta.date`, `score.value` or `score.display`, `regime.state` or `regime.label`, `flags.red`, `flags.amber`. Optional sections (`scanner`, `ideas`, `accounts`, `gap_contributors`, `actions`, `holdings_table`, `bond_checks`, `list_averages`, `black_horse`, `discovery`, `holdings_as_of`, `coverage`, `regime.components`) may be omitted; the page shows **n/a** and does not break. See `data.schema.json`.

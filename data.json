@@ -26217,15 +26217,24 @@
     }
   },
   "nautilus": {
-    "status": "waiting for first signal cycle",
-    "note": "Real signals and paper results will appear after the daily 9 AM ET run.",
+    "status": "Signal file 2026-12-05",
+    "signal_date": "2026-12-05",
+    "signal_file": "signals/daily_2026-12-05.json",
+    "generated_at": "2026-12-05T14:20:00Z",
+    "note": "Read from signals/daily_2026-12-05.json, generated 2026-12-05T14:20:00Z. Entry, stop, target, and fills are blank.",
     "automation": "Daily at 09:00 America/New_York",
     "repo": "https://github.com/ysalem2404/nautilus-integration",
     "mode": "paper / research",
+    "source": "Trader Expert (Nautilus Engine owner cycle)",
+    "health": "No paper results.",
     "signals": [
       {
-        "symbol": "TSLA",
-        "direction": "PENDING",
+        "symbol": "AAPL",
+        "instrument_id": "AAPL.SIM",
+        "direction": "HOLD",
+        "confidence": 0.56,
+        "size_hint": "small",
+        "reason": "Trading ~$346 near prior support after soft close; below short-term MAs. Analysts constructive but await reclaim of 350-352 zone before adding.",
         "conviction": null,
         "entry": null,
         "stop": null,
@@ -26234,26 +26243,16 @@
         "invalidation": null,
         "source": null,
         "timestamp": null,
-        "status": "not yet active",
-        "active": false
-      },
-      {
-        "symbol": "BTC",
-        "direction": "PENDING",
-        "conviction": null,
-        "entry": null,
-        "stop": null,
-        "target": null,
-        "size_pct": null,
-        "invalidation": null,
-        "source": null,
-        "timestamp": null,
-        "status": "not yet active",
-        "active": false
+        "status": null,
+        "active": null
       },
       {
         "symbol": "NVDA",
-        "direction": "PENDING",
+        "instrument_id": "NVDA.SIM",
+        "direction": "HOLD",
+        "confidence": 0.61,
+        "size_hint": "small",
+        "reason": "Around $150 after recent pressure; AI thesis intact but technicals remain mixed. Prefer hold until stabilization above 148-150.",
         "conviction": null,
         "entry": null,
         "stop": null,
@@ -26262,12 +26261,16 @@
         "invalidation": null,
         "source": null,
         "timestamp": null,
-        "status": "not yet active",
-        "active": false
+        "status": null,
+        "active": null
       },
       {
-        "symbol": "PLTR",
-        "direction": "PENDING",
+        "symbol": "MSFT",
+        "instrument_id": "MSFT.SIM",
+        "direction": "HOLD",
+        "confidence": 0.57,
+        "size_hint": "small",
+        "reason": "~ $450-467 range under pressure; short-term soft but potential oversold bounce. Hold pending reclaim of key resistance.",
         "conviction": null,
         "entry": null,
         "stop": null,
@@ -26276,12 +26279,16 @@
         "invalidation": null,
         "source": null,
         "timestamp": null,
-        "status": "not yet active",
-        "active": false
+        "status": null,
+        "active": null
       },
       {
-        "symbol": "ETH",
-        "direction": "PENDING",
+        "symbol": "TSLA",
+        "instrument_id": "TSLA.SIM",
+        "direction": "BUY",
+        "confidence": 0.72,
+        "size_hint": "medium",
+        "reason": "Consolidating near $410-425 with multi-timeframe constructive bias; uptrend intact on higher TFs. Medium size on strength above recent pivot.",
         "conviction": null,
         "entry": null,
         "stop": null,
@@ -26290,10 +26297,45 @@
         "invalidation": null,
         "source": null,
         "timestamp": null,
-        "status": "not yet active",
-        "active": false
+        "status": null,
+        "active": null
+      },
+      {
+        "symbol": "LMT",
+        "instrument_id": "LMT.SIM",
+        "direction": "BUY",
+        "confidence": 0.76,
+        "size_hint": "medium",
+        "reason": "Defensive/AI-related structure near $620; constructive MAs and price action. Medium add on continuation above consolidation.",
+        "conviction": null,
+        "entry": null,
+        "stop": null,
+        "target": null,
+        "size_pct": null,
+        "invalidation": null,
+        "source": null,
+        "timestamp": null,
+        "status": null,
+        "active": null
+      },
+      {
+        "symbol": "INTC",
+        "instrument_id": "INTC.SIM",
+        "direction": "HOLD",
+        "confidence": 0.55,
+        "size_hint": "small",
+        "reason": "Volatile around $58-63 with recovery attempts; mixed signals. Hold until clearer confirmation above 62-64.",
+        "conviction": null,
+        "entry": null,
+        "stop": null,
+        "target": null,
+        "size_pct": null,
+        "invalidation": null,
+        "source": null,
+        "timestamp": null,
+        "status": null,
+        "active": null
       }
-    ],
-    "health": "No paper results yet."
+    ]
   }
 }
