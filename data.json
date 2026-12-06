@@ -7,7 +7,7 @@
     "date_label": "Fri Dec 4, 2026",
     "generated": "2026-12-06T00:29:37",
     "generated_label": "Sun Dec 6, 2026, 12:29 AM ET",
-    "exported_at": "Sun Dec 6, 2026, 12:55 AM ET",
+    "exported_at": "Sun Dec 6, 2026, 1:24 AM ET",
     "headline": "Risk-off regime (-0.37); the portfolio scores 61.0/100, mode IMPROVE (+0.6 vs prior); 10 red and 26 amber flags, alert; top discovery DOCU (+15.1%). Judge score 61.0/100 is on scored holdings only. Cash and FXNAX are held and are not in that average.",
     "disclaimer": "Decision support for trades you place manually. Nothing is auto-executed.",
     "footer_disclaimer": "Decision support for trades you place manually. Nothing is auto-executed. You decide and place every trade. Not financial advice.",
@@ -19,6 +19,7 @@
       "Copilot close: official run",
       "Black Horse ratings: blackhorse-ratings-2026-12-03.json",
       "Black Horse valuation: Yahoo Finance trailing/forward P/E and PEG as of Fri Dec 4, 2026 close; status is a majority vote of PEG, forward P/E vs sector, and the latest Judge priced-in label.",
+      "Scanner valuation: same method as Black Horse, as of Fri Dec 4, 2026 close.",
       "FXNAX bond check: Judge meta (yield, duration) plus yfinance total returns and expense ratio, prices through 2026-11-27."
     ],
     "gaps": [
@@ -123,62 +124,208 @@
     "asof_session": "2026-12-04",
     "asof_last_bar": "Fri Dec 04 08:00 PM ET",
     "close_note": "Close scan: official run",
+    "valuation_asof": "2026-12-04",
+    "valuation_asof_label": "Fri Dec 4, 2026 close",
+    "valuation_rule": "Valuation is a majority vote of three signals: (1) PEG \u2014 under 1.0 Undervalued, 1.0-2.0 Fair, over 2.0 Overvalued; (2) forward P/E versus the sector median of this list, or the SPDR sector ETF if fewer than 3 peers \u2014 more than 20% cheaper Undervalued, within 20% Fair, more than 20% richer Overvalued; (3) the latest Judge priced-in label \u2014 priced for less than history favors Undervalued, roughly fair or stretched is Fair, heroic favors Overvalued. Ties go to Fair. Two or more missing inputs read as Insufficient data. Hover a status to see which signals drove the call. ETFs show fund P/E when published and PEG as n/a. Negative earnings show NM. Crypto shows n/a for P/E and PEG and a status of N/A (crypto). Decision support for trades you place manually. Not financial advice.",
+    "valuation_counts": {
+      "Undervalued": 1,
+      "Fair": 1,
+      "Overvalued": 1,
+      "Insufficient data": 9,
+      "N/A (crypto)": 0
+    },
     "movers": [
       {
         "ticker": "S",
         "ret": 0.199774,
         "move": "+19.98%",
         "signal": "daily, z=+4.2",
-        "severity": "red"
+        "severity": "red",
+        "price": 31.89,
+        "price_display": "$31.89",
+        "pe": null,
+        "pe_forward": 69.19,
+        "pe_display": "NM",
+        "peg": null,
+        "peg_source": null,
+        "peg_display": "NM",
+        "is_etf": false,
+        "is_crypto": false,
+        "valuation": "Insufficient data",
+        "valuation_band": "grey",
+        "valuation_drivers": [
+          "PEG NM (negative earnings)",
+          "fwd P/E 69.2 vs list sector median 28.6 (+142%) \u2192 Overvalued",
+          "Judge priced-in unavailable"
+        ]
       },
       {
         "ticker": "BITX",
         "ret": -0.144444,
         "move": "-14.44%",
         "signal": "daily, z=-2.0",
-        "severity": "amber"
+        "severity": "amber",
+        "price": 6.16,
+        "price_display": "$6.16",
+        "pe": null,
+        "pe_forward": null,
+        "pe_display": "n/a",
+        "peg": null,
+        "peg_source": null,
+        "peg_display": "n/a",
+        "is_etf": true,
+        "is_crypto": false,
+        "valuation": "Insufficient data",
+        "valuation_band": "grey",
+        "valuation_drivers": [
+          "PEG n/a (ETF)",
+          "Fwd P/E unavailable",
+          "Judge priced-in unavailable"
+        ]
       },
       {
         "ticker": "NNE",
         "ret": -0.139558,
         "move": "-13.96%",
         "signal": "daily, z=-2.0",
-        "severity": "amber"
+        "severity": "amber",
+        "price": 8.57,
+        "price_display": "$8.57",
+        "pe": null,
+        "pe_forward": null,
+        "pe_display": "NM",
+        "peg": null,
+        "peg_source": null,
+        "peg_display": "NM",
+        "is_etf": false,
+        "is_crypto": false,
+        "valuation": "Insufficient data",
+        "valuation_band": "grey",
+        "valuation_drivers": [
+          "PEG NM (negative earnings)",
+          "Fwd P/E unavailable",
+          "Judge priced-in unavailable"
+        ]
       },
       {
         "ticker": "ARBE",
         "ret": -0.135857,
         "move": "-13.59%",
         "signal": "daily, z=-2.1",
-        "severity": "amber"
+        "severity": "amber",
+        "price": 0.388,
+        "price_display": "$0.3880",
+        "pe": null,
+        "pe_forward": null,
+        "pe_display": "NM",
+        "peg": null,
+        "peg_source": null,
+        "peg_display": "NM",
+        "is_etf": false,
+        "is_crypto": false,
+        "valuation": "Insufficient data",
+        "valuation_band": "grey",
+        "valuation_drivers": [
+          "PEG NM (negative earnings)",
+          "Fwd P/E unavailable",
+          "Judge priced-in: heroic \u2192 Overvalued"
+        ]
       },
       {
         "ticker": "RR",
         "ret": -0.128269,
         "move": "-12.83%",
         "signal": "daily, z=-1.8",
-        "severity": "teal"
+        "severity": "teal",
+        "price": 0.7,
+        "price_display": "$0.7000",
+        "pe": null,
+        "pe_forward": null,
+        "pe_display": "NM",
+        "peg": null,
+        "peg_source": null,
+        "peg_display": "NM",
+        "is_etf": false,
+        "is_crypto": false,
+        "valuation": "Insufficient data",
+        "valuation_band": "grey",
+        "valuation_drivers": [
+          "PEG NM (negative earnings)",
+          "Fwd P/E unavailable",
+          "Judge priced-in: priced for less than history \u2192 Undervalued"
+        ]
       },
       {
         "ticker": "ORCL",
         "ret": -0.094438,
         "move": "-9.44%",
         "signal": "daily, z=-1.9",
-        "severity": "teal"
+        "severity": "teal",
+        "price": 97.52,
+        "price_display": "$97.52",
+        "pe": 15.29,
+        "pe_forward": 8.82,
+        "pe_display": "15.3",
+        "peg": 2.68,
+        "peg_source": "pegRatio",
+        "peg_display": "2.68",
+        "is_etf": false,
+        "is_crypto": false,
+        "valuation": "Overvalued",
+        "valuation_band": "red",
+        "valuation_drivers": [
+          "PEG 2.68 (Yahoo) \u2192 Overvalued",
+          "fwd P/E 8.8 vs list sector median 28.6 (-69%) \u2192 Undervalued",
+          "Judge priced-in: heroic \u2192 Overvalued"
+        ]
       },
       {
         "ticker": "PATH",
         "ret": -0.085013,
         "move": "-8.50%",
         "signal": "daily, z=-2.5",
-        "severity": "amber"
+        "severity": "amber",
+        "price": 10.44,
+        "price_display": "$10.44",
+        "pe": 21.31,
+        "pe_forward": 11.51,
+        "pe_display": "21.3",
+        "peg": 0.01,
+        "peg_source": "pegRatio",
+        "peg_display": "0.01",
+        "is_etf": false,
+        "is_crypto": false,
+        "valuation": "Undervalued",
+        "valuation_band": "green",
+        "valuation_drivers": [
+          "PEG 0.01 (Yahoo) \u2192 Undervalued",
+          "fwd P/E 11.5 vs list sector median 28.6 (-60%) \u2192 Undervalued",
+          "Judge priced-in unavailable"
+        ]
       },
       {
         "ticker": "FTNT",
         "ret": 0.08306,
         "move": "+8.31%",
         "signal": "daily, z=+1.9",
-        "severity": "teal"
+        "severity": "teal",
+        "price": 178.25,
+        "price_display": "$178.25",
+        "pe": 58.25,
+        "pe_forward": 45.69,
+        "pe_display": "58.2",
+        "peg": 1.5,
+        "peg_source": "pegRatio",
+        "peg_display": "1.50",
+        "is_etf": false,
+        "is_crypto": false,
+        "valuation": "Fair",
+        "valuation_band": "amber",
+        "valuation_drivers": [
+          "PEG 1.50 (Yahoo) \u2192 Fair",
+          "fwd P/E 45.7 vs list sector median 28.6 (+60%) \u2192 Overvalued",
+          "Judge priced-in: priced for less than history \u2192 Undervalued"
+        ]
       }
     ],
     "unusual": [
@@ -187,42 +334,144 @@
         "relvol": 4.71,
         "relvol_display": "4.7x",
         "signal": "unusual volume",
-        "severity": "red"
+        "severity": "red",
+        "price": 49.19,
+        "price_display": "$49.19",
+        "pe": 7.01,
+        "pe_forward": null,
+        "pe_display": "7.0",
+        "peg": null,
+        "peg_source": null,
+        "peg_display": "n/a",
+        "is_etf": true,
+        "is_crypto": false,
+        "valuation": "Insufficient data",
+        "valuation_band": "grey",
+        "valuation_drivers": [
+          "PEG n/a (ETF)",
+          "No sector P/E reference",
+          "Judge priced-in unavailable"
+        ]
       },
       {
         "ticker": "BNKD",
         "relvol": 4.66,
         "relvol_display": "4.7x",
         "signal": "unusual volume",
-        "severity": "red"
+        "severity": "red",
+        "price": 40.65,
+        "price_display": "$40.65",
+        "pe": 13.46,
+        "pe_forward": null,
+        "pe_display": "13.5",
+        "peg": null,
+        "peg_source": null,
+        "peg_display": "n/a",
+        "is_etf": true,
+        "is_crypto": false,
+        "valuation": "Insufficient data",
+        "valuation_band": "grey",
+        "valuation_drivers": [
+          "PEG n/a (ETF)",
+          "No sector P/E reference",
+          "Judge priced-in n/a (n/a: fund)"
+        ]
       },
       {
         "ticker": "FLCH",
         "relvol": 3.89,
         "relvol_display": "3.9x",
         "signal": "unusual volume",
-        "severity": "red"
+        "severity": "red",
+        "price": 18.46,
+        "price_display": "$18.46",
+        "pe": 11.1,
+        "pe_forward": null,
+        "pe_display": "11.1",
+        "peg": null,
+        "peg_source": null,
+        "peg_display": "n/a",
+        "is_etf": true,
+        "is_crypto": false,
+        "valuation": "Insufficient data",
+        "valuation_band": "grey",
+        "valuation_drivers": [
+          "PEG n/a (ETF)",
+          "No sector P/E reference",
+          "Judge priced-in unavailable"
+        ]
       },
       {
         "ticker": "BITX",
         "relvol": 3.84,
         "relvol_display": "3.8x",
         "signal": "unusual volume",
-        "severity": "red"
+        "severity": "red",
+        "price": 6.16,
+        "price_display": "$6.16",
+        "pe": null,
+        "pe_forward": null,
+        "pe_display": "n/a",
+        "peg": null,
+        "peg_source": null,
+        "peg_display": "n/a",
+        "is_etf": true,
+        "is_crypto": false,
+        "valuation": "Insufficient data",
+        "valuation_band": "grey",
+        "valuation_drivers": [
+          "PEG n/a (ETF)",
+          "Fwd P/E unavailable",
+          "Judge priced-in unavailable"
+        ]
       },
       {
         "ticker": "S",
         "relvol": 3.69,
         "relvol_display": "3.7x",
         "signal": "unusual volume",
-        "severity": "red"
+        "severity": "red",
+        "price": 31.89,
+        "price_display": "$31.89",
+        "pe": null,
+        "pe_forward": 69.19,
+        "pe_display": "NM",
+        "peg": null,
+        "peg_source": null,
+        "peg_display": "NM",
+        "is_etf": false,
+        "is_crypto": false,
+        "valuation": "Insufficient data",
+        "valuation_band": "grey",
+        "valuation_drivers": [
+          "PEG NM (negative earnings)",
+          "fwd P/E 69.2 vs list sector median 28.6 (+142%) \u2192 Overvalued",
+          "Judge priced-in unavailable"
+        ]
       },
       {
         "ticker": "ARQQ",
         "relvol": 3.54,
         "relvol_display": "3.5x",
         "signal": "unusual volume",
-        "severity": "red"
+        "severity": "red",
+        "price": 23.92,
+        "price_display": "$23.92",
+        "pe": null,
+        "pe_forward": null,
+        "pe_display": "NM",
+        "peg": null,
+        "peg_source": null,
+        "peg_display": "NM",
+        "is_etf": false,
+        "is_crypto": false,
+        "valuation": "Insufficient data",
+        "valuation_band": "grey",
+        "valuation_drivers": [
+          "PEG NM (negative earnings)",
+          "Fwd P/E unavailable",
+          "Judge priced-in: heroic \u2192 Overvalued"
+        ]
       }
     ]
   },
@@ -881,12 +1130,13 @@
     "asof": "2026-12-03",
     "valuation_asof": "2026-12-04",
     "valuation_asof_label": "Fri Dec 4, 2026 close",
-    "valuation_rule": "Valuation is a majority vote of three signals: (1) PEG \u2014 under 1.0 Undervalued, 1.0-2.0 Fair, over 2.0 Overvalued; (2) forward P/E versus the sector median of this list, or the SPDR sector ETF if fewer than 3 peers \u2014 more than 20% cheaper Undervalued, within 20% Fair, more than 20% richer Overvalued; (3) the latest Judge priced-in label \u2014 priced for less than history favors Undervalued, roughly fair or stretched is Fair, heroic favors Overvalued. Ties go to Fair. Two or more missing inputs read as Insufficient data. Hover a status to see which signals drove the call. ETFs show fund P/E when published and PEG as n/a. Negative earnings show NM. Decision support for trades you place manually. Not financial advice.",
+    "valuation_rule": "Valuation is a majority vote of three signals: (1) PEG \u2014 under 1.0 Undervalued, 1.0-2.0 Fair, over 2.0 Overvalued; (2) forward P/E versus the sector median of this list, or the SPDR sector ETF if fewer than 3 peers \u2014 more than 20% cheaper Undervalued, within 20% Fair, more than 20% richer Overvalued; (3) the latest Judge priced-in label \u2014 priced for less than history favors Undervalued, roughly fair or stretched is Fair, heroic favors Overvalued. Ties go to Fair. Two or more missing inputs read as Insufficient data. Hover a status to see which signals drove the call. ETFs show fund P/E when published and PEG as n/a. Negative earnings show NM. Crypto shows n/a for P/E and PEG and a status of N/A (crypto). Decision support for trades you place manually. Not financial advice.",
     "valuation_counts": {
       "Undervalued": 3,
       "Fair": 19,
       "Overvalued": 10,
-      "Insufficient data": 1
+      "Insufficient data": 1,
+      "N/A (crypto)": 0
     },
     "items": [
       {
@@ -904,6 +1154,7 @@
         "peg_source": "pegRatio",
         "peg_display": "1.87",
         "is_etf": false,
+        "is_crypto": false,
         "valuation": "Fair",
         "valuation_band": "amber",
         "valuation_drivers": [
@@ -927,6 +1178,7 @@
         "peg_source": "pegRatio",
         "peg_display": "2.06",
         "is_etf": false,
+        "is_crypto": false,
         "valuation": "Fair",
         "valuation_band": "amber",
         "valuation_drivers": [
@@ -950,6 +1202,7 @@
         "peg_source": "pegRatio",
         "peg_display": "6.96",
         "is_etf": false,
+        "is_crypto": false,
         "valuation": "Fair",
         "valuation_band": "amber",
         "valuation_drivers": [
@@ -973,6 +1226,7 @@
         "peg_source": "pegRatio",
         "peg_display": "2.28",
         "is_etf": false,
+        "is_crypto": false,
         "valuation": "Fair",
         "valuation_band": "amber",
         "valuation_drivers": [
@@ -996,6 +1250,7 @@
         "peg_source": "pegRatio",
         "peg_display": "1.14",
         "is_etf": false,
+        "is_crypto": false,
         "valuation": "Fair",
         "valuation_band": "amber",
         "valuation_drivers": [
@@ -1019,6 +1274,7 @@
         "peg_source": "pegRatio",
         "peg_display": "4.07",
         "is_etf": false,
+        "is_crypto": false,
         "valuation": "Overvalued",
         "valuation_band": "red",
         "valuation_drivers": [
@@ -1042,6 +1298,7 @@
         "peg_source": null,
         "peg_display": "n/a",
         "is_etf": true,
+        "is_crypto": false,
         "valuation": "Fair",
         "valuation_band": "amber",
         "valuation_drivers": [
@@ -1065,6 +1322,7 @@
         "peg_source": null,
         "peg_display": "n/a",
         "is_etf": true,
+        "is_crypto": false,
         "valuation": "Fair",
         "valuation_band": "amber",
         "valuation_drivers": [
@@ -1088,6 +1346,7 @@
         "peg_source": "pegRatio",
         "peg_display": "2.30",
         "is_etf": false,
+        "is_crypto": false,
         "valuation": "Insufficient data",
         "valuation_band": "grey",
         "valuation_drivers": [
@@ -1111,6 +1370,7 @@
         "peg_source": "pegRatio",
         "peg_display": "0.60",
         "is_etf": false,
+        "is_crypto": false,
         "valuation": "Fair",
         "valuation_band": "amber",
         "valuation_drivers": [
@@ -1134,6 +1394,7 @@
         "peg_source": "pegRatio",
         "peg_display": "2.31",
         "is_etf": false,
+        "is_crypto": false,
         "valuation": "Fair",
         "valuation_band": "amber",
         "valuation_drivers": [
@@ -1157,6 +1418,7 @@
         "peg_source": null,
         "peg_display": "n/a",
         "is_etf": true,
+        "is_crypto": false,
         "valuation": "Overvalued",
         "valuation_band": "red",
         "valuation_drivers": [
@@ -1180,6 +1442,7 @@
         "peg_source": null,
         "peg_display": "n/a",
         "is_etf": true,
+        "is_crypto": false,
         "valuation": "Fair",
         "valuation_band": "amber",
         "valuation_drivers": [
@@ -1203,6 +1466,7 @@
         "peg_source": "pegRatio",
         "peg_display": "4.68",
         "is_etf": false,
+        "is_crypto": false,
         "valuation": "Overvalued",
         "valuation_band": "red",
         "valuation_drivers": [
@@ -1226,6 +1490,7 @@
         "peg_source": "pegRatio",
         "peg_display": "204.32",
         "is_etf": false,
+        "is_crypto": false,
         "valuation": "Overvalued",
         "valuation_band": "red",
         "valuation_drivers": [
@@ -1249,6 +1514,7 @@
         "peg_source": "pegRatio",
         "peg_display": "2.46",
         "is_etf": false,
+        "is_crypto": false,
         "valuation": "Fair",
         "valuation_band": "amber",
         "valuation_drivers": [
@@ -1272,6 +1538,7 @@
         "peg_source": null,
         "peg_display": "NM",
         "is_etf": false,
+        "is_crypto": false,
         "valuation": "Overvalued",
         "valuation_band": "red",
         "valuation_drivers": [
@@ -1295,6 +1562,7 @@
         "peg_source": "pegRatio",
         "peg_display": "2.24",
         "is_etf": false,
+        "is_crypto": false,
         "valuation": "Overvalued",
         "valuation_band": "red",
         "valuation_drivers": [
@@ -1318,6 +1586,7 @@
         "peg_source": null,
         "peg_display": "NM",
         "is_etf": false,
+        "is_crypto": false,
         "valuation": "Overvalued",
         "valuation_band": "red",
         "valuation_drivers": [
@@ -1341,6 +1610,7 @@
         "peg_source": "pegRatio",
         "peg_display": "1.29",
         "is_etf": false,
+        "is_crypto": false,
         "valuation": "Fair",
         "valuation_band": "amber",
         "valuation_drivers": [
@@ -1364,6 +1634,7 @@
         "peg_source": "pegRatio",
         "peg_display": "0.94",
         "is_etf": false,
+        "is_crypto": false,
         "valuation": "Undervalued",
         "valuation_band": "green",
         "valuation_drivers": [
@@ -1387,6 +1658,7 @@
         "peg_source": "pegRatio",
         "peg_display": "15.47",
         "is_etf": false,
+        "is_crypto": false,
         "valuation": "Overvalued",
         "valuation_band": "red",
         "valuation_drivers": [
@@ -1410,6 +1682,7 @@
         "peg_source": null,
         "peg_display": "n/a",
         "is_etf": true,
+        "is_crypto": false,
         "valuation": "Overvalued",
         "valuation_band": "red",
         "valuation_drivers": [
@@ -1433,6 +1706,7 @@
         "peg_source": "pegRatio",
         "peg_display": "6.67",
         "is_etf": false,
+        "is_crypto": false,
         "valuation": "Fair",
         "valuation_band": "amber",
         "valuation_drivers": [
@@ -1456,6 +1730,7 @@
         "peg_source": null,
         "peg_display": "n/a",
         "is_etf": true,
+        "is_crypto": false,
         "valuation": "Fair",
         "valuation_band": "amber",
         "valuation_drivers": [
@@ -1479,6 +1754,7 @@
         "peg_source": "pegRatio",
         "peg_display": "7.16",
         "is_etf": false,
+        "is_crypto": false,
         "valuation": "Undervalued",
         "valuation_band": "green",
         "valuation_drivers": [
@@ -1502,6 +1778,7 @@
         "peg_source": null,
         "peg_display": "n/a",
         "is_etf": true,
+        "is_crypto": false,
         "valuation": "Fair",
         "valuation_band": "amber",
         "valuation_drivers": [
@@ -1525,6 +1802,7 @@
         "peg_source": "pegRatio",
         "peg_display": "0.94",
         "is_etf": false,
+        "is_crypto": false,
         "valuation": "Fair",
         "valuation_band": "amber",
         "valuation_drivers": [
@@ -1548,6 +1826,7 @@
         "peg_source": "pegRatio",
         "peg_display": "9.00",
         "is_etf": false,
+        "is_crypto": false,
         "valuation": "Fair",
         "valuation_band": "amber",
         "valuation_drivers": [
@@ -1571,6 +1850,7 @@
         "peg_source": "pegRatio",
         "peg_display": "0.37",
         "is_etf": false,
+        "is_crypto": false,
         "valuation": "Undervalued",
         "valuation_band": "green",
         "valuation_drivers": [
@@ -1594,6 +1874,7 @@
         "peg_source": "pegRatio",
         "peg_display": "6.04",
         "is_etf": false,
+        "is_crypto": false,
         "valuation": "Fair",
         "valuation_band": "amber",
         "valuation_drivers": [
@@ -1617,6 +1898,7 @@
         "peg_source": "pegRatio",
         "peg_display": "2.59",
         "is_etf": false,
+        "is_crypto": false,
         "valuation": "Overvalued",
         "valuation_band": "red",
         "valuation_drivers": [
@@ -1640,6 +1922,7 @@
         "peg_source": "pegRatio",
         "peg_display": "30.89",
         "is_etf": false,
+        "is_crypto": false,
         "valuation": "Fair",
         "valuation_band": "amber",
         "valuation_drivers": [
@@ -4830,7 +5113,7 @@
   },
   "opportunity_board": {
     "asof": "2026-12-05",
-    "generated": "2026-12-06T00:55:37",
+    "generated": "2026-12-06T01:24:08",
     "weights": {
       "insider": 0.4,
       "edge_discovery": 0.35,
@@ -4877,7 +5160,24 @@
           "Muse theme/watchlist"
         ],
         "sec_url": "https://www.sec.gov/Archives/edgar/data/1144879/000190044526000008/0001900445-26-000008-index.html",
-        "reason": "Insider: cluster buy $1.24M"
+        "reason": "Insider: cluster buy $1.24M",
+        "price": 14.49,
+        "price_display": "$14.49",
+        "pe": null,
+        "pe_forward": null,
+        "pe_display": "NM",
+        "peg": null,
+        "peg_source": null,
+        "peg_display": "NM",
+        "is_etf": false,
+        "is_crypto": false,
+        "valuation": "Insufficient data",
+        "valuation_band": "grey",
+        "valuation_drivers": [
+          "PEG NM (negative earnings)",
+          "Fwd P/E unavailable",
+          "Judge priced-in: heroic \u2192 Overvalued"
+        ]
       },
       {
         "ticker": "COHR",
@@ -4906,7 +5206,24 @@
           "Muse theme/watchlist"
         ],
         "sec_url": "https://www.sec.gov/Archives/edgar/data/820318/000089914026001411/0000899140-26-001411-index.html",
-        "reason": "Insider: cluster buy $53.29M"
+        "reason": "Insider: cluster buy $53.29M",
+        "price": 244.3,
+        "price_display": "$244.30",
+        "pe": 50.58,
+        "pe_forward": 15.51,
+        "pe_display": "50.6",
+        "peg": 3.92,
+        "peg_source": "pegRatio",
+        "peg_display": "3.92",
+        "is_etf": false,
+        "is_crypto": false,
+        "valuation": "Fair",
+        "valuation_band": "amber",
+        "valuation_drivers": [
+          "PEG 3.92 (Yahoo) \u2192 Overvalued",
+          "fwd P/E 15.5 vs list sector median 19.6 (-21%) \u2192 Undervalued",
+          "Judge priced-in: stretched \u2192 Fair"
+        ]
       },
       {
         "ticker": "UPBD",
@@ -4935,7 +5252,24 @@
           "Muse theme/watchlist"
         ],
         "sec_url": "https://www.sec.gov/Archives/edgar/data/933036/000119312526470347/0001193125-26-470347-index.html",
-        "reason": "Insider: cluster buy $898K"
+        "reason": "Insider: cluster buy $898K",
+        "price": 30.31,
+        "price_display": "$30.31",
+        "pe": 15.95,
+        "pe_forward": 6.62,
+        "pe_display": "15.9",
+        "peg": 0.12,
+        "peg_source": "pegRatio",
+        "peg_display": "0.12",
+        "is_etf": false,
+        "is_crypto": false,
+        "valuation": "Undervalued",
+        "valuation_band": "green",
+        "valuation_drivers": [
+          "PEG 0.12 (Yahoo) \u2192 Undervalued",
+          "fwd P/E 6.6 vs list sector median 19.6 (-66%) \u2192 Undervalued",
+          "Judge priced-in: roughly fair \u2192 Fair"
+        ]
       },
       {
         "ticker": "ASTS",
@@ -4964,7 +5298,24 @@
           "Muse theme/watchlist"
         ],
         "sec_url": "https://www.sec.gov/Archives/edgar/data/1780312/000110465926131559/0001104659-26-131559-index.html",
-        "reason": "Insider: officer/director buy $1.00M"
+        "reason": "Insider: officer/director buy $1.00M",
+        "price": 27.94,
+        "price_display": "$27.94",
+        "pe": null,
+        "pe_forward": null,
+        "pe_display": "NM",
+        "peg": null,
+        "peg_source": null,
+        "peg_display": "NM",
+        "is_etf": false,
+        "is_crypto": false,
+        "valuation": "Insufficient data",
+        "valuation_band": "grey",
+        "valuation_drivers": [
+          "PEG NM (negative earnings)",
+          "Fwd P/E unavailable",
+          "Judge priced-in: heroic \u2192 Overvalued"
+        ]
       },
       {
         "ticker": "PLD",
@@ -4993,7 +5344,24 @@
           "Muse theme/watchlist"
         ],
         "sec_url": "https://www.sec.gov/Archives/edgar/data/1045609/000119312526468660/0001193125-26-468660-index.html",
-        "reason": "Insider: officer/director buy $587K"
+        "reason": "Insider: officer/director buy $587K",
+        "price": 128.37,
+        "price_display": "$128.37",
+        "pe": 28.28,
+        "pe_forward": 35.63,
+        "pe_display": "28.3",
+        "peg": 2.48,
+        "peg_source": "pegRatio",
+        "peg_display": "2.48",
+        "is_etf": false,
+        "is_crypto": false,
+        "valuation": "Fair",
+        "valuation_band": "amber",
+        "valuation_drivers": [
+          "PEG 2.48 (Yahoo) \u2192 Overvalued",
+          "fwd P/E 35.6 vs XLRE 31.0 (+15%) \u2192 Fair",
+          "Judge priced-in: stretched \u2192 Fair"
+        ]
       },
       {
         "ticker": "USAR",
@@ -5022,7 +5390,24 @@
           "Muse theme/watchlist"
         ],
         "sec_url": "https://www.sec.gov/Archives/edgar/data/1970622/000145842326000012/0001458423-26-000012-index.html",
-        "reason": "Insider: officer/director buy $3.00M"
+        "reason": "Insider: officer/director buy $3.00M",
+        "price": 7.51,
+        "price_display": "$7.51",
+        "pe": null,
+        "pe_forward": null,
+        "pe_display": "NM",
+        "peg": null,
+        "peg_source": null,
+        "peg_display": "NM",
+        "is_etf": false,
+        "is_crypto": false,
+        "valuation": "Insufficient data",
+        "valuation_band": "grey",
+        "valuation_drivers": [
+          "PEG NM (negative earnings)",
+          "Fwd P/E unavailable",
+          "Judge priced-in: heroic \u2192 Overvalued"
+        ]
       },
       {
         "ticker": "BXMT",
@@ -5050,7 +5435,24 @@
           "Muse theme/watchlist"
         ],
         "sec_url": "https://www.sec.gov/Archives/edgar/data/1061630/000106163026000102/0001061630-26-000102-index.html",
-        "reason": "Insider: cluster buy $1.15M"
+        "reason": "Insider: cluster buy $1.15M",
+        "price": 10.95,
+        "price_display": "$10.95",
+        "pe": null,
+        "pe_forward": 8.63,
+        "pe_display": "NM",
+        "peg": null,
+        "peg_source": null,
+        "peg_display": "NM",
+        "is_etf": false,
+        "is_crypto": false,
+        "valuation": "Fair",
+        "valuation_band": "amber",
+        "valuation_drivers": [
+          "PEG NM (negative earnings)",
+          "fwd P/E 8.6 vs XLRE 31.0 (-72%) \u2192 Undervalued",
+          "Judge priced-in: heroic \u2192 Overvalued"
+        ]
       },
       {
         "ticker": "ENOV",
@@ -5078,7 +5480,24 @@
           "Muse theme/watchlist"
         ],
         "sec_url": "https://www.sec.gov/Archives/edgar/data/1420800/000119312526472902/0001193125-26-472902-index.html",
-        "reason": "Insider: cluster buy $298K"
+        "reason": "Insider: cluster buy $298K",
+        "price": 28.19,
+        "price_display": "$28.19",
+        "pe": null,
+        "pe_forward": 8.13,
+        "pe_display": "NM",
+        "peg": null,
+        "peg_source": null,
+        "peg_display": "NM",
+        "is_etf": false,
+        "is_crypto": false,
+        "valuation": "Insufficient data",
+        "valuation_band": "grey",
+        "valuation_drivers": [
+          "PEG NM (negative earnings)",
+          "fwd P/E 8.1 vs XLV 31.7 (-74%) \u2192 Undervalued",
+          "Judge priced-in unavailable"
+        ]
       },
       {
         "ticker": "ETN",
@@ -5106,7 +5525,24 @@
           "Muse theme/watchlist"
         ],
         "sec_url": "https://www.sec.gov/Archives/edgar/data/1551182/000110465926132815/0001104659-26-132815-index.html",
-        "reason": "Insider: cluster buy $820K"
+        "reason": "Insider: cluster buy $820K",
+        "price": 342.78,
+        "price_display": "$342.78",
+        "pe": 34.24,
+        "pe_forward": 20.79,
+        "pe_display": "34.2",
+        "peg": 2.5,
+        "peg_source": "pegRatio",
+        "peg_display": "2.50",
+        "is_etf": false,
+        "is_crypto": false,
+        "valuation": "Fair",
+        "valuation_band": "amber",
+        "valuation_drivers": [
+          "PEG 2.50 (Yahoo) \u2192 Overvalued",
+          "fwd P/E 20.8 vs XLI 26.9 (-23%) \u2192 Undervalued",
+          "Judge priced-in unavailable"
+        ]
       },
       {
         "ticker": "GFS",
@@ -5134,7 +5570,24 @@
           "Muse theme/watchlist"
         ],
         "sec_url": "https://www.sec.gov/Archives/edgar/data/1709048/000170904826000266/0001709048-26-000266-index.html",
-        "reason": "Insider: cluster buy $474K"
+        "reason": "Insider: cluster buy $474K",
+        "price": 38.59,
+        "price_display": "$38.59",
+        "pe": 110.26,
+        "pe_forward": 14.89,
+        "pe_display": "110.3",
+        "peg": null,
+        "peg_source": null,
+        "peg_display": "n/a",
+        "is_etf": false,
+        "is_crypto": false,
+        "valuation": "Insufficient data",
+        "valuation_band": "grey",
+        "valuation_drivers": [
+          "PEG unavailable",
+          "fwd P/E 14.9 vs list sector median 19.6 (-24%) \u2192 Undervalued",
+          "Judge priced-in unavailable"
+        ]
       }
     ],
     "red_flags": [
@@ -5165,7 +5618,24 @@
           "Muse theme/watchlist"
         ],
         "sec_url": "https://www.sec.gov/Archives/edgar/data/1327567/000121923126000010/0001219231-26-000010-index.html",
-        "reason": "Insider: unscheduled sale $37.15M"
+        "reason": "Insider: unscheduled sale $37.15M",
+        "price": 466.61,
+        "price_display": "$466.61",
+        "pe": 818.61,
+        "pe_forward": 94.8,
+        "pe_display": "818.6",
+        "peg": 15.47,
+        "peg_source": "pegRatio",
+        "peg_display": "15.47",
+        "is_etf": false,
+        "is_crypto": false,
+        "valuation": "Overvalued",
+        "valuation_band": "red",
+        "valuation_drivers": [
+          "PEG 15.47 (Yahoo) \u2192 Overvalued",
+          "fwd P/E 94.8 vs list sector median 19.6 (+384%) \u2192 Overvalued",
+          "Judge priced-in: stretched \u2192 Fair"
+        ]
       },
       {
         "ticker": "AAPL",
@@ -5194,7 +5664,24 @@
           "Muse theme/watchlist"
         ],
         "sec_url": "https://www.sec.gov/Archives/edgar/data/320193/000114036126046128/0001140361-26-046128-index.html",
-        "reason": "Insider: unscheduled sale $38.81M"
+        "reason": "Insider: unscheduled sale $38.81M",
+        "price": 345.87,
+        "price_display": "$345.87",
+        "pe": 38.52,
+        "pe_forward": 32.71,
+        "pe_display": "38.5",
+        "peg": 3.92,
+        "peg_source": "pegRatio",
+        "peg_display": "3.92",
+        "is_etf": false,
+        "is_crypto": false,
+        "valuation": "Overvalued",
+        "valuation_band": "red",
+        "valuation_drivers": [
+          "PEG 3.92 (Yahoo) \u2192 Overvalued",
+          "fwd P/E 32.7 vs list sector median 19.6 (+67%) \u2192 Overvalued",
+          "Judge priced-in: heroic \u2192 Overvalued"
+        ]
       },
       {
         "ticker": "ABBV",
@@ -5223,7 +5710,24 @@
           "Muse theme/watchlist"
         ],
         "sec_url": "https://www.sec.gov/Archives/edgar/data/1551152/000176167526000007/0001761675-26-000007-index.html",
-        "reason": "Insider: unscheduled sale $11.93M"
+        "reason": "Insider: unscheduled sale $11.93M",
+        "price": 289.55,
+        "price_display": "$289.55",
+        "pe": 49.75,
+        "pe_forward": 17.85,
+        "pe_display": "49.8",
+        "peg": 6.96,
+        "peg_source": "pegRatio",
+        "peg_display": "6.96",
+        "is_etf": false,
+        "is_crypto": false,
+        "valuation": "Fair",
+        "valuation_band": "amber",
+        "valuation_drivers": [
+          "PEG 6.96 (Yahoo) \u2192 Overvalued",
+          "fwd P/E 17.9 vs XLV 31.7 (-44%) \u2192 Undervalued",
+          "Judge priced-in: roughly fair \u2192 Fair"
+        ]
       },
       {
         "ticker": "ACHR",
@@ -5252,7 +5756,24 @@
           "Muse theme/watchlist"
         ],
         "sec_url": "https://www.sec.gov/Archives/edgar/data/1824502/000187060826000014/0001870608-26-000014-index.html",
-        "reason": "Insider: unscheduled sale $196K"
+        "reason": "Insider: unscheduled sale $196K",
+        "price": 3.38,
+        "price_display": "$3.38",
+        "pe": null,
+        "pe_forward": null,
+        "pe_display": "NM",
+        "peg": null,
+        "peg_source": null,
+        "peg_display": "NM",
+        "is_etf": false,
+        "is_crypto": false,
+        "valuation": "Insufficient data",
+        "valuation_band": "grey",
+        "valuation_drivers": [
+          "PEG NM (negative earnings)",
+          "Fwd P/E unavailable",
+          "Judge priced-in: heroic \u2192 Overvalued"
+        ]
       },
       {
         "ticker": "ADP",
@@ -5281,12 +5802,51 @@
           "Muse theme/watchlist"
         ],
         "sec_url": "https://www.sec.gov/Archives/edgar/data/8670/000122520826009120/0001225208-26-009120-index.html",
-        "reason": "Insider: unscheduled sale $425K"
+        "reason": "Insider: unscheduled sale $425K",
+        "price": 320.06,
+        "price_display": "$320.06",
+        "pe": 28.37,
+        "pe_forward": 23.67,
+        "pe_display": "28.4",
+        "peg": 2.28,
+        "peg_source": "pegRatio",
+        "peg_display": "2.28",
+        "is_etf": false,
+        "is_crypto": false,
+        "valuation": "Overvalued",
+        "valuation_band": "red",
+        "valuation_drivers": [
+          "PEG 2.28 (Yahoo) \u2192 Overvalued",
+          "fwd P/E 23.7 vs list sector median 19.6 (+21%) \u2192 Overvalued",
+          "Judge priced-in: roughly fair \u2192 Fair"
+        ]
       }
     ],
     "conflicts": [],
     "disclaimer": "Research/paper only. Not financial advice.",
-    "available": true
+    "available": true,
+    "valuation_asof": "2026-12-04",
+    "valuation_asof_label": "Fri Dec 4, 2026 close",
+    "valuation_rule": "Valuation is a majority vote of three signals: (1) PEG \u2014 under 1.0 Undervalued, 1.0-2.0 Fair, over 2.0 Overvalued; (2) forward P/E versus the sector median of this list, or the SPDR sector ETF if fewer than 3 peers \u2014 more than 20% cheaper Undervalued, within 20% Fair, more than 20% richer Overvalued; (3) the latest Judge priced-in label \u2014 priced for less than history favors Undervalued, roughly fair or stretched is Fair, heroic favors Overvalued. Ties go to Fair. Two or more missing inputs read as Insufficient data. Hover a status to see which signals drove the call. ETFs show fund P/E when published and PEG as n/a. Negative earnings show NM. Crypto shows n/a for P/E and PEG and a status of N/A (crypto). Decision support for trades you place manually. Not financial advice.",
+    "valuation_counts": {
+      "Undervalued": 1,
+      "Fair": 5,
+      "Overvalued": 3,
+      "Insufficient data": 6,
+      "N/A (crypto)": 0
+    },
+    "valuation_counts_by_group": {
+      "opportunities": {
+        "Insufficient data": 5,
+        "Fair": 4,
+        "Undervalued": 1
+      },
+      "red_flags": {
+        "Overvalued": 3,
+        "Fair": 1,
+        "Insufficient data": 1
+      }
+    }
   },
   "x_pulse": {
     "asof": "2026-12-05",
@@ -5529,7 +6089,7 @@
   },
   "from_scratch": {
     "asof": "2026-12-04",
-    "generated": "2026-12-06T00:55:41",
+    "generated": "2026-12-06T01:24:11",
     "title": "From-Scratch Portfolios (UTMA + SEP-IRA)",
     "disclaimer": "Research/paper only. Not financial advice.",
     "method": {
@@ -9567,7 +10127,7 @@
   },
   "congress": {
     "available": true,
-    "generated": "2026-12-06T00:55:42",
+    "generated": "2026-12-06T01:24:14",
     "ref_date": "2026-12-06",
     "source": "House Clerk PTR PDFs + Senate eFD (congress/trades.csv knowledge base)",
     "kpis": {
@@ -24767,7 +25327,7 @@
           "H-Small Business"
         ],
         "ticker": "ATRC",
-        "name": "ATRC",
+        "name": "AtriCure, Inc.",
         "side": "Sell",
         "asset_type": "ST",
         "amount_range": "$1,001 - $15,000",

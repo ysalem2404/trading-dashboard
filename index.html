@@ -505,11 +505,17 @@ table.data tr:last-child td { border-bottom: 0; }
     min-width: 0;
   }
   table.stack tr:last-child { border-bottom: 0; }
-  table.stack.scanner tr { grid-template-areas: "ticker move" "signal status"; }
+  table.stack.scanner tr { grid-template-areas: "ticker move" "price pe" "peg valuation" "signal status"; }
   table.stack.scanner td.ticker { grid-area: ticker; }
   table.stack.scanner td.move, table.stack.scanner td.relvol { grid-area: move; text-align: right; }
+  table.stack.scanner td.price { grid-area: price; }
+  table.stack.scanner td.pe { grid-area: pe; justify-self: end; text-align: right; }
+  table.stack.scanner td.peg { grid-area: peg; }
+  table.stack.scanner td.valuation { grid-area: valuation; justify-self: end; }
   table.stack.scanner td.signal { grid-area: signal; }
   table.stack.scanner td.status { grid-area: status; justify-self: end; align-self: start; }
+  table.stack.scanner td::before { content: attr(data-label) " \00b7 "; color: var(--muted); font-size: 11px; }
+  table.stack.scanner td.ticker::before { content: none; }
   table.stack.ideas tr { grid-template-areas: "ticker score" "lists lists" "why why"; }
   table.stack.ideas td.ticker { grid-area: ticker; }
   table.stack.ideas td.scorecell { grid-area: score; justify-self: end; }
@@ -1300,6 +1306,9 @@ body.chart-modal-open { overflow: hidden; }
 .ob-row.amber, .xp-row.amber { box-shadow: inset 3px 0 0 var(--amber); }
 .xp-row.teal { box-shadow: inset 3px 0 0 var(--teal); }
 .ob-ticker { font-weight: 700; letter-spacing: -0.02em; font-size: 16px; }
+.ob-valuations { display: flex; flex-wrap: wrap; gap: 6px 10px; margin: 6px 0 4px; align-items: center; font-size: 12px; font-variant-numeric: tabular-nums; }
+.ob-vitem { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }
+.ob-vk { color: var(--muted); font-size: 10px; font-weight: 650; text-transform: uppercase; letter-spacing: 0.06em; }
 .ob-name { color: var(--muted); font-size: 12px; overflow: hidden; text-overflow: ellipsis; }
 .ob-score { display: inline-block; margin-top: 4px; padding: 2px 10px; border-radius: 999px; font-weight: 700; font-size: 13px; }
 .ob-score.green { background: var(--green-bg); color: var(--green-ink); }
@@ -1468,7 +1477,12 @@ table.bh td.price, table.bh td.pe, table.bh td.peg {
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
-table.bh td.valuation { white-space: nowrap; }
+table.bh td.valuation, table.scanner td.valuation { white-space: nowrap; }
+table.scanner td.price, table.scanner td.pe, table.scanner td.peg {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
 .bh-rule { margin-top: 14px; font-size: 12px; color: var(--muted); line-height: 1.5; max-width: 72rem; }
 @media (max-width: 800px) {
   table.stack.bh tr {
@@ -1488,6 +1502,24 @@ table.bh td.valuation { white-space: nowrap; }
   table.stack.bh td.why { grid-area: why; }
   table.stack.bh td::before { content: attr(data-label) "  b7 "; color: var(--muted); font-size: 11px; }
   table.stack.bh td.ticker::before { content: none; }
+  table.stack.scanner tr {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      "ticker move"
+      "price pe"
+      "peg valuation"
+      "signal status";
+  }
+  table.stack.scanner td.ticker { grid-area: ticker; }
+  table.stack.scanner td.move, table.stack.scanner td.relvol { grid-area: move; text-align: right; }
+  table.stack.scanner td.price { grid-area: price; text-align: left; }
+  table.stack.scanner td.pe { grid-area: pe; justify-self: end; text-align: right; }
+  table.stack.scanner td.peg { grid-area: peg; text-align: left; }
+  table.stack.scanner td.valuation { grid-area: valuation; justify-self: end; }
+  table.stack.scanner td.signal { grid-area: signal; }
+  table.stack.scanner td.status { grid-area: status; justify-self: end; align-self: start; }
+  table.stack.scanner td::before { content: attr(data-label) "  b7 "; color: var(--muted); font-size: 11px; }
+  table.stack.scanner td.ticker::before { content: none; }
 }
 </style>
 </head>
@@ -1593,20 +1625,22 @@ table.bh td.valuation { white-space: nowrap; }
           <article class="card scanner">
             <h2>Scanner</h2>
             <p class="asof-line" id="scanner-asof">…</p>
+            <p class="asof-line" id="scanner-summary"></p>
             <p class="section-label">Top movers</p>
             <div class="table-wrap">
               <table class="data stack scanner">
-                <thead><tr><th>Ticker</th><th>Move</th><th>Signal</th><th>Status</th></tr></thead>
+                <thead><tr><th>Ticker</th><th>Price</th><th>P/E</th><th>PEG</th><th>Valuation</th><th>Move</th><th>Signal</th><th>Status</th></tr></thead>
                 <tbody id="movers-body"></tbody>
               </table>
             </div>
             <p class="section-label" style="margin-top:16px">Unusual activity</p>
             <div class="table-wrap">
               <table class="data stack scanner">
-                <thead><tr><th>Ticker</th><th>Rel vol</th><th>Signal</th><th>Status</th></tr></thead>
+                <thead><tr><th>Ticker</th><th>Price</th><th>P/E</th><th>PEG</th><th>Valuation</th><th>Rel vol</th><th>Signal</th><th>Status</th></tr></thead>
                 <tbody id="unusual-body"></tbody>
               </table>
             </div>
+            <p class="kpi-detail bh-rule" id="scanner-rule"></p>
           </article>
         </section>
 
@@ -2057,17 +2091,32 @@ table.bh td.valuation { white-space: nowrap; }
     var scanAsOf = $("scanner-asof");
     if (!scanner) {
       text(scanAsOf, "n/a", "n/a");
-      fillTable($("movers-body"), [], 4, "n/a — no scanner data");
-      fillTable($("unusual-body"), [], 4, "n/a — no scanner data");
+      fillTable($("movers-body"), [], 8, "n/a — no scanner data");
+      fillTable($("unusual-body"), [], 8, "n/a — no scanner data");
+      text($("scanner-summary"), "");
+      text($("scanner-rule"), "");
     } else {
       var parts = [];
       if (scanner.mode) parts.push(scanner.mode);
       if (scanner.asof_session) parts.push("session " + scanner.asof_session);
       if (scanner.asof_last_bar) parts.push(scanner.asof_last_bar);
       if (scanner.close_note) parts.push(scanner.close_note);
+      if (scanner.valuation_asof_label && scanner.valuation_asof_label !== "n/a") {
+        parts.push("Valuation as of " + scanner.valuation_asof_label);
+      }
       text(scanAsOf, parts.join(" · "), "n/a");
       renderMovers($("movers-body"), scanner.movers);
       renderUnusual($("unusual-body"), scanner.unusual);
+      var scCounts = scanner.valuation_counts || {};
+      var scUnder = scCounts.Undervalued || 0;
+      var scAll = 0;
+      Object.keys(scCounts).forEach(function (k) { scAll += Number(scCounts[k] || 0); });
+      var scSum = $("scanner-summary");
+      if (scSum) {
+        text(scSum, scAll ? (scUnder + " of " + scAll + " Scanner names screen undervalued" + (scanner.valuation_asof_label && scanner.valuation_asof_label !== "n/a" ? (" as of " + scanner.valuation_asof_label) : "") + ".") : "");
+      }
+      var scRule = $("scanner-rule");
+      if (scRule) text(scRule, scanner.valuation_rule || "");
     }
 
     text($("ideas-asof"), meta.date
@@ -2140,23 +2189,54 @@ table.bh td.valuation { white-space: nowrap; }
     if (!rows || !rows.length) tbody.appendChild(naRow(cols, emptyMsg));
   }
 
+  function appendValuationCells(tr, r) {
+    function td(lbl, cls, txt) {
+      var d = el("td", cls || "", txt);
+      d.setAttribute("data-label", lbl);
+      tr.appendChild(d);
+      return d;
+    }
+    td("Price", "price", r.price_display || "n/a");
+    td("P/E", "pe", r.pe_display || "n/a");
+    var pegCell = td("PEG", "peg", r.peg_display || "n/a");
+    if (r.peg_source === "computed") pegCell.title = "Computed as forward P/E divided by consensus EPS growth";
+    var valTd = el("td", "valuation");
+    valTd.setAttribute("data-label", "Valuation");
+    var status = r.valuation || "Insufficient data";
+    var pillEl = pill(r.valuation_band || "grey", status);
+    var drivers = Array.isArray(r.valuation_drivers) ? r.valuation_drivers.join(" · ") : (r.valuation_drivers || "");
+    if (drivers) {
+      pillEl.title = drivers;
+      valTd.title = drivers;
+    }
+    valTd.appendChild(pillEl);
+    tr.appendChild(valTd);
+  }
+
   function renderMovers(tbody, rows) {
     if (!tbody) return;
     clear(tbody);
     if (!rows || !rows.length) {
-      tbody.appendChild(naRow(4, "n/a — no move flags in the latest official scan"));
+      tbody.appendChild(naRow(8, "n/a — no move flags in the latest official scan"));
       return;
     }
     rows.forEach(function (f) {
       var tr = el("tr");
-      tr.appendChild(el("td", "ticker", f.ticker || "n/a"));
+      var tk = el("td", "ticker", f.ticker || "n/a");
+      tk.setAttribute("data-label", "Ticker");
+      tr.appendChild(tk);
+      appendValuationCells(tr, f);
       var mv = el("td", "move");
+      mv.setAttribute("data-label", "Move");
       var ret = Number(f.ret);
       if (!isNaN(ret)) mv.classList.add(ret >= 0 ? "up" : "down");
       text(mv, f.move, "n/a");
       tr.appendChild(mv);
-      tr.appendChild(el("td", "signal", f.signal || "n/a"));
+      var sig = el("td", "signal", f.signal || "n/a");
+      sig.setAttribute("data-label", "Signal");
+      tr.appendChild(sig);
       var st = el("td", "status");
+      st.setAttribute("data-label", "Status");
       st.appendChild(pill(f.severity, f.severity || "n/a"));
       tr.appendChild(st);
       tbody.appendChild(tr);
@@ -2167,15 +2247,23 @@ table.bh td.valuation { white-space: nowrap; }
     if (!tbody) return;
     clear(tbody);
     if (!rows || !rows.length) {
-      tbody.appendChild(naRow(4, "n/a — no unusual-volume flags in the latest official scan"));
+      tbody.appendChild(naRow(8, "n/a — no unusual-volume flags in the latest official scan"));
       return;
     }
     rows.forEach(function (f) {
       var tr = el("tr");
-      tr.appendChild(el("td", "ticker", f.ticker || "n/a"));
-      tr.appendChild(el("td", "relvol", f.relvol_display || "n/a"));
-      tr.appendChild(el("td", "signal", f.signal || "n/a"));
+      var tk = el("td", "ticker", f.ticker || "n/a");
+      tk.setAttribute("data-label", "Ticker");
+      tr.appendChild(tk);
+      appendValuationCells(tr, f);
+      var rv = el("td", "relvol", f.relvol_display || "n/a");
+      rv.setAttribute("data-label", "Rel vol");
+      tr.appendChild(rv);
+      var sig = el("td", "signal", f.signal || "n/a");
+      sig.setAttribute("data-label", "Signal");
+      tr.appendChild(sig);
       var st = el("td", "status");
+      st.setAttribute("data-label", "Status");
       st.appendChild(pill(f.severity, f.severity || "n/a"));
       tr.appendChild(st);
       tbody.appendChild(tr);
@@ -2863,7 +2951,26 @@ table.bh td.valuation { white-space: nowrap; }
     if (!data || !data.available) { root.setAttribute("hidden", ""); return; }
     root.removeAttribute("hidden");
     root.appendChild(el("h2", "", "Opportunity Board"));
-    root.appendChild(el("p", "asof-line", "As of " + (data.asof || "n/a") + " · weighted 4-layer score: Insider 40% · Edge/Discovery 35% · X Pulse 15% · Muse 10%"));
+    var obAsOf = "As of " + (data.asof || "n/a") + " · weighted 4-layer score: Insider 40% · Edge/Discovery 35% · X Pulse 15% · Muse 10%";
+    if (data.valuation_asof_label && data.valuation_asof_label !== "n/a") {
+      obAsOf += " · Valuation as of " + data.valuation_asof_label;
+    }
+    root.appendChild(el("p", "asof-line", obAsOf));
+    var obCounts = data.valuation_counts || {};
+    var obUnder = obCounts.Undervalued || 0;
+    var obAll = 0;
+    Object.keys(obCounts).forEach(function (k) { obAll += Number(obCounts[k] || 0); });
+    if (obAll) {
+      var by = data.valuation_counts_by_group || {};
+      var bit = function (g, label) {
+        var c = by[g] || {};
+        var n = 0; Object.keys(c).forEach(function (k) { n += Number(c[k] || 0); });
+        if (!n) return "";
+        return label + ": " + (c.Undervalued || 0) + " undervalued / " + (c.Fair || 0) + " fair / " + (c.Overvalued || 0) + " overvalued / " + (c["Insufficient data"] || 0) + " insufficient";
+      };
+      var extra = [bit("opportunities", "Opportunities"), bit("red_flags", "Red flags")].filter(Boolean).join(". ");
+      root.appendChild(el("p", "asof-line", obUnder + " of " + obAll + " Opportunity Board names screen undervalued" + (data.valuation_asof_label && data.valuation_asof_label !== "n/a" ? (" as of " + data.valuation_asof_label) : "") + "." + (extra ? " " + extra + "." : "")));
+    }
     var groups = [
       ["opportunities", "Opportunities", "green"],
       ["red_flags", "Red Flags", "red"],
@@ -2887,6 +2994,25 @@ table.bh td.valuation { white-space: nowrap; }
         var left = el("div", "ob-left", "");
         left.appendChild(el("div", "ob-ticker", r.ticker));
         left.appendChild(el("div", "ob-name", r.name || ""));
+        var metrics = el("div", "ob-valuations", "");
+        function kv(lbl, val) {
+          var s = el("span", "ob-vitem", "");
+          s.appendChild(el("span", "ob-vk", lbl));
+          s.appendChild(document.createTextNode(val || "n/a"));
+          metrics.appendChild(s);
+        }
+        kv("Price", r.price_display || "n/a");
+        kv("P/E", r.pe_display || "n/a");
+        kv("PEG", r.peg_display || "n/a");
+        var status = r.valuation || "Insufficient data";
+        var pillEl = pill(r.valuation_band || "grey", status);
+        var drivers = Array.isArray(r.valuation_drivers) ? r.valuation_drivers.join(" · ") : (r.valuation_drivers || "");
+        if (drivers) pillEl.title = drivers;
+        var statusWrap = el("span", "ob-vitem", "");
+        statusWrap.appendChild(el("span", "ob-vk", "Valuation"));
+        statusWrap.appendChild(pillEl);
+        metrics.appendChild(statusWrap);
+        left.appendChild(metrics);
         var sc = el("span", "ob-score " + tone, (r.board_score > 0 ? "+" : "") + Number(r.board_score).toFixed(0));
         left.appendChild(sc);
         var body = el("div", "ob-body", "");
@@ -2926,6 +3052,7 @@ table.bh td.valuation { white-space: nowrap; }
     var c = data.counts || {};
     var hits = c.layer_hits || {};
     root.appendChild(el("p", "ob-foot", "Layer hits today: Insider " + (hits.insider || 0) + " · Edge " + (hits.edge || 0) + " · X " + (hits.x || 0) + ". Single-layer names appear only as Insider cluster buys or holdings at severe risk. Nothing is auto-executed."));
+    if (data.valuation_rule) root.appendChild(el("p", "kpi-detail bh-rule", data.valuation_rule));
   }
 
   // ---------------------------------------------------------------- From-Scratch portfolios
