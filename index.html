@@ -1500,7 +1500,7 @@ table.scanner td.price, table.scanner td.pe, table.scanner td.peg {
   table.stack.bh td.peg { grid-area: peg; text-align: left; }
   table.stack.bh td.valuation { grid-area: valuation; justify-self: end; }
   table.stack.bh td.why { grid-area: why; }
-  table.stack.bh td::before { content: attr(data-label) "  b7 "; color: var(--muted); font-size: 11px; }
+  table.stack.bh td::before { content: attr(data-label) " \00b7 "; color: var(--muted); font-size: 11px; }
   table.stack.bh td.ticker::before { content: none; }
   table.stack.scanner tr {
     grid-template-columns: minmax(0, 1fr) auto;
@@ -1518,7 +1518,7 @@ table.scanner td.price, table.scanner td.pe, table.scanner td.peg {
   table.stack.scanner td.valuation { grid-area: valuation; justify-self: end; }
   table.stack.scanner td.signal { grid-area: signal; }
   table.stack.scanner td.status { grid-area: status; justify-self: end; align-self: start; }
-  table.stack.scanner td::before { content: attr(data-label) "  b7 "; color: var(--muted); font-size: 11px; }
+  table.stack.scanner td::before { content: attr(data-label) " \00b7 "; color: var(--muted); font-size: 11px; }
   table.stack.scanner td.ticker::before { content: none; }
 }
 </style>
@@ -1648,7 +1648,9 @@ table.scanner td.price, table.scanner td.pe, table.scanner td.peg {
           <article class="card opportunities">
             <h2>Top Opportunities</h2>
             <p class="asof-line" id="ideas-asof">…</p>
+            <p class="asof-line" id="ideas-summary"></p>
             <div class="idea-list" id="ideas-list"></div>
+            <p class="kpi-detail bh-rule" id="ideas-rule"></p>
           </article>
         </section>
 
@@ -2119,10 +2121,24 @@ table.scanner td.price, table.scanner td.pe, table.scanner td.peg {
       if (scRule) text(scRule, scanner.valuation_rule || "");
     }
 
+    var iv = data.ideas_valuation || {};
+    var ideaValBit = (iv.valuation_asof_label && iv.valuation_asof_label !== "n/a")
+      ? (" · Valuation as of " + iv.valuation_asof_label)
+      : "";
     text($("ideas-asof"), meta.date
-      ? ("PM Ideas from the " + meta.date + " master report · not recommendations; you decide")
+      ? ("PM Ideas from the " + meta.date + " master report · not recommendations; you decide" + ideaValBit)
       : "n/a");
     renderIdeas($("ideas-list"), ideas);
+    var ideaCounts = iv.valuation_counts || {};
+    var ideaUnder = ideaCounts.Undervalued || 0;
+    var ideaAll = 0;
+    Object.keys(ideaCounts).forEach(function (k) { ideaAll += Number(ideaCounts[k] || 0); });
+    var ideaSum = $("ideas-summary");
+    if (ideaSum) {
+      text(ideaSum, ideaAll ? (ideaUnder + " of " + ideaAll + " PM Ideas screen undervalued" + (ideaValBit ? (" as of " + iv.valuation_asof_label) : "") + ".") : "");
+    }
+    var ideaRule = $("ideas-rule");
+    if (ideaRule) text(ideaRule, iv.valuation_rule || "");
 
     var healthBits = [];
     if (coverage.unique != null) healthBits.push(coverage.unique + " names covered");
@@ -2289,6 +2305,27 @@ table.scanner td.price, table.scanner td.pe, table.scanner td.peg {
       top.appendChild(badge(labelBand(idea.label || idea.label_short), idea.label_short || idea.label || "n/a"));
       top.appendChild(el("span", "idea-lists", idea.lists_display || "n/a"));
       item.appendChild(top);
+      var metrics = el("div", "ob-valuations idea-valuations", "");
+      function kv(lbl, val) {
+        var s = el("span", "ob-vitem", "");
+        s.appendChild(el("span", "ob-vk", lbl));
+        s.appendChild(document.createTextNode(val || "n/a"));
+        s.setAttribute("data-label", lbl);
+        metrics.appendChild(s);
+      }
+      kv("Price", idea.price_display || "n/a");
+      kv("P/E", idea.pe_display || "n/a");
+      kv("PEG", idea.peg_display || "n/a");
+      var status = idea.valuation || "Insufficient data";
+      var pillEl = pill(idea.valuation_band || "grey", status);
+      var drivers = Array.isArray(idea.valuation_drivers) ? idea.valuation_drivers.join(" · ") : (idea.valuation_drivers || "");
+      if (drivers) pillEl.title = drivers;
+      var statusWrap = el("span", "ob-vitem", "");
+      statusWrap.setAttribute("data-label", "Valuation");
+      statusWrap.appendChild(el("span", "ob-vk", "Valuation"));
+      statusWrap.appendChild(pillEl);
+      metrics.appendChild(statusWrap);
+      item.appendChild(metrics);
       item.appendChild(el("p", "rationale", idea.fit || "n/a"));
       root.appendChild(item);
     });

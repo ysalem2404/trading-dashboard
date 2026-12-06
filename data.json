@@ -7,7 +7,7 @@
     "date_label": "Fri Dec 4, 2026",
     "generated": "2026-12-06T00:29:37",
     "generated_label": "Sun Dec 6, 2026, 12:29 AM ET",
-    "exported_at": "Sun Dec 6, 2026, 1:24 AM ET",
+    "exported_at": "Sun Dec 6, 2026, 11:40 AM ET",
     "headline": "Risk-off regime (-0.37); the portfolio scores 61.0/100, mode IMPROVE (+0.6 vs prior); 10 red and 26 amber flags, alert; top discovery DOCU (+15.1%). Judge score 61.0/100 is on scored holdings only. Cash and FXNAX are held and are not in that average.",
     "disclaimer": "Decision support for trades you place manually. Nothing is auto-executed.",
     "footer_disclaimer": "Decision support for trades you place manually. Nothing is auto-executed. You decide and place every trade. Not financial advice.",
@@ -20,6 +20,7 @@
       "Black Horse ratings: blackhorse-ratings-2026-12-03.json",
       "Black Horse valuation: Yahoo Finance trailing/forward P/E and PEG as of Fri Dec 4, 2026 close; status is a majority vote of PEG, forward P/E vs sector, and the latest Judge priced-in label.",
       "Scanner valuation: same method as Black Horse, as of Fri Dec 4, 2026 close.",
+      "PM Ideas (#opportunities) valuation: same method as Black Horse, as of Fri Dec 4, 2026 close.",
       "FXNAX bond check: Judge meta (yield, duration) plus yfinance total returns and expense ratio, prices through 2026-11-27."
     ],
     "gaps": [
@@ -486,7 +487,24 @@
         "Black Horse"
       ],
       "lists_display": "Black Horse",
-      "fit": "Defensive beta 0.24. Trend 18/20."
+      "fit": "Defensive beta 0.24. Trend 18/20.",
+      "price": 6.07,
+      "price_display": "$6.07",
+      "pe": 6.74,
+      "pe_forward": 3.87,
+      "pe_display": "6.7",
+      "peg": 0.02,
+      "peg_source": "pegRatio",
+      "peg_display": "0.02",
+      "is_etf": false,
+      "is_crypto": false,
+      "valuation": "Undervalued",
+      "valuation_band": "green",
+      "valuation_drivers": [
+        "PEG 0.02 (Yahoo) \u2192 Undervalued",
+        "fwd P/E 3.9 vs XLV 31.7 (-88%) \u2192 Undervalued",
+        "Judge priced-in: roughly fair \u2192 Fair"
+      ]
     },
     {
       "ticker": "LLY",
@@ -498,7 +516,24 @@
         "Black Horse"
       ],
       "lists_display": "Black Horse",
-      "fit": "Defensive beta 0.39. Trend 18/20."
+      "fit": "Defensive beta 0.39. Trend 18/20.",
+      "price": 1424.07,
+      "price_display": "$1,424.07",
+      "pe": 46.22,
+      "pe_forward": 27.88,
+      "pe_display": "46.2",
+      "peg": 1.24,
+      "peg_source": "pegRatio",
+      "peg_display": "1.24",
+      "is_etf": false,
+      "is_crypto": false,
+      "valuation": "Fair",
+      "valuation_band": "amber",
+      "valuation_drivers": [
+        "PEG 1.24 (Yahoo) \u2192 Fair",
+        "fwd P/E 27.9 vs XLV 31.7 (-12%) \u2192 Fair",
+        "Judge priced-in unavailable"
+      ]
     },
     {
       "ticker": "PSX",
@@ -510,7 +545,24 @@
         "Energy"
       ],
       "lists_display": "Energy",
-      "fit": "Defensive beta 0.72. Trend 17/20."
+      "fit": "Defensive beta 0.72. Trend 17/20.",
+      "price": 251.83,
+      "price_display": "$251.83",
+      "pe": 8.08,
+      "pe_forward": 8.09,
+      "pe_display": "8.1",
+      "peg": 0.34,
+      "peg_source": "pegRatio",
+      "peg_display": "0.34",
+      "is_etf": false,
+      "is_crypto": false,
+      "valuation": "Fair",
+      "valuation_band": "amber",
+      "valuation_drivers": [
+        "PEG 0.34 (Yahoo) \u2192 Undervalued",
+        "fwd P/E 8.1 vs list sector median 8.7 (-7%) \u2192 Fair",
+        "Judge priced-in: roughly fair \u2192 Fair"
+      ]
     },
     {
       "ticker": "FLYW",
@@ -523,7 +575,24 @@
         "AI DataCenter"
       ],
       "lists_display": "Black Horse, AI DataCenter",
-      "fit": "Neutral on regime. Trend 20/20."
+      "fit": "Neutral on regime. Trend 20/20.",
+      "price": 24.24,
+      "price_display": "$24.24",
+      "pe": 39.74,
+      "pe_forward": 18.09,
+      "pe_display": "39.7",
+      "peg": 0.07,
+      "peg_source": "pegRatio",
+      "peg_display": "0.07",
+      "is_etf": false,
+      "is_crypto": false,
+      "valuation": "Undervalued",
+      "valuation_band": "green",
+      "valuation_drivers": [
+        "PEG 0.07 (Yahoo) \u2192 Undervalued",
+        "fwd P/E 18.1 vs XLK 24.7 (-27%) \u2192 Undervalued",
+        "Judge priced-in: priced for less than history \u2192 Undervalued"
+      ]
     },
     {
       "ticker": "ANET",
@@ -536,7 +605,24 @@
         "AI DataCenter"
       ],
       "lists_display": "Black Horse, AI DataCenter",
-      "fit": "High beta 1.64, against this risk-off regime. Trend 15/20."
+      "fit": "High beta 1.64, against this risk-off regime. Trend 15/20.",
+      "price": 196.05,
+      "price_display": "$196.05",
+      "pe": 52.56,
+      "pe_forward": 32.47,
+      "pe_display": "52.6",
+      "peg": 1.25,
+      "peg_source": "pegRatio",
+      "peg_display": "1.25",
+      "is_etf": false,
+      "is_crypto": false,
+      "valuation": "Fair",
+      "valuation_band": "amber",
+      "valuation_drivers": [
+        "PEG 1.25 (Yahoo) \u2192 Fair",
+        "fwd P/E 32.5 vs XLK 24.7 (+31%) \u2192 Overvalued",
+        "Judge priced-in unavailable"
+      ]
     },
     {
       "ticker": "LMT",
@@ -548,7 +634,24 @@
         "Defense"
       ],
       "lists_display": "Defense",
-      "fit": "Defensive beta 0.10. Trend 18/20."
+      "fit": "Defensive beta 0.10. Trend 18/20.",
+      "price": 627.11,
+      "price_display": "$627.11",
+      "pe": 22.27,
+      "pe_forward": 18.81,
+      "pe_display": "22.3",
+      "peg": 4.1,
+      "peg_source": "pegRatio",
+      "peg_display": "4.10",
+      "is_etf": false,
+      "is_crypto": false,
+      "valuation": "Fair",
+      "valuation_band": "amber",
+      "valuation_drivers": [
+        "PEG 4.10 (Yahoo) \u2192 Overvalued",
+        "fwd P/E 18.8 vs XLI 26.9 (-30%) \u2192 Undervalued",
+        "Judge priced-in: roughly fair \u2192 Fair"
+      ]
     },
     {
       "ticker": "SHEL",
@@ -560,7 +663,24 @@
         "Energy"
       ],
       "lists_display": "Energy",
-      "fit": "Defensive beta -0.25. Trend 16/20."
+      "fit": "Defensive beta -0.25. Trend 16/20.",
+      "price": 97.87,
+      "price_display": "$97.87",
+      "pe": 8.38,
+      "pe_forward": 8.73,
+      "pe_display": "8.4",
+      "peg": 0.15,
+      "peg_source": "pegRatio",
+      "peg_display": "0.15",
+      "is_etf": false,
+      "is_crypto": false,
+      "valuation": "Fair",
+      "valuation_band": "amber",
+      "valuation_drivers": [
+        "PEG 0.15 (Yahoo) \u2192 Undervalued",
+        "fwd P/E 8.7 vs list sector median 8.7 (+0%) \u2192 Fair",
+        "Judge priced-in: stretched \u2192 Fair"
+      ]
     },
     {
       "ticker": "CVX",
@@ -572,7 +692,24 @@
         "Dividends"
       ],
       "lists_display": "Dividends",
-      "fit": "Defensive beta 0.45. Trend 17/20."
+      "fit": "Defensive beta 0.45. Trend 17/20.",
+      "price": 212.31,
+      "price_display": "$212.31",
+      "pe": 15.47,
+      "pe_forward": 12.88,
+      "pe_display": "15.5",
+      "peg": 0.73,
+      "peg_source": "pegRatio",
+      "peg_display": "0.73",
+      "is_etf": false,
+      "is_crypto": false,
+      "valuation": "Fair",
+      "valuation_band": "amber",
+      "valuation_drivers": [
+        "PEG 0.73 (Yahoo) \u2192 Undervalued",
+        "fwd P/E 12.9 vs list sector median 8.7 (+48%) \u2192 Overvalued",
+        "Judge priced-in unavailable"
+      ]
     },
     {
       "ticker": "EWW",
@@ -584,7 +721,24 @@
         "Dividends"
       ],
       "lists_display": "Dividends",
-      "fit": "Neutral on regime. Trend 13/20."
+      "fit": "Neutral on regime. Trend 13/20.",
+      "price": 72.63,
+      "price_display": "$72.63",
+      "pe": 12.61,
+      "pe_forward": null,
+      "pe_display": "12.6",
+      "peg": null,
+      "peg_source": null,
+      "peg_display": "n/a",
+      "is_etf": true,
+      "is_crypto": false,
+      "valuation": "Insufficient data",
+      "valuation_band": "grey",
+      "valuation_drivers": [
+        "PEG n/a (ETF)",
+        "No sector P/E reference",
+        "Judge priced-in unavailable"
+      ]
     },
     {
       "ticker": "NPK",
@@ -596,9 +750,38 @@
         "Defense"
       ],
       "lists_display": "Defense",
-      "fit": "Defensive beta 0.48. Trend 20/20."
+      "fit": "Defensive beta 0.48. Trend 20/20.",
+      "price": 162.18,
+      "price_display": "$162.18",
+      "pe": 20.2,
+      "pe_forward": 186.41,
+      "pe_display": "20.2",
+      "peg": 2.24,
+      "peg_source": "pegRatio",
+      "peg_display": "2.24",
+      "is_etf": false,
+      "is_crypto": false,
+      "valuation": "Overvalued",
+      "valuation_band": "red",
+      "valuation_drivers": [
+        "PEG 2.24 (Yahoo) \u2192 Overvalued",
+        "fwd P/E 186.4 vs XLI 26.9 (+592%) \u2192 Overvalued",
+        "Judge priced-in: priced for less than history \u2192 Undervalued"
+      ]
     }
   ],
+  "ideas_valuation": {
+    "valuation_asof": "2026-12-04",
+    "valuation_asof_label": "Fri Dec 4, 2026 close",
+    "valuation_rule": "Valuation is a majority vote of three signals: (1) PEG \u2014 under 1.0 Undervalued, 1.0-2.0 Fair, over 2.0 Overvalued; (2) forward P/E versus the sector median of this list, or the SPDR sector ETF if fewer than 3 peers \u2014 more than 20% cheaper Undervalued, within 20% Fair, more than 20% richer Overvalued; (3) the latest Judge priced-in label \u2014 priced for less than history favors Undervalued, roughly fair or stretched is Fair, heroic favors Overvalued. Ties go to Fair. Two or more missing inputs read as Insufficient data. Hover a status to see which signals drove the call. ETFs show fund P/E when published and PEG as n/a. Negative earnings show NM. Crypto shows n/a for P/E and PEG and a status of N/A (crypto). Decision support for trades you place manually. Not financial advice.",
+    "valuation_counts": {
+      "Undervalued": 2,
+      "Fair": 6,
+      "Overvalued": 1,
+      "Insufficient data": 1,
+      "N/A (crypto)": 0
+    }
+  },
   "accounts": [
     {
       "name": "UTMA",
@@ -5113,7 +5296,7 @@
   },
   "opportunity_board": {
     "asof": "2026-12-05",
-    "generated": "2026-12-06T01:24:08",
+    "generated": "2026-12-06T11:40:14",
     "weights": {
       "insider": 0.4,
       "edge_discovery": 0.35,
@@ -6089,7 +6272,7 @@
   },
   "from_scratch": {
     "asof": "2026-12-04",
-    "generated": "2026-12-06T01:24:11",
+    "generated": "2026-12-06T11:40:17",
     "title": "From-Scratch Portfolios (UTMA + SEP-IRA)",
     "disclaimer": "Research/paper only. Not financial advice.",
     "method": {
@@ -10127,7 +10310,7 @@
   },
   "congress": {
     "available": true,
-    "generated": "2026-12-06T01:24:14",
+    "generated": "2026-12-06T11:40:19",
     "ref_date": "2026-12-06",
     "source": "House Clerk PTR PDFs + Senate eFD (congress/trades.csv knowledge base)",
     "kpis": {
