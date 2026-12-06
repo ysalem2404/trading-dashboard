@@ -7,7 +7,7 @@
     "date_label": "Fri Dec 4, 2026",
     "generated": "2026-12-06T00:29:37",
     "generated_label": "Sun Dec 6, 2026, 12:29 AM ET",
-    "exported_at": "Sun Dec 6, 2026, 12:32 AM ET",
+    "exported_at": "Sun Dec 6, 2026, 12:55 AM ET",
     "headline": "Risk-off regime (-0.37); the portfolio scores 61.0/100, mode IMPROVE (+0.6 vs prior); 10 red and 26 amber flags, alert; top discovery DOCU (+15.1%). Judge score 61.0/100 is on scored holdings only. Cash and FXNAX are held and are not in that average.",
     "disclaimer": "Decision support for trades you place manually. Nothing is auto-executed.",
     "footer_disclaimer": "Decision support for trades you place manually. Nothing is auto-executed. You decide and place every trade. Not financial advice.",
@@ -18,6 +18,7 @@
       "Copilot discover: session 2026-12-04",
       "Copilot close: official run",
       "Black Horse ratings: blackhorse-ratings-2026-12-03.json",
+      "Black Horse valuation: Yahoo Finance trailing/forward P/E and PEG as of Fri Dec 4, 2026 close; status is a majority vote of PEG, forward P/E vs sector, and the latest Judge priced-in label.",
       "FXNAX bond check: Judge meta (yield, duration) plus yfinance total returns and expense ratio, prices through 2026-11-27."
     ],
     "gaps": [
@@ -878,237 +879,774 @@
   ],
   "black_horse": {
     "asof": "2026-12-03",
+    "valuation_asof": "2026-12-04",
+    "valuation_asof_label": "Fri Dec 4, 2026 close",
+    "valuation_rule": "Valuation is a majority vote of three signals: (1) PEG \u2014 under 1.0 Undervalued, 1.0-2.0 Fair, over 2.0 Overvalued; (2) forward P/E versus the sector median of this list, or the SPDR sector ETF if fewer than 3 peers \u2014 more than 20% cheaper Undervalued, within 20% Fair, more than 20% richer Overvalued; (3) the latest Judge priced-in label \u2014 priced for less than history favors Undervalued, roughly fair or stretched is Fair, heroic favors Overvalued. Ties go to Fair. Two or more missing inputs read as Insufficient data. Hover a status to see which signals drove the call. ETFs show fund P/E when published and PEG as n/a. Negative earnings show NM. Decision support for trades you place manually. Not financial advice.",
+    "valuation_counts": {
+      "Undervalued": 3,
+      "Fair": 19,
+      "Overvalued": 10,
+      "Insufficient data": 1
+    },
     "items": [
       {
         "ticker": "MA",
         "stars": 5,
         "score": null,
         "score_display": null,
-        "reason": "n/a"
+        "reason": "n/a",
+        "price": 668.06,
+        "price_display": "$668.06",
+        "pe": 35.09,
+        "pe_forward": 28.81,
+        "pe_display": "35.1",
+        "peg": 1.87,
+        "peg_source": "pegRatio",
+        "peg_display": "1.87",
+        "is_etf": false,
+        "valuation": "Fair",
+        "valuation_band": "amber",
+        "valuation_drivers": [
+          "PEG 1.87 (Yahoo) \u2192 Fair",
+          "fwd P/E 28.8 vs list sector median 25.1 (+15%) \u2192 Fair",
+          "Judge priced-in n/a (n/a: financial company, EV/FCF DCF not meaningful)"
+        ]
       },
       {
         "ticker": "V",
         "stars": 5,
         "score": null,
         "score_display": null,
-        "reason": "n/a"
+        "reason": "n/a",
+        "price": 430.97,
+        "price_display": "$430.97",
+        "pe": 34.98,
+        "pe_forward": 25.15,
+        "pe_display": "35.0",
+        "peg": 2.06,
+        "peg_source": "pegRatio",
+        "peg_display": "2.06",
+        "is_etf": false,
+        "valuation": "Fair",
+        "valuation_band": "amber",
+        "valuation_drivers": [
+          "PEG 2.06 (Yahoo) \u2192 Overvalued",
+          "fwd P/E 25.1 vs list sector median 25.1 (+0%) \u2192 Fair",
+          "Judge priced-in n/a (n/a: financial company, EV/FCF DCF not meaningful)"
+        ]
       },
       {
         "ticker": "ABBV",
         "stars": 4,
         "score": null,
         "score_display": null,
-        "reason": "n/a"
+        "reason": "n/a",
+        "price": 289.55,
+        "price_display": "$289.55",
+        "pe": 49.75,
+        "pe_forward": 17.85,
+        "pe_display": "49.8",
+        "peg": 6.96,
+        "peg_source": "pegRatio",
+        "peg_display": "6.96",
+        "is_etf": false,
+        "valuation": "Fair",
+        "valuation_band": "amber",
+        "valuation_drivers": [
+          "PEG 6.96 (Yahoo) \u2192 Overvalued",
+          "fwd P/E 17.9 vs list sector median 17.9 (+0%) \u2192 Fair",
+          "Judge priced-in: roughly fair \u2192 Fair"
+        ]
       },
       {
         "ticker": "ADP",
         "stars": 4,
         "score": null,
         "score_display": null,
-        "reason": "n/a"
+        "reason": "n/a",
+        "price": 320.06,
+        "price_display": "$320.06",
+        "pe": 28.37,
+        "pe_forward": 23.67,
+        "pe_display": "28.4",
+        "peg": 2.28,
+        "peg_source": "pegRatio",
+        "peg_display": "2.28",
+        "is_etf": false,
+        "valuation": "Fair",
+        "valuation_band": "amber",
+        "valuation_drivers": [
+          "PEG 2.28 (Yahoo) \u2192 Overvalued",
+          "fwd P/E 23.7 vs list sector median 26.2 (-10%) \u2192 Fair",
+          "Judge priced-in: roughly fair \u2192 Fair"
+        ]
       },
       {
         "ticker": "APH",
         "stars": 4,
         "score": null,
         "score_display": null,
-        "reason": "n/a"
+        "reason": "n/a",
+        "price": 79.33,
+        "price_display": "$79.33",
+        "pe": 34.34,
+        "pe_forward": 21.65,
+        "pe_display": "34.3",
+        "peg": 1.14,
+        "peg_source": "pegRatio",
+        "peg_display": "1.14",
+        "is_etf": false,
+        "valuation": "Fair",
+        "valuation_band": "amber",
+        "valuation_drivers": [
+          "PEG 1.14 (Yahoo) \u2192 Fair",
+          "fwd P/E 21.6 vs list sector median 26.2 (-17%) \u2192 Fair",
+          "Judge priced-in: stretched \u2192 Fair"
+        ]
       },
       {
         "ticker": "AWK",
         "stars": 4,
         "score": null,
         "score_display": null,
-        "reason": "n/a"
+        "reason": "n/a",
+        "price": 157.04,
+        "price_display": "$157.04",
+        "pe": 27.17,
+        "pe_forward": 23.8,
+        "pe_display": "27.2",
+        "peg": 4.07,
+        "peg_source": "pegRatio",
+        "peg_display": "4.07",
+        "is_etf": false,
+        "valuation": "Overvalued",
+        "valuation_band": "red",
+        "valuation_drivers": [
+          "PEG 4.07 (Yahoo) \u2192 Overvalued",
+          "fwd P/E 23.8 vs XLU 18.5 (+29%) \u2192 Overvalued",
+          "Judge priced-in: heroic \u2192 Overvalued"
+        ]
       },
       {
         "ticker": "BUG",
         "stars": 4,
         "score": null,
         "score_display": null,
-        "reason": "n/a"
+        "reason": "n/a",
+        "price": 57.93,
+        "price_display": "$57.93",
+        "pe": 41.86,
+        "pe_forward": null,
+        "pe_display": "41.9",
+        "peg": null,
+        "peg_source": null,
+        "peg_display": "n/a",
+        "is_etf": true,
+        "valuation": "Fair",
+        "valuation_band": "amber",
+        "valuation_drivers": [
+          "PEG n/a (ETF)",
+          "P/E 41.9 vs list sector median 26.2 (+60%) \u2192 Overvalued",
+          "Judge priced-in (look-through): stretched \u2192 Fair"
+        ]
       },
       {
         "ticker": "CIBR",
         "stars": 4,
         "score": null,
         "score_display": null,
-        "reason": "n/a"
+        "reason": "n/a",
+        "price": 111.47,
+        "price_display": "$111.47",
+        "pe": 33.09,
+        "pe_forward": null,
+        "pe_display": "33.1",
+        "peg": null,
+        "peg_source": null,
+        "peg_display": "n/a",
+        "is_etf": true,
+        "valuation": "Fair",
+        "valuation_band": "amber",
+        "valuation_drivers": [
+          "PEG n/a (ETF)",
+          "P/E 33.1 vs list sector median 26.2 (+26%) \u2192 Overvalued",
+          "Judge priced-in (look-through): stretched \u2192 Fair"
+        ]
       },
       {
         "ticker": "CRVL",
         "stars": 4,
         "score": null,
         "score_display": null,
-        "reason": "n/a"
+        "reason": "n/a",
+        "price": 92.7,
+        "price_display": "$92.70",
+        "pe": 38.95,
+        "pe_forward": null,
+        "pe_display": "39.0",
+        "peg": 2.3,
+        "peg_source": "pegRatio",
+        "peg_display": "2.30",
+        "is_etf": false,
+        "valuation": "Insufficient data",
+        "valuation_band": "grey",
+        "valuation_drivers": [
+          "PEG 2.30 (Yahoo) \u2192 Overvalued",
+          "Fwd P/E unavailable",
+          "Judge priced-in n/a (n/a: financial company, EV/FCF DCF not meaningful)"
+        ]
       },
       {
         "ticker": "DIS",
         "stars": 4,
         "score": null,
         "score_display": null,
-        "reason": "n/a"
+        "reason": "n/a",
+        "price": 130.03,
+        "price_display": "$130.03",
+        "pe": 23.1,
+        "pe_forward": 15.19,
+        "pe_display": "23.1",
+        "peg": 0.6,
+        "peg_source": "pegRatio",
+        "peg_display": "0.60",
+        "is_etf": false,
+        "valuation": "Fair",
+        "valuation_band": "amber",
+        "valuation_drivers": [
+          "PEG 0.60 (Yahoo) \u2192 Undervalued",
+          "fwd P/E 15.2 vs XLC 15.6 (-3%) \u2192 Fair",
+          "Judge priced-in: stretched \u2192 Fair"
+        ]
       },
       {
         "ticker": "EMR",
         "stars": 4,
         "score": null,
         "score_display": null,
-        "reason": "n/a"
+        "reason": "n/a",
+        "price": 166.98,
+        "price_display": "$166.98",
+        "pe": 34.86,
+        "pe_forward": 20.77,
+        "pe_display": "34.9",
+        "peg": 2.31,
+        "peg_source": "pegRatio",
+        "peg_display": "2.31",
+        "is_etf": false,
+        "valuation": "Fair",
+        "valuation_band": "amber",
+        "valuation_drivers": [
+          "PEG 2.31 (Yahoo) \u2192 Overvalued",
+          "fwd P/E 20.8 vs list sector median 23.3 (-11%) \u2192 Fair",
+          "Judge priced-in: stretched \u2192 Fair"
+        ]
       },
       {
         "ticker": "FHLC",
         "stars": 4,
         "score": null,
         "score_display": null,
-        "reason": "n/a"
+        "reason": "n/a",
+        "price": 89.15,
+        "price_display": "$89.15",
+        "pe": 29.82,
+        "pe_forward": null,
+        "pe_display": "29.8",
+        "peg": null,
+        "peg_source": null,
+        "peg_display": "n/a",
+        "is_etf": true,
+        "valuation": "Overvalued",
+        "valuation_band": "red",
+        "valuation_drivers": [
+          "PEG n/a (ETF)",
+          "P/E 29.8 vs list sector median 17.9 (+67%) \u2192 Overvalued",
+          "Judge priced-in (look-through): heroic \u2192 Overvalued"
+        ]
       },
       {
         "ticker": "FUTY",
         "stars": 4,
         "score": null,
         "score_display": null,
-        "reason": "n/a"
+        "reason": "n/a",
+        "price": 57.18,
+        "price_display": "$57.18",
+        "pe": 18.46,
+        "pe_forward": null,
+        "pe_display": "18.5",
+        "peg": null,
+        "peg_source": null,
+        "peg_display": "n/a",
+        "is_etf": true,
+        "valuation": "Fair",
+        "valuation_band": "amber",
+        "valuation_drivers": [
+          "PEG n/a (ETF)",
+          "P/E 18.5 vs XLU 18.5 (-0%) \u2192 Fair",
+          "Judge priced-in (look-through): heroic \u2192 Overvalued"
+        ]
       },
       {
         "ticker": "ITW",
         "stars": 4,
         "score": null,
         "score_display": null,
-        "reason": "n/a"
+        "reason": "n/a",
+        "price": 288.23,
+        "price_display": "$288.23",
+        "pe": 25.71,
+        "pe_forward": 23.33,
+        "pe_display": "25.7",
+        "peg": 4.68,
+        "peg_source": "pegRatio",
+        "peg_display": "4.68",
+        "is_etf": false,
+        "valuation": "Overvalued",
+        "valuation_band": "red",
+        "valuation_drivers": [
+          "PEG 4.68 (Yahoo) \u2192 Overvalued",
+          "fwd P/E 23.3 vs list sector median 23.3 (+0%) \u2192 Fair",
+          "Judge priced-in: heroic \u2192 Overvalued"
+        ]
       },
       {
         "ticker": "MMM",
         "stars": 4,
         "score": null,
         "score_display": null,
-        "reason": "n/a"
+        "reason": "n/a",
+        "price": 192.04,
+        "price_display": "$192.04",
+        "pe": 28.66,
+        "pe_forward": 19.36,
+        "pe_display": "28.7",
+        "peg": 204.32,
+        "peg_source": "pegRatio",
+        "peg_display": "204.32",
+        "is_etf": false,
+        "valuation": "Overvalued",
+        "valuation_band": "red",
+        "valuation_drivers": [
+          "PEG 204.32 (Yahoo) \u2192 Overvalued",
+          "fwd P/E 19.4 vs list sector median 23.3 (-17%) \u2192 Fair",
+          "Judge priced-in: heroic \u2192 Overvalued"
+        ]
       },
       {
         "ticker": "MPWR",
         "stars": 4,
         "score": null,
         "score_display": null,
-        "reason": "n/a"
+        "reason": "n/a",
+        "price": 1339.74,
+        "price_display": "$1,339.74",
+        "pe": 73.17,
+        "pe_forward": 28.72,
+        "pe_display": "73.2",
+        "peg": 2.46,
+        "peg_source": "pegRatio",
+        "peg_display": "2.46",
+        "is_etf": false,
+        "valuation": "Fair",
+        "valuation_band": "amber",
+        "valuation_drivers": [
+          "PEG 2.46 (Yahoo) \u2192 Overvalued",
+          "fwd P/E 28.7 vs list sector median 26.2 (+10%) \u2192 Fair",
+          "Judge priced-in: stretched \u2192 Fair"
+        ]
       },
       {
         "ticker": "NET",
         "stars": 4,
         "score": null,
         "score_display": null,
-        "reason": "n/a"
+        "reason": "n/a",
+        "price": 384.01,
+        "price_display": "$384.01",
+        "pe": null,
+        "pe_forward": 205.46,
+        "pe_display": "NM",
+        "peg": null,
+        "peg_source": null,
+        "peg_display": "NM",
+        "is_etf": false,
+        "valuation": "Overvalued",
+        "valuation_band": "red",
+        "valuation_drivers": [
+          "PEG NM (negative earnings)",
+          "fwd P/E 205.5 vs list sector median 26.2 (+684%) \u2192 Overvalued",
+          "Judge priced-in: heroic \u2192 Overvalued"
+        ]
       },
       {
         "ticker": "NPK",
         "stars": 4,
         "score": null,
         "score_display": null,
-        "reason": "n/a"
+        "reason": "n/a",
+        "price": 162.18,
+        "price_display": "$162.18",
+        "pe": 20.2,
+        "pe_forward": 186.41,
+        "pe_display": "20.2",
+        "peg": 2.24,
+        "peg_source": "pegRatio",
+        "peg_display": "2.24",
+        "is_etf": false,
+        "valuation": "Overvalued",
+        "valuation_band": "red",
+        "valuation_drivers": [
+          "PEG 2.24 (Yahoo) \u2192 Overvalued",
+          "fwd P/E 186.4 vs list sector median 23.3 (+699%) \u2192 Overvalued",
+          "Judge priced-in: priced for less than history \u2192 Undervalued"
+        ]
       },
       {
         "ticker": "NTSK",
         "stars": 4,
         "score": null,
         "score_display": null,
-        "reason": "n/a"
+        "reason": "n/a",
+        "price": 36.91,
+        "price_display": "$36.91",
+        "pe": null,
+        "pe_forward": 1493.12,
+        "pe_display": "NM",
+        "peg": null,
+        "peg_source": null,
+        "peg_display": "NM",
+        "is_etf": false,
+        "valuation": "Overvalued",
+        "valuation_band": "red",
+        "valuation_drivers": [
+          "PEG NM (negative earnings)",
+          "fwd P/E 1493.1 vs list sector median 26.2 (+5599%) \u2192 Overvalued",
+          "Judge priced-in: heroic \u2192 Overvalued"
+        ]
       },
       {
         "ticker": "NXPI",
         "stars": 4,
         "score": null,
         "score_display": null,
-        "reason": "n/a"
+        "reason": "n/a",
+        "price": 268.6,
+        "price_display": "$268.60",
+        "pe": 21.13,
+        "pe_forward": 14.63,
+        "pe_display": "21.1",
+        "peg": 1.29,
+        "peg_source": "pegRatio",
+        "peg_display": "1.29",
+        "is_etf": false,
+        "valuation": "Fair",
+        "valuation_band": "amber",
+        "valuation_drivers": [
+          "PEG 1.29 (Yahoo) \u2192 Fair",
+          "fwd P/E 14.6 vs list sector median 26.2 (-44%) \u2192 Undervalued",
+          "Judge priced-in: heroic \u2192 Overvalued"
+        ]
       },
       {
         "ticker": "OKE",
         "stars": 4,
         "score": null,
         "score_display": null,
-        "reason": "n/a"
+        "reason": "n/a",
+        "price": 92.16,
+        "price_display": "$92.16",
+        "pe": 14.31,
+        "pe_forward": 15.06,
+        "pe_display": "14.3",
+        "peg": 0.94,
+        "peg_source": "pegRatio",
+        "peg_display": "0.94",
+        "is_etf": false,
+        "valuation": "Undervalued",
+        "valuation_band": "green",
+        "valuation_drivers": [
+          "PEG 0.94 (Yahoo) \u2192 Undervalued",
+          "fwd P/E 15.1 vs XLE 13.9 (+9%) \u2192 Fair",
+          "Judge priced-in: priced for less than history \u2192 Undervalued"
+        ]
       },
       {
         "ticker": "PANW",
         "stars": 4,
         "score": null,
         "score_display": null,
-        "reason": "n/a"
+        "reason": "n/a",
+        "price": 466.61,
+        "price_display": "$466.61",
+        "pe": 818.61,
+        "pe_forward": 94.8,
+        "pe_display": "818.6",
+        "peg": 15.47,
+        "peg_source": "pegRatio",
+        "peg_display": "15.47",
+        "is_etf": false,
+        "valuation": "Overvalued",
+        "valuation_band": "red",
+        "valuation_drivers": [
+          "PEG 15.47 (Yahoo) \u2192 Overvalued",
+          "fwd P/E 94.8 vs list sector median 26.2 (+262%) \u2192 Overvalued",
+          "Judge priced-in: stretched \u2192 Fair"
+        ]
       },
       {
         "ticker": "PBE",
         "stars": 4,
         "score": null,
         "score_display": null,
-        "reason": "n/a"
+        "reason": "n/a",
+        "price": 102.31,
+        "price_display": "$102.31",
+        "pe": 27.73,
+        "pe_forward": null,
+        "pe_display": "27.7",
+        "peg": null,
+        "peg_source": null,
+        "peg_display": "n/a",
+        "is_etf": true,
+        "valuation": "Overvalued",
+        "valuation_band": "red",
+        "valuation_drivers": [
+          "PEG n/a (ETF)",
+          "P/E 27.7 vs list sector median 17.9 (+55%) \u2192 Overvalued",
+          "Judge priced-in (look-through): heroic \u2192 Overvalued"
+        ]
       },
       {
         "ticker": "PG",
         "stars": 4,
         "score": null,
         "score_display": null,
-        "reason": "n/a"
+        "reason": "n/a",
+        "price": 175.88,
+        "price_display": "$175.88",
+        "pe": 26.49,
+        "pe_forward": 23.65,
+        "pe_display": "26.5",
+        "peg": 6.67,
+        "peg_source": "pegRatio",
+        "peg_display": "6.67",
+        "is_etf": false,
+        "valuation": "Fair",
+        "valuation_band": "amber",
+        "valuation_drivers": [
+          "PEG 6.67 (Yahoo) \u2192 Overvalued",
+          "fwd P/E 23.6 vs XLP 26.6 (-11%) \u2192 Fair",
+          "Judge priced-in: stretched \u2192 Fair"
+        ]
       },
       {
         "ticker": "PJP",
         "stars": 4,
         "score": null,
         "score_display": null,
-        "reason": "n/a"
+        "reason": "n/a",
+        "price": 133.33,
+        "price_display": "$133.33",
+        "pe": 28.02,
+        "pe_forward": null,
+        "pe_display": "28.0",
+        "peg": null,
+        "peg_source": null,
+        "peg_display": "n/a",
+        "is_etf": true,
+        "valuation": "Fair",
+        "valuation_band": "amber",
+        "valuation_drivers": [
+          "PEG n/a (ETF)",
+          "P/E 28.0 vs list sector median 17.9 (+57%) \u2192 Overvalued",
+          "Judge priced-in (look-through): stretched \u2192 Fair"
+        ]
       },
       {
         "ticker": "REGN",
         "stars": 4,
         "score": null,
         "score_display": null,
-        "reason": "n/a"
+        "reason": "n/a",
+        "price": 1018.84,
+        "price_display": "$1,018.84",
+        "pe": 22.52,
+        "pe_forward": 14.11,
+        "pe_display": "22.5",
+        "peg": 7.16,
+        "peg_source": "pegRatio",
+        "peg_display": "7.16",
+        "is_etf": false,
+        "valuation": "Undervalued",
+        "valuation_band": "green",
+        "valuation_drivers": [
+          "PEG 7.16 (Yahoo) \u2192 Overvalued",
+          "fwd P/E 14.1 vs list sector median 17.9 (-21%) \u2192 Undervalued",
+          "Judge priced-in: priced for less than history \u2192 Undervalued"
+        ]
       },
       {
         "ticker": "RTH",
         "stars": 4,
         "score": null,
         "score_display": null,
-        "reason": "n/a"
+        "reason": "n/a",
+        "price": 283.04,
+        "price_display": "$283.04",
+        "pe": 24.72,
+        "pe_forward": null,
+        "pe_display": "24.7",
+        "peg": null,
+        "peg_source": null,
+        "peg_display": "n/a",
+        "is_etf": true,
+        "valuation": "Fair",
+        "valuation_band": "amber",
+        "valuation_drivers": [
+          "PEG n/a (ETF)",
+          "P/E 24.7 vs XLY 25.1 (-1%) \u2192 Fair",
+          "Judge priced-in (look-through): roughly fair \u2192 Fair"
+        ]
       },
       {
         "ticker": "SPG",
         "stars": 4,
         "score": null,
         "score_display": null,
-        "reason": "n/a"
+        "reason": "n/a",
+        "price": 232.59,
+        "price_display": "$232.59",
+        "pe": 16.79,
+        "pe_forward": 34.31,
+        "pe_display": "16.8",
+        "peg": 0.94,
+        "peg_source": "pegRatio",
+        "peg_display": "0.94",
+        "is_etf": false,
+        "valuation": "Fair",
+        "valuation_band": "amber",
+        "valuation_drivers": [
+          "PEG 0.94 (Yahoo) \u2192 Undervalued",
+          "fwd P/E 34.3 vs XLRE 31.0 (+11%) \u2192 Fair",
+          "Judge priced-in: heroic \u2192 Overvalued"
+        ]
       },
       {
         "ticker": "TGT",
         "stars": 4,
         "score": null,
         "score_display": null,
-        "reason": "n/a"
+        "reason": "n/a",
+        "price": 176.84,
+        "price_display": "$176.84",
+        "pe": 16.43,
+        "pe_forward": 18.1,
+        "pe_display": "16.4",
+        "peg": 9.0,
+        "peg_source": "pegRatio",
+        "peg_display": "9.00",
+        "is_etf": false,
+        "valuation": "Fair",
+        "valuation_band": "amber",
+        "valuation_drivers": [
+          "PEG 9.00 (Yahoo) \u2192 Overvalued",
+          "fwd P/E 18.1 vs XLP 26.6 (-32%) \u2192 Undervalued",
+          "Judge priced-in: stretched \u2192 Fair"
+        ]
       },
       {
         "ticker": "TOST",
         "stars": 4,
         "score": null,
         "score_display": null,
-        "reason": "n/a"
+        "reason": "n/a",
+        "price": 35.17,
+        "price_display": "$35.17",
+        "pe": 38.65,
+        "pe_forward": 19.85,
+        "pe_display": "38.6",
+        "peg": 0.37,
+        "peg_source": "pegRatio",
+        "peg_display": "0.37",
+        "is_etf": false,
+        "valuation": "Undervalued",
+        "valuation_band": "green",
+        "valuation_drivers": [
+          "PEG 0.37 (Yahoo) \u2192 Undervalued",
+          "fwd P/E 19.9 vs list sector median 26.2 (-24%) \u2192 Undervalued",
+          "Judge priced-in: priced for less than history \u2192 Undervalued"
+        ]
       },
       {
         "ticker": "VLTO",
         "stars": 4,
         "score": null,
         "score_display": null,
-        "reason": "n/a"
+        "reason": "n/a",
+        "price": 120.33,
+        "price_display": "$120.33",
+        "pe": 29.71,
+        "pe_forward": 24.79,
+        "pe_display": "29.7",
+        "peg": 6.04,
+        "peg_source": "pegRatio",
+        "peg_display": "6.04",
+        "is_etf": false,
+        "valuation": "Fair",
+        "valuation_band": "amber",
+        "valuation_drivers": [
+          "PEG 6.04 (Yahoo) \u2192 Overvalued",
+          "fwd P/E 24.8 vs list sector median 23.3 (+6%) \u2192 Fair",
+          "Judge priced-in: stretched \u2192 Fair"
+        ]
       },
       {
         "ticker": "VRTX",
         "stars": 4,
         "score": null,
         "score_display": null,
-        "reason": "n/a"
+        "reason": "n/a",
+        "price": 547.34,
+        "price_display": "$547.34",
+        "pe": 35.22,
+        "pe_forward": 27.48,
+        "pe_display": "35.2",
+        "peg": 2.59,
+        "peg_source": "pegRatio",
+        "peg_display": "2.59",
+        "is_etf": false,
+        "valuation": "Overvalued",
+        "valuation_band": "red",
+        "valuation_drivers": [
+          "PEG 2.59 (Yahoo) \u2192 Overvalued",
+          "fwd P/E 27.5 vs list sector median 17.9 (+54%) \u2192 Overvalued",
+          "Judge priced-in: stretched \u2192 Fair"
+        ]
       },
       {
         "ticker": "WTW",
         "stars": 4,
         "score": null,
         "score_display": null,
-        "reason": "n/a"
+        "reason": "n/a",
+        "price": 355.61,
+        "price_display": "$355.61",
+        "pe": 21.84,
+        "pe_forward": 15.5,
+        "pe_display": "21.8",
+        "peg": 30.89,
+        "peg_source": "pegRatio",
+        "peg_display": "30.89",
+        "is_etf": false,
+        "valuation": "Fair",
+        "valuation_band": "amber",
+        "valuation_drivers": [
+          "PEG 30.89 (Yahoo) \u2192 Overvalued",
+          "fwd P/E 15.5 vs list sector median 25.1 (-38%) \u2192 Undervalued",
+          "Judge priced-in n/a (n/a: financial company, EV/FCF DCF not meaningful)"
+        ]
       }
     ]
   },
@@ -1169,7 +1707,7 @@
       },
       {
         "ticker": "DRH",
-        "name": "Diamondrock Hospitality Company",
+        "name": "DiamondRock Hospitality",
         "ret": 0.0252,
         "move": "+2.5%",
         "direction": "bullish",
@@ -1253,7 +1791,7 @@
       "CRWD": "CrowdStrike Holdings, Inc.",
       "PLTR": "Palantir Technologies Inc.",
       "PANW": "Palo Alto Networks, Inc.",
-      "VEEV": "Veeva Systems I",
+      "VEEV": "Veeva Systems Inc.",
       "CRM": "Salesforce, Inc.",
       "ATRC": "AtriCure, Inc.",
       "S": "SentinelOne, Inc.",
@@ -1265,7 +1803,7 @@
       "SERV": "Serve Robotics Inc.",
       "FLY": "Firefly Aerospace Inc.",
       "ONDS": "Ondas Inc.",
-      "DRH": "Diamondrock Hospitality Company",
+      "DRH": "DiamondRock Hospitality",
       "XLRE": "State Street Real Estate Select Sector SPDR ETF",
       "AVUV": "Avantis U.S. Small Cap Value ET",
       "IJR": "iShares Core S&P Small-Cap ETF",
@@ -4292,7 +4830,7 @@
   },
   "opportunity_board": {
     "asof": "2026-12-05",
-    "generated": "2026-12-06T00:32:04",
+    "generated": "2026-12-06T00:55:37",
     "weights": {
       "insider": 0.4,
       "edge_discovery": 0.35,
@@ -4372,7 +4910,7 @@
       },
       {
         "ticker": "UPBD",
-        "name": "UPBD",
+        "name": "Upbound Group, Inc.",
         "tag": "opportunity",
         "label": "Single layer",
         "agreement": "single",
@@ -4385,15 +4923,16 @@
         "i": 1.0,
         "e": 0,
         "x": 0.0,
-        "m": 0.65,
+        "m": 1.0,
         "raw_dir": 40.0,
         "A": 1.0,
-        "board_score": 46.5,
+        "board_score": 50.0,
         "k": 1,
         "is_holding": false,
         "is_black_horse": true,
         "muse_context": [
-          "Black Horse"
+          "Black Horse",
+          "Muse theme/watchlist"
         ],
         "sec_url": "https://www.sec.gov/Archives/edgar/data/933036/000119312526470347/0001193125-26-470347-index.html",
         "reason": "Insider: cluster buy $898K"
@@ -4990,7 +5529,7 @@
   },
   "from_scratch": {
     "asof": "2026-12-04",
-    "generated": "2026-12-06T00:32:07",
+    "generated": "2026-12-06T00:55:41",
     "title": "From-Scratch Portfolios (UTMA + SEP-IRA)",
     "disclaimer": "Research/paper only. Not financial advice.",
     "method": {
@@ -6289,7 +6828,9 @@
             "judge_date": null,
             "judge_pillars": null,
             "quality": "n/a (fund)",
-            "mesh_groups": [],
+            "mesh_groups": [
+              "US sectors"
+            ],
             "in_ai_cluster": false,
             "price": 100.47,
             "price_date": "2026-12-04",
@@ -8316,7 +8857,9 @@
             "judge_date": null,
             "judge_pillars": null,
             "quality": "n/a (fund)",
-            "mesh_groups": [],
+            "mesh_groups": [
+              "US sectors"
+            ],
             "in_ai_cluster": false,
             "price": 100.47,
             "price_date": "2026-12-04",
@@ -9024,7 +9567,7 @@
   },
   "congress": {
     "available": true,
-    "generated": "2026-12-06T00:32:09",
+    "generated": "2026-12-06T00:55:42",
     "ref_date": "2026-12-06",
     "source": "House Clerk PTR PDFs + Senate eFD (congress/trades.csv knowledge base)",
     "kpis": {
@@ -9148,9 +9691,9 @@
     "sector_flow": [
       {
         "key": "Unmapped / other",
-        "buy": 962040,
-        "sell": 2514066,
-        "net": -1552026,
+        "buy": 938038,
+        "sell": 2482064,
+        "net": -1544026,
         "members": 24
       },
       {
@@ -9169,9 +9712,9 @@
       },
       {
         "key": "Healthcare",
-        "buy": 32002,
-        "sell": 185008,
-        "net": -153006,
+        "buy": 40002,
+        "sell": 201010,
+        "net": -161007,
         "members": 7
       },
       {
@@ -9189,18 +9732,18 @@
         "members": 3
       },
       {
+        "key": "DC hardware",
+        "buy": 48003,
+        "sell": 97003,
+        "net": -49000,
+        "members": 6
+      },
+      {
         "key": "AI chips",
         "buy": 64004,
         "sell": 72004,
         "net": -8000,
         "members": 8
-      },
-      {
-        "key": "DC hardware",
-        "buy": 32002,
-        "sell": 89002,
-        "net": -57000,
-        "members": 5
       },
       {
         "key": "Energy",
@@ -10692,7 +11235,7 @@
           "H-Foreign Affairs"
         ],
         "ticker": "VEEV",
-        "name": "Veeva Systems I",
+        "name": "Veeva Systems Inc.",
         "side": "Sell",
         "asset_type": "ST",
         "amount_range": "$1,001 - $15,000",
@@ -10705,7 +11248,7 @@
         "other_lists": [
           "Muse (extra)"
         ],
-        "sector": "",
+        "sector": "Healthcare",
         "committee_overlap": [],
         "url": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20035340.pdf",
         "owner": "self",
@@ -11731,7 +12274,7 @@
           "House Select Subcommittee to Investigate Remaining Questions Surrounding January 6, 2021"
         ],
         "ticker": "FLEX",
-        "name": "FLEX",
+        "name": "Flex Ltd.",
         "side": "Sell",
         "asset_type": "ST",
         "amount_range": "$1,001 - $15,000",
@@ -11744,7 +12287,7 @@
         "other_lists": [
           "Muse (extra)"
         ],
-        "sector": "",
+        "sector": "DC hardware",
         "committee_overlap": [],
         "url": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20035776.pdf",
         "owner": "spouse",
@@ -12533,7 +13076,7 @@
           "House Select Subcommittee to Investigate Remaining Questions Surrounding January 6, 2021"
         ],
         "ticker": "HONA",
-        "name": "HONA",
+        "name": "Honeywell Aerospace Inc.",
         "side": "Sell",
         "asset_type": "ST",
         "amount_range": "$1,001 - $15,000",
@@ -12546,7 +13089,7 @@
         "other_lists": [
           "Muse (extra)"
         ],
-        "sector": "",
+        "sector": "Defense & aviation",
         "committee_overlap": [],
         "url": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20035776.pdf",
         "owner": "spouse",
@@ -13519,7 +14062,7 @@
           "House Select Subcommittee to Investigate Remaining Questions Surrounding January 6, 2021"
         ],
         "ticker": "R",
-        "name": "Ryder System, Inc.",
+        "name": "R",
         "side": "Buy",
         "asset_type": "ST",
         "amount_range": "$1,001 - $15,000",
@@ -14746,7 +15289,7 @@
           "House Select Subcommittee to Investigate Remaining Questions Surrounding January 6, 2021"
         ],
         "ticker": "FLEX",
-        "name": "FLEX",
+        "name": "Flex Ltd.",
         "side": "Buy",
         "asset_type": "ST",
         "amount_range": "$1,001 - $15,000",
@@ -14759,7 +15302,7 @@
         "other_lists": [
           "Muse (extra)"
         ],
-        "sector": "",
+        "sector": "DC hardware",
         "committee_overlap": [],
         "url": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20035776.pdf",
         "owner": "spouse",
@@ -15296,7 +15839,7 @@
           "House Select Subcommittee to Investigate Remaining Questions Surrounding January 6, 2021"
         ],
         "ticker": "FLEX",
-        "name": "FLEX",
+        "name": "Flex Ltd.",
         "side": "Buy",
         "asset_type": "ST",
         "amount_range": "$1,001 - $15,000",
@@ -15309,7 +15852,7 @@
         "other_lists": [
           "Muse (extra)"
         ],
-        "sector": "",
+        "sector": "DC hardware",
         "committee_overlap": [],
         "url": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20035776.pdf",
         "owner": "spouse",
@@ -18257,7 +18800,7 @@
           "H-Small Business"
         ],
         "ticker": "ILMN",
-        "name": "ILMN",
+        "name": "Illumina, Inc.",
         "side": "Sell",
         "asset_type": "ST",
         "amount_range": "$1,001 - $15,000",
@@ -18270,7 +18813,7 @@
         "other_lists": [
           "Muse (extra)"
         ],
-        "sector": "",
+        "sector": "Healthcare",
         "committee_overlap": [],
         "url": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20035788.pdf",
         "owner": "self",
@@ -18634,7 +19177,7 @@
           "H-Small Business"
         ],
         "ticker": "MRNA",
-        "name": "MRNA",
+        "name": "Moderna, Inc.",
         "side": "Buy",
         "asset_type": "ST",
         "amount_range": "$1,001 - $15,000",
@@ -18647,7 +19190,7 @@
         "other_lists": [
           "Muse (extra)"
         ],
-        "sector": "",
+        "sector": "Healthcare",
         "committee_overlap": [],
         "url": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20035788.pdf",
         "owner": "self",
@@ -20628,7 +21171,7 @@
           "H-Ways & Means"
         ],
         "ticker": "HONA",
-        "name": "HONA",
+        "name": "Honeywell Aerospace Inc.",
         "side": "Sell",
         "asset_type": "ST",
         "amount_range": "$710",
@@ -20641,7 +21184,7 @@
         "other_lists": [
           "Muse (extra)"
         ],
-        "sector": "",
+        "sector": "Defense & aviation",
         "committee_overlap": [],
         "url": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20035734.pdf",
         "owner": "spouse",
@@ -24224,7 +24767,7 @@
           "H-Small Business"
         ],
         "ticker": "ATRC",
-        "name": "AtriCure, Inc.",
+        "name": "ATRC",
         "side": "Sell",
         "asset_type": "ST",
         "amount_range": "$1,001 - $15,000",
@@ -25596,7 +26139,7 @@
           "H-Foreign Affairs"
         ],
         "ticker": "OKTA",
-        "name": "OKTA",
+        "name": "Okta, Inc.",
         "side": "Sell",
         "asset_type": "ST",
         "amount_range": "$1,001 - $15,000",
@@ -25609,7 +26152,7 @@
         "other_lists": [
           "Muse (extra)"
         ],
-        "sector": "",
+        "sector": "Software/cloud",
         "committee_overlap": [],
         "url": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20035562.pdf",
         "owner": "self",
@@ -25681,7 +26224,7 @@
           "H-Foreign Affairs"
         ],
         "ticker": "MRNA",
-        "name": "MRNA",
+        "name": "Moderna, Inc.",
         "side": "Sell",
         "asset_type": "ST",
         "amount_range": "$1,001 - $15,000",
@@ -25694,7 +26237,7 @@
         "other_lists": [
           "Muse (extra)"
         ],
-        "sector": "",
+        "sector": "Healthcare",
         "committee_overlap": [],
         "url": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20035562.pdf",
         "owner": "self",
@@ -25766,7 +26309,7 @@
           "H-Foreign Affairs"
         ],
         "ticker": "HONA",
-        "name": "HONA",
+        "name": "Honeywell Aerospace Inc.",
         "side": "Sell",
         "asset_type": "ST",
         "amount_range": "$1,001 - $15,000",
@@ -25779,7 +26322,7 @@
         "other_lists": [
           "Muse (extra)"
         ],
-        "sector": "",
+        "sector": "Defense & aviation",
         "committee_overlap": [],
         "url": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20035562.pdf",
         "owner": "self",
@@ -26400,7 +26943,7 @@
           "H-Foreign Affairs"
         ],
         "ticker": "OKTA",
-        "name": "OKTA",
+        "name": "Okta, Inc.",
         "side": "Buy",
         "asset_type": "ST",
         "amount_range": "$1,001 - $15,000",
@@ -26413,7 +26956,7 @@
         "other_lists": [
           "Muse (extra)"
         ],
-        "sector": "",
+        "sector": "Software/cloud",
         "committee_overlap": [],
         "url": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20035562.pdf",
         "owner": "self",
@@ -26428,7 +26971,7 @@
           "H-Foreign Affairs"
         ],
         "ticker": "OKTA",
-        "name": "OKTA",
+        "name": "Okta, Inc.",
         "side": "Buy",
         "asset_type": "ST",
         "amount_range": "$1,001 - $15,000",
@@ -26441,7 +26984,7 @@
         "other_lists": [
           "Muse (extra)"
         ],
-        "sector": "",
+        "sector": "Software/cloud",
         "committee_overlap": [],
         "url": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20035562.pdf",
         "owner": "self",

@@ -520,10 +520,16 @@ table.data tr:last-child td { border-bottom: 0; }
   table.stack.discover td.move { grid-area: move; text-align: right; }
   table.stack.discover td.meta { grid-area: meta; }
   table.stack.discover td.why { grid-area: why; }
-  table.stack.bh tr { grid-template-areas: "ticker stars" "why why"; }
+  table.stack.bh tr { grid-template-areas: "ticker stars" "price pe" "peg valuation" "why why"; }
   table.stack.bh td.ticker { grid-area: ticker; }
   table.stack.bh td.stars { grid-area: stars; justify-self: end; }
+  table.stack.bh td.price { grid-area: price; }
+  table.stack.bh td.pe { grid-area: pe; justify-self: end; text-align: right; }
+  table.stack.bh td.peg { grid-area: peg; }
+  table.stack.bh td.valuation { grid-area: valuation; justify-self: end; }
   table.stack.bh td.why { grid-area: why; }
+  table.stack.bh td::before { content: attr(data-label) " \00b7 "; color: var(--muted); font-size: 11px; }
+  table.stack.bh td.ticker::before { content: none; }
   table.stack.holdings tr { grid-template-areas: "ticker weight" "status score" "note note"; }
   table.stack.holdings td.ticker { grid-area: ticker; }
   table.stack.holdings td.weight { grid-area: weight; text-align: right; }
@@ -1455,6 +1461,35 @@ table.nautilus td.nau-unverified { color: var(--muted); font-style: italic; }
   table.stack.nautilus td.nau-symbol::before { content: none; }
 }
 </style>
+  <style>
+table.bh th.pe, table.bh th.peg, table.bh th.price,
+table.bh td.price, table.bh td.pe, table.bh td.peg {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+table.bh td.valuation { white-space: nowrap; }
+.bh-rule { margin-top: 14px; font-size: 12px; color: var(--muted); line-height: 1.5; max-width: 72rem; }
+@media (max-width: 800px) {
+  table.stack.bh tr {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      "ticker stars"
+      "price pe"
+      "peg valuation"
+      "why why";
+  }
+  table.stack.bh td.ticker { grid-area: ticker; }
+  table.stack.bh td.stars { grid-area: stars; justify-self: end; }
+  table.stack.bh td.price { grid-area: price; text-align: left; }
+  table.stack.bh td.pe { grid-area: pe; justify-self: end; text-align: right; }
+  table.stack.bh td.peg { grid-area: peg; text-align: left; }
+  table.stack.bh td.valuation { grid-area: valuation; justify-self: end; }
+  table.stack.bh td.why { grid-area: why; }
+  table.stack.bh td::before { content: attr(data-label) "  b7 "; color: var(--muted); font-size: 11px; }
+  table.stack.bh td.ticker::before { content: none; }
+}
+</style>
 </head>
 <body>
   <div class="shell" id="shell">
@@ -1632,12 +1667,14 @@ table.nautilus td.nau-unverified { color: var(--muted); font-style: italic; }
           <article class="card">
             <h2>Black Horse / Lists</h2>
             <p class="asof-line" id="bh-asof">…</p>
+            <p class="asof-line" id="bh-summary"></p>
             <div class="table-wrap">
               <table class="data stack bh">
-                <thead><tr><th>Ticker</th><th>Rating</th><th>Notes</th></tr></thead>
+                <thead><tr><th>Ticker</th><th>Rating</th><th>Price</th><th>P/E</th><th>PEG</th><th>Valuation</th><th>Notes</th></tr></thead>
                 <tbody id="bh-list"></tbody>
               </table>
             </div>
+            <p class="kpi-detail bh-rule" id="bh-rule"></p>
           </article>
         </section>
 
@@ -2053,8 +2090,20 @@ table.nautilus td.nau-unverified { color: var(--muted); font-style: italic; }
     renderActions($("actions"), actions);
     renderListBars($("list-bars"), lists);
 
-    text($("bh-asof"), bh && bh.asof ? ("Ratings " + bh.asof + " · 4-star names") : "n/a");
+    var valLabel = (bh && bh.valuation_asof_label && bh.valuation_asof_label !== "n/a")
+      ? (" · Valuation as of " + bh.valuation_asof_label)
+      : "";
+    text($("bh-asof"), bh && bh.asof ? ("Ratings " + bh.asof + " · 4-star names" + valLabel) : (valLabel ? valLabel.replace(/^ · /, "") : "n/a"));
     renderBlackHorse($("bh-list"), bh && Array.isArray(bh.items) ? bh.items : null);
+    var counts = (bh && bh.valuation_counts) || {};
+    var nUnder = counts.Undervalued || 0;
+    var nAll = (bh && Array.isArray(bh.items)) ? bh.items.length : 0;
+    var sum = $("bh-summary");
+    if (sum) {
+      text(sum, nAll ? (nUnder + " of " + nAll + " Black Horse names screen undervalued" + (valLabel ? (" as of " + bh.valuation_asof_label) : "") + ".") : "");
+    }
+    var rule = $("bh-rule");
+    if (rule) text(rule, (bh && bh.valuation_rule) || "");
 
     text($("disc-asof"), disc && disc.asof ? ("Scan as of " + disc.asof + " close · top unlisted candidates") : "n/a");
     renderDiscovery($("disc-list"), disc && Array.isArray(disc.candidates) ? disc.candidates : null, disc && disc.names ? disc.names : {});
@@ -2337,20 +2386,41 @@ table.nautilus td.nau-unverified { color: var(--muted); font-style: italic; }
     if (!root) return;
     clear(root);
     if (!items) {
-      root.appendChild(naRow(3, "n/a"));
+      root.appendChild(naRow(7, "n/a"));
       return;
     }
     if (!items.length) {
-      root.appendChild(naRow(3, "n/a — no 4-star Black Horse ratings"));
+      root.appendChild(naRow(7, "n/a — no 4-star Black Horse ratings"));
       return;
     }
     items.forEach(function (r) {
       var tr = el("tr");
-      tr.appendChild(el("td", "ticker", r.ticker || "n/a"));
+      function td(lbl, cls, txt) {
+        var d = el("td", cls || "", txt);
+        d.setAttribute("data-label", lbl);
+        tr.appendChild(d);
+        return d;
+      }
+      td("Ticker", "ticker", r.ticker || "n/a");
       var stars = starString(r.stars);
       if (r.score_display) stars += " · Judge " + r.score_display;
-      tr.appendChild(el("td", "stars", stars));
-      tr.appendChild(el("td", "why rationale", r.reason || "n/a"));
+      td("Rating", "stars", stars);
+      td("Price", "price", r.price_display || "n/a");
+      td("P/E", "pe", r.pe_display || "n/a");
+      var pegCell = td("PEG", "peg", r.peg_display || "n/a");
+      if (r.peg_source === "computed") pegCell.title = "Computed as forward P/E divided by consensus EPS growth";
+      var valTd = el("td", "valuation");
+      valTd.setAttribute("data-label", "Valuation");
+      var status = r.valuation || "Insufficient data";
+      var pillEl = pill(r.valuation_band || "grey", status);
+      var drivers = Array.isArray(r.valuation_drivers) ? r.valuation_drivers.join(" · ") : (r.valuation_drivers || "");
+      if (drivers) {
+        pillEl.title = drivers;
+        valTd.title = drivers;
+      }
+      valTd.appendChild(pillEl);
+      tr.appendChild(valTd);
+      td("Notes", "why rationale", r.reason || "n/a");
       root.appendChild(tr);
     });
   }
