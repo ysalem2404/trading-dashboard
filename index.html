@@ -3480,7 +3480,7 @@ table.nautilus td.nau-unverified { color: var(--muted); font-style: italic; }
     if (data.automation) noteBits.push(data.automation);
     if (data.mode) noteBits.push(data.mode);
     if (data.updated) noteBits.push("Updated " + nauTs(data.updated));
-    text($("nautilus-note"), noteBits.join(" · ") || "Paper / research only. Signals appear after the daily run.", "n/a");
+    text($("nautilus-note"), noteBits.join(" · ") || "Trade prep - you execute. Signals appear after the daily run.", "n/a");
     var body = $("nautilus-body");
     if (body) {
       body.innerHTML = "";
