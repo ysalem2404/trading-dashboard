@@ -1418,6 +1418,43 @@ body.chart-modal-open { overflow: hidden; }
   .cg-tbl td::before { content: attr(data-label) " · "; color: var(--muted); font-size: 11px; }
 }
 </style>
+  <style>
+.nau-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 10px; margin: 10px 0 14px; }
+.nau-kpi { border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; background: var(--card-alt); }
+.nau-kpi b { display: block; font-size: 22px; color: var(--teal-ink); }
+.nau-kpi span { font-size: 11px; color: var(--muted); }
+table.nautilus td.nau-reason { color: var(--muted); font-size: 12px; font-weight: 450; line-height: 1.45; max-width: 28rem; white-space: normal; }
+table.nautilus td.nau-atr { font-size: 12px; color: var(--muted); white-space: nowrap; }
+table.nautilus td.nau-unverified { color: var(--muted); font-style: italic; }
+@media (max-width: 800px) {
+  table.stack.nautilus tr {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-areas:
+      "symbol direction"
+      "status conviction"
+      "entry stop"
+      "target size"
+      "atr inval"
+      "updated updated"
+      "reason reason";
+    gap: 6px 12px;
+  }
+  table.stack.nautilus td.nau-symbol { grid-area: symbol; font-weight: 650; }
+  table.stack.nautilus td.nau-dir { grid-area: direction; justify-self: end; }
+  table.stack.nautilus td.nau-status { grid-area: status; }
+  table.stack.nautilus td.nau-conv { grid-area: conviction; justify-self: end; text-align: right; }
+  table.stack.nautilus td.nau-entry { grid-area: entry; }
+  table.stack.nautilus td.nau-stop { grid-area: stop; justify-self: end; text-align: right; }
+  table.stack.nautilus td.nau-target { grid-area: target; }
+  table.stack.nautilus td.nau-size { grid-area: size; justify-self: end; text-align: right; }
+  table.stack.nautilus td.nau-atr { grid-area: atr; }
+  table.stack.nautilus td.nau-inval { grid-area: inval; }
+  table.stack.nautilus td.nau-updated { grid-area: updated; }
+  table.stack.nautilus td.nau-reason { grid-area: reason; max-width: none; }
+  table.stack.nautilus td::before { content: attr(data-label) " \00b7 "; color: var(--muted); font-size: 11px; }
+  table.stack.nautilus td.nau-symbol::before { content: none; }
+}
+</style>
 </head>
 <body>
   <div class="shell" id="shell">
@@ -3372,6 +3409,62 @@ body.chart-modal-open { overflow: hidden; }
     });
   }
 
+  function nauDash(value) {
+    if (value === null || value === undefined || value === "") return "—";
+    return value;
+  }
+
+  function nauFmt(value) {
+    var v = nauDash(value);
+    if (v === "—") return v;
+    if (typeof v === "number" && isFinite(v)) {
+      return v.toLocaleString("en-US", { maximumFractionDigits: 4 });
+    }
+    return String(v);
+  }
+
+  function nauPct(value, signed) {
+    var v = nauDash(value);
+    if (v === "—") return v;
+    if (typeof v === "number" && isFinite(v)) {
+      var sign = signed && v > 0 ? "+" : "";
+      return sign + v.toLocaleString("en-US", { maximumFractionDigits: 2 }) + "%";
+    }
+    return String(v);
+  }
+
+  function nauLevel(value, kind) {
+    if (value === null || value === undefined || value === "") return "unverified";
+    return kind === "pct" ? nauPct(value, false) : nauFmt(value);
+  }
+
+  function nauTs(value) {
+    var v = nauDash(value);
+    if (v === "—") return v;
+    var d = new Date(v);
+    if (isNaN(d.getTime())) return String(v);
+    try {
+      return d.toLocaleString("en-US", {
+        timeZone: "America/New_York",
+        month: "short",
+        day: "numeric",
+        year: "numeric",
+        hour: "numeric",
+        minute: "2-digit"
+      }) + " ET";
+    } catch (err) {
+      return String(v);
+    }
+  }
+
+  function nauDirBand(dir) {
+    var d = String(dir || "").toUpperCase();
+    if (d === "LONG") return "green";
+    if (d === "SHORT") return "red";
+    if (d === "FLAT" || d === "PENDING") return "amber";
+    return "grey";
+  }
+
   function renderNautilus(data) {
     var card = $("nautilus-card");
     if (!card) return;
@@ -3386,26 +3479,75 @@ body.chart-modal-open { overflow: hidden; }
     if (data.note) noteBits.push(data.note);
     if (data.automation) noteBits.push(data.automation);
     if (data.mode) noteBits.push(data.mode);
+    if (data.updated) noteBits.push("Updated " + nauTs(data.updated));
     text($("nautilus-note"), noteBits.join(" · ") || "Paper / research only. Signals appear after the daily run.", "n/a");
     var body = $("nautilus-body");
     if (body) {
       body.innerHTML = "";
       if (data.health) body.appendChild(el("p", "asof-line", data.health));
+      var pr = data.paper_results;
+      if (pr && typeof pr === "object") {
+        var kpis = el("div", "nau-kpis", "");
+        function kpi(label, value) {
+          var box = el("div", "nau-kpi", "");
+          box.appendChild(el("b", "", value));
+          box.appendChild(el("span", "", label));
+          kpis.appendChild(box);
+        }
+        kpi("As of", nauTs(pr.asof));
+        kpi("Trades", nauFmt(pr.trades));
+        kpi("P&L", nauPct(pr.pnl_pct, true));
+        kpi("Win rate", nauPct(pr.win_rate, false));
+        kpi("Max DD", nauPct(pr.max_dd_pct, true));
+        body.appendChild(kpis);
+      }
       var signals = Array.isArray(data.signals) ? data.signals : [];
       if (signals.length) {
+        var wrap = el("div", "table-wrap", "");
         var table = document.createElement("table");
-        table.className = "data stack";
-        table.innerHTML = "<thead><tr><th>Symbol</th><th>Direction</th><th>Status</th></tr></thead>";
+        table.className = "data stack nautilus";
+        table.innerHTML = "<thead><tr><th>Symbol</th><th>Direction</th><th>Status</th><th>Conviction</th><th>Entry</th><th>Stop</th><th>Target</th><th>Size %</th><th>ATR</th><th>Invalidation</th><th>Updated</th><th>Reason</th></tr></thead>";
         var tb = document.createElement("tbody");
         signals.forEach(function (sig) {
+          sig = sig || {};
           var tr = document.createElement("tr");
-          tr.appendChild(el("td", "", (sig && sig.symbol) || "n/a"));
-          tr.appendChild(el("td", "", (sig && sig.direction) || "n/a"));
-          tr.appendChild(el("td", "", (sig && sig.status) || "n/a"));
+          function td(cls, label, node) {
+            var d = el("td", cls || "", "");
+            d.setAttribute("data-label", label);
+            if (typeof node === "string") d.textContent = node;
+            else if (node) d.appendChild(node);
+            tr.appendChild(d);
+            return d;
+          }
+          td("nau-symbol", "Symbol", sig.symbol || "—");
+          var dir = sig.direction || "—";
+          var dirCell = td("nau-dir", "Direction", "");
+          if (dir === "—") dirCell.textContent = "—";
+          else dirCell.appendChild(pill(nauDirBand(dir), dir));
+          td("nau-status", "Status", sig.status || "—");
+          td("nau-conv", "Conviction", nauFmt(sig.conviction));
+          function levelCell(cls, label, value, kind) {
+            var shown = nauLevel(value, kind);
+            var cell = td(cls, label, shown);
+            if (shown === "unverified") cell.className = (cell.className ? cell.className + " " : "") + "nau-unverified";
+            return cell;
+          }
+          levelCell("nau-entry", "Entry", sig.entry);
+          levelCell("nau-stop", "Stop", sig.stop);
+          levelCell("nau-target", "Target", sig.target);
+          levelCell("nau-size", "Size %", sig.size_pct, "pct");
+          var atrShown = (sig.atr14 === null || sig.atr14 === undefined || sig.atr14 === "") ? "—" : nauFmt(sig.atr14);
+          td("nau-atr", "ATR", atrShown);
+          td("nau-inval", "Invalidation", (sig.invalidation === null || sig.invalidation === undefined || sig.invalidation === "") ? "—" : String(sig.invalidation));
+          td("nau-updated", "Updated", nauTs(sig.price_asof || sig.updated || sig.timestamp));
+          var reason = (sig.reason === null || sig.reason === undefined || sig.reason === "") ? "—" : String(sig.reason);
+          var reasonCell = td("nau-reason", "Reason", reason);
+          if (reason === "—") reasonCell.className = (reasonCell.className ? reasonCell.className + " " : "") + "nau-unverified";
           tb.appendChild(tr);
         });
         table.appendChild(tb);
-        body.appendChild(table);
+        wrap.appendChild(table);
+        body.appendChild(wrap);
       }
       if (data.repo) {
         var a = document.createElement("a");
@@ -3416,8 +3558,7 @@ body.chart-modal-open { overflow: hidden; }
       }
     }
     var details = $("nautilus-details");
-    var hasActive = Array.isArray(data.signals) && data.signals.some(function (s) { return s && s.active; });
-    if (details) details.open = !!hasActive;
+    if (details) details.open = true;
   }
 
   function syncOptionalNav(data) {
