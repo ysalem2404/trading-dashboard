@@ -26525,11 +26525,11 @@
     }
   },
   "nautilus": {
-    "status": "fresh paper signals (priced Dec 4 close); backtest smoke-tested",
+    "status": "fresh trade-prep signals (priced Dec 4 close); backtest smoke-tested",
     "updated": "2026-12-05T23:50:46-05:00",
-    "health": "Runner fixed on nautilus_trader 1.231.0 (72c37fc); smoke backtest passes, 0 trades; order/fill paths and paper venue unverified.",
-    "note": "Equities priced at the Fri Dec 4 close, BTC/ETH at live spot (Sat Dec 5, ~11:49 PM ET). 1 LONG (LMT), 8 FLAT after the Dec 4 AI/tech and crypto sell-off; stops/targets use 1.5x/3x ATR14, size = max 5% x conviction. Weekday 9:00 AM and 4:30 PM ET routines missed Dec 3-4 (usage limit); next scheduled run Mon Dec 7. Research/paper only; no orders placed.",
-    "mode": "paper / research",
+    "health": "Runner fixed on nautilus_trader 1.231.0 (72c37fc); smoke backtest passes, 0 trades; order/fill paths and live venue unverified.",
+    "note": "Decision support for trades Yasser places manually; nothing auto-executes. Equities priced at the Fri Dec 4 close, BTC/ETH at live spot (Sat Dec 5, ~11:49 PM ET). 1 LONG (LMT), 8 FLAT after the Dec 4 AI/tech and crypto sell-off; stops/targets use 1.5x/3x ATR14, size = max 5% x conviction. Weekday 9:00 AM and 4:30 PM ET routines missed Dec 3-4 (usage limit); next scheduled run Mon Dec 7. Backtests validate the setups.",
+    "mode": "decision support - manual execution by Yasser; nothing auto-executed",
     "repo": "https://github.com/ysalem2404/nautilus-integration",
     "automation": "Weekdays 09:00 and 16:30 America/New_York",
     "signals": [
