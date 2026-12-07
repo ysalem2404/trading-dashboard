@@ -7,7 +7,7 @@
     "date_label": "Mon Dec 7, 2026",
     "generated": "2026-12-07T09:14:07",
     "generated_label": "Mon Dec 7, 2026, 9:14 AM ET",
-    "exported_at": "Mon Dec 7, 2026, 12:14 PM ET",
+    "exported_at": "Mon Dec 7, 2026, 2:16 PM ET",
     "headline": "Risk-off regime (-0.37); the portfolio scores 60.8/100, mode IMPROVE (-0.1 vs prior); 6 red and 10 amber flags, alert; top discovery DOCU (+15.1%). Judge score 60.8/100 is on scored holdings only. Cash and FXNAX are held and are not in that average.",
     "disclaimer": "Decision support for trades you place manually. Nothing is auto-executed.",
     "footer_disclaimer": "Decision support for trades you place manually. Nothing is auto-executed. You decide and place every trade. Not financial advice.",
@@ -4858,7 +4858,7 @@
   },
   "opportunity_board": {
     "asof": "2026-12-07",
-    "generated": "2026-12-07T12:14:19",
+    "generated": "2026-12-07T14:16:45",
     "weights": {
       "insider": 0.4,
       "edge_discovery": 0.35,
@@ -5834,7 +5834,7 @@
   },
   "from_scratch": {
     "asof": "2026-12-07",
-    "generated": "2026-12-07T12:14:24",
+    "generated": "2026-12-07T14:16:49",
     "title": "From-Scratch Portfolios (UTMA + SEP-IRA)",
     "disclaimer": "Research/paper only. Not financial advice.",
     "method": {
@@ -9886,7 +9886,7 @@
   },
   "congress": {
     "available": true,
-    "generated": "2026-12-07T12:14:26",
+    "generated": "2026-12-07T14:16:51",
     "ref_date": "2026-12-07",
     "source": "House Clerk PTR PDFs + Senate eFD (congress/trades.csv knowledge base)",
     "kpis": {
