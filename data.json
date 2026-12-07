@@ -7,7 +7,7 @@
     "date_label": "Mon Dec 7, 2026",
     "generated": "2026-12-07T09:14:07",
     "generated_label": "Mon Dec 7, 2026, 9:14 AM ET",
-    "exported_at": "Mon Dec 7, 2026, 4:50 PM ET",
+    "exported_at": "Mon Dec 7, 2026, 4:56 PM ET",
     "headline": "Risk-off regime (-0.37); the portfolio scores 60.8/100, mode IMPROVE (-0.1 vs prior); 6 red and 10 amber flags, alert; top discovery DOCU (+15.1%). Judge score 60.8/100 is on scored holdings only. Cash and FXNAX are held and are not in that average.",
     "disclaimer": "Decision support for trades you place manually. Nothing is auto-executed.",
     "footer_disclaimer": "Decision support for trades you place manually. Nothing is auto-executed. You decide and place every trade. Not financial advice.",
@@ -4861,7 +4861,7 @@
   },
   "opportunity_board": {
     "asof": "2026-12-07",
-    "generated": "2026-12-07T16:50:49",
+    "generated": "2026-12-07T16:56:02",
     "weights": {
       "insider": 0.4,
       "edge_discovery": 0.35,
@@ -4876,10 +4876,10 @@
       "layer_hits": {
         "insider": 80,
         "edge": 51,
-        "x": 0
+        "x": 1
       }
     },
-    "x_pulse_quiet": true,
+    "x_pulse_quiet": false,
     "opportunities": [
       {
         "ticker": "APLD",
@@ -5597,9 +5597,9 @@
     }
   },
   "x_pulse": {
-    "asof": "2026-12-05",
-    "generated": "2026-12-05T23:53:56",
-    "quiet": true,
+    "asof": "2026-12-07",
+    "generated": "2026-12-07T16:56:02",
+    "quiet": false,
     "source": "X public posts via x MCP (search_posts_all, get_posts_counts_recent)",
     "method": {
       "velocity": "last full UTC day count / mean of 5 prior full UTC days; query = ticker + buy/add/watch intent phrases, -retweets, -spam terms (X strips '$' so cashtag operator unavailable; raw counts include some spam)",
@@ -5609,38 +5609,247 @@
         "crowding_v": 3.5
       },
       "tickers_checked": 15,
-      "posts_sampled": 72,
-      "x_calls": 19
+      "posts_sampled": 74,
+      "x_calls": 36
     },
-    "headline": "Quiet: no ticker cleared v>=2.0 with >=3 quality authors.",
-    "material": [],
+    "headline": "1 name(s) cleared v>=2.0 with >=3 quality authors: TSLA 2.78x",
+    "material": [
+      {
+        "ticker": "TSLA",
+        "name": "TSLA",
+        "velocity": 2.78,
+        "count_24h": 778,
+        "avg_7d_daily": 279.4,
+        "daily_counts": [
+          437,
+          349,
+          340,
+          324,
+          172,
+          212,
+          778
+        ],
+        "sample_posts": 10,
+        "spam_posts_in_sample": 3,
+        "quality_authors": 7,
+        "universe_ok": true,
+        "overlap": "Holding / Listed",
+        "ret1d": -0.1036,
+        "ret5d": -0.1102,
+        "relvol": 2.27,
+        "judge": 36.4,
+        "read": "Bearish / Risk",
+        "x_score": -0.65,
+        "gate_velocity": true,
+        "gate_authors": true,
+        "snippet": "The 14 biggest dip-buying opportunities in the entire stock market right now!\n\n1. $SNDK | $90 now, $180 target\n2. $NVDA | $131 now, $190 target\n3. $META | $645 now, $856 target\n4. $AAPL | $350 now, $380 target\n5. $TSLA | $362 now, $500 targ",
+        "post_url": "https://x.com/guaguaaiwo/status/2130054262004896054",
+        "post_author": "guaguaaiwo",
+        "post_followers": 8471,
+        "post_likes": 0
+      }
+    ],
     "watch_chatter": [
       {
-        "ticker": "ITA",
-        "name": "ITA",
-        "velocity": 1.11,
-        "count_24h": 10,
-        "avg_7d_daily": 9.0,
+        "ticker": "RKLB",
+        "name": "RKLB",
+        "velocity": 1.69,
+        "count_24h": 153,
+        "avg_7d_daily": 90.4,
         "daily_counts": [
-          12,
-          13,
-          12,
-          8,
-          7,
-          5,
-          10,
-          0
+          59,
+          102,
+          124,
+          91,
+          81,
+          54,
+          153
         ],
-        "sample_posts": 0,
-        "spam_posts_in_sample": 0,
+        "sample_posts": 13,
+        "spam_posts_in_sample": 11,
+        "quality_authors": 2,
+        "universe_ok": true,
+        "overlap": "Holding / Listed",
+        "ret1d": -0.0257,
+        "ret5d": 0.0041,
+        "relvol": 0.64,
+        "judge": 32.3,
+        "read": "Bearish / Risk",
+        "x_score": 0.0,
+        "gate_velocity": false,
+        "gate_authors": false,
+        "snippet": "3 SPACE STOCKS I'M WATCHING:\n\n1. $RKLB \u2014 Rocket Lab\nLaunch services: Rocket launches, satellite deployment and space systems.\n2. $ASTS \u2014 AST SpaceMobile\nSatellite communications: Developing direct-to-device connectivity through space-based ",
+        "post_url": "https://x.com/picop51/status/2130036689397797216",
+        "post_author": "picop51",
+        "post_followers": 336,
+        "post_likes": 0,
+        "gate_note": "below gate: v<2.0"
+      },
+      {
+        "ticker": "PLTR",
+        "name": "PLTR",
+        "velocity": 1.51,
+        "count_24h": 226,
+        "avg_7d_daily": 149.4,
+        "daily_counts": [
+          153,
+          187,
+          180,
+          146,
+          126,
+          108,
+          226
+        ],
+        "sample_posts": 5,
+        "spam_posts_in_sample": 4,
+        "quality_authors": 1,
+        "universe_ok": true,
+        "overlap": "Holding / Listed",
+        "ret1d": -0.002,
+        "ret5d": 0.0545,
+        "relvol": 0.68,
+        "judge": 67.0,
+        "read": "Early Watch",
+        "x_score": 0.0,
+        "gate_velocity": false,
+        "gate_authors": false,
+        "snippet": "My SECRET is having a watchlist for each sector to catch rotations EARLY\n\nDefense: $PLTR $KTOS $AVAV\n\nDrones: $ONDS $DPRO $UMAC\n\nRobotics: $OUST $SYM $TSLA\n\nSpace: $ASTS $RKLB $RDW $LUNR\n\nQuantum: $IONQ $QBTS $RGTI\n\nNuclear: $OKLO\n\nFintech:",
+        "post_url": "https://x.com/ScalpSpirit/status/2130054129456136535",
+        "post_author": "ScalpSpirit",
+        "post_followers": 244,
+        "post_likes": 0,
+        "gate_note": "below gate: v<2.0"
+      },
+      {
+        "ticker": "NVDA",
+        "name": "NVDA",
+        "velocity": 1.48,
+        "count_24h": 1782,
+        "avg_7d_daily": 1205.0,
+        "daily_counts": [
+          1571,
+          1239,
+          1173,
+          1468,
+          979,
+          1166,
+          1782
+        ],
+        "sample_posts": 21,
+        "spam_posts_in_sample": 10,
+        "quality_authors": 11,
+        "universe_ok": true,
+        "overlap": "Holding / Listed",
+        "ret1d": -0.0572,
+        "ret5d": -0.1421,
+        "relvol": 0.85,
+        "judge": 65.0,
+        "read": "Bearish / Risk",
+        "x_score": 0.0,
+        "gate_velocity": false,
+        "gate_authors": true,
+        "snippet": "1. $NVDA : Al computing demand. Watch earnings growth, competition, and customer spending.  2)\n\n2. $MU : Al memory demand. Watch margins and the memory cycle.\n\n3. $SOFI : Growing membership and profitability. Watch credit quality.\n\n4. $NBIS",
+        "post_url": "https://x.com/Texas_Breeze13/status/2130031558283215031",
+        "post_author": "Texas_Breeze13",
+        "post_followers": 1002,
+        "post_likes": 9,
+        "gate_note": "below gate: v<2.0"
+      },
+      {
+        "ticker": "SCHD",
+        "name": "SCHD",
+        "velocity": 1.38,
+        "count_24h": 32,
+        "avg_7d_daily": 23.2,
+        "daily_counts": [
+          18,
+          21,
+          27,
+          30,
+          12,
+          26,
+          32
+        ],
+        "sample_posts": 4,
+        "spam_posts_in_sample": 1,
+        "quality_authors": 3,
+        "universe_ok": true,
+        "overlap": "Holding / Listed",
+        "ret1d": -0.0067,
+        "ret5d": 0.0008,
+        "relvol": 1.03,
+        "judge": null,
+        "read": "Early Watch",
+        "x_score": 0.0,
+        "gate_velocity": false,
+        "gate_authors": true,
+        "snippet": "The Most Undervalued Dividend Stocks We Are Buying For 2027 $SCHD #investing #economy #stockmarket https://t.co/d10mZZB8Wy",
+        "post_url": "https://x.com/SeekingAlpha/status/2130057283157831846",
+        "post_author": "SeekingAlpha",
+        "post_followers": 351815,
+        "post_likes": 0,
+        "gate_note": "below gate: v<2.0"
+      },
+      {
+        "ticker": "ASTS",
+        "name": "ASTS",
+        "velocity": 1.32,
+        "count_24h": 95,
+        "avg_7d_daily": 72.0,
+        "daily_counts": [
+          61,
+          96,
+          76,
+          70,
+          64,
+          54,
+          95
+        ],
+        "sample_posts": 9,
+        "spam_posts_in_sample": 5,
+        "quality_authors": 3,
+        "universe_ok": true,
+        "overlap": "Holding / Listed",
+        "ret1d": -0.0376,
+        "ret5d": -0.0595,
+        "relvol": 0.5,
+        "judge": 29.1,
+        "read": "Bearish / Risk",
+        "x_score": 0.0,
+        "gate_velocity": false,
+        "gate_authors": true,
+        "snippet": "The $ASTS investor community is now open! \ud83d\ude80\nHolding or just watching? Come join us to connect with fellow investors, share research, and stay updated on $ASTS.\n\ud83d\udc49 Join: https://t.co/iIjYiFrkri\nClick the link and send \"8\" to join. https://t.c",
+        "post_url": "https://x.com/Cap_Shield75/status/2130032751923605694",
+        "post_author": "Cap_Shield75",
+        "post_followers": 1371,
+        "post_likes": 2,
+        "gate_note": "below gate: v<2.0"
+      },
+      {
+        "ticker": "CRWD",
+        "name": "CRWD",
+        "velocity": 1.23,
+        "count_24h": 161,
+        "avg_7d_daily": 130.6,
+        "daily_counts": [
+          95,
+          84,
+          211,
+          146,
+          96,
+          116,
+          161
+        ],
+        "sample_posts": 2,
+        "spam_posts_in_sample": 2,
         "quality_authors": 0,
         "universe_ok": true,
         "overlap": "Holding / Listed",
-        "ret1d": -0.0077,
-        "ret5d": 0.0399,
-        "relvol": 1.05,
+        "ret1d": -0.0817,
+        "ret5d": 0.0435,
+        "relvol": 1.08,
         "judge": null,
-        "read": "Early Watch",
+        "read": "Bearish / Risk",
         "x_score": 0.0,
         "gate_velocity": false,
         "gate_authors": false,
@@ -5650,186 +5859,6 @@
         "post_followers": null,
         "post_likes": null,
         "gate_note": "below gate: v<2.0"
-      },
-      {
-        "ticker": "ASTS",
-        "name": "ASTS",
-        "velocity": 1.09,
-        "count_24h": 59,
-        "avg_7d_daily": 54.2,
-        "daily_counts": [
-          39,
-          61,
-          50,
-          67,
-          47,
-          46,
-          59,
-          6
-        ],
-        "sample_posts": 9,
-        "spam_posts_in_sample": 3,
-        "quality_authors": 6,
-        "universe_ok": true,
-        "overlap": "Holding / Listed",
-        "ret1d": -0.0806,
-        "ret5d": 0.0406,
-        "relvol": 0.66,
-        "judge": 29.1,
-        "read": "Bearish / Risk",
-        "x_score": 0.0,
-        "gate_velocity": false,
-        "gate_authors": true,
-        "snippet": "Current market thoughts \ud83d\udc40\n\nA very solid week, and we're seeing a nice pullback today which looks rather healthy.\n\nI have no concerns as this is likely subwave 2 playing out.\n\nI'll repeat myself. \n\nI'm dollar cost averaging into $NBIS, $ASTS",
-        "post_url": "https://x.com/EchoAnalysis/status/2128877674110107706",
-        "post_author": "EchoAnalysis",
-        "post_followers": 37946,
-        "post_likes": 381,
-        "gate_note": "below gate: v<2.0"
-      },
-      {
-        "ticker": "RKLB",
-        "name": "RKLB",
-        "velocity": 1.08,
-        "count_24h": 71,
-        "avg_7d_daily": 66.0,
-        "daily_counts": [
-          55,
-          64,
-          50,
-          70,
-          85,
-          61,
-          71,
-          12
-        ],
-        "sample_posts": 12,
-        "spam_posts_in_sample": 5,
-        "quality_authors": 6,
-        "universe_ok": true,
-        "overlap": "Holding / Listed",
-        "ret1d": -0.0698,
-        "ret5d": 0.0993,
-        "relvol": 0.63,
-        "judge": 32.3,
-        "read": "Bearish / Risk",
-        "x_score": 0.0,
-        "gate_velocity": false,
-        "gate_authors": true,
-        "snippet": "Watchlist for Thursday, 12/3\n\n$PLTR\n$TSLA\n$RKLB\n$DELL\n$BE\n$NBIS\n\nCaught $TSLA for 30\u201340%. $RKLB chopped and finished flat.\n\nThat selloff into the close looks like another buying opportunity. Futures are already green.\n\nPrice action has clea",
-        "post_url": "https://x.com/enrichtrades/status/2128338153211625511",
-        "post_author": "enrichtrades",
-        "post_followers": 37494,
-        "post_likes": 57,
-        "gate_note": "below gate: v<2.0"
-      },
-      {
-        "ticker": "LMT",
-        "name": "LMT",
-        "velocity": 1.06,
-        "count_24h": 10,
-        "avg_7d_daily": 9.4,
-        "daily_counts": [
-          4,
-          5,
-          11,
-          10,
-          7,
-          14,
-          10,
-          1
-        ],
-        "sample_posts": 2,
-        "spam_posts_in_sample": 1,
-        "quality_authors": 1,
-        "universe_ok": true,
-        "overlap": "Holding / Listed",
-        "ret1d": 0.0143,
-        "ret5d": 0.035,
-        "relvol": 0.78,
-        "judge": 69.4,
-        "read": "Confirming",
-        "x_score": 0.0,
-        "gate_velocity": false,
-        "gate_authors": false,
-        "snippet": "@MMMTwealth Safety stocks on my list as growth and AI get hit: \n$LMT - Lockheed Martin\n$LLY - Eli Lilly \n$SPOT - Spotify\n$GDX - VanEck Gold Miners",
-        "post_url": "https://x.com/InFoTheLongTerm/status/2128929383125774337",
-        "post_author": "InFoTheLongTerm",
-        "post_followers": 505,
-        "post_likes": 0,
-        "gate_note": "below gate: v<2.0"
-      },
-      {
-        "ticker": "INTC",
-        "name": "INTC",
-        "velocity": 1.02,
-        "count_24h": 89,
-        "avg_7d_daily": 87.4,
-        "daily_counts": [
-          37,
-          76,
-          96,
-          78,
-          102,
-          85,
-          89,
-          10
-        ],
-        "sample_posts": 10,
-        "spam_posts_in_sample": 4,
-        "quality_authors": 5,
-        "universe_ok": true,
-        "overlap": "Holding / Listed",
-        "ret1d": -0.0722,
-        "ret5d": 0.0193,
-        "relvol": 0.85,
-        "judge": 42.4,
-        "read": "Bearish / Risk",
-        "x_score": 0.0,
-        "gate_velocity": false,
-        "gate_authors": true,
-        "snippet": "We\u2019re in the middle of a real AI supercycle.  \nMost people are still chasing chips that already corrected hard.\n\nPhase already passed** (from highs):  \nSemiconductors: $NVDA -38% \u00b7 $AMD -30%+ \u00b7 $INTC -57% \u00b7 $ARM -61%\n\nRotating now:  \nHBM + ",
-        "post_url": "https://x.com/b_brito/status/2129046837097296206",
-        "post_author": "b_brito",
-        "post_followers": 4256,
-        "post_likes": 10,
-        "gate_note": "below gate: v<2.0"
-      },
-      {
-        "ticker": "XLV",
-        "name": "XLV",
-        "velocity": 0.97,
-        "count_24h": 13,
-        "avg_7d_daily": 13.4,
-        "daily_counts": [
-          10,
-          9,
-          12,
-          11,
-          17,
-          18,
-          13,
-          1
-        ],
-        "sample_posts": 6,
-        "spam_posts_in_sample": 0,
-        "quality_authors": 4,
-        "universe_ok": true,
-        "overlap": "Holding / Listed",
-        "ret1d": 0.0157,
-        "ret5d": 0.0064,
-        "relvol": 0.85,
-        "judge": null,
-        "read": "Confirming",
-        "x_score": 0.0,
-        "gate_velocity": false,
-        "gate_authors": true,
-        "snippet": "AI STOCKS ARE CRACKING. THE MARKET IS ROTATING.\n\nSemiconductors are losing momentum while healthcare, energy and small caps show relative strength.\n\nTHURSDAY TRADE / FADE MAP \u2022 DEC 03\n\n\ud83d\udfe2 TRADE\n$SNOW $FIVE $AMGN $LLY $XLV $XLE $IWM\n\ud83d\udd34 FADE\n$N",
-        "post_url": "https://x.com/TMA_MarketIntel/status/2128318986916114568",
-        "post_author": "TMA_MarketIntel",
-        "post_followers": 2726,
-        "post_likes": 1,
-        "gate_note": "below gate: v<2.0"
       }
     ],
     "disclaimer": "Research/paper only. Not financial advice.",
@@ -5837,7 +5866,7 @@
   },
   "from_scratch": {
     "asof": "2026-12-07",
-    "generated": "2026-12-07T16:50:53",
+    "generated": "2026-12-07T16:56:05",
     "title": "From-Scratch Portfolios (UTMA + SEP-IRA)",
     "disclaimer": "Research/paper only. Not financial advice.",
     "method": {
@@ -5981,7 +6010,7 @@
       "layer_dates": {
         "opportunity_board": "2026-12-07",
         "insiders": "2026-12-07",
-        "x_pulse": "2026-12-05"
+        "x_pulse": "2026-12-07"
       },
       "horizon_rules": {
         "bond/cash": "Annual / Long-Term Holding",
@@ -7311,14 +7340,12 @@
             "signals": {
               "tailwind": [],
               "headwind": [],
-              "info": [
-                "X chatter 0.97x (below 2.0x gate)"
-              ],
+              "info": [],
               "crowded": false
             },
             "pill": {
               "tone": "grey",
-              "text": "X chatter 0.97x (below 2.0x gate)"
+              "text": "Neutral - no live signal"
             },
             "thesis": "Healthcare diversifier (low correlation to the AI cluster): Judge 64.0 (heroic); 1Y +22.4%, vol 17%.",
             "sustainability": "Thesis expected to hold ~12 months; rebalance/exit if it closes below its 200-day average ($161.44, last $185.29) for 10 sessions or Judge falls below 54.",
@@ -9233,12 +9260,14 @@
             "signals": {
               "tailwind": [],
               "headwind": [],
-              "info": [],
+              "info": [
+                "X chatter 1.38x (below 2.0x gate)"
+              ],
               "crowded": false
             },
             "pill": {
               "tone": "grey",
-              "text": "Neutral - no live signal"
+              "text": "X chatter 1.38x (below 2.0x gate)"
             },
             "thesis": "Dividend-growth income equity: Judge 61.5 (stretched); 1Y +33.2%, vol 12%.",
             "sustainability": "Thesis expected to hold ~12 months; rebalance/exit if it closes below its 200-day average ($32.66, last $35.72) for 10 sessions or Judge falls below 52.",
@@ -9338,14 +9367,12 @@
             "signals": {
               "tailwind": [],
               "headwind": [],
-              "info": [
-                "X chatter 0.97x (below 2.0x gate)"
-              ],
+              "info": [],
               "crowded": false
             },
             "pill": {
               "tone": "grey",
-              "text": "X chatter 0.97x (below 2.0x gate)"
+              "text": "Neutral - no live signal"
             },
             "thesis": "Healthcare diversifier (low correlation to the AI cluster): Judge 64.0 (heroic); 1Y +22.4%, vol 17%.",
             "sustainability": "Thesis expected to hold ~12 months; rebalance/exit if it closes below its 200-day average ($161.44, last $185.29) for 10 sessions or Judge falls below 54.",
@@ -9499,14 +9526,12 @@
             "signals": {
               "tailwind": [],
               "headwind": [],
-              "info": [
-                "X chatter 1.06x (below 2.0x gate)"
-              ],
+              "info": [],
               "crowded": false
             },
             "pill": {
               "tone": "grey",
-              "text": "X chatter 1.06x (below 2.0x gate)"
+              "text": "Neutral - no live signal"
             },
             "thesis": "Quality compounder (Defense & aviation): Judge 72.0 (roughly fair); quality WATCH; 1Y +42.0%, vol 31%.",
             "sustainability": "Thesis expected to hold ~12 months; rebalance/exit if it closes below its 200-day average ($559.06, last $621.79) for 10 sessions or Judge falls below 62.",
@@ -9875,7 +9900,7 @@
   },
   "congress": {
     "available": true,
-    "generated": "2026-12-07T16:50:55",
+    "generated": "2026-12-07T16:56:07",
     "ref_date": "2026-12-07",
     "source": "House Clerk PTR PDFs + Senate eFD (congress/trades.csv knowledge base)",
     "kpis": {
@@ -11332,7 +11357,7 @@
           "H-Foreign Affairs"
         ],
         "ticker": "CACI",
-        "name": "CACI International, Inc. Class A Common Stock",
+        "name": "CACI International, Inc.",
         "side": "Sell",
         "asset_type": "ST",
         "amount_range": "$1,001 - $15,000",
@@ -24683,7 +24708,7 @@
           "H-Education & Workforce"
         ],
         "ticker": "CACI",
-        "name": "CACI",
+        "name": "CACI International, Inc.",
         "side": "Buy",
         "asset_type": "ST",
         "amount_range": "$15,001 - $50,000",
@@ -25585,7 +25610,7 @@
           "H-Small Business"
         ],
         "ticker": "DECK",
-        "name": "DECK",
+        "name": "Deckers Outdoor Corporation",
         "side": "Sell",
         "asset_type": "ST",
         "amount_range": "$1,001 - $15,000",
@@ -26211,7 +26236,7 @@
   "bluf": {
     "opportunity_board": {
       "what": "All 15 board names are single-layer, so this is a watch-list of single catalysts, not confirmed convergence. The lead, APLD (+50), rests on insider alone. Held/paper-book names on the board: PANW.",
-      "caveat": "Board leans on Form 4 (80 insider vs 51 edge vs 0 X hits), so it inherits insider-data quirks (lag, option exercises, small-dollar/high-% sales); X contributes almost nothing today and Muse is only a context multiplier, not an independent vote.",
+      "caveat": "Board leans on Form 4 (80 insider vs 51 edge vs 1 X hits), so it inherits insider-data quirks (lag, option exercises, small-dollar/high-% sales); X contributes almost nothing today and Muse is only a context multiplier, not an independent vote.",
       "trigger": "Strengthens: a second layer on APLD (Edge score or X velocity \u22652.0\u00d7) or a close above its 50-day on \u22651.5\u00d7 volume. Weakens: follow-on insider selling at PANW-type red flags or APLD losing its 200-day; any layer flipping sign puts it in Conflicts.",
       "basis": [
         "asof 2026-12-07",
@@ -26228,10 +26253,13 @@
       ]
     },
     "x_pulse": {
-      "what": "Nothing cleared the velocity gate: chatter is at baseline, which is a non-signal rather than a bearish one.",
-      "caveat": "Only 15 tickers were sampled via public X posts (X strips cashtags), so a quiet board means no confirmed spike among them, not none elsewhere.",
-      "trigger": "Strengthens: a name reaching \u22652.0\u00d7 velocity with \u22653 independent quality authors. Weakens: velocity driven by one account or promo spam.",
-      "basis": []
+      "what": "TSLA velocity 2.78\u00d7 is backed by identifiable catalyst posts; price read is \u201cBearish / Risk\u201d (1d -10.4%, 5d -11.0%).",
+      "caveat": "3/10 sampled posts were spam and only 7 quality authors passed (gate is 3), so the spike clears the gate narrowly; only 15 tickers were checked and counts exclude the cashtag operator.",
+      "trigger": "Strengthens: velocity holding \u22652\u00d7 for a 2nd day with \u22655 quality authors and relative volume \u22651.5\u00d7 (now 2.27\u00d7). Weakens: velocity back under 1.5\u00d7 tomorrow, or velocity >3.5\u00d7 with price extended (crowding).",
+      "basis": [
+        "1 material",
+        "asof 2026-12-07"
+      ]
     },
     "from_scratch": {
       "utma": {
