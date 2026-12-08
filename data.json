@@ -7,7 +7,7 @@
     "date_label": "Tue Dec 8, 2026",
     "generated": "2026-12-08T09:14:38",
     "generated_label": "Tue Dec 8, 2026, 9:14 AM ET",
-    "exported_at": "Tue Dec 8, 2026, 10:15 AM ET",
+    "exported_at": "Tue Dec 8, 2026, 12:16 PM ET",
     "headline": "Risk-off regime (-0.45); the portfolio scores 61.2/100, mode IMPROVE (+0.3 vs prior); 3 red and 16 amber flags, alert; top discovery BHF (-18.3%). Judge score 61.2/100 is on scored holdings only. Cash and FXNAX are held and are not in that average.",
     "disclaimer": "Decision support for trades you place manually. Nothing is auto-executed.",
     "footer_disclaimer": "Decision support for trades you place manually. Nothing is auto-executed. You decide and place every trade. Not financial advice.",
@@ -4874,7 +4874,7 @@
   },
   "opportunity_board": {
     "asof": "2026-12-08",
-    "generated": "2026-12-08T10:15:03",
+    "generated": "2026-12-08T12:16:47",
     "weights": {
       "insider": 0.4,
       "edge_discovery": 0.35,
@@ -4885,10 +4885,10 @@
     "counts": {
       "opportunities": 10,
       "red_flags": 5,
-      "conflicts": 1,
+      "conflicts": 0,
       "layer_hits": {
         "insider": 85,
-        "edge": 58,
+        "edge": 54,
         "x": 1
       }
     },
@@ -4982,7 +4982,7 @@
         "valuation_band": "amber",
         "valuation_drivers": [
           "PEG 3.92 (Yahoo) \u2192 Overvalued",
-          "fwd P/E 15.2 vs list sector median 23.7 (-36%) \u2192 Undervalued",
+          "fwd P/E 15.2 vs list sector median 19.4 (-22%) \u2192 Undervalued",
           "Judge priced-in: stretched \u2192 Fair"
         ]
       },
@@ -5028,7 +5028,7 @@
         "valuation_band": "green",
         "valuation_drivers": [
           "PEG 0.12 (Yahoo) \u2192 Undervalued",
-          "fwd P/E 6.6 vs list sector median 23.7 (-72%) \u2192 Undervalued",
+          "fwd P/E 6.6 vs list sector median 19.4 (-66%) \u2192 Undervalued",
           "Judge priced-in: roughly fair \u2192 Fair"
         ]
       },
@@ -5346,7 +5346,7 @@
         "valuation_band": "green",
         "valuation_drivers": [
           "PEG 0.70 (Yahoo) \u2192 Undervalued",
-          "fwd P/E 14.7 vs list sector median 23.7 (-38%) \u2192 Undervalued",
+          "fwd P/E 14.7 vs list sector median 19.4 (-25%) \u2192 Undervalued",
           "Judge priced-in unavailable"
         ]
       }
@@ -5394,7 +5394,7 @@
         "valuation_band": "red",
         "valuation_drivers": [
           "PEG 15.47 (Yahoo) \u2192 Overvalued",
-          "fwd P/E 92.4 vs list sector median 23.7 (+290%) \u2192 Overvalued",
+          "fwd P/E 92.4 vs list sector median 19.4 (+375%) \u2192 Overvalued",
           "Judge priced-in: stretched \u2192 Fair"
         ]
       },
@@ -5440,7 +5440,7 @@
         "valuation_band": "red",
         "valuation_drivers": [
           "PEG 3.92 (Yahoo) \u2192 Overvalued",
-          "fwd P/E 33.0 vs list sector median 23.7 (+39%) \u2192 Overvalued",
+          "fwd P/E 33.0 vs list sector median 19.4 (+70%) \u2192 Overvalued",
           "Judge priced-in: heroic \u2192 Overvalued"
         ]
       },
@@ -5574,71 +5574,24 @@
         "peg_display": "2.28",
         "is_etf": false,
         "is_crypto": false,
-        "valuation": "Fair",
-        "valuation_band": "amber",
+        "valuation": "Overvalued",
+        "valuation_band": "red",
         "valuation_drivers": [
           "PEG 2.28 (Yahoo) \u2192 Overvalued",
-          "fwd P/E 23.7 vs list sector median 23.7 (+0%) \u2192 Fair",
+          "fwd P/E 23.7 vs list sector median 19.4 (+22%) \u2192 Overvalued",
           "Judge priced-in: roughly fair \u2192 Fair"
         ]
       }
     ],
-    "conflicts": [
-      {
-        "ticker": "DDOG",
-        "name": "Datadog, Inc.",
-        "tag": "conflict",
-        "label": "Conflict / Watch",
-        "agreement": "conflict",
-        "layers": {
-          "insider": true,
-          "edge": true,
-          "x": false,
-          "muse": true
-        },
-        "i": -0.6,
-        "e": 0.45,
-        "x": 0.0,
-        "m": 1.0,
-        "raw_dir": -8.25,
-        "A": 0.65,
-        "board_score": -15.4,
-        "k": 2,
-        "is_holding": false,
-        "is_black_horse": true,
-        "muse_context": [
-          "Black Horse",
-          "Muse theme/watchlist"
-        ],
-        "sec_url": "https://www.sec.gov/Archives/edgar/data/1561550/000156155026000357/0001561550-26-000357-index.html",
-        "reason": "Insider: unscheduled sale $4.64M | Edge: midday scan: DDOG up +9.22% (premarket/intraday move), z=+2.4",
-        "price": 189.96,
-        "price_display": "$189.96",
-        "pe": 263.83,
-        "pe_forward": 59.57,
-        "pe_display": "263.8",
-        "peg": 6.01,
-        "peg_source": "pegRatio",
-        "peg_display": "6.01",
-        "is_etf": false,
-        "is_crypto": false,
-        "valuation": "Overvalued",
-        "valuation_band": "red",
-        "valuation_drivers": [
-          "PEG 6.01 (Yahoo) \u2192 Overvalued",
-          "fwd P/E 59.6 vs list sector median 23.7 (+151%) \u2192 Overvalued",
-          "Judge priced-in: stretched \u2192 Fair"
-        ]
-      }
-    ],
+    "conflicts": [],
     "disclaimer": "Research/paper only. Not financial advice.",
     "available": true,
-    "valuation_asof": "2026-12-08",
-    "valuation_asof_label": "Tue Dec 8, 2026 close",
+    "valuation_asof": "2026-12-07",
+    "valuation_asof_label": "Mon Dec 7, 2026 close",
     "valuation_rule": "Valuation is a majority vote of three signals: (1) PEG \u2014 under 1.0 Undervalued, 1.0-2.0 Fair, over 2.0 Overvalued; (2) forward P/E versus the sector median of this list, or the SPDR sector ETF if fewer than 3 peers \u2014 more than 20% cheaper Undervalued, within 20% Fair, more than 20% richer Overvalued; (3) the latest Judge priced-in label \u2014 priced for less than history favors Undervalued, roughly fair or stretched is Fair, heroic favors Overvalued. Ties go to Fair. Two or more missing inputs read as Insufficient data. Hover a status to see which signals drove the call. ETFs show fund P/E when published and PEG as n/a. Negative earnings show NM. Crypto shows n/a for P/E and PEG and a status of N/A (crypto). Decision support for trades you place manually. Not financial advice.",
     "valuation_counts": {
       "Undervalued": 2,
-      "Fair": 6,
+      "Fair": 5,
       "Overvalued": 3,
       "Insufficient data": 5,
       "N/A (crypto)": 0
@@ -5650,12 +5603,9 @@
         "Undervalued": 2
       },
       "red_flags": {
-        "Overvalued": 2,
-        "Fair": 2,
+        "Overvalued": 3,
+        "Fair": 1,
         "Insufficient data": 1
-      },
-      "conflicts": {
-        "Overvalued": 1
       }
     }
   },
@@ -5929,7 +5879,7 @@
   },
   "from_scratch": {
     "asof": "2026-12-08",
-    "generated": "2026-12-08T10:15:17",
+    "generated": "2026-12-08T12:16:52",
     "title": "From-Scratch Portfolios (UTMA + SEP-IRA)",
     "disclaimer": "Research/paper only. Not financial advice.",
     "method": {
@@ -9976,7 +9926,7 @@
   },
   "congress": {
     "available": true,
-    "generated": "2026-12-08T10:15:20",
+    "generated": "2026-12-08T12:16:54",
     "ref_date": "2026-12-08",
     "source": "House Clerk PTR PDFs + Senate eFD (congress/trades.csv knowledge base)",
     "kpis": {
@@ -11396,7 +11346,7 @@
           "H-Foreign Affairs"
         ],
         "ticker": "ISRG",
-        "name": "Intuitive Surgical, Inc. - Common Stock",
+        "name": "Intuitive Surgical, Inc.",
         "side": "Sell",
         "asset_type": "ST",
         "amount_range": "$1,001 - $15,000",
@@ -13561,7 +13511,7 @@
           "House Select Subcommittee to Investigate Remaining Questions Surrounding January 6, 2021"
         ],
         "ticker": "ISRG",
-        "name": "ISRG",
+        "name": "Intuitive Surgical, Inc.",
         "side": "Buy",
         "asset_type": "ST",
         "amount_range": "$1,001 - $15,000",
@@ -26507,7 +26457,7 @@
   "bluf": {
     "opportunity_board": {
       "what": "All 15 board names are single-layer, so this is a watch-list of single catalysts, not confirmed convergence. The lead, APLD (+50), rests on insider alone. Held/paper-book names on the board: PANW.",
-      "caveat": "Board leans on Form 4 (85 insider vs 58 edge vs 1 X hits), so it inherits insider-data quirks (lag, option exercises, small-dollar/high-% sales); X contributes almost nothing today and Muse is only a context multiplier, not an independent vote.",
+      "caveat": "Board leans on Form 4 (85 insider vs 54 edge vs 1 X hits), so it inherits insider-data quirks (lag, option exercises, small-dollar/high-% sales); X contributes almost nothing today and Muse is only a context multiplier, not an independent vote.",
       "trigger": "Strengthens: a second layer on APLD (Edge score or X velocity \u22652.0\u00d7) or a close above its 50-day on \u22651.5\u00d7 volume. Weakens: follow-on insider selling at PANW-type red flags or APLD losing its 200-day; any layer flipping sign puts it in Conflicts.",
       "basis": [
         "asof 2026-12-08",
