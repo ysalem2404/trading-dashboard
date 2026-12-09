@@ -13,10 +13,10 @@
   "verdict_note": "Verdict is from NAV premium/discount (Dec 4, 2026): <= -0.5% Under value, within ±0.5% Fair value, >= +0.5% Over value. PE/PEG do not apply to a basket — verdict is NOT from PE/PEG.",
   "counts": {
    "circles": 14,
-   "funds": 119,
+   "funds": 123,
    "catalog": 61,
-   "us": 58,
-   "close_coverage": "119/119"
+   "us": 62,
+   "close_coverage": "123/123"
   },
   "format_notes": {
    "close": "display string, \"$\" + 2 decimals, e.g. \"$100.01\"",
@@ -269,7 +269,11 @@
     "CHPX",
     "CQTM",
     "VDC",
-    "XRT"
+    "XRT",
+    "ARKQ",
+    "ARKX",
+    "DRNZ",
+    "XAR"
    ]
   },
   {
@@ -752,6 +756,166 @@
    "premium_discount_pct": -0.0722,
    "high_52w": 103.97,
    "low_52w": 64.17,
+   "status": "WATCH · no funded slot · not lab-carded",
+   "next_catalyst": null,
+   "valuation_basis": "basket — ETF, no single P/E",
+   "pe_trailing": null,
+   "pe_forward": null,
+   "peg": null
+  },
+  "ARKQ": {
+   "ticker": "ARKQ",
+   "name": "ARK Autonomous Technology & Robotics ETF",
+   "family": "ARK ETF Trust",
+   "exchange": "Cboe BZX",
+   "circle": "US sectors",
+   "circle_ar": "أمريكا — قطاعات",
+   "fee": 0.75,
+   "aum": 1579048192,
+   "close": "$99.54",
+   "close_value": 99.54,
+   "close_date": "2026-12-08",
+   "pct_change_1d": 0.98,
+   "pct_change_as_of": "2026-12-08",
+   "verdict": "Fair value",
+   "flag": "Robotics",
+   "count": null,
+   "holdings": [
+    [
+     "Tesla Inc",
+     "TSLA",
+     14.44
+    ],
+    [
+     "Space Exploration Technologies Corp Class A",
+     "SPCX",
+     10.25
+    ],
+    [
+     "Kratos Defense & Security Solutions Inc",
+     "KTOS",
+     4.78
+    ],
+    [
+     "NVIDIA Corp",
+     "NVDA",
+     4.65
+    ],
+    [
+     "Rocket Lab Corp",
+     "RKLB",
+     4.43
+    ],
+    [
+     "Alphabet Inc Class C",
+     "GOOG",
+     4.2
+    ],
+    [
+     "Amazon.com Inc",
+     "AMZN",
+     3.92
+    ],
+    [
+     "Palantir Technologies Inc Ordinary Shares - Class A",
+     "PLTR",
+     3.8
+    ],
+    [
+     "L3Harris Technologies Inc",
+     "LHX",
+     3.58
+    ],
+    [
+     "Teradyne Inc",
+     "TER",
+     3.42
+    ]
+   ],
+   "nav_price": 98.606,
+   "premium_discount_pct": -0.04,
+   "high_52w": 144.416,
+   "low_52w": 89.89,
+   "status": "WATCH · no funded slot · not lab-carded",
+   "next_catalyst": null,
+   "valuation_basis": "basket — ETF, no single P/E",
+   "pe_trailing": null,
+   "pe_forward": null,
+   "peg": null
+  },
+  "ARKX": {
+   "ticker": "ARKX",
+   "name": "ARK Space & Defense Innovation ETF",
+   "family": "ARK ETF Trust",
+   "exchange": "Cboe BZX",
+   "circle": "US sectors",
+   "circle_ar": "أمريكا — قطاعات",
+   "fee": 0.75,
+   "aum": 609667520,
+   "close": "$27.30",
+   "close_value": 27.3,
+   "close_date": "2026-12-08",
+   "pct_change_1d": 1.26,
+   "pct_change_as_of": "2026-12-08",
+   "verdict": "Fair value",
+   "flag": "Space",
+   "count": null,
+   "holdings": [
+    [
+     "Space Exploration Technologies Corp Class A",
+     "SPCX",
+     11.43
+    ],
+    [
+     "L3Harris Technologies Inc",
+     "LHX",
+     8.05
+    ],
+    [
+     "Deere & Co",
+     "DE",
+     6.34
+    ],
+    [
+     "Rocket Lab Corp",
+     "RKLB",
+     5.95
+    ],
+    [
+     "Amazon.com Inc",
+     "AMZN",
+     5.31
+    ],
+    [
+     "AeroVironment Inc",
+     "AVAV",
+     5.24
+    ],
+    [
+     "Kratos Defense & Security Solutions Inc",
+     "KTOS",
+     5.16
+    ],
+    [
+     "Tesla Inc",
+     "TSLA",
+     4.47
+    ],
+    [
+     "NVIDIA Corp",
+     "NVDA",
+     4.27
+    ],
+    [
+     "Alphabet Inc Class C",
+     "GOOG",
+     3.95
+    ]
+   ],
+   "nav_price": 26.969,
+   "premium_discount_pct": -0.03,
+   "high_52w": 37.89,
+   "low_52w": 24.475,
    "status": "WATCH · no funded slot · not lab-carded",
    "next_catalyst": null,
    "valuation_basis": "basket — ETF, no single P/E",
@@ -1942,6 +2106,86 @@
    "premium_discount_pct": -0.0208,
    "high_52w": 546.75,
    "low_52w": 450.44,
+   "status": "WATCH · no funded slot · not lab-carded",
+   "next_catalyst": null,
+   "valuation_basis": "basket — ETF, no single P/E",
+   "pe_trailing": null,
+   "pe_forward": null,
+   "peg": null
+  },
+  "DRNZ": {
+   "ticker": "DRNZ",
+   "name": "REX Drone ETF",
+   "family": "Rex",
+   "exchange": "Nasdaq",
+   "circle": "US sectors",
+   "circle_ar": "أمريكا — قطاعات",
+   "fee": 0.65,
+   "aum": 79177144,
+   "close": "$14.23",
+   "close_value": 14.23,
+   "close_date": "2026-12-08",
+   "pct_change_1d": 2.2,
+   "pct_change_as_of": "2026-12-08",
+   "verdict": "Fair value",
+   "flag": "Drone",
+   "count": null,
+   "holdings": [
+    [
+     "Next Vision Stabilized Systems Ltd",
+     "NXSN.TA",
+     15.81
+    ],
+    [
+     "AeroVironment Inc",
+     "AVAV",
+     13.46
+    ],
+    [
+     "Ondas Inc",
+     "ONDS",
+     10.89
+    ],
+    [
+     "Sensofusion Oyj",
+     "SENSO.HE",
+     5.44
+    ],
+    [
+     "AEVEX Corp Class A",
+     "AVEX",
+     5.32
+    ],
+    [
+     "Droneshield Ltd",
+     "DRO.AX",
+     4.69
+    ],
+    [
+     "Terra Drone Corp",
+     "278A.T",
+     3.5
+    ],
+    [
+     "Palantir Technologies Inc Ordinary Shares - Class A",
+     "PLTR",
+     3.24
+    ],
+    [
+     "Unusual Machines Inc",
+     "UMAC",
+     3.08
+    ],
+    [
+     "GE Aerospace",
+     "GE",
+     2.97
+    ]
+   ],
+   "nav_price": 13.9747,
+   "premium_discount_pct": -0.39,
+   "high_52w": 30.12,
+   "low_52w": 11.837,
    "status": "WATCH · no funded slot · not lab-carded",
    "next_catalyst": null,
    "valuation_basis": "basket — ETF, no single P/E",
@@ -8457,6 +8701,86 @@
    "pe_forward": null,
    "peg": null
   },
+  "XAR": {
+   "ticker": "XAR",
+   "name": "State Street SPDR S&P Aerospace & Defense ETF",
+   "family": "State Street Investment Management",
+   "exchange": "NYSE Arca",
+   "circle": "US sectors",
+   "circle_ar": "أمريكا — قطاعات",
+   "fee": 0.35,
+   "aum": 4914610176,
+   "close": "$228.90",
+   "close_value": 228.9,
+   "close_date": "2026-12-08",
+   "pct_change_1d": 1.36,
+   "pct_change_as_of": "2026-12-08",
+   "verdict": "Fair value",
+   "flag": null,
+   "count": null,
+   "holdings": [
+    [
+     "Lockheed Martin Corp",
+     "LMT",
+     3.63
+    ],
+    [
+     "Heico Corp",
+     "HEI",
+     3.41
+    ],
+    [
+     "StandardAero Inc",
+     "SARO",
+     3.41
+    ],
+    [
+     "Honeywell Aerospace Inc",
+     "HONA",
+     3.39
+    ],
+    [
+     "Huntington Ingalls Industries Inc",
+     "HII",
+     3.38
+    ],
+    [
+     "Northrop Grumman Corp",
+     "NOC",
+     3.38
+    ],
+    [
+     "L3Harris Technologies Inc",
+     "LHX",
+     3.33
+    ],
+    [
+     "TransDigm Group Inc",
+     "TDG",
+     3.28
+    ],
+    [
+     "Woodward Inc",
+     "WWD",
+     3.27
+    ],
+    [
+     "Textron Inc",
+     "TXT",
+     3.24
+    ]
+   ],
+   "nav_price": 225.93817,
+   "premium_discount_pct": -0.05,
+   "high_52w": 297.79,
+   "low_52w": 204.5,
+   "status": "WATCH · no funded slot · not lab-carded",
+   "next_catalyst": null,
+   "valuation_basis": "basket — ETF, no single P/E",
+   "pe_trailing": null,
+   "pe_forward": null,
+   "peg": null
+  },
   "XBI": {
    "ticker": "XBI",
    "name": "State Street SPDR S&P Biotech ETF",
@@ -10054,6 +10378,22 @@
   "XTN": [
    120.9,
    87.29
+  ],
+  "ARKQ": [
+   144.416,
+   89.89
+  ],
+  "ARKX": [
+   37.89,
+   24.475
+  ],
+  "DRNZ": [
+   30.12,
+   11.837
+  ],
+  "XAR": [
+   297.79,
+   204.5
   ]
  },
  "premDisc": {
@@ -10175,7 +10515,11 @@
   "FNCL": "-0.01%",
   "FREL": "+0.00%",
   "FSTA": "-0.03%",
-  "FUTY": "+0.01%"
+  "FUTY": "+0.01%",
+  "ARKQ": "-0.04%",
+  "ARKX": "-0.03%",
+  "DRNZ": "-0.39%",
+  "XAR": "-0.05%"
  },
  "verdict": {
   "AAXJ": "Fair value",
@@ -10296,7 +10640,11 @@
   "XLV": "Fair value",
   "XLY": "Fair value",
   "XRT": "Fair value",
-  "XTN": "Fair value"
+  "XTN": "Fair value",
+  "ARKQ": "Fair value",
+  "ARKX": "Fair value",
+  "DRNZ": "Fair value",
+  "XAR": "Fair value"
  },
  "coMove": {
   "AAXJ": {
@@ -13710,6 +14058,126 @@
      "ticker": "DIA",
      "r": 0.68,
      "reason": "Broad-market fund — market beta, not a sector link"
+    }
+   ],
+   "weak": false
+  },
+  "ARKQ": {
+   "co_movers": [
+    {
+     "ticker": "QTUM",
+     "r": 0.88,
+     "reason": "Same circle: US sectors"
+    },
+    {
+     "ticker": "WQTM",
+     "r": 0.88,
+     "reason": "Same circle: US sectors"
+    },
+    {
+     "ticker": "ONEQ",
+     "r": 0.85,
+     "reason": "Broad-market fund — market beta, not a sector link"
+    },
+    {
+     "ticker": "QQQ",
+     "r": 0.84,
+     "reason": "Broad-market fund — market beta, not a sector link"
+    },
+    {
+     "ticker": "VTI",
+     "r": 0.82,
+     "reason": "Broad-market fund — market beta, not a sector link"
+    }
+   ],
+   "weak": false
+  },
+  "ARKX": {
+   "co_movers": [
+    {
+     "ticker": "WQTM",
+     "r": 0.82,
+     "reason": "Same circle: US sectors"
+    },
+    {
+     "ticker": "QTUM",
+     "r": 0.8,
+     "reason": "Same circle: US sectors"
+    },
+    {
+     "ticker": "PPA",
+     "r": 0.79,
+     "reason": "Same circle: US sectors"
+    },
+    {
+     "ticker": "ONEQ",
+     "r": 0.76,
+     "reason": "Broad-market fund — market beta, not a sector link"
+    },
+    {
+     "ticker": "VTI",
+     "r": 0.76,
+     "reason": "Broad-market fund — market beta, not a sector link"
+    }
+   ],
+   "weak": false
+  },
+  "DRNZ": {
+   "co_movers": [
+    {
+     "ticker": "WQTM",
+     "r": 0.71,
+     "reason": "Same circle: US sectors"
+    },
+    {
+     "ticker": "CQTM",
+     "r": 0.7,
+     "reason": "Same circle: US sectors"
+    },
+    {
+     "ticker": "PPA",
+     "r": 0.68,
+     "reason": "Same circle: US sectors"
+    },
+    {
+     "ticker": "QTUM",
+     "r": 0.65,
+     "reason": "Same circle: US sectors"
+    },
+    {
+     "ticker": "IWM",
+     "r": 0.63,
+     "reason": "Broad-market fund — market beta, not a sector link"
+    }
+   ],
+   "weak": false
+  },
+  "XAR": {
+   "co_movers": [
+    {
+     "ticker": "PPA",
+     "r": 0.95,
+     "reason": "Same circle: US sectors"
+    },
+    {
+     "ticker": "FIDU",
+     "r": 0.8,
+     "reason": "Same circle: US sectors"
+    },
+    {
+     "ticker": "XLI",
+     "r": 0.78,
+     "reason": "Same circle: US sectors"
+    },
+    {
+     "ticker": "IWM",
+     "r": 0.72,
+     "reason": "Broad-market fund — market beta, not a sector link"
+    },
+    {
+     "ticker": "WQTM",
+     "r": 0.67,
+     "reason": "Same circle: US sectors"
     }
    ],
    "weak": false
