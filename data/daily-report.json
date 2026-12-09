@@ -1,0 +1,367 @@
+{
+ "schema_version": 1,
+ "page": "daily-report",
+ "generated_by": "morning-brief.build_daily_brief",
+ "date": "2026-12-08",
+ "generated_at": "2026-12-08T19:17:53-05:00",
+ "built": "2026-12-08 07:17 PM ET",
+ "title": "Daily Report · Tue Dec 8, 2026",
+ "eyebrow": "Morning Brief · Tuesday, December 8, 2026",
+ "headline": "No trades today. UTMA: NVDA (-14% week, -28% month) and INTC (-6% week) tripped loss flags on Monday's AI and chip selloff, and FSKAX slipped 1.6% under its 200-day.",
+ "subheadline": "Monday's AI and chip selloff shrank the 4★ tier from 32 to 24 as defensives slipped under their 20-day, but MA, V and VRTX hold 5★. With a Fed hike Wednesday and CPI Thursday, buy only inside the entry zones, and the case for cutting the list to ~112 names still holds.",
+ "kpis": [
+  {
+   "label": "UTMA",
+   "value": "1 of 7",
+   "sub": "above 200-day",
+   "tone": null
+  },
+  {
+   "label": "Paper books A / B",
+   "value": "$498.96",
+   "sub": "each · 0 orders",
+   "tone": null
+  },
+  {
+   "label": "Black Horse",
+   "value": "24 × 4★",
+   "sub": "3 5★ · 201 names",
+   "tone": null
+  },
+  {
+   "label": "VIX",
+   "value": "22.08",
+   "sub": "no macro trigger tripped",
+   "tone": null
+  },
+  {
+   "label": "Data freshness",
+   "value": "4 days",
+   "sub": "Fidelity read 2026-12-02",
+   "tone": "amber"
+  }
+ ],
+ "sections": [
+  {
+   "id": "paper-books-macro",
+   "number": 1,
+   "title": "Paper books & macro",
+   "badges": [
+    {
+     "text": "0 orders",
+     "tone": "green"
+    },
+    {
+     "text": "FOMC Dec 9",
+     "tone": "amber"
+    }
+   ],
+   "summary": "No rule entry signal; no macro trigger has tripped.",
+   "bullets": [
+    "Book A: equity $498.96 (−0.2%), 0 positions, cash $498.96.",
+    "Book B: equity $498.96 (−0.2%), 0 positions, cash $498.96.",
+    "SPY since 2026-11-25: +0.6%.",
+    "Macro (2026-12-07): VIX 22.08 · WTI 82.22 · Gold 3794.6 · 10y 5.01% · HY 3.55.",
+    "News layer: PLTR +0.11, RTX +0.10, INTC -0.09 (halve ≤ -0.20, block ≤ -0.40)."
+   ],
+   "tables": [],
+   "risks": null,
+   "charts": [
+    {
+     "light": "data/daily-report/macro-books-snapshot.svg",
+     "dark": "data/daily-report/macro-books-snapshot-dark.svg",
+     "alt": "Paper books and macro triggers"
+    }
+   ]
+  },
+  {
+   "id": "utma",
+   "number": 2,
+   "title": "UTMA",
+   "badges": [],
+   "summary": "NVDA (-14% week, -28% month) and INTC (-6% week) tripped loss flags on Monday's AI and chip selloff, and FSKAX slipped 1.6% under its 200-day. No market signal tripped, so the plan stands: decide on the tax-loss sales, park proceeds in SGOV and hold new cash until after Dec 9-11.",
+   "bullets": [
+    "Actions: NVDA (5.9% of the account), INTC (near-term chip risk despite 78% data-center growth) and FCX (copper -10% on the month): to cut near-term risk, sell all three into SGOV; no rebuy for 31 days. The swaps (INTC→SOXX, FCX→COPX) wait, since both are below their 200d and SOXX is -4.4% on the week. Today's +1-2% NVDA/INTC premarket bounce is a better exit than Monday's low. FSKAX/FTIHX under their 200d: hold (core, long-term). LMT, FXNAX: hold. Buy timing after Dec 11 is unchanged: SCHD (35.47) and XLV (185.34) first, both above their 50/200d. CIBR (107.64) is off 3.4% but still above its 50d (101.07), so wait for ~98-101 (20d-50d band). FLTW is -6.4% on the week (Taiwan semis) and PDBC -24.8% (cause unverified, no distribution in Yahoo data); check both before buying. QQQM, NLR, QTUM and IAUM are still below their 200d."
+   ],
+   "tables": [
+    {
+     "id": "utma-holdings",
+     "title": null,
+     "columns": [
+      {
+       "key": "ticker",
+       "label": "Ticker",
+       "align": "left"
+      },
+      {
+       "key": "close",
+       "label": "Close 12/7",
+       "align": "right"
+      },
+      {
+       "key": "w1",
+       "label": "1W",
+       "align": "right"
+      },
+      {
+       "key": "m1",
+       "label": "1M",
+       "align": "right"
+      },
+      {
+       "key": "vs200",
+       "label": "vs 200D",
+       "align": "left"
+      },
+      {
+       "key": "weight",
+       "label": "Weight",
+       "align": "right"
+      },
+      {
+       "key": "status",
+       "label": "Status",
+       "align": "left"
+      }
+     ],
+     "rows": [
+      [
+       "FSKAX",
+       "199.57",
+       {
+        "text": "−1.5%",
+        "tone": "neg"
+       },
+       {
+        "text": "−1.3%",
+        "tone": "neg"
+       },
+       "below (202.74)",
+       "44.5%",
+       {
+        "text": "Watch",
+        "tone": "amber"
+       }
+      ],
+      [
+       "FTIHX",
+       "18.54",
+       {
+        "text": "−0.1%",
+        "tone": "neg"
+       },
+       {
+        "text": "−0.9%",
+        "tone": "neg"
+       },
+       "below (19.23)",
+       "18.4%",
+       {
+        "text": "Watch",
+        "tone": "amber"
+       }
+      ],
+      [
+       "FXNAX",
+       "10.12",
+       {
+        "text": "−0.3%",
+        "tone": "neg"
+       },
+       {
+        "text": "−1.0%",
+        "tone": "neg"
+       },
+       "below (10.32)",
+       "12.0%",
+       {
+        "text": "Hold",
+        "tone": "green"
+       }
+      ],
+      [
+       "LMT",
+       "618.24",
+       {
+        "text": "+1.2%",
+        "tone": "pos"
+       },
+       {
+        "text": "+7.3%",
+        "tone": "pos"
+       },
+       "above (565.95)",
+       "12.1%",
+       {
+        "text": "Hold",
+        "tone": "green"
+       }
+      ],
+      [
+       "NVDA",
+       "130.87",
+       {
+        "text": "−14.2%",
+        "tone": "neg"
+       },
+       {
+        "text": "−27.9%",
+        "tone": "neg"
+       },
+       "below (201.48)",
+       "6.7%",
+       {
+        "text": "Tax-loss",
+        "tone": "red"
+       }
+      ],
+      [
+       "INTC",
+       "55.64",
+       {
+        "text": "−6.0%",
+        "tone": "neg"
+       },
+       {
+        "text": "+6.5%",
+        "tone": "pos"
+       },
+       "below (88.13)",
+       "3.2%",
+       {
+        "text": "Tax-loss",
+        "tone": "red"
+       }
+      ],
+      [
+       "FCX",
+       "52.54",
+       {
+        "text": "+3.6%",
+        "tone": "pos"
+       },
+       {
+        "text": "−9.3%",
+        "tone": "neg"
+       },
+       "below (64.38)",
+       "3.2%",
+       {
+        "text": "Tax-loss",
+        "tone": "red"
+       }
+      ]
+     ]
+    }
+   ],
+   "risks": "a hawkish Warsh and 2027 dots, a hot CPI, a Dec 12 shutdown, NVDA's 10-Q and governance headlines, AVGO/ADBE earnings Wednesday, Hormuz escalation. Bias: choppy and range-bound until the Fed, CPI and funding all clear. Confidence: low-moderate.",
+   "charts": [
+    {
+     "light": "data/daily-report/utma-performance-allocation.svg",
+     "dark": "data/daily-report/utma-performance-allocation-dark.svg",
+     "alt": "UTMA performance and allocation"
+    }
+   ]
+  },
+  {
+   "id": "black-horse",
+   "number": 3,
+   "title": "Black Horse & watchlist screening",
+   "badges": [
+    {
+     "text": "3 × 5★",
+     "tone": "green"
+    },
+    {
+     "text": "SPG in zone",
+     "tone": "teal"
+    }
+   ],
+   "summary": "Monday's AI and chip selloff shrank the 4★ tier from 32 to 24 as defensives slipped under their 20-day, but MA, V and VRTX hold 5★. With a Fed hike Wednesday and CPI Thursday, buy only inside the entry zones, and the case for cutting the list to ~112 names still holds.",
+   "bullets": [
+    "Changes: 12/7: 42 names moved (8 up, 34 down), no 2+ star moves. Down: SPG 5→4; AWK, CL, CRWD, EMR, FUTY, ITW, MRK, RTH, TGT 4→3; APH, MPWR 3→2. Up: ABT 2→3, CHTR 2→3. New 0★: LULU (reports tonight, 1y -47%), RKLB, ROBO. 0★ total 44 (micro-caps, thin ETFs, deep downtrends; EKSO/DV no data).",
+    "Proposed list changes: ADD ANET (above all MAs, 1m +20%), LLY (above all MAs, 3m +27%), AMGN (Muse, above all MAs) and IYT (Muse transports ETF; the rails are all above their MAs). REMOVE tier 1, 93 names: all 0★ (44), all 1★ (39 excl. core funds; incl. KNTK, capped by the Targa deal), and core funds that duplicate FSKAX/FTIHX/FXNAX (SPY, RSP, VTV, IJR, COWZ, VFLO, SPMO, XLC, VXUS, BND). That leaves 112; optional tier 2 (48 2★ names) takes it to ~64. Full list in the notes."
+   ],
+   "tables": [
+    {
+     "id": "watchlist-callouts",
+     "title": "Watchlist callouts (Muse-list names scored in the same screen)",
+     "columns": [
+      {
+       "key": "name",
+       "label": "Name",
+       "align": "left"
+      },
+      {
+       "key": "muse_tag",
+       "label": "Muse tag",
+       "align": "left"
+      },
+      {
+       "key": "score",
+       "label": "Score",
+       "align": "left"
+      },
+      {
+       "key": "why",
+       "label": "What matters today",
+       "align": "left"
+      }
+     ],
+     "rows": [
+      [
+       "ANT",
+       "Dark Horse",
+       "3★",
+       "Below all MAs (115.68 vs 50d n/a, 200d n/a); RSI 63.3"
+      ],
+      [
+       "BUG",
+       "Muse list",
+       "4★",
+       "Above all MAs (55.49 vs 20d 48.32, 200d 37.60); RSI 65.3; entry 47.85-48.81"
+      ],
+      [
+       "CIBR",
+       "Muse list",
+       "4★",
+       "Above all MAs (107.64 vs 20d 98.11, 200d 86.81); RSI 61.9; entry 98-101"
+      ]
+     ]
+    }
+   ],
+   "risks": "Fed hike plus Warsh's guidance (Dec 9), CPI (Dec 10), a Dec 11 shutdown, NVDA's 10-Q Wednesday, AVGO/ADBE earnings, Hormuz.",
+   "charts": [
+    {
+     "light": "data/daily-report/black-horse-ratings-entries.svg",
+     "dark": "data/daily-report/black-horse-ratings-entries-dark.svg",
+     "alt": "Black Horse ratings and entries"
+    }
+   ]
+  }
+ ],
+ "footer": {
+  "sources": "Data as of Fidelity read 2026-12-02. Sources: Yahoo Finance closes, FRED, CME FedWatch, paper-trading report, Black Horse ratings 2026-12-08, Muse lists (fish-tank).",
+  "privacy": "UTMA dollar amounts are omitted on this page (the dashboard repo is public); weights and returns only.",
+  "disclaimer": "Research/ops only. Not financial advice. No trades placed; nothing changed in Fidelity or SoFi."
+ },
+ "meta": {
+  "orders": 0,
+  "fomc": "2026-12-09",
+  "holdings_read": "2026-12-02",
+  "fresh_trading_days": 4,
+  "tripped_triggers": [],
+  "in_zone": [
+   "SPG"
+  ],
+  "n_ratings": 201,
+  "charts_base": "data/daily-report/",
+  "chart_stems": [
+   "macro-books-snapshot",
+   "utma-performance-allocation",
+   "black-horse-ratings-entries"
+  ],
+  "chart_format": "svg",
+  "public_safe": true
+ }
+}
