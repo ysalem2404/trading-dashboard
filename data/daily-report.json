@@ -7,7 +7,7 @@
  "built": "2026-12-08 07:17 PM ET",
  "title": "Daily Report · Tue Dec 8, 2026",
  "eyebrow": "Morning Brief · Tuesday, December 8, 2026",
- "headline": "No trades today. UTMA: NVDA (-14% week, -28% month) and INTC (-6% week) tripped loss flags on Monday's AI and chip selloff, and FSKAX slipped 1.6% under its 200-day.",
+ "headline": "No trades today. UTMA: NVDA -14% (5 sessions) / -28% (21 sessions) and INTC -6% (5 sessions), both to the Dec 7 close, tripped loss flags on Monday's AI and chip selloff, and FSKAX slipped 1.6% under its 200-day.",
  "subheadline": "Monday's AI and chip selloff shrank the 4★ tier from 32 to 24 as defensives slipped under their 20-day, but MA, V and VRTX hold 5★. With a Fed hike Wednesday and CPI Thursday, buy only inside the entry zones, and the case for cutting the list to ~112 names still holds.",
  "kpis": [
   {
@@ -79,9 +79,9 @@
    "number": 2,
    "title": "UTMA",
    "badges": [],
-   "summary": "NVDA (-14% week, -28% month) and INTC (-6% week) tripped loss flags on Monday's AI and chip selloff, and FSKAX slipped 1.6% under its 200-day. No market signal tripped, so the plan stands: decide on the tax-loss sales, park proceeds in SGOV and hold new cash until after Dec 9-11.",
+   "summary": "NVDA -14% (5 sessions) / -28% (21 sessions) and INTC -6% (5 sessions), both to the Dec 7 close, tripped loss flags on Monday's AI and chip selloff, and FSKAX slipped 1.6% under its 200-day. No market signal tripped, so the plan stands: decide on the tax-loss sales, park proceeds in SGOV and hold new cash until after Dec 9-11.",
    "bullets": [
-    "Actions: NVDA (5.9% of the account), INTC (near-term chip risk despite 78% data-center growth) and FCX (copper -10% on the month): to cut near-term risk, sell all three into SGOV; no rebuy for 31 days. The swaps (INTC→SOXX, FCX→COPX) wait, since both are below their 200d and SOXX is -4.4% on the week. Today's +1-2% NVDA/INTC premarket bounce is a better exit than Monday's low. FSKAX/FTIHX under their 200d: hold (core, long-term). LMT, FXNAX: hold. Buy timing after Dec 11 is unchanged: SCHD (35.47) and XLV (185.34) first, both above their 50/200d. CIBR (107.64) is off 3.4% but still above its 50d (101.07), so wait for ~98-101 (20d-50d band). FLTW is -6.4% on the week (Taiwan semis) and PDBC -24.8% (cause unverified, no distribution in Yahoo data); check both before buying. QQQM, NLR, QTUM and IAUM are still below their 200d."
+    "Actions: NVDA (5.9% of the account), INTC (near-term chip risk despite 78% data-center growth) and FCX (copper -10% on the month): to cut near-term risk, sell all three into SGOV; no rebuy for 31 days. The swaps (INTC→SOXX, FCX→COPX) wait, since both are below their 200d and SOXX is -4.4% (5 sessions) to Dec 7 close. Today's +1-2% NVDA/INTC premarket bounce is a better exit than Monday's low. FSKAX/FTIHX under their 200d: hold (core, long-term). LMT, FXNAX: hold. Buy timing after Dec 11 is unchanged: SCHD (35.47) and XLV (185.34) first, both above their 50/200d. CIBR (107.64) is off 3.4% but still above its 50d (101.07), so wait for ~98-101 (20d-50d band). FLTW is -6.4% (5 sessions) to Dec 7 close (Taiwan semis) and PDBC -24.8% (5 sessions) to Dec 7 close (cause unverified, no distribution in Yahoo data); check both before buying. QQQM, NLR, QTUM and IAUM are still below their 200d."
    ],
    "tables": [
     {
@@ -100,12 +100,12 @@
       },
       {
        "key": "w1",
-       "label": "1W",
+       "label": "5D",
        "align": "right"
       },
       {
        "key": "m1",
-       "label": "1M",
+       "label": "21D",
        "align": "right"
       },
       {
