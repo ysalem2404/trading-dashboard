@@ -3,23 +3,23 @@
   "as_of": "2026-12-09",
   "closes_as_of": "Wed Dec 9, 2026",
   "range_as_of": "Dec 6, 2026",
-  "valuation_as_of": "Dec 6, 2026 (CHWY Dec 9, 2026)",
+  "valuation_as_of": "Dec 6, 2026 (CHWY + FTAI Dec 9, 2026)",
   "co_move_as_of": null,
   "co_move_bars": 0,
   "verdict_thresholds": {
    "under": 1.0,
    "over": 2.0
   },
-  "verdict_note": "Verdict from PEG (5-year forward analyst earnings growth): PEG < 1.0 undervalued, 1.0–2.0 fair, > 2.0 overvalued. PE/PEG as of Dec 6, 2026 (CHWY Dec 9, 2026). LULU reads '—': negative growth breaks PEG.",
+  "verdict_note": "Verdict from PEG (5-year forward analyst earnings growth): PEG < 1.0 undervalued, 1.0–2.0 fair, > 2.0 overvalued. PE/PEG as of Dec 6, 2026 (CHWY + FTAI Dec 9, 2026). LULU reads '—': negative growth breaks PEG.",
   "counts": {
    "circles": 16,
-   "stocks": 283,
-   "undervalued": 53,
+   "stocks": 284,
+   "undervalued": 54,
    "fair": 41,
    "overvalued": 98,
    "no_verdict": 91,
-   "close_coverage": "283/283",
-   "close_note": "281 names at the Dec 9, 2026 close; ANT last filed Nov 20, 2026; EKSO last filed Nov 27, 2026 (no yfinance bars — their cards show the filed date)"
+   "close_coverage": "284/284",
+   "close_note": "282 names at the Dec 9, 2026 close; ANT last filed Nov 20, 2026; EKSO last filed Nov 27, 2026 (no yfinance bars — their cards show the filed date)"
   },
   "format_notes": {
    "close": "display string, \"$\" + 2 decimals, e.g. \"$100.01\"",
@@ -308,6 +308,7 @@
     "COWZ",
     "CP",
     "FLO",
+    "FTAI",
     "IBKR",
     "IJR",
     "JPM",
@@ -348,9 +349,9 @@
     "WM",
     "WMT"
    ],
-   "avg_1w": -1.9,
+   "avg_1w": -1.7,
    "avg_1m": -5.4,
-   "undervalued": 7
+   "undervalued": 8
   },
   {
    "id": 10,
@@ -2456,6 +2457,26 @@
    "high_52w": 320.95,
    "low_52w": 136.71,
    "valuation_as_of": "2026-12-06",
+   "status": "WATCH · no funded slot"
+  },
+  "FTAI": {
+   "ticker": "FTAI",
+   "lists": "DH",
+   "notes": "Aviation aftermarket — buys/rebuilds/leases CFM56 + V2500 engines (737NG/A320ceo), MRE model; new Mod-1 power turbines for AI data centers (FTAI Aviation, Nasdaq).",
+   "close": "$189.14",
+   "close_value": 189.14,
+   "close_date": "2026-12-09",
+   "pct_1w": 6.3,
+   "pct_1m": -4.6,
+   "pe_trailing": 37.9,
+   "pe_forward": 15.15,
+   "peg": 0.88,
+   "verdict": "undervalued",
+   "one": "pullback $170–$176 · exit below $175.03 · hard below $168.02",
+   "next_catalyst": "Investor Day Dec 10, 2026; Q4 print ~Feb 23-25, 2027 (est.)",
+   "high_52w": 323.51,
+   "low_52w": 146.48,
+   "valuation_as_of": "2026-12-09",
    "status": "WATCH · no funded slot"
   },
   "FTNT": {
@@ -6616,6 +6637,10 @@
    320.95,
    136.71
   ],
+  "FTAI": [
+   323.51,
+   146.48
+  ],
   "FTNT": [
    197.13,
    73.55
@@ -7468,6 +7493,7 @@
   "FLY": "—",
   "FN": "fair",
   "FSLR": "undervalued",
+  "FTAI": "undervalued",
   "FTNT": "fair",
   "GEV": "undervalued",
   "GFS": "—",
