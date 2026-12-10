@@ -505,8 +505,8 @@
       <header class="board" aria-label="Dashboard — pilot board">
         <div class="board-top">
           <div class="board-id">
-            <span class="board-tag">Pilot Board <span class="ar" dir="rtl" lang="ar">· لوحة القيادة</span></span>
-            <p class="verdict" id="verdictEl">الحصان الأسود كله بقى <span class="hl">شبكة واحدة</span> — ٢٨٤ اسم في ١٦ دايرة، من <span class="gold">شرايح الذكاء الاصطناعي</span> للكوانتم والدفاع والصحة.</p>
+            <span class="board-tag"><span class="ar" dir="rtl" lang="ar">فضاء الحصان الأسود</span> · DARK HORSE — ONLY</span>
+            <p class="verdict" id="verdictEl">٢٨٤ اسم في ١٦ دايرة قطاعية — <span class="hl">الشبكة الكاملة</span>.</p>
             <p class="subline" id="sublineEl">٢٨٤ اسم من قايمة الحصان الأسود — كل اسم عقدة في دايرته، وكارته فيه السعر والتقييم (PE/PEG) والـ One # والمحفّز الجاي ونطاق ٥٢ أسبوع. التقييم من PEG: تحت 1.0 تحت القيمة، 1.0–2.0 عادل، فوق 2.0 فوق القيمة. زرار "Undervalued only" بيوري الـ ٥٤ اسم اللي تحت القيمة بس.</p>
           </div>
           <div class="board-status" role="status">
@@ -564,7 +564,7 @@
         </div>
         <div class="gl-bar" id="sectorBar" role="status" aria-label="Circle info"></div>
         <div class="mesh-scroll">
-          <svg class="mesh" id="mesh" viewBox="0 -61.2 1680 1142.4" role="group" aria-label="Mesh of 16 black-horse circles, 284 stocks"></svg>
+          <svg class="mesh" id="mesh" viewBox="0 0 800 820" role="group" aria-label="Mesh of 16 black-horse circles, 284 stocks"></svg>
           <div class="mesh-tools" role="group" aria-label="Mesh zoom controls — drag the mesh to pan">
             <button type="button" id="zoomInBtn" aria-label="Zoom in · تكبير" title="Zoom in · تكبير">+</button>
             <button type="button" id="zoomOutBtn" aria-label="Zoom out · تصغير" title="Zoom out · تصغير">−</button>
@@ -789,9 +789,13 @@ var CO_MOVE = (MESH_DATA && MESH_DATA.coMove) || {};
         if (e[5]) line.setAttribute("marker-start", "url(#arr)");
         line.dataset.a = e[0]; line.dataset.b = e[1];
         edgeEls.push(line);
-        var lab = txt(labelLayer, mx, my, e[2], "elabel", null, "middle");
-        lab.dataset.a = e[0]; lab.dataset.b = e[1];
-        labelEls.push(lab);
+        var labLines = ("" + e[2]).split("\n");
+        labLines.forEach(function(ln, li){
+          var ly = my + (labLines.length === 1 ? 0 : (li === 0 ? -7 : 7));
+          var lab = txt(labelLayer, mx, ly, ln, "elabel", null, "middle");
+          lab.dataset.a = e[0]; lab.dataset.b = e[1];
+          labelEls.push(lab);
+        });
       });
 
       var nodeLayer = el("g", {}, mesh);
@@ -853,14 +857,13 @@ var CO_MOVE = (MESH_DATA && MESH_DATA.coMove) || {};
       zoomLayer.style.opacity = "0";
       zoomLayer.style.pointerEvents = "none";
       var backBtn = document.getElementById("backBtn");
-      /* Fit view: the 1500x1020 content sits in a wider 1680x1142.4 window
-         (same 1500/1020 aspect, extra space on the right + centered
-         vertically). The right-side safe margin shifts every circle left,
-         clear of the zoom +/-/fit/fullscreen cluster pinned to the
-         bottom-right of the mesh — at 390px wide the rightmost circle
-         (LatAm countries, cx 1340) now renders ~26px left of the buttons
-         instead of directly underneath the zoom-out button. */
-      var VB_FULL = [0, -61.2, 1680, 1142.4];
+      /* Fit view: the 800x820 constellation from the original Black
+         Horse space (fd-lhsn-l-swd, Dec 9, 2026 build) — circles reach
+         x 788 (Defense) and y 840 (Other, clipped by the viewBox edge
+         exactly as in the original). The zoom +/-/fit/fullscreen cluster
+         is pinned to the bottom-right of the mesh card, over the
+         Healthcare / Water corner. */
+      var VB_FULL = [0, 0, 800, 820];
       var vbCur = VB_FULL.slice(), vbAnim = null, zoomTimer = null;
 
       function setVB(v){
@@ -1313,8 +1316,8 @@ var CO_MOVE = (MESH_DATA && MESH_DATA.coMove) || {};
         var n = s.stocks.length;
         var outerR = s.r + (n <= 6 ? 66 : (n <= 16 ? 118 : 182));
         var h = Math.max(2 * (outerR + 76), 340);
-        var w = h * (1500/1020);
-        if (w > 1560){ w = 1560; h = w * (1020/1500); }
+        var w = h * (800/820);
+        if (w > 800){ w = 800; h = w * (820/800); }
         return [s.x - w/2, s.y - h/2, w, h];
       }
 
@@ -1376,13 +1379,13 @@ var CO_MOVE = (MESH_DATA && MESH_DATA.coMove) || {};
       backBtn.addEventListener("click", zoomOut);
 
       /* ---------- free pan + zoom: the view is NEVER locked ---------- */
-      var VB_MIN_W = 150, VB_MAX_W = 1680;
+      var VB_MIN_W = 150, VB_MAX_W = 800;
       function clampVB(v){
         var w = Math.max(VB_MIN_W, Math.min(VB_MAX_W, v[2]));
-        var h = w * (1020/1500);
-        var mx = 190, my = 130;
-        var x = Math.max(-mx, Math.min(1500 + mx - w, v[0]));
-        var y = Math.max(-my, Math.min(1020 + my - h, v[1]));
+        var h = w * (820/800);
+        var mx = 100, my = 80;
+        var x = Math.max(-mx, Math.min(800 + mx - w, v[0]));
+        var y = Math.max(-my, Math.min(820 + my - h, v[1]));
         return [x, y, w, h];
       }
       function userSetVB(v){
@@ -1399,7 +1402,7 @@ var CO_MOVE = (MESH_DATA && MESH_DATA.coMove) || {};
         var p = svgPoint(cx, cy);
         var w = Math.max(VB_MIN_W, Math.min(VB_MAX_W, vbCur[2] * factor));
         var f = w / vbCur[2];
-        userSetVB([p[0] - (p[0] - vbCur[0]) * f, p[1] - (p[1] - vbCur[1]) * f, w, w * (1020/1500)]);
+        userSetVB([p[0] - (p[0] - vbCur[0]) * f, p[1] - (p[1] - vbCur[1]) * f, w, w * (820/800)]);
       }
       var panPt = {}, panMoved = false, pinchD = 0;
       function tryCapture(id){
@@ -1639,7 +1642,7 @@ var CO_MOVE = (MESH_DATA && MESH_DATA.coMove) || {};
       var sublineEl = document.getElementById("sublineEl");
       var AR_COPY = { verdict: verdictEl.innerHTML, sub: sublineEl.textContent };
       var EN_COPY = {
-        verdict: 'The whole Black Horse list in <span class="hl">one mesh</span> — 284 stocks in 16 circles, from <span class="gold">AI chips</span> to quantum, defense and healthcare.',
+        verdict: 'Black Horse space — DARK HORSE — ONLY: 284 names in 16 sector circles — the full mesh.',
         sub: "284 names from the Black Horse list — every stock is a node in its circle; its card carries the close, 1W%/1M%, PE/PEG, verdict, One # rails and next catalyst. Verdict is from PEG: under 1.0 undervalued, 1.0–2.0 fair, over 2.0 overvalued. The “Undervalued only” toggle shows just the 54 undervalued names."
       };
       function splitEnLines(en){
