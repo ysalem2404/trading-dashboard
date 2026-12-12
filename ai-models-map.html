@@ -1,0 +1,539 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark" />
+    <link rel="icon" href="data:," />
+    <title>خريطة موديلات الذكاء الاصطناعي في العالم</title>
+
+    <style>
+      :root {
+        --bg: #050b11;
+        --panel: #0a141f;
+        --panel-2: #0d1a29;
+        --line: #1c3044;
+        --ink: #e9f3f7;
+        --muted: #8fa9b8;
+        --faint: #5f7a8a;
+        --accent: #3fd8e0;
+        --accent-dim: rgba(63, 216, 224, 0.14);
+        --gold: #e8b84b;
+        --land: #152c40;
+        --land-line: #2b4d68;
+      }
+      * { box-sizing: border-box; }
+      html, body { margin: 0; padding: 0; }
+      body {
+        background: var(--bg);
+        color: var(--ink);
+        font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+      .mono { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+      .wrap { max-width: 940px; margin: 0 auto; padding: 20px 14px 40px; }
+
+      header { margin-bottom: 14px; }
+      h1 { font-size: 24px; font-weight: 700; margin: 0 0 4px; line-height: 1.35; }
+      .sub { color: var(--muted); font-size: 14px; margin: 0 0 12px; }
+      .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+      .chip {
+        background: var(--panel-2);
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        padding: 6px 12px;
+        font-size: 13.5px;
+        color: var(--muted);
+        display: inline-flex; align-items: center; gap: 6px;
+        min-height: 36px;
+      }
+      .chip b { color: var(--ink); font-weight: 600; }
+      .chip .mono { color: var(--accent); font-weight: 600; }
+
+      .card {
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        overflow: hidden;
+        margin-bottom: 14px;
+      }
+
+      /* ---- Self-drawn SVG world map + HTML bubbles over it ---- */
+      .map-wrap {
+        position: relative;
+        width: 100%;
+        aspect-ratio: 1000 / 600;
+        background: #07141f;
+        overflow: hidden;
+      }
+      .world {
+        position: absolute; inset: 0;
+        width: 100%; height: 100%;
+        display: block;
+      }
+      .world .land {
+        fill: var(--land);
+        stroke: var(--land-line);
+        stroke-width: 1.6;
+        stroke-linejoin: round;
+        stroke-linecap: round;
+      }
+      .world .grat {
+        stroke: rgba(63, 216, 224, 0.07);
+        stroke-width: 1;
+      }
+      #pins { position: absolute; inset: 0; }
+
+      .pin {
+        --d: 56px;
+        position: absolute;
+        transform: translate(-50%, -50%);
+        width: var(--d); height: var(--d);
+        padding: 0; margin: 0;
+        background: none; border: none;
+        cursor: pointer;
+        font: inherit;
+        z-index: 2;
+        -webkit-tap-highlight-color: transparent;
+      }
+      .pin.sz-7 { --d: 82px; }
+      .pin.sz-6 { --d: 76px; }
+      .pin.sz-5 { --d: 72px; }
+      .pin.sz-4 { --d: 68px; }
+      .pin.sz-3 { --d: 62px; }
+      .pin.sz-2 { --d: 56px; }
+      .pin.sz-1 { --d: 50px; }
+      .pin.sz-0 { --d: 44px; }
+      .pin:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 50%; }
+      .pin .circ {
+        width: var(--d); height: var(--d);
+        border-radius: 50%;
+        background: rgba(8, 26, 36, 0.92);
+        border: 2px solid var(--accent);
+        color: #dffbff;
+        display: flex; flex-direction: column; align-items: center; justify-content: center;
+        gap: 1px;
+        padding: 2px;
+        box-shadow: 0 0 0 3px rgba(63, 216, 224, 0.15), 0 2px 8px rgba(0,0,0,0.45);
+        transition: background 0.15s ease, transform 0.15s ease;
+      }
+      .pin:hover .circ { transform: scale(1.07); }
+      /* The country name is written ON the circle, under the count */
+      .pin .cnum {
+        font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+        font-weight: 700;
+        font-size: calc(var(--d) * 0.3);
+        line-height: 1;
+      }
+      .pin .cname {
+        font-weight: 600;
+        font-size: calc(var(--d) * 0.21);
+        line-height: 1.3;
+        text-align: center;
+        max-width: calc(var(--d) - 8px);
+      }
+      .pin.sel { z-index: 5; }
+      .pin.sel .circ {
+        background: var(--accent);
+        color: #04222a;
+        box-shadow: 0 0 0 5px rgba(63, 216, 224, 0.3), 0 2px 10px rgba(0,0,0,0.5);
+        transform: scale(1.08);
+      }
+      .pin.zero .circ {
+        background: rgba(8, 26, 36, 0.6);
+        border-style: dashed;
+        border-color: var(--faint);
+        color: var(--faint);
+        box-shadow: none;
+      }
+      .pin.zero.sel .circ { background: var(--accent); color: #04222a; border-style: solid; }
+
+      @media (max-width: 640px) {
+        /* Taller map on phones so the dense clusters get vertical room */
+        .map-wrap { aspect-ratio: 1000 / 860; }
+        .pin.sz-7 { --d: 56px; }
+        .pin.sz-6 { --d: 52px; }
+        .pin.sz-5 { --d: 48px; }
+        .pin.sz-4 { --d: 46px; }
+        .pin.sz-3 { --d: 44px; }
+        .pin.sz-2 { --d: 40px; }
+        .pin.sz-1 { --d: 36px; }
+        .pin.sz-0 { --d: 32px; }
+        /* Re-grid the dense clusters on small screens so the bigger
+           name-carrying circles never cover one another. Egypt sits in
+           North Africa (south of Spain/Italy, west of Saudi Arabia),
+           Türkiye between Europe and the Middle East, and Thailand in
+           Southeast Asia (south of China, west of Taiwan). */
+        .pin[data-en="Canada"] { left: 13% !important; top: 10% !important; }
+        .pin[data-en="United States"] { left: 23% !important; top: 24% !important; }
+        .pin[data-en="United Kingdom"] { left: 38% !important; top: 11% !important; }
+        .pin[data-en="Germany"] { left: 60% !important; top: 10% !important; }
+        .pin[data-en="Russia"] { left: 78% !important; top: 9% !important; }
+        .pin[data-en="France"] { left: 48% !important; top: 20% !important; }
+        .pin[data-en="Switzerland"] { left: 68% !important; top: 19% !important; }
+        .pin[data-en="South Korea"] { left: 90% !important; top: 18% !important; }
+        .pin[data-en="Spain"] { left: 36% !important; top: 30% !important; }
+        .pin[data-en="Italy"] { left: 57% !important; top: 29% !important; }
+        .pin[data-en="Türkiye"] { left: 71% !important; top: 31% !important; }
+        .pin[data-en="Japan"] { left: 92% !important; top: 32% !important; }
+        .pin[data-en="China"] { left: 81% !important; top: 41% !important; }
+        .pin[data-en="Egypt"] { left: 46% !important; top: 43% !important; }
+        .pin[data-en="Saudi Arabia"] { left: 58% !important; top: 50% !important; }
+        .pin[data-en="UAE"] { left: 71% !important; top: 53% !important; }
+        .pin[data-en="Brazil"] { left: 32% !important; top: 54% !important; }
+        .pin[data-en="India"] { left: 84% !important; top: 58% !important; }
+        .pin[data-en="Thailand"] { left: 76% !important; top: 70% !important; }
+        .pin[data-en="Taiwan"] { left: 95% !important; top: 70% !important; }
+        .pin[data-en="South Africa"] { left: 52% !important; top: 70% !important; }
+        .pin[data-en="Australia"] { left: 86% !important; top: 82% !important; }
+      }
+
+      .legend {
+        display: flex; flex-wrap: wrap; align-items: center; gap: 14px;
+        padding: 10px 14px; border-top: 1px solid var(--line);
+        color: var(--muted); font-size: 13px;
+      }
+      .legend .li { display: inline-flex; align-items: center; gap: 6px; }
+      .dot {
+        display: inline-block; border-radius: 50%;
+        background: var(--accent-dim);
+        border: 1.5px solid var(--accent);
+      }
+
+      .detail { padding: 16px; }
+      .detail-head { display: flex; align-items: baseline; flex-wrap: wrap; gap: 8px 12px; margin-bottom: 4px; }
+      .detail-head .cname { font-size: 21px; font-weight: 700; }
+      .detail-head .cen { color: var(--faint); font-size: 14px; }
+      .detail-head .ccount {
+        margin-inline-start: auto;
+        background: var(--accent-dim); color: var(--accent);
+        border: 1px solid rgba(63, 216, 224, 0.4);
+        border-radius: 8px; padding: 4px 10px; font-size: 13.5px; font-weight: 600;
+      }
+      .models { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }
+      @media (max-width: 560px) { .models { grid-template-columns: 1fr; } }
+      .model {
+        background: var(--panel-2);
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        padding: 9px 12px;
+        display: flex; align-items: baseline; gap: 8px;
+      }
+      .model .mname { font-weight: 600; font-size: 15px; }
+      .model .morg { color: var(--muted); font-size: 13px; }
+      .detail .note { color: var(--muted); font-size: 14.5px; margin-top: 10px; line-height: 1.7; }
+
+      h2 { font-size: 16.5px; font-weight: 700; margin: 20px 2px 10px; }
+      .regions { padding: 14px 16px 6px; }
+      .region { margin-bottom: 12px; }
+      .region .rrow { display: flex; align-items: baseline; gap: 8px; font-size: 14.5px; }
+      .region .rname { font-weight: 600; }
+      .region .ren { color: var(--faint); font-size: 12.5px; }
+      .region .rnum { margin-inline-start: auto; }
+      .region .rnum .mono { color: var(--accent); font-weight: 600; }
+      .region .rpct { color: var(--muted); font-size: 13px; }
+      .bar { height: 7px; background: var(--panel-2); border-radius: 4px; margin-top: 6px; overflow: hidden; }
+      .bar i { display: block; height: 100%; background: var(--accent); border-radius: 4px; opacity: 0.85; }
+
+      .clist { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+      @media (max-width: 560px) { .clist { grid-template-columns: 1fr; } }
+      .crow {
+        display: flex; align-items: center; gap: 10px;
+        background: var(--panel); border: 1px solid var(--line); border-radius: 10px;
+        padding: 10px 14px; min-height: 48px;
+        color: var(--ink); font: inherit; text-align: start; cursor: pointer; width: 100%;
+      }
+      .crow:hover { border-color: var(--accent); }
+      .crow.sel { border-color: var(--accent); background: var(--panel-2); box-shadow: inset 0 0 0 1px var(--accent); }
+      .crow .an { font-weight: 600; font-size: 15px; }
+      .crow .en { color: var(--faint); font-size: 12.5px; }
+      .crow .cnt {
+        margin-inline-start: auto;
+        min-width: 30px; height: 30px; padding: 0 6px;
+        border-radius: 50%;
+        background: var(--accent-dim); border: 1.5px solid var(--accent); color: var(--accent);
+        display: inline-flex; align-items: center; justify-content: center;
+        font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-weight: 600; font-size: 14px;
+      }
+      .crow .cnt.zero { background: transparent; border-style: dashed; border-color: var(--faint); color: var(--faint); font-size: 11px; border-radius: 8px; }
+      .foot { color: var(--faint); font-size: 12.5px; text-align: center; margin-top: 22px; }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header>
+        <h1>خريطة موديلات الذكاء الاصطناعي في العالم</h1>
+        <p class="sub">مين عنده موديلات AI ومين لسه برّه اللعبة — دوس على أي دولة تشوف موديلاتها.</p>
+        <div class="chips">
+          <span class="chip"><b class="mono">50</b> موديل</span>
+          <span class="chip"><b class="mono">22</b> دولة</span>
+          <span class="chip">أمريكا لوحدها <span class="mono">14.0%</span></span>
+          <span class="chip">الصين <span class="mono">10.0%</span></span>
+        </div>
+      </header>
+
+      <section class="card">
+        <div class="map-wrap" id="mapWrap" role="group" aria-label="خريطة العالم وعليها دوائر بحجم عدد موديلات الذكاء الاصطناعي في كل دولة، واسم كل دولة وعدد موديلاتها مكتوبين على الدايرة">
+          <svg class="world" viewBox="0 0 1000 540" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+            <!-- graticule -->
+            <g>
+              <line class="grat" x1="125" y1="0" x2="125" y2="540" />
+              <line class="grat" x1="250" y1="0" x2="250" y2="540" />
+              <line class="grat" x1="375" y1="0" x2="375" y2="540" />
+              <line class="grat" x1="500" y1="0" x2="500" y2="540" />
+              <line class="grat" x1="625" y1="0" x2="625" y2="540" />
+              <line class="grat" x1="750" y1="0" x2="750" y2="540" />
+              <line class="grat" x1="875" y1="0" x2="875" y2="540" />
+              <line class="grat" x1="0" y1="135" x2="1000" y2="135" />
+              <line class="grat" x1="0" y1="270" x2="1000" y2="270" />
+              <line class="grat" x1="0" y1="405" x2="1000" y2="405" />
+            </g>
+            <!-- North America -->
+            <path class="land" d="M62,118 L74,88 L104,64 L142,50 L186,42 L232,44 L266,56 L290,74 L300,96 L288,116 L294,130 L276,142 L262,158 L244,168 L232,184 L218,206 L208,214 L196,208 L190,186 L172,170 L150,160 L126,152 L104,140 L80,138 Z" />
+            <!-- Central America -->
+            <path class="land" d="M208,214 L222,222 L234,242 L226,254 L212,234 L204,222 Z" />
+            <!-- Greenland -->
+            <path class="land" d="M308,44 L346,34 L368,50 L358,76 L324,80 L302,62 Z" />
+            <!-- South America -->
+            <path class="land" d="M284,240 L316,226 L352,232 L374,256 L384,292 L374,334 L352,378 L332,404 L314,378 L306,334 L292,294 L280,264 Z" />
+            <!-- Africa -->
+            <path class="land" d="M466,198 L500,178 L548,174 L584,188 L606,216 L612,258 L598,308 L576,350 L550,368 L526,340 L508,302 L494,264 L474,234 Z" />
+            <!-- Madagascar -->
+            <path class="land" d="M606,316 L622,328 L618,354 L602,342 Z" />
+            <!-- Europe -->
+            <path class="land" d="M452,110 L464,80 L496,62 L534,58 L562,72 L572,96 L556,116 L562,132 L540,150 L518,142 L502,152 L480,144 L462,132 Z" />
+            <!-- Britain -->
+            <path class="land" d="M460,88 L474,72 L486,86 L476,106 L462,102 Z" />
+            <!-- Scandinavia -->
+            <path class="land" d="M514,36 L544,28 L558,52 L542,72 L520,62 L510,50 Z" />
+            <!-- Asia -->
+            <path class="land" d="M562,100 L606,66 L678,46 L768,40 L856,50 L912,74 L936,106 L918,138 L898,150 L910,166 L878,176 L854,196 L822,204 L798,226 L774,214 L750,196 L722,204 L714,238 L696,262 L680,234 L674,200 L642,188 L614,198 L590,178 L570,142 Z" />
+            <!-- Southeast Asia peninsula -->
+            <path class="land" d="M798,226 L814,252 L808,284 L792,260 L788,238 Z" />
+            <!-- Indonesia -->
+            <path class="land" d="M786,292 Q806,282 830,290 Q824,302 806,302 Q792,302 786,292 Z" />
+            <path class="land" d="M848,286 Q866,280 880,288 Q874,298 860,297 Q850,296 848,286 Z" />
+            <!-- Japan -->
+            <path class="land" d="M890,140 Q900,122 916,124 Q912,144 898,150 Q890,150 890,140 Z" />
+            <!-- Australia -->
+            <path class="land" d="M804,320 L852,302 L902,306 L930,330 L924,362 L886,380 L836,376 L810,354 Z" />
+            <!-- New Zealand -->
+            <path class="land" d="M940,388 L956,380 L950,400 L936,398 Z" />
+          </svg>
+          <div id="pins"></div>
+        </div>
+        <div class="legend" id="legend">
+          <span>حجم الدايرة = عدد الموديلات:</span>
+          <span class="li"><span class="dot" style="width:36px;height:36px"></span><span class="mono">7</span></span>
+          <span class="li"><span class="dot" style="width:26px;height:26px"></span><span class="mono">3</span></span>
+          <span class="li"><span class="dot" style="width:18px;height:18px"></span><span class="mono">1</span></span>
+        </div>
+      </section>
+
+      <section class="card detail" id="detail" aria-live="polite"></section>
+
+      <section class="card regions">
+        <div class="region">
+          <div class="rrow"><span class="rname">آسيا والمحيط الهادئ</span><span class="ren mono">Asia-Pacific</span><span class="rnum"><span class="mono">18</span> موديل</span><span class="rpct mono">36.0%</span></div>
+          <div class="bar"><i style="width:100%"></i></div>
+        </div>
+        <div class="region">
+          <div class="rrow"><span class="rname">أوروبا</span><span class="ren mono">Europe</span><span class="rnum"><span class="mono">14</span> موديل</span><span class="rpct mono">28.0%</span></div>
+          <div class="bar"><i style="width:77.8%"></i></div>
+        </div>
+        <div class="region">
+          <div class="rrow"><span class="rname">الأمريكتين</span><span class="ren mono">Americas</span><span class="rnum"><span class="mono">10</span> موديلات</span><span class="rpct mono">20.0%</span></div>
+          <div class="bar"><i style="width:55.6%"></i></div>
+        </div>
+        <div class="region">
+          <div class="rrow"><span class="rname">الشرق الأوسط وأفريقيا</span><span class="ren mono">Middle East &amp; Africa</span><span class="rnum"><span class="mono">8</span> موديلات</span><span class="rpct mono">16.0%</span></div>
+          <div class="bar"><i style="width:44.4%"></i></div>
+        </div>
+      </section>
+
+      <h2>كل الدول — دوس على أي دولة</h2>
+      <div class="clist" id="clist"></div>
+
+      <p class="foot">لقطة ديسمبر 2026 — العدد بيتحرك بسرعة.</p>
+    </div>
+
+    <script>
+      var COUNTRIES = [
+        { en: "United States", ar: "أمريكا", lat: 39.8, lng: -98.6, models: [
+          ["ChatGPT", "OpenAI"], ["Claude", "Anthropic"], ["Gemini", "Google"],
+          ["Grok", "xAI"], ["Perplexity", "Perplexity AI"], ["Copilot", "Microsoft"], ["Ergo", "Amazon"] ] },
+        { en: "China", ar: "الصين", lat: 35.9, lng: 104.2, models: [
+          ["DeepSeek", "DeepSeek"], ["Kimi", "Moonshot AI"], ["Qwen", "Alibaba"], ["Moonshot AI", "Moonshot AI"], ["MiniMax M4", "MiniMax"] ] },
+        { en: "United Kingdom", ar: "بريطانيا", lat: 54.5, lng: -3.4, models: [
+          ["DeepMind", "Google DeepMind"], ["Stability AI", "Stability AI"], ["Synthesia", "Synthesia"] ] },
+        { en: "France", ar: "فرنسا", lat: 46.6, lng: 2.5, models: [
+          ["Mistral AI", "Mistral AI"], ["Hugging Face", "Hugging Face"] ] },
+        { en: "Canada", ar: "كندا", lat: 56.1, lng: -106.3, models: [
+          ["Cohere", "Cohere"], ["Ada", "Ada"] ] },
+        { en: "Germany", ar: "ألمانيا", lat: 51.2, lng: 10.4, models: [
+          ["Aleph Alpha", "Aleph Alpha"], ["DeepL", "DeepL"] ] },
+        { en: "South Korea", ar: "كوريا الجنوبية", lat: 36.5, lng: 127.9, models: [
+          ["Clova X", "Naver"], ["HyperCLOVA X", "Naver"] ] },
+        { en: "Japan", ar: "اليابان", lat: 36.2, lng: 138.3, models: [
+          ["Sakana AI", "Sakana AI"], ["Elyza", "Elyza"] ] },
+        { en: "India", ar: "الهند", lat: 21.1, lng: 78.9, models: [
+          ["Krutrim", "Krutrim"], ["Sarvam", "Sarvam AI"], ["EKA-1", "Soket Labs"],
+          ["Dhīr 2B", "ZenteiQ"], ["Dhīr 5B", "ZenteiQ"], ["Chariot-1", "Chariot AI"] ] },
+        { en: "Russia", ar: "روسيا", lat: 60.0, lng: 100.0, models: [
+          ["GigaChat", "Sber"], ["YandexGPT", "Yandex"] ] },
+        { en: "Spain", ar: "إسبانيا", lat: 40.2, lng: -3.6, models: [
+          ["CliBrAIn", "CliBrAIn"], ["Luzia", "Luzia"] ] },
+        { en: "Italy", ar: "إيطاليا", lat: 42.8, lng: 12.8, models: [
+          ["iGenius", "iGenius"], ["Translated", "Translated"] ] },
+        { en: "UAE", ar: "الإمارات", lat: 24.2, lng: 54.4, models: [
+          ["Falcon", "TII"], ["Jais", "G42"] ] },
+        { en: "Saudi Arabia", ar: "السعودية", lat: 24.6, lng: 46.7, models: [
+          ["ALLaM", "SDAIA"], ["SDAIA", "SDAIA"] ] },
+        { en: "South Africa", ar: "جنوب أفريقيا", lat: -29.0, lng: 24.7, models: [
+          ["Lelapa AI", "Lelapa AI"], ["DataProphet", "DataProphet"] ] },
+        { en: "Australia", ar: "أستراليا", lat: -25.3, lng: 133.8, models: [
+          ["Coviu", "Coviu"], ["Agentaus 1", "Trellis Data"] ] },
+        { en: "Switzerland", ar: "سويسرا", lat: 46.8, lng: 8.2, models: [
+          ["Gamma AI", "Gamma"] ] },
+        { en: "Brazil", ar: "البرازيل", lat: -10.8, lng: -52.9, models: [
+          ["Maritaca.ai", "Maritaca AI"] ] },
+        { en: "Egypt", ar: "مصر", lat: 26.8, lng: 30.8, models: [
+          ["Amethyst", "TokenAI + INZOX"] ] },
+        { en: "Thailand", ar: "تايلند", lat: 15.9, lng: 100.9, models: [
+          ["OpenThai 2.1 Bolt", "iApp"] ] },
+        { en: "Türkiye", ar: "تركيا", lat: 39.0, lng: 35.2, models: [
+          ["BİLGE", "TÜBİTAK BİLGEM"] ] },
+        { en: "Taiwan", ar: "تايوان", lat: 23.7, lng: 121.0, models: [], note: "Llama" }
+      ];
+
+      /* Display positions on the map (percent of width / height).
+         Base position is the equirectangular projection of lat/lng:
+           x% = (lng + 180) / 360 * 100,  y% = (90 - lat) / 180 * 100.
+         The dense Europe / Middle-East / East-Asia clusters are spread
+         further outward than geography, because every circle now carries
+         its country name inside it and no two circles may overlap. */
+      var DISPLAY = [
+        { x: 22, y: 28 },   /* United States */
+        { x: 78, y: 40 },   /* China */
+        { x: 45, y: 13 },   /* United Kingdom */
+        { x: 50, y: 24 },   /* France */
+        { x: 16, y: 14 },   /* Canada */
+        { x: 60, y: 13 },   /* Germany */
+        { x: 88, y: 24 },   /* South Korea */
+        { x: 93, y: 36 },   /* Japan */
+        { x: 80, y: 56 },   /* India */
+        { x: 78, y: 12 },   /* Russia */
+        { x: 40, y: 34 },   /* Spain */
+        { x: 56, y: 31 },   /* Italy */
+        { x: 70, y: 50 },   /* UAE */
+        { x: 62, y: 54 },   /* Saudi Arabia */
+        { x: 58, y: 70 },   /* South Africa */
+        { x: 88, y: 68 },   /* Australia */
+        { x: 66, y: 24 },   /* Switzerland */
+        { x: 35, y: 56 },   /* Brazil */
+        { x: 52, y: 46 },   /* Egypt */
+        { x: 73, y: 65 },   /* Thailand */
+        { x: 64, y: 40 },   /* Türkiye */
+        { x: 89, y: 57 }    /* Taiwan */
+      ];
+
+      function esc(s) {
+        return String(s).replace(/[&<>"']/g, function (c) {
+          return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+        });
+      }
+
+      var detailEl = document.getElementById("detail");
+      var listEl = document.getElementById("clist");
+      var pinsEl = document.getElementById("pins");
+      var rows = [];
+      var pins = [];
+      var selected = -1;
+
+      function sharePct(n) {
+        var p = (n / 50) * 100;
+        return (p % 1 === 0 ? p.toFixed(0) : p.toFixed(1)) + "%";
+      }
+
+      function renderDetail(i) {
+        var c = COUNTRIES[i];
+        var n = c.models.length;
+        var html = '<div class="detail-head">' +
+          '<span class="cname">' + esc(c.ar) + '</span>' +
+          '<span class="cen mono">' + esc(c.en) + '</span>' +
+          '<span class="ccount">' + (n > 0 ? n + (n === 1 ? " موديل" : " موديلات") + " · " + sharePct(n) : "من غير موديل مسمى") + '</span>' +
+          '</div>';
+        if (c.note) {
+          html += '<p class="note">تايوان ظهرت في الخريطة الأصلية بأيقونة <span class="mono" dir="ltr">Llama</span> بس — من غير موديل مسمى باسمها.</p>';
+        } else {
+          html += '<div class="models">';
+          for (var k = 0; k < c.models.length; k++) {
+            html += '<div class="model" dir="ltr" style="text-align:left">' +
+              '<span class="mname mono">' + esc(c.models[k][0]) + '</span>' +
+              '<span class="morg mono">' + esc(c.models[k][1]) + '</span>' +
+              '</div>';
+          }
+          html += '</div>';
+        }
+        detailEl.innerHTML = html;
+      }
+
+      function select(i) {
+        if (i === null || i === undefined || !COUNTRIES[i]) {
+          selected = -1;
+          rows.forEach(function (r) { r.classList.remove("sel"); });
+          pins.forEach(function (p) { p.classList.remove("sel"); p.setAttribute("aria-pressed", "false"); });
+          return;
+        }
+        selected = i;
+        rows.forEach(function (r, j) { r.classList.toggle("sel", j === i); });
+        pins.forEach(function (p, j) {
+          p.classList.toggle("sel", j === i);
+          p.setAttribute("aria-pressed", j === i ? "true" : "false");
+        });
+        renderDetail(i);
+      }
+
+      COUNTRIES.forEach(function (c, i) {
+        var b = document.createElement("button");
+        b.type = "button";
+        b.className = "crow";
+        var n = c.models.length;
+        b.innerHTML = '<span><span class="an">' + esc(c.ar) + '</span> ' +
+          '<span class="en mono">' + esc(c.en) + '</span></span>' +
+          (n > 0
+            ? '<span class="cnt">' + n + '</span>'
+            : '<span class="cnt zero">أيقونة بس</span>');
+        b.addEventListener("click", function () {
+          select(i);
+          detailEl.scrollIntoView({ block: "nearest", behavior: "smooth" });
+        });
+        listEl.appendChild(b);
+        rows.push(b);
+      });
+
+      COUNTRIES.forEach(function (c, i) {
+        var n = c.models.length;
+        var d = DISPLAY[i];
+        var p = document.createElement("button");
+        p.type = "button";
+        p.className = "pin sz-" + n + (n === 0 ? " zero" : "");
+        p.setAttribute("data-en", c.en);
+        p.setAttribute("aria-pressed", "false");
+        p.setAttribute("aria-label", c.ar + " — " + (n > 0 ? n + (n === 1 ? " موديل" : " موديلات") : "من غير موديل مسمى"));
+        p.style.left = d.x + "%";
+        p.style.top = d.y + "%";
+        p.innerHTML = '<span class="circ"><span class="cnum" dir="ltr">' + n + '</span>' +
+          '<span class="cname">' + esc(c.ar) + '</span></span>';
+        p.addEventListener("click", function () {
+          select(i);
+          detailEl.scrollIntoView({ block: "nearest", behavior: "smooth" });
+        });
+        pinsEl.appendChild(p);
+        pins.push(p);
+      });
+
+      select(0);
+    </script>
+  </body>
+</html>
