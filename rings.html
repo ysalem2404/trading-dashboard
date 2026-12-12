@@ -14,7 +14,7 @@ svg{width:100%;height:auto;display:block}
 .node{cursor:pointer}
 .node text{fill:#e8eef4;font-size:9px;font-weight:700;text-anchor:middle;pointer-events:none}
 .ringlabel{fill:#8fa3b5;font-size:11px;font-weight:700}
-#detail{background:#12202e;border:1px solid #27435c;border-radius:10px;padding:14px;margin-top:12px;min-height:56px;line-height:1.8;font-size:15px}
+#detail{direction:ltr;text-align:left;background:#12202e;border:1px solid #27435c;border-radius:10px;padding:14px;margin-top:12px;min-height:56px;line-height:1.8;font-size:15px}
 .legend{display:flex;flex-wrap:wrap;gap:10px;font-size:13px;color:#a9bccd;margin-top:10px;line-height:1.6}
 .dot{display:inline-block;width:12px;height:12px;border-radius:50%;vertical-align:-1px;margin-left:4px}
 .note{color:#8fa3b5;font-size:12px;line-height:1.7;margin-top:10px}
@@ -25,8 +25,8 @@ svg{width:100%;height:auto;display:block}
 <button class="tab on" id="tab-stocks">الأسهم — التقييم</button>
 <button class="tab" id="tab-etfs">ETF — خصم/علاوة NAV</button>
 </div>
-<div id="chart"></div>
 <div id="detail">دوس على أي عقدة وهتظهر تفاصيلها هنا.</div>
+<div id="chart"></div>
 <div class="legend" id="legend"></div>
 <div class="note" id="note"></div>
 </div>
@@ -40,7 +40,6 @@ function ringLayout(groups){
   var cx = 360, cy = 360, out = '';
   for (var g = groups.length-1; g >= 0; g--){
     out += '<circle cx="'+cx+'" cy="'+cy+'" r="'+(R[g]+30)+'" fill="none" stroke="#1e2b38" stroke-width="1.5"/>';
-    out += '<text class="ringlabel" x="'+cx+'" y="'+(cy-R[g]-34)+'" text-anchor="middle">'+groups[g].label+' ('+groups[g].items.length+')</text>';
   }
   groups.forEach(function(gr, g){
     var n = gr.items.length;
@@ -49,7 +48,7 @@ function ringLayout(groups){
       // stagger radius inside band to reduce crowding
       var rr = R[g] + ((i % 3) - 1) * 17;
       var x = cx + rr * Math.cos(ang), y = cy + rr * Math.sin(ang);
-      var rad = n > 90 ? 13 : (n > 45 ? 15 : 17);
+      var rad = n > 90 ? 11 : (n > 45 ? 12.5 : 15);
       out += '<g class="node" data-d="'+encodeURIComponent(it.detail)+'">'
            + '<circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="'+rad+'" fill="'+gr.color+'" fill-opacity="0.88" stroke="#0b1117" stroke-width="1.5"/>'
            + '<text x="'+x.toFixed(1)+'" y="'+(y+3).toFixed(1)+'">'+it.t+'</text></g>';
@@ -100,13 +99,17 @@ function render(mode){
   var groups = mode==='stocks' ? stockGroups() : etfGroups();
   document.getElementById('chart').innerHTML = ringLayout(groups);
   document.getElementById('legend').innerHTML = groups.map(function(g){
-    return '<span><span class="dot" style="background:'+g.color+'"></span>'+g.label+': <b>'+g.items.length+'</b></span>';
+    return '<span><span class="dot" style="background:'+g.color+'"></span><bdi>'+g.label+'</bdi>: <b>'+g.items.length+'</b></span>';
   }).join('');
   document.getElementById('note').textContent = mode==='stocks'
     ? 'المصدر: Black Horse dataset — إغلاقات 11 Dec 2026، 302 اسم (GM لسه ما دخلش الداتاسيت). ترتيب القلب حسب PEG الأقل. الحلقة الرمادية بره = مفيش حكم تقييم أو سلة ETF.'
     : 'المصدر: ETF Mesh — 125 صندوق، إغلاقات 11 Dec وNAV بتاريخ 10 Dec 2026. تنبيه: CEE ظاهر بخصم −13.9% وده غالبًا NAV قديم، مش فرصة مؤكدة — يتحقق قبل أي قرار.';
+  detailEl.textContent = 'دوس على أي عقدة وهتظهر تفاصيلها هنا.';
   document.querySelectorAll('.node').forEach(function(n){
     n.addEventListener('click', function(){
+      document.querySelectorAll('.node circle').forEach(function(c){ c.setAttribute('stroke','#0b1117'); c.setAttribute('stroke-width','1.5'); });
+      var c = n.querySelector('circle');
+      c.setAttribute('stroke','#ffffff'); c.setAttribute('stroke-width','3');
       detailEl.textContent = decodeURIComponent(n.getAttribute('data-d'));
     });
   });
