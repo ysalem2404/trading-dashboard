@@ -1,0 +1,1782 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark" />
+    <link rel="icon" href="data:," />
+    <title>Sector Mesh · شبكة القطاعات — كل القوايم</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <style>
+      button, [role="button"] { min-height: 2.25rem; }
+      * { box-sizing: border-box; }
+      :root{
+        --bg:#06090c;
+        --bg2:#0a0f14;
+        --panel:#0c1219;
+        --panel2:#0e1620;
+        --line:#1c2836;
+        --line2:#26364a;
+        --ink:#dbe7f3;
+        --ink-dim:#8fa3b8;
+        --ink-faint:#5d7189;
+        --teal:#2fe6c8;
+        --gold:#ffb020;
+        --link:#ff2fb3;
+        --up:#3ddc97;
+        --down:#ff7a6b;
+        --mono:"IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+        --sans:-apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      }
+      html{ background:var(--bg); }
+      body{
+        margin:0;
+        font-family:var(--sans);
+        color:var(--ink);
+        background:
+          radial-gradient(1100px 500px at 85% -10%, rgba(47,230,200,.06), transparent 60%),
+          radial-gradient(900px 600px at -10% 110%, rgba(64,140,255,.05), transparent 60%),
+          var(--bg);
+        min-height:100vh;
+      }
+      body::before{
+        content:""; position:fixed; inset:0; pointer-events:none; z-index:0;
+        background:
+          repeating-linear-gradient(0deg, rgba(120,170,220,.035) 0 1px, transparent 1px 44px),
+          repeating-linear-gradient(90deg, rgba(120,170,220,.035) 0 1px, transparent 1px 44px);
+      }
+      .wrap{ position:relative; z-index:1; max-width:1240px; margin:0 auto; padding:22px 16px 40px; }
+
+      /* ---------- pilot board (top dashboard) ---------- */
+      .board{
+        border:1px solid var(--line2); border-radius:4px;
+        background:linear-gradient(180deg, var(--panel2), var(--panel));
+        overflow:hidden; margin:0 0 18px;
+        box-shadow:0 14px 34px rgba(0,0,0,.35);
+      }
+      .board-top{
+        display:flex; flex-wrap:wrap; gap:14px 22px; align-items:flex-start;
+        padding:16px 18px 15px; border-bottom:1px solid var(--line);
+      }
+      .board-id{ flex:1 1 430px; min-width:0; }
+      .board-tag{
+        display:inline-flex; align-items:center; gap:9px;
+        font-family:var(--mono); font-size:11px; letter-spacing:.16em;
+        color:var(--teal); text-transform:uppercase; font-weight:600;
+        border:1px solid rgba(47,230,200,.4); border-radius:4px; padding:4px 9px;
+        background:rgba(47,230,200,.05); margin-bottom:11px;
+      }
+      .board-tag .ar{ font-family:var(--sans); letter-spacing:0; font-size:12.5px; color:var(--ink-dim); text-transform:none; }
+      .verdict{
+        direction:rtl; text-align:right;
+        font-size:clamp(20px, 3vw, 29px);
+        line-height:1.55; font-weight:700; color:#f2f8ff;
+        margin:0 0 6px;
+      }
+      .verdict .hl{ color:var(--teal); }
+      .verdict .gold{ color:var(--gold); }
+      .subline{
+        direction:rtl; text-align:right;
+        color:var(--ink-dim); font-size:14.5px; line-height:1.7; margin:0;
+      }
+      .board-status{
+        flex:0 1 252px; min-width:212px;
+        border:1px solid var(--line); border-radius:4px;
+        background:var(--bg2); padding:11px 13px 12px;
+        font-family:var(--mono);
+      }
+      .board-status .lamp-row{
+        display:flex; align-items:center; gap:8px;
+        font-size:11px; letter-spacing:.13em; color:var(--gold); font-weight:700;
+      }
+      .board-status .lamp-row .ar{ font-family:var(--sans); letter-spacing:0; font-size:12px; color:var(--ink-dim); font-weight:400; }
+      .lamp{ width:9px; height:9px; border-radius:50%; background:var(--gold); box-shadow:0 0 9px rgba(255,176,32,.85); flex:none; }
+      .board-status .bs-date{ font-size:16px; font-weight:700; color:var(--ink); margin:8px 0 3px; letter-spacing:.02em; }
+      .board-status .bs-note{ font-size:11px; color:var(--ink-dim); line-height:1.65; }
+      .gauges{ display:grid; grid-template-columns:repeat(6, 1fr); gap:1px; background:var(--line); }
+      .gauge{ background:var(--panel); padding:12px 14px 11px; min-width:0; }
+      .gauge .g-lab{
+        font-family:var(--mono); font-size:10.5px; letter-spacing:.13em;
+        color:var(--ink-faint); text-transform:uppercase;
+        display:flex; align-items:baseline; justify-content:space-between; gap:6px;
+      }
+      .gauge .g-lab .ar{ font-family:var(--sans); letter-spacing:0; font-size:11.5px; text-transform:none; }
+      .gauge .g-val{ font-family:var(--mono); font-size:29px; font-weight:700; color:#f2f8ff; line-height:1.2; margin:3px 0 2px; white-space:nowrap; }
+      .gauge .g-note{ font-size:11.5px; color:var(--ink-dim); line-height:1.55; }
+      @media (max-width:980px){ .gauges{ grid-template-columns:repeat(3, 1fr); } }
+      @media (max-width:560px){
+        .gauges{ grid-template-columns:repeat(2, 1fr); }
+        .gauge .g-val{ font-size:24px; }
+        .board-top{ padding:14px 13px 13px; }
+        .board-status{ flex:1 1 100%; }
+      }
+
+      /* ---------- mesh card ---------- */
+      .card{
+        background:linear-gradient(180deg, var(--panel2), var(--panel));
+        border:1px solid var(--line); border-radius:10px;
+        overflow:hidden;
+      }
+      .card-head{
+        display:flex; flex-wrap:wrap; align-items:center; gap:8px 14px;
+        padding:12px 16px; border-bottom:1px solid var(--line);
+        background:rgba(255,255,255,.015);
+      }
+      .card-head .t{
+        font-family:var(--mono); font-size:12px; letter-spacing:.14em;
+        color:var(--ink); text-transform:uppercase; font-weight:600;
+      }
+      .card-head .t::before{ content:"▸ "; color:var(--teal); }
+      .card-head .t-ar{
+        font-family:var(--sans); font-size:13.5px; font-weight:600;
+        color:var(--ink-dim);
+      }
+      .mesh-scroll{ width:100%; position:relative; }
+      svg.mesh{ display:block; width:100%; height:auto; cursor:grab; touch-action:none; user-select:none; -webkit-user-select:none; }
+      svg.mesh.panning{ cursor:grabbing; }
+      svg.mesh.panning .node, svg.mesh.panning .zstock{ cursor:grabbing; }
+      .mesh-tools{
+        position:absolute; bottom:10px; inset-inline-end:10px; z-index:5;
+        display:flex; flex-direction:column; gap:6px;
+      }
+      .mesh-tools button{
+        width:38px; height:38px; min-height:38px; cursor:pointer;
+        font-family:var(--mono); font-size:19px; line-height:1;
+        background:rgba(12,18,25,.88); color:var(--ink);
+        border:1px solid var(--line2); border-radius:6px;
+      }
+      .mesh-tools button:hover{ color:#fff; border-color:var(--teal); }
+      .mesh .edge{ stroke:#33506e; stroke-width:1.4; opacity:.5; transition:opacity .25s; }
+      .mesh .elabel{
+        font-family:var(--mono); font-size:11.5px; fill:#a9c3da;
+        paint-order:stroke; stroke:#0a0f14; stroke-width:4px; stroke-linejoin:round;
+        opacity:.85; transition:opacity .25s;
+      }
+      .mesh.has-sel .edge{ opacity:.10; }
+      .mesh.has-sel .elabel{ opacity:.08; }
+      .mesh.has-sel .edge.active{ opacity:1; stroke-width:2; }
+      .mesh.has-sel .elabel.active{ opacity:1; fill:#eaf6ff; }
+      .mesh .node{ cursor:pointer; outline:none; }
+      .mesh .node circle.face{
+        fill-opacity:.13; stroke-width:1.6; transition:fill-opacity .2s;
+      }
+      .mesh .node:hover circle.face, .mesh .node:focus-visible circle.face{ fill-opacity:.28; }
+      .mesh .node.selected circle.face{ fill-opacity:.30; }
+      .mesh .node.selected circle.ring{ opacity:1; }
+      .mesh .node circle.ring{ fill:none; stroke-width:1.2; stroke-dasharray:3 5; opacity:0; transition:opacity .2s; }
+      .mesh .node.dim{ opacity:.35; }
+      .mesh .ar{ font-family:var(--sans); font-weight:700; fill:#f2f8ff; paint-order:stroke; stroke:#0a0f14; stroke-width:3.5px; stroke-linejoin:round; }
+      .mesh .en{ font-family:var(--mono); fill:#9db4ca; letter-spacing:.02em; paint-order:stroke; stroke:#0a0f14; stroke-width:3px; stroke-linejoin:round; }
+      .mesh .cnt{ font-family:var(--mono); font-weight:700; }
+      #zoomLayer{ transition:opacity .35s ease; }
+      .mesh .zlink{ stroke:#33506e; stroke-width:1; opacity:.55; pointer-events:none; }
+      .mesh .ztk{ font-family:var(--mono); font-weight:700; fill:#0b1118; }
+      .mesh .zpr{ font-family:var(--mono); fill:#d7e7f5; paint-order:stroke; stroke:#06090c; stroke-width:3.5px; stroke-linejoin:round; }
+      .mesh .zfee{ font-family:var(--mono); fill:#8fa3b8; paint-order:stroke; stroke:#06090c; stroke-width:3px; }
+      .mesh .zverdict{ font-family:var(--mono); font-weight:700; letter-spacing:.09em; paint-order:stroke; stroke:#06090c; stroke-width:3px; stroke-linejoin:round; }
+      .mesh .zv-under{ fill:var(--up); }
+      .mesh .zv-over{ fill:var(--down); }
+      .mesh .zv-fair{ fill:#8fa3b8; }
+      .mesh .zstock{ cursor:pointer; outline:none; }
+      .mesh .zstock .zsel{ fill:none; stroke:#fff; stroke-width:1.6; stroke-dasharray:4 4; opacity:0; transition:opacity .2s; }
+      .mesh .zstock.sel .zsel{ opacity:1; }
+      .mesh .zstock:hover .zsel, .mesh .zstock:focus-visible .zsel{ opacity:.55; }
+      .mesh .zstock.sel:hover .zsel{ opacity:1; }
+      /* co-movement group highlight: the selected stock + its top co-movers
+         (CO_MOVE) all light in ONE magenta */
+      .mesh .zstock .zco{ fill:none; stroke:var(--link); stroke-width:3; opacity:0; transition:opacity .2s; pointer-events:none; }
+      .mesh .zstock .zdh{ fill:none; stroke:#ffb020; stroke-width:2.5; filter:drop-shadow(0 0 6px rgba(255,176,32,.75)); pointer-events:none; }
+      .mesh .zstock .zdh-badge{ fill:#ffb020; font-weight:800; pointer-events:none; }
+      .mesh .zstock .zuv{ fill:none; stroke:#3ddc97; stroke-width:2.5; filter:drop-shadow(0 0 6px rgba(61,220,151,.8)); pointer-events:none; }
+      .mesh .uv-dim{ opacity:.14; }
+      .mesh .zstock.co-sel .zco, .mesh .zstock.co-peer .zco{ opacity:1; filter:drop-shadow(0 0 7px rgba(255,47,179,.9)); }
+      .mesh .zstock.co-sel .zface, .mesh .zstock.co-peer .zface{ stroke:var(--link); stroke-width:2.5; }
+      .mesh.has-co .zstock{ opacity:.5; }
+      .mesh.has-co .zstock.co-sel, .mesh.has-co .zstock.co-peer{ opacity:1; }
+      .mesh .zco-line{ stroke:var(--link); stroke-width:1.6; stroke-dasharray:4 4; opacity:.6; pointer-events:none; }
+      .mesh .zco-sat{ cursor:pointer; outline:none; }
+      .mesh .zco-sat circle{ fill:#170a15; stroke:var(--link); stroke-width:2.6; filter:drop-shadow(0 0 7px rgba(255,47,179,.9)); }
+      .mesh .zco-sat:hover circle, .mesh .zco-sat:focus-visible circle{ fill:#2b1030; }
+      .mesh .zco-sat-tk{ font-family:var(--mono); font-weight:700; fill:#fff; paint-order:stroke; stroke:#170a15; stroke-width:3px; stroke-linejoin:round; pointer-events:none; }
+      .mesh .zco-sat-r{ font-family:var(--mono); fill:#ff8fd8; paint-order:stroke; stroke:#06090c; stroke-width:3px; pointer-events:none; }
+      .mesh .node.co-home{ filter:drop-shadow(0 0 12px rgba(255,47,179,.55)); }
+      .mesh .node.co-home circle.ring{ opacity:1; stroke:var(--link); stroke-width:3; }
+      .mesh .node.co-home circle.face{ stroke:var(--link); stroke-width:3; }
+      .stock-float .sf-cm .cm-tk::before{ content:""; display:inline-block; width:7px; height:7px; border-radius:50%; background:var(--link); box-shadow:0 0 6px rgba(255,47,179,.95); margin-inline-end:7px; vertical-align:2px; }
+      .back-btn{
+        font-family:var(--mono); font-size:12px; cursor:pointer;
+        background:var(--panel); color:var(--teal);
+        border:1px solid var(--teal); border-radius:6px; padding:6px 12px;
+      }
+      .back-btn:hover{ background:var(--panel2); color:#fff; }
+
+      /* ---------- circle info bar ---------- */
+      .gl-bar{
+        display:none; flex-wrap:wrap; align-items:center; gap:6px 18px;
+        padding:10px 16px; border-bottom:1px solid var(--line);
+        background:rgba(47,230,200,.04); font-size:13.5px; color:var(--ink-dim);
+      }
+      .gl-bar.show{ display:flex; }
+      .gl-bar .nm{ color:var(--ink); font-weight:700; font-size:15px; }
+      .gl-bar .cell{ display:inline-flex; align-items:baseline; gap:6px; font-family:var(--mono); font-size:12.5px; }
+      .gl-bar .cell .v{ font-size:16px; font-weight:700; color:var(--ink); }
+      .gl-bar .asof{ margin-inline-start:auto; font-family:var(--mono); font-size:11px; color:var(--ink-faint); letter-spacing:.03em; }
+
+      /* ---------- verdict legend note ---------- */
+      .verdict-note{
+        font-family:var(--mono); font-size:11.5px; line-height:1.7;
+        color:var(--ink-dim); margin:12px 2px 0; letter-spacing:.02em;
+      }
+      .verdict-note .vn-under{ color:var(--up); font-weight:700; }
+      .verdict-note .vn-over{ color:var(--down); font-weight:700; }
+      .verdict-note .vn-fair{ color:var(--ink); font-weight:700; }
+
+      /* ---------- circle picker ---------- */
+      .picker{ display:flex; flex-wrap:wrap; gap:8px; margin:16px 0 0; }
+      .picker button{
+        font-family:var(--sans); cursor:pointer;
+        background:var(--panel); color:var(--ink);
+        border:1px solid var(--line); border-radius:8px;
+        padding:8px 12px; font-size:14px; line-height:1.25;
+        display:inline-flex; align-items:center; gap:8px;
+        transition:border-color .15s, background .15s;
+      }
+      .picker button:hover{ border-color:var(--line2); }
+      .picker button .cdot{ width:9px; height:9px; border-radius:50%; flex:none; }
+      .picker button .n{ font-family:var(--mono); font-size:11px; color:var(--ink-faint); }
+      .picker button[aria-pressed="true"]{ background:var(--panel2); border-color:var(--teal); color:#fff; }
+      .picker button[aria-pressed="true"] .n{ color:var(--teal); }
+
+      /* ---------- circles navigation popup ---------- */
+      .browse-btn{
+        font-family:var(--sans); font-size:13px; font-weight:700; cursor:pointer;
+        background:rgba(255,176,32,.08); color:#f5cf8a;
+        border:1px solid rgba(255,176,32,.55); border-radius:6px; padding:6px 13px;
+      }
+      .browse-btn:hover{ background:rgba(255,176,32,.16); color:#ffe1a1; }
+      .fs-btn{
+        font-family:var(--sans); font-size:13px; font-weight:700; cursor:pointer;
+        background:rgba(255,255,255,.06); color:var(--ink);
+        border:1px solid var(--line2); border-radius:6px; padding:6px 13px;
+        white-space:nowrap;
+      }
+      .fs-btn:hover{ border-color:var(--teal); color:#fff; background:rgba(47,230,200,.10); }
+      .fs-btn[aria-pressed="true"]{ border-color:var(--teal); color:#a9ecdd; background:rgba(47,230,200,.12); }
+      .card:fullscreen{
+        border-radius:0; border:none; display:flex; flex-direction:column;
+        overflow:hidden; background:linear-gradient(180deg, var(--panel2), var(--panel));
+      }
+      .card:fullscreen .mesh-scroll{ flex:1 1 auto; min-height:0; display:flex; }
+      .card:fullscreen svg.mesh{ height:100%; flex:1; }
+      .card.pop-full{
+        position:fixed; inset:0; z-index:120; border-radius:0;
+        display:flex; flex-direction:column; overflow:hidden;
+        box-shadow:none;
+      }
+      .card.pop-full .mesh-scroll{ flex:1 1 auto; min-height:0; display:flex; }
+      .card.pop-full svg.mesh{ height:100%; flex:1; }
+      body.fs-lock{ overflow:hidden; }
+      .nav-fab{
+        position:fixed; inset-inline-start:14px; bottom:14px; z-index:40;
+        display:inline-flex; align-items:center; gap:8px;
+        font-family:var(--sans); font-size:14px; font-weight:700; cursor:pointer;
+        background:var(--panel2); color:#f5cf8a;
+        border:1px solid rgba(255,176,32,.6); border-radius:4px;
+        padding:10px 16px; box-shadow:0 10px 28px rgba(0,0,0,.55);
+      }
+      .nav-fab:hover{ border-color:var(--gold); color:#ffe1a1; }
+      .nav-fab svg{ flex:none; }
+      .nav-overlay{
+        position:fixed; inset:0; z-index:80; pointer-events:none;
+      }
+      .nav-overlay[hidden]{ display:none; }
+      .nav-panel{
+        position:fixed; top:64px; inset-inline-start:14px;
+        width:min(430px, calc(100vw - 20px));
+        max-height:min(80vh, 740px);
+        display:flex; flex-direction:column;
+        background:linear-gradient(180deg, var(--panel2), var(--panel));
+        border:1px solid var(--line2); border-radius:4px; overflow:hidden;
+        box-shadow:0 24px 60px rgba(0,0,0,.6);
+        pointer-events:auto;
+      }
+      .nav-panel.dragging{ box-shadow:0 30px 70px rgba(0,0,0,.75); }
+      .nav-head{
+        display:flex; flex-wrap:wrap; align-items:center; gap:10px 14px;
+        padding:12px 14px; border-bottom:1px solid var(--line);
+        cursor:grab; touch-action:none; user-select:none; -webkit-user-select:none;
+        background:rgba(255,255,255,.02); flex:none;
+      }
+      .nav-head:active{ cursor:grabbing; }
+      .nav-head .grip{ color:var(--ink-faint); font-size:15px; letter-spacing:2px; line-height:1; flex:none; }
+      .nav-head .drag-hint{ width:100%; font-size:11.5px; color:var(--ink-faint); }
+      .nav-head .nt{ font-size:17px; font-weight:700; color:#f2f8ff; }
+      .nav-head .nt small{ display:block; font-family:var(--mono); font-size:10.5px; letter-spacing:.12em; color:var(--ink-faint); font-weight:400; margin-top:2px; }
+      .nav-close{
+        margin-inline-start:auto; cursor:pointer; flex:none;
+        width:34px; height:34px; border-radius:4px;
+        background:var(--panel); color:var(--ink); border:1px solid var(--line2);
+        font-size:17px; line-height:1;
+      }
+      .nav-close:hover{ color:#fff; border-color:var(--teal); }
+      .nav-search{
+        margin:12px 14px 4px; width:calc(100% - 28px); flex:none;
+        background:var(--bg2); color:var(--ink);
+        border:1px solid var(--line2); border-radius:4px;
+        padding:10px 12px; font-size:15px; font-family:var(--sans);
+      }
+      .nav-search:focus{ outline:2px solid var(--teal); outline-offset:0; border-color:var(--teal); }
+      .nav-search::placeholder{ color:var(--ink-faint); }
+      .nav-grid{
+        display:grid; grid-template-columns:1fr;
+        gap:8px; padding:12px 14px 14px; overflow-y:auto;
+      }
+      .nav-item{
+        text-align:start; cursor:pointer; display:flex; flex-direction:column; gap:3px;
+        background:var(--panel); border:1px solid var(--line); border-radius:4px;
+        padding:11px 13px; color:var(--ink); font-family:var(--sans);
+        transition:border-color .15s, background .15s;
+      }
+      .nav-item:hover{ border-color:var(--teal); background:var(--panel2); }
+      .nav-item .row1{ display:flex; align-items:center; gap:8px; }
+      .nav-item .cdot{ width:10px; height:10px; border-radius:50%; flex:none; }
+      .nav-item .ar-nm{ font-size:15px; font-weight:700; color:#f2f8ff; }
+      .nav-item .en-nm{ font-family:var(--mono); font-size:10.5px; color:var(--ink-faint); letter-spacing:.03em; }
+      .nav-item .meta{ display:flex; flex-wrap:wrap; gap:4px 12px; font-family:var(--mono); font-size:11.5px; color:var(--ink-dim); }
+      .nav-results{ padding:0 14px 6px; flex:none; max-height:38vh; overflow-y:auto; }
+      .nav-results .rh{ font-family:var(--mono); font-size:11px; letter-spacing:.1em; color:var(--ink-faint); margin:4px 0 8px; }
+      .nav-tk{
+        display:inline-flex; align-items:center; gap:8px; cursor:pointer;
+        background:var(--panel); border:1px solid var(--line); border-radius:4px;
+        padding:7px 11px; margin:0 6px 8px 0; color:var(--ink);
+        font-family:var(--mono); font-size:13px;
+      }
+      .nav-tk:hover{ border-color:var(--teal); }
+      .nav-tk b{ color:#fff; }
+      .nav-tk .sec{ font-family:var(--sans); font-size:12px; color:var(--ink-dim); }
+      .nav-tk .pr{ color:var(--ink-dim); font-size:12px; }
+      .nav-empty{ padding:6px 16px 16px; color:var(--ink-dim); font-size:14px; }
+
+      /* ---------- language toggle ---------- */
+      .lang-btn{
+        font-family:var(--sans); font-size:13px; font-weight:700; cursor:pointer;
+        background:rgba(47,230,200,.08); color:#a9ecdd;
+        border:1px solid rgba(47,230,200,.55); border-radius:6px; padding:6px 13px;
+        white-space:nowrap;
+      }
+      .lang-btn:hover{ background:rgba(47,230,200,.16); color:#fff; }
+      .lang-btn .cur{ font-family:var(--mono); font-size:11px; color:var(--teal); letter-spacing:.06em; }
+      body.lang-en .verdict, body.lang-en .subline{ direction:ltr; text-align:left; }
+
+      /* ---------- floating stock box: rectangular, VERTICAL layout + draggable ---------- */
+      .stock-float{
+        position:fixed; inset-inline-end:14px; bottom:14px; z-index:60;
+        width:min(360px, calc(100vw - 20px));
+        background:linear-gradient(180deg, #111c29, var(--panel));
+        border:1px solid var(--line2); border-radius:4px;
+        box-shadow:0 22px 55px rgba(0,0,0,.65);
+        padding:0 14px 13px;
+        opacity:0; transform:translateY(10px); pointer-events:none;
+        transition:opacity .22s ease, transform .22s ease;
+      }
+      .stock-float.show{ opacity:1; transform:translateY(0); pointer-events:auto; }
+      .stock-float.dragging{ transition:none; box-shadow:0 30px 70px rgba(0,0,0,.8); }
+      .stock-float .sf-head{
+        display:flex; align-items:center; gap:9px;
+        margin:0 -14px 10px; padding:9px 12px;
+        border-bottom:1px solid var(--line);
+        background:rgba(255,255,255,.02);
+        cursor:grab; touch-action:none; user-select:none; -webkit-user-select:none;
+      }
+      .stock-float .sf-head:active{ cursor:grabbing; }
+      .stock-float .sf-grip{ color:var(--ink-faint); font-size:14px; letter-spacing:2px; line-height:1; flex:none; }
+      .stock-float .sf-title{
+        font-family:var(--mono); font-size:10.5px; letter-spacing:.13em;
+        color:var(--ink-faint); text-transform:uppercase;
+      }
+      .stock-float .sf-draghint{ font-size:11.5px; color:var(--ink-faint); white-space:nowrap; }
+      .stock-float .sf-btns{ margin-inline-start:auto; display:inline-flex; gap:6px; flex:none; }
+      .stock-float .sf-close, .stock-float .sf-min{
+        cursor:pointer; flex:none;
+        width:30px; height:30px; min-height:30px; border-radius:4px;
+        background:var(--panel); color:var(--ink); border:1px solid var(--line2);
+        font-size:15px; line-height:1;
+      }
+      .stock-float .sf-close:hover, .stock-float .sf-min:hover{ color:#fff; border-color:var(--teal); }
+      .stock-float.collapsed .sf-body{ display:none; }
+      .stock-float.collapsed{ padding-bottom:0; }
+      .stock-float.collapsed .sf-head{ margin-bottom:0; border-bottom:none; }
+      .stock-float .sf-body{ display:flex; flex-direction:column; align-items:stretch; gap:0; font-size:13.5px; color:var(--ink-dim); max-height:min(74vh, 680px); overflow-y:auto; }
+      .stock-float .tk{ font-family:var(--mono); color:#fff; font-weight:700; font-size:26px; letter-spacing:.03em; line-height:1.1; }
+      .stock-float .sf-id{ display:flex; flex-direction:column; gap:3px; width:100%; padding:2px 0 11px; border-bottom:1px solid var(--line2); }
+      .stock-float .sf-company{ font-size:17.5px; font-weight:700; color:#f2f8ff; line-height:1.35; }
+      .stock-float .sf-fund{ font-family:var(--mono); font-size:10.5px; letter-spacing:.12em; color:var(--gold); }
+      .stock-float .sf-row{ display:flex; justify-content:space-between; align-items:baseline; gap:14px; width:100%; padding:8px 0; border-bottom:1px solid var(--line); }
+      .stock-float .sf-row .k{ font-family:var(--mono); font-size:11px; letter-spacing:.11em; color:var(--ink-faint); text-transform:uppercase; flex:none; }
+      .stock-float .sf-row .rv{ font-family:var(--mono); font-size:15px; font-weight:700; color:var(--ink); text-align:end; min-width:0; overflow-wrap:break-word; }
+      .stock-float .sf-row .rv.plain{ font-family:var(--sans); font-weight:600; font-size:13.5px; }
+      .stock-float .sf-row .rv.up{ color:var(--up); }
+      .stock-float .sf-row .rv.dn{ color:var(--down); }
+      .stock-float .flagbox{ display:flex; flex-direction:column; align-items:flex-start; gap:4px; width:100%; margin-top:10px; font-size:13px; line-height:1.55; color:#f5cf8a;
+        border:1px solid rgba(255,176,32,.45); border-radius:4px; padding:8px 10px; background:rgba(255,176,32,.06); }
+      .stock-float .flagbox .rl{ font-family:var(--mono); font-size:10.5px; letter-spacing:.08em; color:var(--gold); }
+      .stock-float .statusbox{ display:flex; flex-direction:column; align-items:flex-start; gap:4px; width:100%; margin-top:10px; font-family:var(--mono); font-size:12px; color:#a9ecdd;
+        border:1px solid rgba(47,230,200,.4); border-radius:4px; padding:8px 10px; background:rgba(47,230,200,.05); }
+      .stock-float .statusbox .sl{ color:var(--teal); font-weight:700; font-size:10.5px; letter-spacing:.08em; }
+      .stock-float .asof{ width:100%; margin-top:10px; font-family:var(--mono); font-size:10.5px; color:var(--ink-faint); letter-spacing:.03em; line-height:1.6; }
+      .stock-float .sf-sec{ width:100%; margin-top:12px; border-top:1px solid var(--line2); padding-top:9px; }
+      .stock-float .sf-sec-h{ display:flex; align-items:baseline; justify-content:space-between; gap:10px;
+        font-family:var(--mono); font-size:11px; letter-spacing:.11em; color:var(--teal);
+        text-transform:uppercase; font-weight:700; margin-bottom:4px; }
+      .stock-float .sf-sec-h .ar{ font-family:var(--sans); letter-spacing:0; text-transform:none; font-size:12.5px; font-weight:600; color:var(--ink-dim); }
+      .stock-float .sf-sec-h .basis{ font-family:var(--mono); font-size:9.5px; letter-spacing:.06em; color:var(--ink-faint); font-weight:400; text-transform:none; }
+      .stock-float .sf-cm{ display:flex; flex-direction:column; align-items:stretch; gap:2px; width:100%;
+        text-align:start; cursor:pointer; background:transparent; border:none; border-bottom:1px solid var(--line);
+        border-radius:0; padding:7px 4px; color:var(--ink-dim); font-family:var(--sans); }
+      .stock-float .sf-cm:hover{ background:rgba(47,230,200,.05); }
+      .stock-float .sf-cm:focus-visible{ outline:2px solid var(--teal); outline-offset:-2px; }
+      .stock-float .sf-cm .cm-top{ display:flex; align-items:baseline; gap:8px; font-family:var(--mono); }
+      .stock-float .sf-cm .cm-tk{ color:#fff; font-weight:700; font-size:14.5px; letter-spacing:.02em; }
+      .stock-float .sf-cm .cm-r{ color:var(--teal); font-size:12.5px; font-weight:700; }
+      .stock-float .sf-cm .cm-go{ margin-inline-start:auto; color:var(--ink-faint); font-size:13px; font-family:var(--mono); }
+      .stock-float .sf-cm .cm-reason{ font-size:12px; line-height:1.5; color:var(--ink-dim); }
+      .stock-float .sf-weak{ font-size:11.5px; color:var(--gold); margin-top:7px; line-height:1.55; }
+      .stock-float .sf-dash{ font-family:var(--mono); color:var(--ink-faint); padding:5px 2px 7px; font-size:14px; }
+      .stock-float .sf-hold{ display:flex; align-items:baseline; gap:10px; width:100%;
+        padding:6px 4px; border-bottom:1px solid var(--line); font-size:13px; color:var(--ink-dim); }
+      .stock-float .sf-hold .h-name{ min-width:0; overflow-wrap:break-word; }
+      .stock-float .sf-hold .h-w{ margin-inline-start:auto; font-family:var(--mono); font-size:13px; font-weight:700; color:var(--ink); flex:none; }
+      .stock-float button.sf-hold{ text-align:start; cursor:pointer; background:transparent; border:none; border-bottom:1px solid var(--line); border-radius:0; font-family:var(--sans); }
+      .stock-float button.sf-hold:hover{ background:rgba(47,230,200,.05); }
+      .stock-float button.sf-hold:focus-visible{ outline:2px solid var(--teal); outline-offset:-2px; }
+      .stock-float button.sf-hold .h-name{ color:#fff; font-weight:700; }
+      .stock-float button.sf-hold .h-go{ color:var(--ink-faint); font-family:var(--mono); font-size:13px; flex:none; }
+      .stock-float .sf-hold-total{ font-family:var(--mono); font-size:11.5px; color:var(--ink-faint); padding:7px 4px 2px; line-height:1.6; }
+
+      @media (max-width:560px){
+        #browseBtn{ display:none; }
+        .wrap{ padding:16px 10px 84px; }
+        .stock-float{ inset-inline-end:10px; bottom:10px; }
+        .stock-float .sf-draghint{ display:none; }
+        .stock-float{ width:min(360px, calc(100vw - 16px)); padding:0 11px 10px; max-height:calc(100dvh - 16px); overflow-y:auto; }
+        .stock-float .sf-head{ margin:0 -11px 6px; padding:6px 10px; }
+        .stock-float .sf-body{ max-height:none; overflow:visible; }
+        .stock-float .tk{ font-size:21px; }
+        .stock-float .sf-id{ padding:0 0 7px; gap:1px; }
+        .stock-float .sf-company{ font-size:15px; line-height:1.3; }
+        .stock-float .sf-row{ padding:5px 0; }
+        .stock-float .sf-row .rv{ font-size:14px; }
+        .stock-float .sf-sec{ margin-top:8px; padding-top:6px; }
+        .stock-float .sf-sec-h{ margin-bottom:2px; }
+        .stock-float .sf-cm{ padding:4px 3px; }
+        .stock-float .sf-cm .cm-reason{ font-size:11.5px; line-height:1.4; }
+        .stock-float .sf-weak{ margin-top:5px; }
+        .stock-float .asof{ margin-top:7px; font-size:9.5px; }
+        .nav-fab{ bottom:10px; inset-inline-start:10px; padding:9px 13px; font-size:13px; }
+        body.float-open .nav-fab{ display:none; }
+        .nav-panel{ top:10px; inset-inline-start:10px; max-height:72vh; }
+        .nav-grid{ grid-template-columns:1fr; }
+      }
+      @media (prefers-reduced-motion: reduce){
+        *{ transition:none !important; }
+      }
+      /* ---- GitHub Pages lift: refresh button, as-of line, error card ---- */
+      .refresh-btn{font-family:var(--sans); font-size:13px; font-weight:700; cursor:pointer; background:rgba(47,230,200,.08); color:#a9ecdd; border:1px solid rgba(47,230,200,.55); border-radius:6px; padding:6px 10px;}
+      .refresh-btn:disabled{opacity:.55; cursor:wait;}
+      .uv-btn{font-family:var(--sans); font-size:13px; font-weight:700; cursor:pointer; background:rgba(61,220,151,.10); color:#7be3ae; border:1px solid rgba(61,220,151,.55); border-radius:6px; padding:6px 10px;}
+      .uv-btn:hover{ background:rgba(61,220,151,.22); color:#c8f7dd; }
+      .uv-btn.on{ background:rgba(61,220,151,.28); border-color:#3ddc97; color:#e6fcef; box-shadow:0 0 0 1px #3ddc97 inset, 0 0 14px rgba(61,220,151,.35); }
+      .uv-btn:active{ transform:scale(.97); }
+      .data-asof{font-family:var(--mono); font-size:12px; color:var(--muted); align-self:center;}
+      .back-dash{display:inline-block; margin-top:6px; color:#2fe6c8; font-size:12px; font-weight:650; text-decoration:none;}
+      .back-dash:hover{text-decoration:underline;}
+      .error-card{display:none; background:var(--panel); color:var(--ink); border-radius:12px; padding:20px 22px; margin:0 0 16px; border-left:6px solid #ff7a6b;}
+      .error-card h2{margin:0 0 8px; font-size:18px;}
+      .error-card p{margin:0 0 8px; color:var(--muted);}
+      .error-card code{display:block; background:rgba(255,255,255,.06); border-radius:8px; padding:10px 12px; font-family:var(--mono); font-size:13px; overflow-wrap:anywhere; margin:8px 0;}
+      body.app-is-error .error-card{display:block;}
+      body.app-is-error #meshCard, body.app-is-error .picker, body.app-is-error .verdict-note, body.app-is-error .gauges{display:none;}
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <div class="error-card" id="errorCard" role="alert" hidden></div>
+
+      <header class="board" aria-label="Dashboard — pilot board">
+        <div class="board-top">
+          <div class="board-id">
+            <span class="board-tag"><span class="ar" dir="rtl" lang="ar">شبكة القطاعات</span> · ALL LISTS</span>
+            <p class="verdict" id="verdictEl">٣٤٦ اسم في ١٨ دايرة قطاعية — <span class="hl">كل القوايم في شبكة واحدة</span>.</p>
+            <p class="subline" id="sublineEl">٣٤٦ اسم من كل القوايم — منهم ٢٧٠ حصان أسود بحلقة دهبي وبادج DH، و٣ UTMA. كل اسم عقدة في دايرته، وكارته فيه السعر والتقييم (PE/PEG) والـ One # والمحفّز الجاي ونطاق ٥٢ أسبوع. التقييم من PEG: تحت 1.0 تحت القيمة، 1.0–2.0 عادل، فوق 2.0 فوق القيمة.</p>
+          </div>
+          <div class="board-status" role="status">
+            <div class="lamp-row"><span class="lamp" aria-hidden="true"></span> SNAPSHOT <span class="ar" dir="rtl" lang="ar">لقطة ثابتة</span></div>
+            <div class="bs-date">FRI DEC 11, 2026</div>
+            <div class="bs-note">Closes as of Fri Dec 11, 2026 — static snapshot, not live. 346 names at the Dec 11, 2026 close.</div>
+          </div>
+        </div>
+        <div class="gauges">
+          <div class="gauge">
+            <div class="g-lab"><span>Circles</span><span class="ar" dir="rtl" lang="ar">دواير</span></div>
+            <div class="g-val">18</div>
+            <div class="g-note">circles in the mesh</div>
+          </div>
+          <div class="gauge">
+            <div class="g-lab"><span>Stocks</span><span class="ar" dir="rtl" lang="ar">أسهم</span></div>
+            <div class="g-val">346</div>
+            <div class="g-note">one node per stock</div>
+          </div>
+          <div class="gauge">
+            <div class="g-lab"><span>Undervalued</span><span class="ar" dir="rtl" lang="ar">تحت القيمة</span></div>
+            <div class="g-val">59</div>
+            <div class="g-note">PEG &lt; 1.0 · Dec 6, 2026</div>
+          </div>
+          <div class="gauge">
+            <div class="g-lab"><span>Fair</span><span class="ar" dir="rtl" lang="ar">عادل</span></div>
+            <div class="g-val">48</div>
+            <div class="g-note">PEG 1.0–2.0</div>
+          </div>
+          <div class="gauge">
+            <div class="g-lab"><span>Overvalued</span><span class="ar" dir="rtl" lang="ar">فوق القيمة</span></div>
+            <div class="g-val">103</div>
+            <div class="g-note">PEG &gt; 2.0</div>
+          </div>
+          <div class="gauge">
+            <div class="g-lab"><span>Close coverage</span><span class="ar" dir="rtl" lang="ar">تغطية الإغلاق</span></div>
+            <div class="g-val">346/346</div>
+            <div class="g-note">346 names at the Dec 11, 2026 close</div>
+          </div>
+        </div>
+      </header>
+
+      <section class="card" id="meshCard" aria-label="Sector Mesh">
+        <div class="card-head">
+          <span class="t">Sector Mesh</span>
+          <span class="t-ar" dir="rtl" lang="ar">شبكة القطاعات — كل القوايم</span>
+          <button type="button" class="lang-btn" id="langToggle" aria-pressed="false" title="Switch the whole circles view between Arabic and English"><span class="cur" id="langCur">AR</span> · <span id="langLabel">English — بدّل للإنجليزي</span></button>
+          <button type="button" class="browse-btn" id="browseBtn">تصفح الدواير · Browse circles</button>
+          <button type="button" class="fs-btn" id="fsBtn" aria-pressed="false" title="Pop the whole window out to full screen · كبّر النافذة لملء الشاشة">⛶ <span id="fsLabel">Full screen · ملء الشاشة</span></button>
+          <a class="back-dash" href="./index.html">← Dashboard</a>
+          <button type="button" class="refresh-btn" id="refreshBtn" title="Re-fetch data/sector-mesh.json and re-render the board">↻ <span id="refreshLabel">Refresh</span></button>
+          <button type="button" class="uv-btn" id="uvToggle" aria-pressed="false" title="Show only undervalued stocks (PEG &lt; 1.0) — green ring">Undervalued only · تحت القيمة بس</button>
+          <span class="data-asof" id="dataAsof">Loading data…</span>
+          <button type="button" class="back-btn" id="backBtn" hidden>Zoom out · الشبكة كلها</button>
+        </div>
+        <div class="gl-bar" id="sectorBar" role="status" aria-label="Circle info"></div>
+        <div class="mesh-scroll">
+          <svg class="mesh" id="mesh" viewBox="0 0 1500 1020" role="group" aria-label="Mesh of 18 sector circles, 346 stocks"></svg>
+          <div class="mesh-tools" role="group" aria-label="Mesh zoom controls — drag the mesh to pan">
+            <button type="button" id="zoomInBtn" aria-label="Zoom in · تكبير" title="Zoom in · تكبير">+</button>
+            <button type="button" id="zoomOutBtn" aria-label="Zoom out · تصغير" title="Zoom out · تصغير">−</button>
+            <button type="button" id="zoomFitBtn" aria-label="Fit whole mesh · الشبكة كلها" title="Fit whole mesh · الشبكة كلها">⤢</button>
+            <button type="button" id="fsBtn2" aria-label="Full screen · ملء الشاشة" title="Full screen · ملء الشاشة">⛶</button>
+          </div>
+        </div>
+      </section>
+
+      <p class="verdict-note">Verdict (PEG): <span class="vn-under">59 undervalued</span> · <span class="vn-fair">48 fair</span> · <span class="vn-over">103 overvalued</span> · 136 no verdict — <span class="vn-under">○ green ring = undervalued</span> · gold ring + DH badge = Black Horse (270) · UTMA 3 (PE/PEG as of Dec 6, 2026) · GM and FTAI are not yet filed in the merged dataset, so they are not nodes here</p>
+
+      <div class="picker" id="picker" role="group" aria-label="Choose a circle"></div>
+
+    </div>
+
+    <!-- floating quick-nav: opens the circles popup from anywhere on the page -->
+    <button type="button" class="nav-fab" id="navFab" aria-haspopup="dialog">
+      <svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><circle cx="4" cy="4" r="2.6" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="4" r="2.6" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="4" cy="12" r="2.6" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="2.6" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+      <span dir="rtl" lang="ar">تصفح الدواير</span>
+    </button>
+
+    <!-- circles navigation popup -->
+    <div class="nav-overlay" id="navOverlay" hidden>
+      <div class="nav-panel" id="navPanel" role="dialog" aria-modal="false" aria-label="Browse the stock circles">
+        <div class="nav-head" id="navHead" title="اسحب من هنا لتحريك اللوحة">
+          <span class="grip" aria-hidden="true">⠿</span>
+          <span class="nt"><span dir="rtl" lang="ar">تصفح الدواير — اختار دايرة أو دوّر على سهم</span><small>CIRCLES NAVIGATOR · 18 CIRCLES · 346 STOCKS</small></span>
+          <button type="button" class="nav-close" id="navClose" aria-label="Close">✕</button>
+          <span class="drag-hint" dir="rtl" lang="ar">لوحة عائمة مستطيلة — اسحبها من الشريط ده لأي مكان، والشبكة باينة حواليها.</span>
+        </div>
+        <input type="search" class="nav-search" id="navSearch" dir="auto" placeholder="دوّر باسم الدايرة أو رمز السهم… e.g. NVDA" aria-label="Search circles or tickers" />
+        <div class="nav-results" id="navResults" hidden></div>
+        <div class="nav-grid" id="navGrid"></div>
+        <p class="nav-empty" id="navEmpty" hidden dir="rtl" lang="ar">مفيش نتيجة مطابقة — جرّب كلمة تانية.</p>
+      </div>
+    </div>
+
+    <!-- floating stock detail box -->
+    <aside class="stock-float" id="stockFloat" role="status" aria-label="Stock detail" hidden>
+      <div class="sf-head" id="stockFloatHead" title="اسحب من هنا لتحريك الصندوق">
+        <span class="sf-grip" aria-hidden="true">⠿</span>
+        <span class="sf-title">Stock detail · بيانات السهم</span>
+        <span class="sf-draghint" dir="rtl" lang="ar">اسحب للتحريك</span>
+        <span class="sf-btns">
+          <button type="button" class="sf-min" id="stockFloatMin" aria-label="Collapse stock detail" aria-expanded="true">−</button>
+          <button type="button" class="sf-close" id="stockFloatClose" aria-label="Close stock detail">✕</button>
+        </span>
+      </div>
+      <div class="sf-body" id="stockFloatBody"></div>
+    </aside>
+
+    <script type="module">
+      "use strict";
+      /* ---- GitHub Pages lift: data comes from ./data/sector-mesh.json ---- */
+      var DATA_URL = "./data/sector-mesh.json";
+      var MESH_DATA = null, MESH_ERR = null;
+      try {
+        var __r = await fetch(DATA_URL, { cache: "no-store" });
+        if (!__r.ok) throw new Error("HTTP " + __r.status + " loading " + DATA_URL);
+        MESH_DATA = await __r.json();
+      } catch (e) { MESH_ERR = e; }
+      function META(k, fb){ return (MESH_DATA && MESH_DATA.meta && MESH_DATA.meta[k] !== undefined) ? MESH_DATA.meta[k] : fb; }
+var CIRCLES = (MESH_DATA && MESH_DATA.circles) || [];
+var STOCKS = (MESH_DATA && MESH_DATA.stocks) || {};
+      var TOTAL_STOCKS = Object.keys(STOCKS).length;
+/* 52-week high/low per stock — [high_52w, low_52w] from dataset.md
+   (range_as_of Dec 6, 2026); values used exactly
+   as given in the source. */
+var RANGE52 = (MESH_DATA && MESH_DATA.range52) || {};
+/* No NAV-based pricing on this page: these are stocks, not funds,
+   and the JSON carries no premDisc key. (PREMDISC kept as an empty
+   object so no other code path breaks.) */
+var PREMDISC = {};
+/* verdict per stock — the `verdict` field from sector-mesh.json (PEG-based:
+   undervalued / fair / overvalued / — / — (basket)). */
+var VERDICT = (MESH_DATA && MESH_DATA.verdict) || {};
+/* valuation fields — from sector-mesh.json (pe_trailing, pe_forward, peg,
+   verdict, one, next_catalyst, valuation_as_of). PE/PEG as of Dec 6,
+   2026.
+   Verdict is from PEG: < 1.0 undervalued, 1.0–2.0 fair, > 2.0
+   overvalued; "—" when no PEG data, "— (basket)" for fund baskets
+   (e.g. SMH) whose P/E does not apply. One # rails are shown only
+   when the JSON carries one (carded names); "—" otherwise. */
+Object.keys(STOCKS).forEach(function(tk){
+  var f = STOCKS[tk];
+  f.verdict = VERDICT[tk] || "—";
+  f.valuation_basis = "PEG < 1.0 undervalued · 1.0–2.0 fair · > 2.0 overvalued";
+  var r52 = RANGE52[tk];
+  f.high_52w = r52 ? r52[0] : null;
+  f.low_52w = r52 ? r52[1] : null;
+});
+var CO_MOVE = (MESH_DATA && MESH_DATA.coMove) || {};
+
+      /* circles of the mesh: id, bilingual names, position, color, stock tickers.
+         Stock facts (close, 1W%/1M%, PE/PEG, verdict, One #, catalyst) live in
+         STOCKS — merged dataset, Dec 11, 2026 closes, 346 unique names (AVAV filed in Robotics; CCJ deduped). No co-movement data exists for this mesh (CO_MOVE is empty). */
+      var SECTORS = CIRCLES.map(function(c){
+        return { id:c.id, ar:c.ar, en:c.en, x:c.x, y:c.y, color:c.color, stocks:c.stocks.slice(), uv:c.undervalued || 0, avg1w:c.avg_1w, avg1m:c.avg_1m };
+      });
+      /* a -> b, label, optional label nudge [dx,dy], bidir, curve */
+      var EDGES = (MESH_DATA && MESH_DATA.edges) || [];
+      function stockName(tk){ var f = STOCKS[tk]; return f ? f.name : ""; }
+      function fmtRatio(v){
+        return (v === null || v === undefined) ? "—" : ("" + v);
+      }
+      function fmtPctChange(v){
+        if (v === null || v === undefined || isNaN(v)) return "—";
+        return (v > 0 ? "+" : (v < 0 ? "−" : "")) + Math.abs(v).toFixed(2) + "%";
+      }
+      function pctChangeCls(v){
+        return v > 0 ? "up" : (v < 0 ? "dn" : "");
+      }
+      function fmtRange52(f){
+        if (f.low_52w === null || f.low_52w === undefined || f.high_52w === null || f.high_52w === undefined) return "—";
+        return "$" + Number(f.low_52w).toFixed(2) + " – $" + Number(f.high_52w).toFixed(2);
+      }
+      function fmtFee(v){
+        if (v === null || v === undefined) return "—";
+        var s = v.toFixed(4);
+        while (s.indexOf(".") >= 0 && s.charAt(s.length - 1) === "0") s = s.slice(0, -1);
+        if (s.charAt(s.length - 1) === ".") s = s.slice(0, -1);
+        return s + "%";
+      }
+      function fmtAUM(v){
+        if (v === null || v === undefined) return "—";
+        if (v >= 1e12) return "$" + (v / 1e12).toFixed(2) + "T";
+        if (v >= 1e9) return "$" + (v / 1e9).toFixed(2) + "B";
+        if (v >= 1e6) return "$" + (v / 1e6).toFixed(1) + "M";
+        if (v >= 1e3) return "$" + Math.round(v / 1e3) + "K";
+        return "$" + v;
+      }
+      function fmtW(w){
+        var s = (Math.round(w * 100) / 100).toFixed(2);
+        while (s.indexOf(".") >= 0 && s.charAt(s.length - 1) === "0") s = s.slice(0, -1);
+        if (s.charAt(s.length - 1) === ".") s = s.slice(0, -1);
+        return s + "%";
+      }
+
+      /* ---------- undervalued filter (PEG < 1.0) ---------- */
+      var UV_ONLY = false;
+      function isUV(tk){ var f = STOCKS[tk]; return !!(f && f.verdict === "undervalued"); }
+      function fmtCloseDate(f){
+        if (!f || !f.close_date) return "—";
+        var d = new Date(f.close_date + "T12:00:00");
+        var s = d.toLocaleDateString("en-US", { month:"short", day:"numeric", year:"numeric" });
+        return f.close_date === META("as_of", "2026-12-11") ? s : s + " (filed)";
+      }
+      function fmtValDate(f){
+        if (!f || !f.valuation_as_of) return "Dec 6, 2026";
+        var d = new Date(f.valuation_as_of + "T12:00:00");
+        return d.toLocaleDateString("en-US", { month:"short", day:"numeric", year:"numeric" });
+      }
+      function syncUV(){
+        var btn = document.getElementById("uvToggle");
+        if (btn){
+          btn.setAttribute("aria-pressed", UV_ONLY ? "true" : "false");
+          btn.classList.toggle("on", UV_ONLY);
+        }
+        SECTORS.forEach(function(o){
+          var n = nodeEls[o.id];
+          if (!n) return;
+          n.classList.toggle("uv-dim", UV_ONLY && !(o.uv > 0));
+        });
+        stockEls.forEach(function(g){
+          g.classList.toggle("uv-dim", UV_ONLY && !isUV(g.dataset.ticker));
+        });
+      }
+
+      var byId = {};
+      SECTORS.forEach(function(s){
+        s.r = 34 + s.stocks.length * 2.3;
+        byId[s.id] = s;
+      });
+      /* ticker -> its home circle, for co-mover / holding tap-to-jump */
+      var TICKER_HOME = {};
+      SECTORS.forEach(function(s){
+        s.stocks.forEach(function(tk){ TICKER_HOME[tk] = { s:s, tk:tk }; });
+      });
+
+      var SVGNS = "http://www.w3.org/2000/svg";
+      function el(name, attrs, parent){
+        var n = document.createElementNS(SVGNS, name);
+        for (var k in attrs) n.setAttribute(k, attrs[k]);
+        if (parent) parent.appendChild(n);
+        return n;
+      }
+      function txt(parent, x, y, str, cls, size, anchor){
+        var t = el("text", { x:x, y:y, "class":cls, "text-anchor":anchor || "middle" }, parent);
+        if (size) t.setAttribute("font-size", size);
+        t.textContent = str;
+        return t;
+      }
+
+      /* ---------- build mesh ---------- */
+      var mesh = document.getElementById("mesh");
+      var defs = el("defs", {}, mesh);
+      var marker = el("marker", { id:"arr", viewBox:"0 0 10 10", refX:"9", refY:"5", markerWidth:"6.5", markerHeight:"6.5", orient:"auto-start-reverse" }, defs);
+      el("path", { d:"M0,0 L10,5 L0,10 z", fill:"#5b84ab" }, marker);
+
+      var edgeLayer = el("g", {}, mesh);
+      var labelLayer = el("g", {}, mesh);
+      var edgeEls = [], labelEls = [];
+      EDGES.forEach(function(e){
+        var a = byId[e[0]], b = byId[e[1]];
+        var dx = b.x - a.x, dy = b.y - a.y, len = Math.sqrt(dx*dx + dy*dy);
+        var ux = dx/len, uy = dy/len;
+        var x1 = a.x + ux*(a.r+3), y1 = a.y + uy*(a.r+3);
+        var x2 = b.x - ux*(b.r+8), y2 = b.y - uy*(b.r+8);
+        var curve = e[6] || 0;
+        var line, mx, my;
+        if (curve){
+          var cxp = (x1+x2)/2 + uy*curve, cyp = (y1+y2)/2 - ux*curve;
+          line = el("path", { d:"M" + x1 + "," + y1 + " Q" + cxp + "," + cyp + " " + x2 + "," + y2,
+            fill:"none", "class":"edge", "marker-end":"url(#arr)" }, edgeLayer);
+          mx = 0.25*x1 + 0.5*cxp + 0.25*x2 + (e[3]||0);
+          my = 0.25*y1 + 0.5*cyp + 0.25*y2 + (e[4]||0);
+        } else {
+          line = el("line", { x1:x1, y1:y1, x2:x2, y2:y2, "class":"edge" + (e[5] ? " bidir" : ""), "marker-end":"url(#arr)" }, edgeLayer);
+          mx = (x1+x2)/2 + (e[3]||0); my = (y1+y2)/2 + (e[4]||0);
+        }
+        if (e[5]) line.setAttribute("marker-start", "url(#arr)");
+        line.dataset.a = e[0]; line.dataset.b = e[1];
+        edgeEls.push(line);
+        var labLines = ("" + e[2]).split("\n");
+        labLines.forEach(function(ln, li){
+          var ly = my + (labLines.length === 1 ? 0 : (li === 0 ? -7 : 7));
+          var lab = txt(labelLayer, mx, ly, ln, "elabel", null, "middle");
+          lab.dataset.a = e[0]; lab.dataset.b = e[1];
+          labelEls.push(lab);
+        });
+      });
+
+      var nodeLayer = el("g", {}, mesh);
+      var nodeEls = {};
+      var nodeLabels = {};
+      SECTORS.forEach(function(s){
+        var g = el("g", { "class":"node", tabindex:"0", role:"button",
+          "aria-label": s.en + " — " + s.stocks.length + " stocks" }, nodeLayer);
+        g.dataset.id = s.id;
+        el("circle", { cx:s.x, cy:s.y, r:s.r + 9, "class":"ring", stroke:s.color }, g);
+        el("circle", { cx:s.x, cy:s.y, r:s.r, "class":"face", fill:s.color, stroke:s.color }, g);
+        var cntEl = txt(g, s.x, s.y - s.r * 0.36, s.stocks.length + "", "cnt", s.r >= 100 ? 21 : 17, "middle");
+        cntEl.setAttribute("fill", s.color);
+        var words = s.ar.split(" ");
+        var lines = [s.ar];
+        if (s.ar.length > 16 && words.length > 2){
+          var mid = Math.ceil(words.length/2);
+          lines = [words.slice(0, mid).join(" "), words.slice(mid).join(" ")];
+        }
+        var fs = s.r >= 100 ? 19 : (s.r >= 66 ? 15.5 : (s.r >= 52 ? 14 : 12.5));
+        var arEls = [];
+        lines.forEach(function(ln, i){
+          var t = txt(g, s.x, s.y + (lines.length === 1 ? 4 : (i === 0 ? 0 : fs + 3)), ln, "ar", fs, "middle");
+          t.setAttribute("direction", "rtl");
+          arEls.push(t);
+        });
+        var enEl = txt(g, s.x, s.y + (lines.length === 1 ? fs + 12 : fs*2 + 9), s.en, "en", s.r >= 60 ? 10.5 : 9.5, "middle");
+        nodeLabels[s.id] = { s:s, arEls:arEls, enEl:enEl, fs:fs, lineCount:lines.length, arLines:lines.slice(),
+          enSize: s.r >= 60 ? 10.5 : 9.5,
+          arY: lines.map(function(ln, i){ return s.y + (lines.length === 1 ? 4 : (i === 0 ? 0 : fs + 3)); }),
+          enY: s.y + (lines.length === 1 ? fs + 12 : fs*2 + 9) };
+        nodeEls[s.id] = g;
+        g.addEventListener("click", function(){ selectSector(s.id); });
+        g.addEventListener("keydown", function(ev){
+          if (ev.key === "Enter" || ev.key === " "){ ev.preventDefault(); selectSector(s.id); }
+        });
+      });
+
+      /* ---------- picker buttons ---------- */
+      var picker = document.getElementById("picker");
+      var btnEls = {};
+      var pickerNames = {};
+      SECTORS.forEach(function(s){
+        var b = document.createElement("button");
+        b.type = "button";
+        b.setAttribute("aria-pressed", "false");
+        var dot = document.createElement("span"); dot.className = "cdot"; dot.style.background = s.color;
+        var name = document.createElement("span"); name.dir = "rtl"; name.textContent = s.ar;
+        pickerNames[s.id] = name;
+        var n = document.createElement("span"); n.className = "n"; n.textContent = s.stocks.length;
+        b.appendChild(dot); b.appendChild(name); b.appendChild(n);
+        b.addEventListener("click", function(){ selectSector(s.id); });
+        picker.appendChild(b);
+        btnEls[s.id] = b;
+      });
+
+      /* ---------- zoom-in: the circle's stocks open inside its own circle ---------- */
+      var zoomLayer = el("g", { id:"zoomLayer" }, mesh);
+      zoomLayer.style.opacity = "0";
+      zoomLayer.style.pointerEvents = "none";
+      var backBtn = document.getElementById("backBtn");
+      /* Fit view: the 1500x1020 Sector Mesh constellation from the artifact
+         (sector-mesh-dark-horse-list, Dec 11, 2026) — 18 circles, exact
+         centers/colors preserved; 30 labelled edges. */
+      var VB_FULL = [0, 0, 1500, 1020];
+      var vbCur = VB_FULL.slice(), vbAnim = null, zoomTimer = null;
+
+      function setVB(v){
+        vbCur = v;
+        mesh.setAttribute("viewBox", v[0] + " " + v[1] + " " + v[2] + " " + v[3]);
+      }
+      function animateVB(target, dur){
+        if (vbAnim) cancelAnimationFrame(vbAnim);
+        var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        if (reduce || !dur){ setVB(target); return; }
+        var from = vbCur.slice(), start = null;
+        function step(ts){
+          if (!start) start = ts;
+          var t = Math.min(1, (ts - start) / dur);
+          var e = t < .5 ? 4*t*t*t : 1 - Math.pow(-2*t + 2, 3) / 2;
+          setVB(from.map(function(v, i){ return v + (target[i] - v) * e; }));
+          if (t < 1) vbAnim = requestAnimationFrame(step); else vbAnim = null;
+        }
+        vbAnim = requestAnimationFrame(step);
+      }
+
+      /* ring layout for a circle's stocks around its hub — ring caps always
+         sum EXACTLY to the stock count */
+      function layoutRings(s){
+        var n = s.stocks.length;
+        if (n <= 6) return [{ cap:n, rad:s.r + 66 }];
+        if (n <= 16){
+          var c1 = Math.min(8, n);
+          return [{ cap:c1, rad:s.r + 54 }, { cap:n - c1, rad:s.r + 118 }].filter(function(r){ return r.cap > 0; });
+        }
+        var a = Math.min(10, n), b = Math.min(14, n - a);
+        return [{ cap:a, rad:s.r + 54 }, { cap:b, rad:s.r + 118 }, { cap:n - a - b, rad:s.r + 182 }].filter(function(r){ return r.cap > 0; });
+      }
+
+      var sectorBar = document.getElementById("sectorBar");
+      var stockFloat = document.getElementById("stockFloat");
+      var stockFloatBody = document.getElementById("stockFloatBody");
+      var stockEls = [];
+      var stockByTicker = {};
+      var stockPos = {};
+      var LANG = "ar";
+      var lastSector = null, lastStock = null;
+      function sectorName(s){ return LANG === "en" ? s.en : s.ar; }
+      function showSectorBar(s){
+        lastSector = s;
+        while (sectorBar.firstChild) sectorBar.removeChild(sectorBar.firstChild);
+        var nm = document.createElement("span"); nm.className = "nm"; nm.dir = LANG === "en" ? "ltr" : "rtl"; nm.textContent = sectorName(s);
+        var en = document.createElement("span"); en.textContent = s.en + " · " + s.stocks.length + " stocks";
+        sectorBar.appendChild(nm); sectorBar.appendChild(en);
+        var wt = document.createElement("span"); wt.className = "cell";
+        var wl = document.createElement("span"); wl.textContent = "share of mesh";
+        var wv = document.createElement("span"); wv.className = "v"; wv.textContent = Math.round(s.stocks.length / TOTAL_STOCKS * 100) + "%";
+        var wn = document.createElement("span"); wn.textContent = "of " + TOTAL_STOCKS + " stocks";
+        wt.appendChild(wl); wt.appendChild(wv); wt.appendChild(wn);
+        sectorBar.appendChild(wt);
+        var ac = document.createElement("span"); ac.className = "cell";
+        var al = document.createElement("span"); al.textContent = "sector avg";
+        var av = document.createElement("span"); av.className = "v"; av.textContent = "1W " + fmtPctChange(s.avg1w) + " · 1M " + fmtPctChange(s.avg1m);
+        var an = document.createElement("span"); an.textContent = "simple average of " + s.stocks.length + " stocks";
+        ac.appendChild(al); ac.appendChild(av); ac.appendChild(an);
+        sectorBar.appendChild(ac);
+        var asof = document.createElement("span"); asof.className = "asof";
+        asof.textContent = "CLOSES AS OF " + META("closes_as_of","Fri Dec 11, 2026").toUpperCase() + " — STATIC SNAPSHOT, NOT LIVE";
+        sectorBar.appendChild(asof);
+        sectorBar.classList.add("show");
+      }
+      function hideStockFloat(){
+        lastStock = null;
+        litStock = null;
+        clearCoHighlight();
+        stockFloat.classList.remove("show");
+        stockFloat.hidden = true;
+        document.body.classList.remove("float-open");
+        stockEls.forEach(function(o){ o.classList.remove("sel"); });
+      }
+      /* close the card but KEEP the group highlight (two-tap state 2 -> 1) */
+      function closeCardKeepHighlight(){
+        lastStock = null;
+        stockFloat.classList.remove("show");
+        stockFloat.hidden = true;
+        document.body.classList.remove("float-open");
+      }
+      function sfRow(key, value, cls){
+        var r = document.createElement("div"); r.className = "sf-row";
+        var k = document.createElement("span"); k.className = "k"; k.textContent = key;
+        var v = document.createElement("span"); v.className = "rv" + (cls ? " " + cls : ""); v.textContent = value;
+        r.appendChild(k); r.appendChild(v);
+        return r;
+      }
+      function showStockBar(s, tk){
+        lastStock = { s:s, tk:tk };
+        var f = STOCKS[tk];
+        while (stockFloatBody.firstChild) stockFloatBody.removeChild(stockFloatBody.firstChild);
+        /* identity block — ticker first, LISTS badge + notes under it */
+        var idBox = document.createElement("div"); idBox.className = "sf-id";
+        var tkEl = document.createElement("span"); tkEl.className = "tk"; tkEl.textContent = tk;
+        idBox.appendChild(tkEl);
+        var fd = document.createElement("span"); fd.className = "sf-fund";
+        fd.textContent = (f.lists || "DH").toUpperCase();
+        idBox.appendChild(fd);
+        if (f.notes){
+          var cn = document.createElement("span"); cn.className = "sf-company"; cn.textContent = f.notes;
+          idBox.appendChild(cn);
+        }
+        stockFloatBody.appendChild(idBox);
+        /* vertical rows — one reading per row, top to bottom */
+        var catRow = sfRow(LANG === "en" ? "Category" : "Category · الفئة", sectorName(s), "plain");
+        if (LANG !== "en") catRow.querySelector(".rv").dir = "rtl";
+        stockFloatBody.appendChild(catRow);
+        stockFloatBody.appendChild(sfRow(LANG === "en" ? ("Close · " + fmtCloseDate(f)) : "Close · إغلاق " + fmtCloseDate(f), f.close));
+        stockFloatBody.appendChild(sfRow(LANG === "en" ? "1W% · one week" : "1W% · أسبوع واحد", fmtPctChange(f.pct_1w), pctChangeCls(f.pct_1w)));
+        stockFloatBody.appendChild(sfRow(LANG === "en" ? "1M% · one month" : "1M% · شهر واحد", fmtPctChange(f.pct_1m), pctChangeCls(f.pct_1m)));
+        /* ---- valuation: real PE/PEG from the JSON; the verdict comes from
+           PEG and sits right under the figure it is derived from ---- */
+        stockFloatBody.appendChild(sfRow(LANG === "en" ? "P/E (trailing)" : "P/E · مضاعف الربحية", fmtRatio(f.pe_trailing)));
+        stockFloatBody.appendChild(sfRow(LANG === "en" ? "P/E (forward)" : "P/E fwd · مضاعف مستقبلي", fmtRatio(f.pe_forward)));
+        stockFloatBody.appendChild(sfRow("PEG", fmtRatio(f.peg)));
+        stockFloatBody.appendChild(sfRow(LANG === "en" ? "52W range (low – high)" : "52W · نطاق ٥٢ أسبوع", fmtRange52(f)));
+        var vCls2 = f.verdict === "undervalued" ? "up" : (f.verdict === "overvalued" ? "dn" : "");
+        var vTxt = (f.verdict === "undervalued" || f.verdict === "overvalued" || f.verdict === "fair")
+          ? ("PEG " + fmtRatio(f.peg) + " → " + f.verdict) : (f.verdict || "—");
+        stockFloatBody.appendChild(sfRow(LANG === "en" ? "Verdict (from PEG)" : "Verdict · حكم التقييم (من PEG)", vTxt, vCls2));
+        if (f.one && f.one !== "—"){
+          stockFloatBody.appendChild(sfRow(LANG === "en" ? "One # · lab-card rails" : "One # · خطوط الكارت", f.one, "plain"));
+        }
+        stockFloatBody.appendChild(sfRow(LANG === "en" ? "Next catalyst" : "Next catalyst · المحفّز الجاي", f.next_catalyst || "—", "plain"));
+        var vnote = document.createElement("div"); vnote.className = "sf-hold-total";
+        vnote.textContent = f.valuation_basis + " · PE/PEG as of " + fmtValDate(f) + " · 52W range as of " + fmtValDate(f) + "";
+        stockFloatBody.appendChild(vnote);
+        if (f.flag){
+          var fb = document.createElement("span"); fb.className = "flagbox";
+          var fl = document.createElement("span"); fl.className = "rl"; fl.textContent = "FLAG";
+          var fv = document.createElement("span"); fv.textContent = f.flag;
+          fb.appendChild(fl); fb.appendChild(fv);
+          stockFloatBody.appendChild(fb);
+        }
+        /* ---- top holdings: rows jump ONLY when the holding is itself a mesh member ---- */
+        if (f.holdings && f.holdings.length){
+          var hSec = document.createElement("div"); hSec.className = "sf-sec";
+          var hH = document.createElement("div"); hH.className = "sf-sec-h";
+          var hHL = document.createElement("span"); hHL.textContent = "Top holdings";
+          var hHA = document.createElement("span"); hHA.className = "ar"; hHA.dir = "rtl"; hHA.lang = "ar"; hHA.textContent = "أهم الحيازات";
+          var hHB = document.createElement("span"); hHB.className = "basis"; hHB.textContent = META("nav_as_of","Dec 4, 2026");
+          hH.appendChild(hHL); if (LANG !== "en") hH.appendChild(hHA); hH.appendChild(hHB);
+          hSec.appendChild(hH);
+          f.holdings.forEach(function(hr){
+            var jump = (hr[1] && TICKER_HOME[hr[1]]) ? hr[1] : null;
+            if (jump){
+              var hb = document.createElement("button");
+              hb.type = "button"; hb.className = "sf-hold";
+              hb.setAttribute("aria-label", "Jump to " + jump + " — " + hr[0] + ", " + fmtW(hr[2]) + " of the stock");
+              var hn = document.createElement("span"); hn.className = "h-name"; hn.textContent = hr[0];
+              var hw = document.createElement("span"); hw.className = "h-w"; hw.textContent = fmtW(hr[2]);
+              var hg = document.createElement("span"); hg.className = "h-go"; hg.textContent = "›";
+              hb.appendChild(hn); hb.appendChild(hw); hb.appendChild(hg);
+              hb.addEventListener("click", function(){ jumpToTicker(jump); });
+              hSec.appendChild(hb);
+            } else {
+              var hd = document.createElement("div"); hd.className = "sf-hold";
+              var dn = document.createElement("span"); dn.className = "h-name"; dn.textContent = hr[0];
+              var dw = document.createElement("span"); dw.className = "h-w"; dw.textContent = fmtW(hr[2]);
+              hd.appendChild(dn); hd.appendChild(dw);
+              hSec.appendChild(hd);
+            }
+          });
+          var ht = document.createElement("div"); ht.className = "sf-hold-total";
+          if (f.count === null || f.count === undefined) ht.textContent = "Top " + f.holdings.length + " holdings shown";
+          else ht.textContent = "Holdings: " + f.count + " total · top " + f.holdings.length + " shown";
+          hSec.appendChild(ht);
+          stockFloatBody.appendChild(hSec);
+        }
+        /* ---- status ---- */
+        var stb = document.createElement("span"); stb.className = "statusbox";
+        var sl = document.createElement("span"); sl.className = "sl"; sl.textContent = "STATUS";
+        var sv = document.createElement("span"); sv.textContent = f.status || "WATCH · no funded slot · not lab-carded";
+        stb.appendChild(sl); stb.appendChild(sv);
+        stockFloatBody.appendChild(stb);
+        /* ---- co-movement: none for this mesh (no co-move dataset) ---- */
+        var cmData = CO_MOVE[tk] || null;
+        var mvSec = document.createElement("div"); mvSec.className = "sf-sec";
+        var mvH = document.createElement("div"); mvH.className = "sf-sec-h";
+        var mvHL = document.createElement("span"); mvHL.textContent = "Moves with";
+        var mvHA = document.createElement("span"); mvHA.className = "ar"; mvHA.dir = "rtl"; mvHA.lang = "ar"; mvHA.textContent = "بيتحرك مع";
+        var mvHB = document.createElement("span"); mvHB.className = "basis"; mvHB.textContent = "not computed";
+        mvH.appendChild(mvHL); if (LANG !== "en") mvH.appendChild(mvHA); mvH.appendChild(mvHB);
+        mvSec.appendChild(mvH);
+        var movers = (cmData && cmData.co_movers) ? cmData.co_movers.slice(0, 5) : [];
+        if (movers.length){
+          movers.forEach(function(mv){
+            var b = document.createElement("button");
+            b.type = "button"; b.className = "sf-cm";
+            b.setAttribute("aria-label", "Jump to " + mv.ticker + " — r " + mv.r.toFixed(2));
+            var top = document.createElement("span"); top.className = "cm-top";
+            var ctk = document.createElement("span"); ctk.className = "cm-tk"; ctk.textContent = mv.ticker;
+            var cr = document.createElement("span"); cr.className = "cm-r"; cr.textContent = "r " + mv.r.toFixed(2);
+            var go = document.createElement("span"); go.className = "cm-go"; go.textContent = "›";
+            top.appendChild(ctk); top.appendChild(cr); top.appendChild(go);
+            b.appendChild(top);
+            if (mv.reason){
+              var rs = document.createElement("span"); rs.className = "cm-reason"; rs.textContent = mv.reason;
+              b.appendChild(rs);
+            }
+            b.addEventListener("click", function(){ jumpToTicker(mv.ticker); });
+            mvSec.appendChild(b);
+          });
+          if (cmData.weak){
+            var wk = document.createElement("div"); wk.className = "sf-weak";
+            wk.textContent = LANG === "en" ? "weak link — top correlations sit below the 0.50 bar" : "weak link · ارتباط ضعيف — أعلى ارتباطات تحت 0.50";
+            mvSec.appendChild(wk);
+          }
+        } else {
+          var md = document.createElement("div"); md.className = "sf-dash"; md.textContent = "—";
+          mvSec.appendChild(md);
+          if (cmData && cmData.thin){
+            var nh = document.createElement("div"); nh.className = "sf-weak";
+            nh.textContent = LANG === "en"
+              ? "thin history — " + cmData.thin + "; only weeks of trading, so 1Y co-movement is not computed"
+              : "تاريخ قصير — " + cmData.thin + "؛ أسابيع تداول بس، فالارتباط السنوي مش محسوب";
+            mvSec.appendChild(nh);
+          } else if (cmData && cmData.weak){
+            var wk2 = document.createElement("div"); wk2.className = "sf-weak";
+            wk2.textContent = LANG === "en" ? "weak link — top correlations sit below the 0.50 bar" : "weak link · ارتباط ضعيف — أعلى ارتباطات تحت 0.50";
+            mvSec.appendChild(wk2);
+          }
+        }
+        stockFloatBody.appendChild(mvSec);
+        /* ---- nearest event: the stock's next catalyst, or "—" ---- */
+        var evSec = document.createElement("div"); evSec.className = "sf-sec";
+        var evH = document.createElement("div"); evH.className = "sf-sec-h";
+        var evHL = document.createElement("span"); evHL.textContent = "Nearest event";
+        var evHA = document.createElement("span"); evHA.className = "ar"; evHA.dir = "rtl"; evHA.lang = "ar"; evHA.textContent = "أقرب حدث";
+        evH.appendChild(evHL); if (LANG !== "en") evH.appendChild(evHA);
+        evSec.appendChild(evH);
+        var ed = document.createElement("div"); ed.className = "sf-dash";
+        ed.textContent = (f.next_catalyst && f.next_catalyst !== "—") ? f.next_catalyst : "—";
+        evSec.appendChild(ed);
+        stockFloatBody.appendChild(evSec);
+        var asof = document.createElement("span"); asof.className = "asof";
+        asof.textContent = "CLOSE AS OF " + fmtCloseDate(f).toUpperCase() + " — STATIC SNAPSHOT, NOT LIVE";
+        stockFloatBody.appendChild(asof);
+        stockFloat.classList.remove("collapsed");
+        stockFloatMin.textContent = "−";
+        stockFloatMin.setAttribute("aria-expanded", "true");
+        stockFloat.hidden = false;
+        void stockFloat.offsetWidth;
+        stockFloat.classList.add("show");
+        document.body.classList.add("float-open");
+      }
+      /* jump to a ticker: open its circle and its box — same behaviour as
+         the navigator's ticker search */
+      function jumpToTicker(tk){
+        var home = TICKER_HOME[tk];
+        if (!home) return;
+        var cardWasOpen = !stockFloat.hidden;
+        if (zoomed && current === home.s.id){
+          var rec = stockByTicker[tk];
+          if (!rec) return;
+          if (cardWasOpen) openStock(home.s, tk);
+          else highlightStock(home.s, tk);
+          return;
+        }
+        selectSector(home.s.id);
+        var rec2 = stockByTicker[tk];
+        if (!rec2) return;
+        if (cardWasOpen) openStock(home.s, tk);
+        else highlightStock(home.s, tk);
+      }
+      /* ---- two-tap state machine (user's word, Nov 15): first tap lights
+         the group ONLY, second tap on the SAME stock opens its card ---- */
+      function highlightStock(s, tk){
+        litStock = { s:s, tk:tk };
+        stockEls.forEach(function(o){ o.classList.remove("sel"); });
+        var rec = stockByTicker[tk];
+        if (rec) rec.g.classList.add("sel");
+        applyCoHighlight(tk);
+      }
+      function openStock(s, tk){
+        litStock = { s:s, tk:tk };
+        stockEls.forEach(function(o){ o.classList.remove("sel"); });
+        var rec = stockByTicker[tk];
+        if (rec) rec.g.classList.add("sel");
+        showStockBar(s, tk);
+        applyCoHighlight(tk);
+      }
+      function selectStock(s, tk, g){
+        var cardOpen = !stockFloat.hidden;
+        if (cardOpen){
+          if (lastStock && lastStock.tk === tk){ hideStockFloat(); return; }
+          closeCardKeepHighlight();
+          highlightStock(s, tk);
+          return;
+        }
+        if (litTicker === tk){ openStock(s, tk); return; }
+        highlightStock(s, tk);
+      }
+      /* ---------- co-movement group highlight ---------- */
+      var litTicker = null;
+      var litStock = null;
+      function clearCoHighlight(){
+        litTicker = null;
+        mesh.classList.remove("has-co");
+        stockEls.forEach(function(o){ o.classList.remove("co-sel"); o.classList.remove("co-peer"); });
+        SECTORS.forEach(function(o){
+          var n = nodeEls[o.id];
+          if (n) n.classList.remove("co-home");
+        });
+        var old = document.getElementById("coLayer");
+        if (old && old.parentNode) old.parentNode.removeChild(old);
+      }
+      function applyCoHighlight(tk){
+        clearCoHighlight();
+        litTicker = tk;
+        var data = CO_MOVE[tk] || null;
+        var movers = (data && data.co_movers) ? data.co_movers : [];
+        var peers = movers.map(function(m){ return m.ticker; });
+        mesh.classList.add("has-co");
+        var selRec = stockByTicker[tk];
+        if (selRec) selRec.g.classList.add("co-sel");
+        peers.forEach(function(pt){
+          var rec = stockByTicker[pt];
+          if (rec) rec.g.classList.add("co-peer");
+        });
+        var homes = {};
+        peers.forEach(function(pt){
+          var home = TICKER_HOME[pt];
+          if (home && home.s.id !== current) homes[home.s.id] = true;
+        });
+        Object.keys(homes).forEach(function(id){
+          if (nodeEls[id]) nodeEls[id].classList.add("co-home");
+        });
+        var selPos = stockPos[tk];
+        if (!selPos) return;
+        var layer = el("g", { id:"coLayer" }, zoomLayer);
+        peers.forEach(function(pt){
+          var rp = stockPos[pt];
+          if (rp) el("line", { x1:selPos.x, y1:selPos.y, x2:rp.x, y2:rp.y, "class":"zco-line" }, layer);
+        });
+        var cross = movers.filter(function(m){ return !stockByTicker[m.ticker] && TICKER_HOME[m.ticker]; });
+        if (!cross.length) return;
+        var hub = current ? byId[current] : null;
+        var baseAng = hub ? Math.atan2(selPos.y - hub.y, selPos.x - hub.x) : -Math.PI / 2;
+        cross.forEach(function(m, i){
+          var ang = baseAng + (i - (cross.length - 1) / 2) * 0.46;
+          var dist = selPos.rad + 48;
+          var sx = selPos.x + dist * Math.cos(ang), sy = selPos.y + dist * Math.sin(ang);
+          el("line", { x1:selPos.x, y1:selPos.y, x2:sx, y2:sy, "class":"zco-line" }, layer);
+          var g = el("g", { "class":"zco-sat", tabindex:"0", role:"button",
+            "aria-label": m.ticker + " — moves with " + tk + ", r " + m.r.toFixed(2) + " — tap to jump to " + m.ticker }, layer);
+          g.dataset.ticker = m.ticker;
+          el("circle", { cx:sx, cy:sy, r:16 }, g);
+          txt(g, sx, sy + 3, m.ticker, "zco-sat-tk", m.ticker.length >= 5 ? 7.5 : 8.5, "middle");
+          txt(g, sx, sy + 29, "r " + m.r.toFixed(2), "zco-sat-r", 8, "middle");
+          g.addEventListener("click", function(ev){ ev.stopPropagation(); jumpToTicker(m.ticker); });
+          g.addEventListener("keydown", function(ev){
+            if (ev.key === "Enter" || ev.key === " "){ ev.preventDefault(); ev.stopPropagation(); jumpToTicker(m.ticker); }
+          });
+        });
+      }
+      /* ✕ closes the card only — the group stays lit (state 2 -> state 1) */
+      document.getElementById("stockFloatClose").addEventListener("click", closeCardKeepHighlight);
+      var stockFloatMin = document.getElementById("stockFloatMin");
+      stockFloatMin.addEventListener("click", function(){
+        var collapsed = stockFloat.classList.toggle("collapsed");
+        stockFloatMin.textContent = collapsed ? "+" : "−";
+        stockFloatMin.setAttribute("aria-expanded", collapsed ? "false" : "true");
+        stockFloatMin.setAttribute("aria-label", collapsed ? "Expand stock detail" : "Collapse stock detail");
+      });
+
+      /* ---------- drag any floater by its header (mouse + touch) ---------- */
+      function makeDraggable(elm, handle){
+        handle.addEventListener("pointerdown", function(ev){
+          if (ev.target.closest && ev.target.closest("button, input, a")) return;
+          if (ev.button !== undefined && ev.button !== 0) return;
+          var rect = elm.getBoundingClientRect();
+          elm.style.left = rect.left + "px";
+          elm.style.top = rect.top + "px";
+          elm.style.right = "auto";
+          elm.style.bottom = "auto";
+          elm.style.insetInlineStart = "auto";
+          elm.style.insetInlineEnd = "auto";
+          elm.style.margin = "0";
+          var dx = ev.clientX - rect.left, dy = ev.clientY - rect.top;
+          elm.classList.add("dragging");
+          if (handle.setPointerCapture) { try { handle.setPointerCapture(ev.pointerId); } catch (e) {} }
+          function move(e2){
+            var w = elm.offsetWidth, h = elm.offsetHeight;
+            var x = Math.max(8 - w + 90, Math.min(window.innerWidth - 90, e2.clientX - dx));
+            var y = Math.max(4, Math.min(window.innerHeight - 42, e2.clientY - dy));
+            elm.style.left = x + "px";
+            elm.style.top = y + "px";
+          }
+          function up(){
+            elm.classList.remove("dragging");
+            handle.removeEventListener("pointermove", move);
+            handle.removeEventListener("pointerup", up);
+            handle.removeEventListener("pointercancel", up);
+          }
+          handle.addEventListener("pointermove", move);
+          handle.addEventListener("pointerup", up);
+          handle.addEventListener("pointercancel", up);
+          ev.preventDefault();
+        });
+      }
+      makeDraggable(stockFloat, document.getElementById("stockFloatHead"));
+      makeDraggable(document.getElementById("navPanel"), document.getElementById("navHead"));
+
+      function buildZoom(s){
+        while (zoomLayer.firstChild) zoomLayer.removeChild(zoomLayer.firstChild);
+        stockEls = [];
+        stockByTicker = {};
+        stockPos = {};
+        var rings = layoutRings(s), pos = [];
+        rings.forEach(function(ring, ri){
+          for (var i = 0; i < ring.cap; i++){
+            var off = ri % 2 ? 0.5 : 0;
+            var a = -Math.PI/2 + (i + off) * (2*Math.PI/ring.cap);
+            pos.push([s.x + ring.rad*Math.cos(a), s.y + ring.rad*Math.sin(a)]);
+          }
+        });
+        pos.forEach(function(p){
+          el("line", { x1:s.x, y1:s.y, x2:p[0], y2:p[1], "class":"zlink" }, zoomLayer);
+        });
+        pos.forEach(function(p, i){
+          var tk = s.stocks[i];
+          var f = STOCKS[tk];
+          var rad = tk.length >= 5 ? 23 : 20;
+          var g = el("g", { "class":"zstock" + ((UV_ONLY && !isUV(tk)) ? " uv-dim" : ""), tabindex:"0", role:"button",
+            "aria-label": tk + " — close " + f.close + " as of " + fmtCloseDate(f) + ", verdict " + (f.verdict || "—") + " from PEG" }, zoomLayer);
+          g.dataset.ticker = tk;
+          el("circle", { cx:p[0], cy:p[1], r:rad + 9, "class":"zsel" }, g);
+          el("circle", { cx:p[0], cy:p[1], r:rad + 13, "class":"zco" }, g);
+          if ((f.lists || "").split(",").map(function(x){ return x.trim(); }).indexOf("DH") >= 0){ el("circle", { cx:p[0], cy:p[1], r:rad + 4, "class":"zdh" }, g); txt(g, p[0], p[1] - rad + 9, "DH", "zdh-badge", 7, "middle"); }
+          if (isUV(tk)) el("circle", { cx:p[0], cy:p[1], r:rad + 7, "class":"zuv" }, g);
+          el("circle", { cx:p[0], cy:p[1], r:rad, fill:s.color, "fill-opacity":".97", "class":"zface", stroke:s.color }, g);
+          txt(g, p[0], p[1] + 4, tk, "ztk", tk.length >= 5 ? 10.5 : 12, "middle");
+          txt(g, p[0], p[1] + rad + 15, f.close + " · " + fmtPctChange(f.pct_1w), "zpr", 10.5, "middle");
+          txt(g, p[0], p[1] + rad + 28, "1M " + fmtPctChange(f.pct_1m), "zpr", 8, "middle");
+          var vCls = f.verdict === "undervalued" ? "zv-under" : (f.verdict === "overvalued" ? "zv-over" : "zv-fair");
+          txt(g, p[0], p[1] + rad + 40, (f.verdict || "—").toUpperCase(), "zverdict " + vCls, 7.5, "middle");
+          stockEls.push(g);
+          stockByTicker[tk] = { g:g, tk:tk };
+          stockPos[tk] = { x:p[0], y:p[1], rad:rad };
+          g.addEventListener("click", function(ev){ ev.stopPropagation(); selectStock(s, tk, g); });
+          g.addEventListener("keydown", function(ev){
+            if (ev.key === "Enter" || ev.key === " "){ ev.preventDefault(); ev.stopPropagation(); selectStock(s, tk, g); }
+          });
+        });
+      }
+
+      function targetVB(s){
+        var n = s.stocks.length;
+        var outerR = s.r + (n <= 6 ? 66 : (n <= 16 ? 118 : 182));
+        var h = Math.max(2 * (outerR + 76), 340);
+        var w = h * (1500/1020);
+        if (w > 1500){ w = 1500; h = w * (1020/1500); }
+        return [s.x - w/2, s.y - h/2, w, h];
+      }
+
+      var current = null, zoomed = false;
+      function selectSector(id){
+        if (zoomed && current === id){ zoomOut(); return; }
+        current = id; zoomed = true;
+        var s = byId[id];
+        mesh.classList.add("has-sel");
+        edgeEls.forEach(function(l){
+          var on = (+l.dataset.a === id || +l.dataset.b === id);
+          l.classList.toggle("active", on);
+          l.style.stroke = on ? s.color : "";
+        });
+        labelEls.forEach(function(l){
+          l.classList.toggle("active", (+l.dataset.a === id || +l.dataset.b === id));
+        });
+        SECTORS.forEach(function(o){
+          var g = nodeEls[o.id];
+          var linked = EDGES.some(function(e){ return (e[0] === id && e[1] === o.id) || (e[1] === id && e[0] === o.id); });
+          g.classList.toggle("selected", o.id === id);
+          g.classList.toggle("dim", o.id !== id && !linked);
+          btnEls[o.id].setAttribute("aria-pressed", o.id === id ? "true" : "false");
+        });
+        hideStockFloat();
+        showSectorBar(s);
+        buildZoom(s);
+        zoomLayer.style.pointerEvents = "auto";
+        zoomLayer.style.opacity = "0";
+        animateVB(targetVB(s), 650);
+        if (zoomTimer) clearTimeout(zoomTimer);
+        zoomTimer = setTimeout(function(){ if (zoomed) zoomLayer.style.opacity = "1"; }, 220);
+        backBtn.hidden = false;
+        syncUV();
+      }
+
+      function zoomOut(){
+        zoomed = false; current = null; lastSector = null;
+        sectorBar.classList.remove("show");
+        hideStockFloat();
+        zoomLayer.style.pointerEvents = "none";
+        zoomLayer.style.opacity = "0";
+        animateVB(VB_FULL, 650);
+        mesh.classList.remove("has-sel");
+        edgeEls.forEach(function(l){ l.classList.remove("active"); l.style.stroke = ""; });
+        labelEls.forEach(function(l){ l.classList.remove("active"); });
+        SECTORS.forEach(function(o){
+          nodeEls[o.id].classList.remove("selected");
+          nodeEls[o.id].classList.remove("dim");
+          btnEls[o.id].setAttribute("aria-pressed", "false");
+        });
+        backBtn.hidden = true;
+        syncUV();
+        if (zoomTimer) clearTimeout(zoomTimer);
+        zoomTimer = setTimeout(function(){
+          if (!zoomed) while (zoomLayer.firstChild) zoomLayer.removeChild(zoomLayer.firstChild);
+        }, 700);
+      }
+      backBtn.addEventListener("click", zoomOut);
+
+      /* ---------- free pan + zoom: the view is NEVER locked ---------- */
+      var VB_MIN_W = 220, VB_MAX_W = 1500;
+      function clampVB(v){
+        var w = Math.max(VB_MIN_W, Math.min(VB_MAX_W, v[2]));
+        var h = w * (1020/1500);
+        var mx = 100, my = 80;
+        var x = Math.max(-mx, Math.min(1500 + mx - w, v[0]));
+        var y = Math.max(-my, Math.min(1020 + my - h, v[1]));
+        return [x, y, w, h];
+      }
+      function userSetVB(v){
+        if (vbAnim) cancelAnimationFrame(vbAnim);
+        vbAnim = null;
+        setVB(clampVB(v));
+      }
+      function svgPoint(cx, cy){
+        var r = mesh.getBoundingClientRect();
+        return [vbCur[0] + (cx - r.left) / r.width * vbCur[2],
+                vbCur[1] + (cy - r.top) / r.height * vbCur[3]];
+      }
+      function zoomAt(cx, cy, factor){
+        var p = svgPoint(cx, cy);
+        var w = Math.max(VB_MIN_W, Math.min(VB_MAX_W, vbCur[2] * factor));
+        var f = w / vbCur[2];
+        userSetVB([p[0] - (p[0] - vbCur[0]) * f, p[1] - (p[1] - vbCur[1]) * f, w, w * (1020/1500)]);
+      }
+      var panPt = {}, panMoved = false, pinchD = 0;
+      function tryCapture(id){
+        try { mesh.setPointerCapture(id); } catch (e) {}
+      }
+      mesh.addEventListener("pointerdown", function(ev){
+        if (ev.pointerType === "mouse" && ev.button !== 0) return;
+        panPt[ev.pointerId] = { x:ev.clientX, y:ev.clientY, ox:ev.clientX, oy:ev.clientY, type:ev.pointerType };
+        var ids = Object.keys(panPt);
+        if (ids.length === 2){
+          var a = panPt[ids[0]], b = panPt[ids[1]];
+          pinchD = Math.hypot(a.x - b.x, a.y - b.y);
+        }
+        if (ids.length === 1) panMoved = false;
+      });
+      mesh.addEventListener("pointermove", function(ev){
+        var p = panPt[ev.pointerId];
+        if (!p) return;
+        var ids = Object.keys(panPt);
+        if (ids.length === 2){
+          p.x = ev.clientX; p.y = ev.clientY;
+          var a = panPt[ids[0]], b = panPt[ids[1]];
+          var d = Math.hypot(a.x - b.x, a.y - b.y);
+          if (pinchD > 0 && d > 0) zoomAt((a.x + b.x) / 2, (a.y + b.y) / 2, pinchD / d);
+          pinchD = d;
+          if (!panMoved) tryCapture(ev.pointerId);
+          panMoved = true;
+          mesh.classList.add("panning");
+          return;
+        }
+        var dx = ev.clientX - p.x, dy = ev.clientY - p.y;
+        var dead = (p.type === "touch" || p.type === "pen") ? 12 : 6;
+        if (!panMoved && Math.hypot(ev.clientX - p.ox, ev.clientY - p.oy) < dead) return;
+        if (!panMoved) tryCapture(ev.pointerId);
+        panMoved = true;
+        mesh.classList.add("panning");
+        var r = mesh.getBoundingClientRect();
+        userSetVB([vbCur[0] - dx / r.width * vbCur[2], vbCur[1] - dy / r.height * vbCur[3], vbCur[2], vbCur[3]]);
+        p.x = ev.clientX; p.y = ev.clientY;
+      });
+      function panEnd(ev){
+        delete panPt[ev.pointerId];
+        if (Object.keys(panPt).length < 2) pinchD = 0;
+        if (!Object.keys(panPt).length){
+          mesh.classList.remove("panning");
+          if (panMoved) setTimeout(function(){ panMoved = false; }, 120);
+        }
+      }
+      mesh.addEventListener("pointerup", panEnd);
+      mesh.addEventListener("pointercancel", panEnd);
+      mesh.addEventListener("click", function(ev){
+        if (panMoved){ ev.stopPropagation(); ev.preventDefault(); panMoved = false; }
+      }, true);
+      /* tapping empty mesh clears the highlight completely (and closes any open card) */
+      mesh.addEventListener("click", function(ev){
+        var n = ev.target;
+        while (n && n !== mesh){
+          if (n.classList && (n.classList.contains("zstock") || n.classList.contains("node") ||
+              n.classList.contains("zco-sat"))) return;
+          n = n.parentNode;
+        }
+        if (litTicker || !stockFloat.hidden) hideStockFloat();
+      });
+      mesh.addEventListener("wheel", function(ev){
+        ev.preventDefault();
+        zoomAt(ev.clientX, ev.clientY, ev.deltaY > 0 ? 1.18 : 0.85);
+      }, { passive:false });
+      function zoomStep(f){
+        var r = mesh.getBoundingClientRect();
+        zoomAt(r.left + r.width / 2, r.top + r.height / 2, f);
+      }
+      document.getElementById("zoomInBtn").addEventListener("click", function(){ zoomStep(0.6); });
+      document.getElementById("zoomOutBtn").addEventListener("click", function(){ zoomStep(1.7); });
+      document.getElementById("zoomFitBtn").addEventListener("click", function(){
+        if (zoomed) zoomOut(); else animateVB(VB_FULL, 450);
+      });
+
+      /* ---------- full-screen pop-out ---------- */
+      var fsCard = document.querySelector(".card");
+      var fsBtn = document.getElementById("fsBtn");
+      var fsBtn2 = document.getElementById("fsBtn2");
+      var fsLabel = document.getElementById("fsLabel");
+      function fsActive(){
+        return !!document.fullscreenElement || fsCard.classList.contains("pop-full");
+      }
+      function syncFsBtn(){
+        var on = fsActive();
+        fsBtn.setAttribute("aria-pressed", on ? "true" : "false");
+        fsLabel.textContent = on ? "Exit full screen · خروج" : "Full screen · ملء الشاشة";
+        fsBtn2.setAttribute("aria-label", on ? "Exit full screen · خروج من ملء الشاشة" : "Full screen · ملء الشاشة");
+        fsBtn2.title = on ? "Exit full screen · خروج من ملء الشاشة" : "Full screen · ملء الشاشة";
+      }
+      function enterPopFallback(){
+        fsCard.classList.add("pop-full");
+        document.body.classList.add("fs-lock");
+        syncFsBtn();
+      }
+      function exitPopFallback(){
+        fsCard.classList.remove("pop-full");
+        document.body.classList.remove("fs-lock");
+        syncFsBtn();
+      }
+      function toggleFullscreen(){
+        if (fsActive()){
+          if (document.fullscreenElement){
+            var p = document.exitFullscreen && document.exitFullscreen();
+            if (p && p.catch) p.catch(function(){});
+          }
+          exitPopFallback();
+          return;
+        }
+        var req = fsCard.requestFullscreen || fsCard.webkitRequestFullscreen;
+        if (req){
+          try {
+            var rp = req.call(fsCard);
+            if (rp && rp.catch) rp.catch(function(){ enterPopFallback(); });
+            setTimeout(function(){
+              if (!document.fullscreenElement && !fsCard.classList.contains("pop-full")) enterPopFallback();
+            }, 350);
+          } catch (e) { enterPopFallback(); }
+        } else {
+          enterPopFallback();
+        }
+      }
+      fsBtn.addEventListener("click", toggleFullscreen);
+      fsBtn2.addEventListener("click", toggleFullscreen);
+      document.addEventListener("fullscreenchange", syncFsBtn);
+      document.addEventListener("webkitfullscreenchange", syncFsBtn);
+
+      /* ---------- circles navigation popup ---------- */
+      var navOverlay = document.getElementById("navOverlay");
+      var navGrid = document.getElementById("navGrid");
+      var navResults = document.getElementById("navResults");
+      var navEmpty = document.getElementById("navEmpty");
+      var navSearch = document.getElementById("navSearch");
+      var navItems = [];
+      SECTORS.forEach(function(s){
+        var b = document.createElement("button");
+        b.type = "button"; b.className = "nav-item";
+        var row1 = document.createElement("span"); row1.className = "row1";
+        var dot = document.createElement("span"); dot.className = "cdot"; dot.style.background = s.color;
+        var arNm = document.createElement("span"); arNm.className = "ar-nm"; arNm.dir = "rtl"; arNm.textContent = s.ar;
+        row1.appendChild(dot); row1.appendChild(arNm);
+        var enNm = document.createElement("span"); enNm.className = "en-nm"; enNm.textContent = s.en.toUpperCase();
+        var meta = document.createElement("span"); meta.className = "meta";
+        var cnt = document.createElement("span"); cnt.textContent = s.stocks.length + " stocks";
+        meta.appendChild(cnt);
+        b.appendChild(row1); b.appendChild(enNm); b.appendChild(meta);
+        b.addEventListener("click", function(){ closeNav(); selectSector(s.id); });
+        navGrid.appendChild(b);
+        navItems.push({ el:b, s:s, arNm:arNm, enNm:enNm });
+      });
+      function tickerMatches(q){
+        var out = [];
+        SECTORS.forEach(function(s){
+          s.stocks.forEach(function(tk){
+            if (tk.toUpperCase().indexOf(q) === 0 || stockName(tk).toUpperCase().indexOf(q) >= 0) out.push({ s:s, tk:tk });
+          });
+        });
+        return out.slice(0, 24);
+      }
+      function navFilter(){
+        var q = navSearch.value.trim().toUpperCase();
+        var visible = 0;
+        navItems.forEach(function(it){
+          var hit = !q || it.s.en.toUpperCase().indexOf(q) >= 0 || it.s.ar.indexOf(navSearch.value.trim()) >= 0;
+          it.el.style.display = hit ? "" : "none";
+          if (hit) visible++;
+        });
+        while (navResults.firstChild) navResults.removeChild(navResults.firstChild);
+        if (q){
+          var ms = tickerMatches(q);
+          if (ms.length){
+            var rh = document.createElement("p"); rh.className = "rh";
+            rh.textContent = "TICKERS — TAP TO JUMP TO ITS CIRCLE + OPEN ITS BOX";
+            navResults.appendChild(rh);
+            ms.forEach(function(m){
+              var b = document.createElement("button");
+              b.type = "button"; b.className = "nav-tk";
+              var tkB = document.createElement("b"); tkB.textContent = m.tk;
+              var co = document.createElement("span"); co.className = "sec"; co.textContent = stockName(m.tk);
+              var pr = document.createElement("span"); pr.className = "pr"; pr.textContent = STOCKS[m.tk].close;
+              var sec = document.createElement("span"); sec.className = "sec"; sec.dir = LANG === "en" ? "ltr" : "rtl"; sec.textContent = sectorName(m.s);
+              b.appendChild(tkB); if (co.textContent) b.appendChild(co); b.appendChild(pr); b.appendChild(sec);
+              b.addEventListener("click", function(){
+                closeNav();
+                if (zoomed && current === m.s.id){
+                  var rec0 = stockByTicker[m.tk];
+                  if (rec0) openStock(m.s, m.tk);
+                  return;
+                }
+                selectSector(m.s.id);
+                var rec = stockByTicker[m.tk];
+                if (rec) openStock(m.s, m.tk);
+              });
+              navResults.appendChild(b);
+            });
+            navResults.hidden = false;
+          } else {
+            navResults.hidden = true;
+          }
+          navEmpty.hidden = !(visible === 0 && ms.length === 0);
+        } else {
+          navResults.hidden = true;
+          navEmpty.hidden = true;
+        }
+      }
+      navSearch.addEventListener("input", navFilter);
+      var navLastFocus = null;
+      function openNav(){
+        navLastFocus = document.activeElement;
+        navOverlay.hidden = false;
+        navSearch.value = "";
+        navFilter();
+        navSearch.focus();
+      }
+      function closeNav(){
+        navOverlay.hidden = true;
+        if (navLastFocus && navLastFocus.focus) navLastFocus.focus();
+      }
+      document.getElementById("browseBtn").addEventListener("click", openNav);
+      document.getElementById("navFab").addEventListener("click", openNav);
+      document.getElementById("navClose").addEventListener("click", closeNav);
+      navOverlay.addEventListener("click", function(ev){ if (ev.target === navOverlay) closeNav(); });
+
+      document.addEventListener("keydown", function(ev){
+        if (ev.key !== "Escape") return;
+        if (!navOverlay.hidden){ closeNav(); return; }
+        if (fsCard.classList.contains("pop-full")){ exitPopFallback(); return; }
+        if (!stockFloat.hidden){ closeCardKeepHighlight(); return; }
+        if (litTicker){ hideStockFloat(); return; }
+        if (zoomed) zoomOut();
+      });
+
+      /* ---------- language switch: Arabic ⇄ English for the ENTIRE circles view ---------- */
+      var verdictEl = document.getElementById("verdictEl");
+      var sublineEl = document.getElementById("sublineEl");
+      var AR_COPY = { verdict: verdictEl.innerHTML, sub: sublineEl.textContent };
+      var EN_COPY = {
+        verdict: 'Sector Mesh — ALL LISTS: 346 names in 18 sector circles — every list in one mesh.',
+        sub: "346 names from all lists — 270 Black Horse names carry a gold ring + DH badge, plus 3 UTMA names. Every stock is a node in its circle; its card carries the close, 1W%/1M%, PE/PEG, verdict, One # rails and next catalyst. Verdict is from PEG: under 1.0 undervalued, 1.0–2.0 fair, over 2.0 overvalued."
+      };
+      function splitEnLines(en){
+        if (en.length <= 16) return [en];
+        var w = en.split(" ");
+        if (w.length <= 2) return [en];
+        var mid = Math.ceil(w.length / 2);
+        return [w.slice(0, mid).join(" "), w.slice(mid).join(" ")];
+      }
+      function applyNodeLang(rec){
+        var s = rec.s;
+        if (LANG === "en"){
+          var enLines = splitEnLines(s.en);
+          rec.arEls.forEach(function(t, i){
+            if (i < enLines.length){
+              t.style.display = "";
+              t.textContent = enLines[i];
+              t.removeAttribute("direction");
+              t.setAttribute("y", rec.arY[i]);
+              t.setAttribute("font-size", rec.fs);
+            } else {
+              t.style.display = "none";
+            }
+          });
+          if (enLines.length > rec.arEls.length){
+            rec.enEl.textContent = enLines[rec.arEls.length];
+            rec.enEl.setAttribute("y", rec.arY[0] + rec.fs + 3);
+            rec.enEl.setAttribute("font-size", rec.fs);
+            rec.enEl.setAttribute("fill", "#f2f8ff");
+            rec.enEl.setAttribute("font-weight", "700");
+          } else {
+            rec.enEl.textContent = s.ar;
+            rec.enEl.setAttribute("y", rec.enY);
+            rec.enEl.setAttribute("font-size", rec.enSize);
+            rec.enEl.setAttribute("fill", "#9db4ca");
+            rec.enEl.removeAttribute("font-weight");
+          }
+          nodeEls[s.id].setAttribute("aria-label", s.en + " — " + s.stocks.length + " stocks");
+        } else {
+          rec.arEls.forEach(function(t, i){
+            t.style.display = "";
+            t.textContent = rec.arLines[i];
+            t.setAttribute("direction", "rtl");
+            t.setAttribute("y", rec.arY[i]);
+            t.setAttribute("font-size", rec.fs);
+          });
+          rec.enEl.textContent = s.en;
+          rec.enEl.setAttribute("y", rec.enY);
+          rec.enEl.setAttribute("font-size", rec.enSize);
+          rec.enEl.setAttribute("fill", "#9db4ca");
+          rec.enEl.removeAttribute("font-weight");
+          nodeEls[s.id].setAttribute("aria-label", s.en + " — " + s.stocks.length + " stocks");
+        }
+      }
+      function applyLanguage(lang){
+        LANG = lang;
+        document.body.classList.toggle("lang-en", lang === "en");
+        document.getElementById("langCur").textContent = lang === "en" ? "EN" : "AR";
+        document.getElementById("langLabel").textContent = lang === "en" ? "عربي — بدّل للعربي" : "English — بدّل للإنجليزي";
+        var tg = document.getElementById("langToggle");
+        tg.setAttribute("aria-pressed", lang === "en" ? "true" : "false");
+        tg.setAttribute("aria-label", lang === "en" ? "Switch circles language to Arabic" : "Switch circles language to English");
+        if (lang === "en"){
+          verdictEl.innerHTML = EN_COPY.verdict;
+          sublineEl.textContent = EN_COPY.sub;
+        } else {
+          verdictEl.innerHTML = AR_COPY.verdict;
+          sublineEl.textContent = AR_COPY.sub;
+        }
+        SECTORS.forEach(function(s){
+          applyNodeLang(nodeLabels[s.id]);
+          var pn = pickerNames[s.id];
+          if (pn){ pn.textContent = lang === "en" ? s.en : s.ar; pn.dir = lang === "en" ? "ltr" : "rtl"; }
+        });
+        navItems.forEach(function(it){
+          if (lang === "en"){
+            it.arNm.textContent = it.s.en; it.arNm.dir = "ltr";
+            it.enNm.textContent = it.s.ar;
+          } else {
+            it.arNm.textContent = it.s.ar; it.arNm.dir = "rtl";
+            it.enNm.textContent = it.s.en.toUpperCase();
+          }
+        });
+        document.getElementById("browseBtn").textContent = lang === "en" ? "Browse circles · تصفح الدواير" : "تصفح الدواير · Browse circles";
+        var fabSpan = document.querySelector("#navFab span");
+        if (fabSpan) fabSpan.textContent = lang === "en" ? "Browse circles" : "تصفح الدواير";
+        if (lastSector && sectorBar.classList.contains("show")) showSectorBar(lastSector);
+        if (lastStock && !stockFloat.hidden) showStockBar(lastStock.s, lastStock.tk);
+        if (!navResults.hidden) navFilter();
+      }
+      document.getElementById("langToggle").addEventListener("click", function(){
+        applyLanguage(LANG === "en" ? "ar" : "en");
+      });
+      /* ---- GitHub Pages lift: gauges / as-of / refresh / error ---- */
+      (function(){
+        function showMeshError(msg){
+          var c = document.getElementById("errorCard");
+          if (c) { c.innerHTML = "<h2>Couldn\u2019t load the Sector Mesh data</h2><p>" + msg + "</p><code>./data/sector-mesh.json</code><p>Check that the file exists in the repo and that GitHub Pages has published the latest push, then press Refresh.</p>"; c.hidden = false; }
+          document.body.classList.add("app-is-error");
+        }
+        var meta = (MESH_DATA && MESH_DATA.meta) || null;
+        if (MESH_ERR) {
+          showMeshError("Fetch failed: " + (MESH_ERR && MESH_ERR.message ? MESH_ERR.message : MESH_ERR) + ".");
+        } else if (meta) {
+          var counts = meta.counts || {};
+          var gv = document.querySelectorAll(".gauge .g-val");
+          if (gv[0]) gv[0].textContent = counts.circles != null ? counts.circles : CIRCLES.length;
+          if (gv[1]) gv[1].textContent = counts.stocks != null ? counts.stocks : Object.keys(STOCKS).length;
+          if (gv[2]) gv[2].textContent = counts.undervalued != null ? counts.undervalued : "";
+          if (gv[3]) gv[3].textContent = counts.fair != null ? counts.fair : "";
+          if (gv[4]) gv[4].textContent = counts.overvalued != null ? counts.overvalued : "";
+          if (gv[5]) gv[5].textContent = counts.close_coverage || "";
+          var bsDate = document.querySelector(".bs-date");
+          if (bsDate) bsDate.textContent = (meta.closes_as_of || "Fri Dec 11, 2026").toUpperCase();
+          var bsNote = document.querySelector(".bs-note");
+          if (bsNote) bsNote.textContent = "Closes as of " + (meta.closes_as_of || "Fri Dec 11, 2026") + " — static snapshot, not live. " + ((meta.counts && meta.counts.close_note) || "");
+          var da = document.getElementById("dataAsof");
+          if (da) da.textContent = "Data: closes " + (meta.closes_as_of || "—") + " · PE/PEG " + (meta.valuation_as_of || "—") + " · 52W " + (meta.range_as_of || "—");
+        }
+        var uvBtn = document.getElementById("uvToggle");
+        if (uvBtn) uvBtn.addEventListener("click", function(){ UV_ONLY = !UV_ONLY; syncUV(); });
+        var rb = document.getElementById("refreshBtn");
+        if (rb) rb.addEventListener("click", function(){
+          rb.disabled = true;
+          var lab = document.getElementById("refreshLabel"); if (lab) lab.textContent = "Refreshing…";
+          fetch(DATA_URL + "?t=" + Date.now(), { cache: "no-store" })
+            .then(function(r){ if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+            .then(function(){ location.reload(); })
+            .catch(function(e){
+              var da2 = document.getElementById("dataAsof");
+              if (da2) da2.textContent = "Refresh failed: " + e.message + " — keeping the current board.";
+              rb.disabled = false; if (lab) lab.textContent = "Refresh";
+            });
+        });
+      })();
+    </script>
+  </body>
+</html>
