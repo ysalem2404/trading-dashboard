@@ -34,7 +34,7 @@ svg{width:100%;height:auto;display:block}
 <button class="tab on" id="tab-stocks">الأسهم — التقييم</button>
 <button class="tab" id="tab-etfs">ETF — خصم/علاوة NAV</button>
 </div>
-<div id="detail">دوس على أي عقدة وهتظهر تفاصيلها هنا.</div>
+<div id="detail" style="display:none"></div>
 <div id="chart"></div>
 <div class="legend" id="legend"></div>
 </div>
@@ -116,7 +116,7 @@ var STR = {
 var detailEl = document.getElementById('detail');
 function esc(x){ return String(x==null?'—':x).replace(/&/g,'&amp;').replace(/</g,'&lt;'); }
 function pctCls(x){ var n=parseFloat(x); return isNaN(n)?'':(n>=0?'pos':'neg'); }
-function showDetail(o){
+function showDetail(o){ detailEl.style.display='block';
   if (o.kind==='stock'){
     var s=o.s;
     var badge = s.verdict==='undervalued' ? ['Undervalued','#2ea36b'] : s.verdict==='fair' ? ['Fair','#f5c451'] : s.verdict==='overvalued' ? ['Overvalued','#d9534f'] : ['No verdict','#8fa3b5'];
@@ -161,7 +161,7 @@ function render(mode){ MODE=mode;
   document.getElementById('legend').innerHTML = groups.map(function(g){
     return '<span><span class="dot" style="background:'+g.color+'"></span><bdi>'+g.label+'</bdi>: <b>'+g.items.length+'</b></span>';
   }).join('');
-  detailEl.innerHTML = '<span style="color:#8fa3b5">'+STR[LANG].ph+'</span>';
+  detailEl.style.display='none'; detailEl.innerHTML='';
   document.querySelectorAll('.node').forEach(function(n){
     n.addEventListener('click', function(){
       document.querySelectorAll('.node circle').forEach(function(c){ c.setAttribute('stroke','#0b1117'); c.setAttribute('stroke-width','1.5'); });
