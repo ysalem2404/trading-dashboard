@@ -550,15 +550,24 @@
         showFallback();
       }
 
-      // ---------- pin tap fix (Dec 12, 2026): exported helper does not fire onSelectPlace on pin tap outside the artifact runtime; wire it directly ----------
-      mapEl.addEventListener("click", function(e){
-        var el = e.target && e.target.closest ? e.target.closest(".pin") : null;
+      // ---------- pin tap fix v2 (Dec 12, 2026): exported helper does not fire onSelectPlace on pin tap outside the artifact runtime; wire it directly, capture-phase + composedPath so shadow-DOM markers and stopped propagation cannot swallow the tap ----------
+      var pinDownPos = null;
+      document.addEventListener("pointerdown", function(e){ pinDownPos = { x: e.clientX, y: e.clientY }; }, true);
+      document.addEventListener("click", function(e){
+        if (pinDownPos && Math.hypot(e.clientX - pinDownPos.x, e.clientY - pinDownPos.y) > 8) return;
+        var path = e.composedPath ? e.composedPath() : [e.target];
+        var el = null;
+        for (var k = 0; k < path.length; k++) {
+          var n = path[k];
+          if (n && n.classList && n.classList.contains("pin")) { el = n; break; }
+        }
+        if (!el && e.target && e.target.closest) el = e.target.closest(".pin");
         if (!el) return;
         var i = parseInt(el.getAttribute("data-i"), 10);
         if (isNaN(i) || !PINS[i]) return;
         if (map) { try { map.selectPlace(i); } catch(err){} }
         showDetail(i, true);
-      });
+      }, true);
 
       // ---------- open with an example selected (Stargate, Abilene) ----------
       showDetail(20, false);
