@@ -566,7 +566,7 @@
         </div>
         <div class="gl-bar" id="sectorBar" role="status" aria-label="Circle info"></div>
         <div class="mesh-scroll">
-          <svg class="mesh" id="mesh" viewBox="0 0 1500 1020" role="group" aria-label="Mesh of 18 sector circles, 346 stocks"></svg>
+          <svg class="mesh" id="mesh" viewBox="30 -40 1530 1100" role="group" aria-label="Mesh of 18 sector circles, 346 stocks"></svg>
           <div class="mesh-tools" role="group" aria-label="Mesh zoom controls — drag the mesh to pan">
             <button type="button" id="zoomInBtn" aria-label="Zoom in · تكبير" title="Zoom in · تكبير">+</button>
             <button type="button" id="zoomOutBtn" aria-label="Zoom out · تصغير" title="Zoom out · تصغير">−</button>
@@ -861,7 +861,7 @@ var CO_MOVE = (MESH_DATA && MESH_DATA.coMove) || {};
       /* Fit view: the 1500x1020 Sector Mesh constellation from the artifact
          (sector-mesh-dark-horse-list, Dec 11, 2026) — 18 circles, exact
          centers/colors preserved; 30 labelled edges. */
-      var VB_FULL = [0, 0, 1500, 1020];
+      var VB_FULL = [30, -40, 1530, 1100];
       var vbCur = VB_FULL.slice(), vbAnim = null, zoomTimer = null;
 
       function setVB(v){
@@ -1316,7 +1316,7 @@ var CO_MOVE = (MESH_DATA && MESH_DATA.coMove) || {};
         var outerR = s.r + (n <= 6 ? 66 : (n <= 16 ? 118 : 182));
         var h = Math.max(2 * (outerR + 76), 340);
         var w = h * (1500/1020);
-        if (w > 1500){ w = 1500; h = w * (1020/1500); }
+        if (w > 1500){ w = 1500; h = w * (VB_FULL[3]/VB_FULL[2]); }
         return [s.x - w/2, s.y - h/2, w, h];
       }
 
@@ -1378,10 +1378,10 @@ var CO_MOVE = (MESH_DATA && MESH_DATA.coMove) || {};
       backBtn.addEventListener("click", zoomOut);
 
       /* ---------- free pan + zoom: the view is NEVER locked ---------- */
-      var VB_MIN_W = 220, VB_MAX_W = 1500;
+      var VB_MIN_W = 220, VB_MAX_W = VB_FULL[2];
       function clampVB(v){
         var w = Math.max(VB_MIN_W, Math.min(VB_MAX_W, v[2]));
-        var h = w * (1020/1500);
+        var h = w * (VB_FULL[3]/VB_FULL[2]);
         var mx = 100, my = 80;
         var x = Math.max(-mx, Math.min(1500 + mx - w, v[0]));
         var y = Math.max(-my, Math.min(1020 + my - h, v[1]));
@@ -1401,7 +1401,7 @@ var CO_MOVE = (MESH_DATA && MESH_DATA.coMove) || {};
         var p = svgPoint(cx, cy);
         var w = Math.max(VB_MIN_W, Math.min(VB_MAX_W, vbCur[2] * factor));
         var f = w / vbCur[2];
-        userSetVB([p[0] - (p[0] - vbCur[0]) * f, p[1] - (p[1] - vbCur[1]) * f, w, w * (1020/1500)]);
+        userSetVB([p[0] - (p[0] - vbCur[0]) * f, p[1] - (p[1] - vbCur[1]) * f, w, w * (VB_FULL[3]/VB_FULL[2])]);
       }
       var panPt = {}, panMoved = false, pinchD = 0;
       function tryCapture(id){
