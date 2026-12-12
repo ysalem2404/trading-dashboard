@@ -550,10 +550,11 @@
         showFallback();
       }
 
-      // ---------- pin tap fix v2 (Dec 12, 2026): exported helper does not fire onSelectPlace on pin tap outside the artifact runtime; wire it directly, capture-phase + composedPath so shadow-DOM markers and stopped propagation cannot swallow the tap ----------
+      // ---------- pin tap fix v3 (Dec 12, 2026): exported helper does not fire onSelectPlace on pin tap outside the artifact runtime; wire it directly. Capture-phase + composedPath (shadow-DOM markers / stopped propagation), and pointerup as well as click because the map SDK preventDefaults touch, which can swallow the synthesized click on phones ----------
       var pinDownPos = null;
+      var pinLastFire = { i: -1, t: 0 };
       document.addEventListener("pointerdown", function(e){ pinDownPos = { x: e.clientX, y: e.clientY }; }, true);
-      document.addEventListener("click", function(e){
+      function pinTapSelect(e){
         if (pinDownPos && Math.hypot(e.clientX - pinDownPos.x, e.clientY - pinDownPos.y) > 8) return;
         var path = e.composedPath ? e.composedPath() : [e.target];
         var el = null;
@@ -565,9 +566,14 @@
         if (!el) return;
         var i = parseInt(el.getAttribute("data-i"), 10);
         if (isNaN(i) || !PINS[i]) return;
+        var now = Date.now();
+        if (pinLastFire.i === i && now - pinLastFire.t < 600) return;
+        pinLastFire = { i: i, t: now };
         if (map) { try { map.selectPlace(i); } catch(err){} }
         showDetail(i, true);
-      }, true);
+      }
+      document.addEventListener("pointerup", pinTapSelect, true);
+      document.addEventListener("click", pinTapSelect, true);
 
       // ---------- open with an example selected (Stargate, Abilene) ----------
       showDetail(20, false);
