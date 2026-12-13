@@ -34,6 +34,9 @@
       .wrap { max-width: 940px; margin: 0 auto; padding: 20px 14px 40px; }
 
       header { margin-bottom: 14px; }
+      .topbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+      .back { color: var(--accent); text-decoration: none; font-size: 14px; font-weight: 600; padding: 8px 2px; }
+      .langbtn { background: var(--panel-2); color: var(--ink); border: 1px solid var(--line); border-radius: 999px; padding: 7px 16px; font-family: inherit; font-size: 13.5px; font-weight: 600; cursor: pointer; min-height: 36px; }
       h1 { font-size: 24px; font-weight: 700; margin: 0 0 4px; line-height: 1.35; }
       .sub { color: var(--muted); font-size: 14px; margin: 0 0 12px; }
       .chips { display: flex; flex-wrap: wrap; gap: 8px; }
@@ -261,15 +264,11 @@
   </head>
   <body>
     <div class="wrap">
+      <div class="topbar"><a class="back" id="backlink" href="./index.html">← رجوع للداش بورد</a><button class="langbtn" id="langbtn" type="button">EN</button></div>
       <header>
-        <h1>خريطة موديلات الذكاء الاصطناعي في العالم</h1>
-        <p class="sub">مين عنده موديلات AI ومين لسه برّه اللعبة — دوس على أي دولة تشوف موديلاتها.</p>
-        <div class="chips">
-          <span class="chip"><b class="mono">50</b> موديل</span>
-          <span class="chip"><b class="mono">22</b> دولة</span>
-          <span class="chip">أمريكا لوحدها <span class="mono">14.0%</span></span>
-          <span class="chip">الصين <span class="mono">10.0%</span></span>
-        </div>
+        <h1 id="h1">خريطة موديلات الذكاء الاصطناعي في العالم</h1>
+        <p class="sub" id="sub">مين عنده موديلات AI ومين لسه برّه اللعبة — دوس على أي دولة تشوف موديلاتها.</p>
+        <div class="chips" id="chips"></div>
       </header>
 
       <section class="card">
@@ -323,7 +322,7 @@
           <div id="pins"></div>
         </div>
         <div class="legend" id="legend">
-          <span>حجم الدايرة = عدد الموديلات:</span>
+          <span id="legendlabel">حجم الدايرة = عدد الموديلات:</span>
           <span class="li"><span class="dot" style="width:36px;height:36px"></span><span class="mono">7</span></span>
           <span class="li"><span class="dot" style="width:26px;height:26px"></span><span class="mono">3</span></span>
           <span class="li"><span class="dot" style="width:18px;height:18px"></span><span class="mono">1</span></span>
@@ -332,29 +331,12 @@
 
       <section class="card detail" id="detail" aria-live="polite"></section>
 
-      <section class="card regions">
-        <div class="region">
-          <div class="rrow"><span class="rname">آسيا والمحيط الهادئ</span><span class="ren mono">Asia-Pacific</span><span class="rnum"><span class="mono">18</span> موديل</span><span class="rpct mono">36.0%</span></div>
-          <div class="bar"><i style="width:100%"></i></div>
-        </div>
-        <div class="region">
-          <div class="rrow"><span class="rname">أوروبا</span><span class="ren mono">Europe</span><span class="rnum"><span class="mono">14</span> موديل</span><span class="rpct mono">28.0%</span></div>
-          <div class="bar"><i style="width:77.8%"></i></div>
-        </div>
-        <div class="region">
-          <div class="rrow"><span class="rname">الأمريكتين</span><span class="ren mono">Americas</span><span class="rnum"><span class="mono">10</span> موديلات</span><span class="rpct mono">20.0%</span></div>
-          <div class="bar"><i style="width:55.6%"></i></div>
-        </div>
-        <div class="region">
-          <div class="rrow"><span class="rname">الشرق الأوسط وأفريقيا</span><span class="ren mono">Middle East &amp; Africa</span><span class="rnum"><span class="mono">8</span> موديلات</span><span class="rpct mono">16.0%</span></div>
-          <div class="bar"><i style="width:44.4%"></i></div>
-        </div>
-      </section>
+      <section class="card regions" id="regions"></section>
 
-      <h2>كل الدول — دوس على أي دولة</h2>
+      <h2 id="listh2">كل الدول — دوس على أي دولة</h2>
       <div class="clist" id="clist"></div>
 
-      <p class="foot">لقطة ديسمبر 2026 — العدد بيتحرك بسرعة.</p>
+      <p class="foot" id="foot">لقطة ديسمبر 2026 — العدد بيتحرك بسرعة.</p>
     </div>
 
     <script>
@@ -443,6 +425,29 @@
         });
       }
 
+      var lang = "ar";
+      var STR = {
+        ar: { title: "خريطة موديلات الذكاء الاصطناعي في العالم", back: "← رجوع للداش بورد",
+          sub: "مين عنده موديلات AI ومين لسه برّه اللعبة — دوس على أي دولة تشوف موديلاتها.",
+          legend: "حجم الدايرة = عدد الموديلات:", listh2: "كل الدول — دوس على أي دولة",
+          foot: "لقطة ديسمبر 2026 — العدد بيتحرك بسرعة.", iconOnly: "أيقونة بس", noModel: "من غير موديل مسمى",
+          taiwanNote: "تايوان ظهرت في الخريطة الأصلية بأيقونة Llama بس — من غير موديل مسمى باسمها." },
+        en: { title: "AI Models World Map", back: "← Back to dashboard",
+          sub: "Who has AI models and who is still out of the game — tap any country to see its models.",
+          legend: "Circle size = number of models:", listh2: "All countries — tap any country",
+          foot: "December 2026 snapshot — the count moves fast.", iconOnly: "Icon only", noModel: "No named model",
+          taiwanNote: "Taiwan appeared in the original map with a Llama icon only — no model named for it." }
+      };
+      var REGIONS = [
+        { ar: "آسيا والمحيط الهادئ", en: "Asia-Pacific", n: 18 },
+        { ar: "أوروبا", en: "Europe", n: 14 },
+        { ar: "الأمريكتين", en: "Americas", n: 10 },
+        { ar: "الشرق الأوسط وأفريقيا", en: "Middle East & Africa", n: 8 }
+      ];
+      function T(k) { return STR[lang][k]; }
+      function cname(c) { return lang === "en" ? c.en : c.ar; }
+      function modelWord(n) { return lang === "en" ? (n === 1 ? "model" : "models") : (n === 1 ? "موديل" : "موديلات"); }
+
       var detailEl = document.getElementById("detail");
       var listEl = document.getElementById("clist");
       var pinsEl = document.getElementById("pins");
@@ -459,12 +464,12 @@
         var c = COUNTRIES[i];
         var n = c.models.length;
         var html = '<div class="detail-head">' +
-          '<span class="cname">' + esc(c.ar) + '</span>' +
-          '<span class="cen mono">' + esc(c.en) + '</span>' +
-          '<span class="ccount">' + (n > 0 ? n + (n === 1 ? " موديل" : " موديلات") + " · " + sharePct(n) : "من غير موديل مسمى") + '</span>' +
+          '<span class="cname">' + esc(cname(c)) + '</span>' +
+          '<span class="cen mono">' + esc(lang === "en" ? c.ar : c.en) + '</span>' +
+          '<span class="ccount">' + (n > 0 ? n + " " + modelWord(n) + " · " + sharePct(n) : T("noModel")) + '</span>' +
           '</div>';
         if (c.note) {
-          html += '<p class="note">تايوان ظهرت في الخريطة الأصلية بأيقونة <span class="mono" dir="ltr">Llama</span> بس — من غير موديل مسمى باسمها.</p>';
+          html += '<p class="note">' + esc(T("taiwanNote")) + '</p>';
         } else {
           html += '<div class="models">';
           for (var k = 0; k < c.models.length; k++) {
@@ -494,16 +499,36 @@
         renderDetail(i);
       }
 
+      function renderChips() {
+        document.getElementById("chips").innerHTML =
+          '<span class="chip"><b class="mono">50</b> ' + modelWord(50) + '</span>' +
+          '<span class="chip"><b class="mono">22</b> ' + (lang === "en" ? "countries" : "دولة") + '</span>' +
+          '<span class="chip">' + (lang === "en" ? "USA alone" : "أمريكا لوحدها") + ' <span class="mono">14.0%</span></span>' +
+          '<span class="chip">' + (lang === "en" ? "China" : "الصين") + ' <span class="mono">10.0%</span></span>';
+      }
+      function renderRegions() {
+        var max = 18, html = "";
+        REGIONS.forEach(function (r) {
+          html += '<div class="region"><div class="rrow"><span class="rname">' + esc(lang === "en" ? r.en : r.ar) + '</span>' +
+            '<span class="ren mono">' + esc(lang === "en" ? r.ar : r.en) + '</span>' +
+            '<span class="rnum"><span class="mono">' + r.n + '</span> ' + modelWord(r.n) + '</span>' +
+            '<span class="rpct mono">' + (r.n / 50 * 100).toFixed(1) + '%</span></div>' +
+            '<div class="bar"><i style="width:' + (r.n / max * 100).toFixed(1) + '%"></i></div></div>';
+        });
+        document.getElementById("regions").innerHTML = html;
+      }
+      function renderList() {
+      listEl.innerHTML = ""; rows = [];
       COUNTRIES.forEach(function (c, i) {
         var b = document.createElement("button");
         b.type = "button";
         b.className = "crow";
         var n = c.models.length;
-        b.innerHTML = '<span><span class="an">' + esc(c.ar) + '</span> ' +
-          '<span class="en mono">' + esc(c.en) + '</span></span>' +
+        b.innerHTML = '<span><span class="an">' + esc(cname(c)) + '</span> ' +
+          '<span class="en mono">' + esc(lang === "en" ? c.ar : c.en) + '</span></span>' +
           (n > 0
             ? '<span class="cnt">' + n + '</span>'
-            : '<span class="cnt zero">أيقونة بس</span>');
+            : '<span class="cnt zero">' + T("iconOnly") + '</span>');
         b.addEventListener("click", function () {
           select(i);
           detailEl.scrollIntoView({ block: "nearest", behavior: "smooth" });
@@ -511,7 +536,10 @@
         listEl.appendChild(b);
         rows.push(b);
       });
+      }
 
+      function renderPins() {
+      pinsEl.innerHTML = ""; pins = [];
       COUNTRIES.forEach(function (c, i) {
         var n = c.models.length;
         var d = DISPLAY[i];
@@ -520,11 +548,11 @@
         p.className = "pin sz-" + n + (n === 0 ? " zero" : "");
         p.setAttribute("data-en", c.en);
         p.setAttribute("aria-pressed", "false");
-        p.setAttribute("aria-label", c.ar + " — " + (n > 0 ? n + (n === 1 ? " موديل" : " موديلات") : "من غير موديل مسمى"));
+        p.setAttribute("aria-label", cname(c) + " — " + (n > 0 ? n + " " + modelWord(n) : T("noModel")));
         p.style.left = d.x + "%";
         p.style.top = d.y + "%";
         p.innerHTML = '<span class="circ"><span class="cnum" dir="ltr">' + n + '</span>' +
-          '<span class="cname">' + esc(c.ar) + '</span></span>';
+          '<span class="cname">' + esc(cname(c)) + '</span></span>';
         p.addEventListener("click", function () {
           select(i);
           detailEl.scrollIntoView({ block: "nearest", behavior: "smooth" });
@@ -532,8 +560,29 @@
         pinsEl.appendChild(p);
         pins.push(p);
       });
+      }
 
-      select(0);
+      function applyLang() {
+        var en = lang === "en";
+        document.documentElement.lang = en ? "en" : "ar";
+        document.documentElement.dir = en ? "ltr" : "rtl";
+        document.title = T("title");
+        document.getElementById("langbtn").textContent = en ? "عربي" : "EN";
+        document.getElementById("backlink").textContent = T("back");
+        document.getElementById("h1").textContent = T("title");
+        document.getElementById("sub").textContent = T("sub");
+        document.getElementById("legendlabel").textContent = T("legend");
+        document.getElementById("listh2").textContent = T("listh2");
+        document.getElementById("foot").textContent = T("foot");
+        renderChips(); renderRegions(); renderList(); renderPins();
+        select(selected >= 0 ? selected : 0);
+      }
+      document.getElementById("langbtn").addEventListener("click", function () {
+        lang = lang === "ar" ? "en" : "ar";
+        applyLang();
+      });
+
+      applyLang();
     </script>
   </body>
 </html>
