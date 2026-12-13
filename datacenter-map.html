@@ -28,7 +28,7 @@
         --chip:#0e1c28;
       }
       *{ box-sizing:border-box; }
-      html,body{ margin:0; padding:0; }
+      html,body{ margin:0; padding:0; overflow-x:hidden; }
       body{
         background:var(--bg);
         color:var(--text);
@@ -56,7 +56,7 @@
 
       /* ---------- filters ---------- */
       .filters{ display:flex; flex-direction:column; gap:10px; margin-bottom:14px; }
-      .frow{ display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+      .frow{ display:flex; align-items:center; gap:8px; flex-wrap:wrap; max-width:100%; }
       .flabel{ font-size:13px; color:var(--faint); font-weight:600; min-width:52px; }
       .chip{
         font-family:inherit; font-size:13.5px; font-weight:500;
@@ -82,7 +82,8 @@
         background:var(--panel); border:1px solid var(--line); border-radius:14px;
         overflow:hidden; position:relative;
       }
-      #map{ height:56vh; min-height:360px; width:100%; }
+      #map{ height:56vh; min-height:360px; width:100%; touch-action:pan-y pinch-zoom; }
+      #map .maplibregl-canvas, #map .maplibregl-canvas-container{ touch-action:pan-y pinch-zoom !important; }
       @media (min-width:900px){ #map{ height:600px; } }
       #fallback{ display:none; }
       #fallback img{ display:block; width:100%; height:auto; }
@@ -97,6 +98,7 @@
 
       /* ---------- pins ---------- */
       .pin{
+        background:transparent !important;
         width:42px; height:42px; display:flex; align-items:center; justify-content:center;
         cursor:pointer; transition:opacity .18s; position:relative;
         -webkit-tap-highlight-color:transparent;
@@ -109,7 +111,7 @@
       .pin.st-exp i{ background:var(--exp); }
       .pin.st-uc i{ background:var(--uc); border-radius:3px; transform:rotate(45deg); }
       .pin.st-ann i{ background:rgba(108,184,255,.22); border:2.5px solid var(--ann); box-shadow:0 0 0 1.5px rgba(6,19,26,.85), 0 1px 5px rgba(0,0,0,.6); }
-      .pin.pin--on i{ width:22px; height:22px; box-shadow:0 0 0 2.5px #fff, 0 0 16px rgba(255,255,255,.55); }
+       .pin.pin--on i{ width:15px; height:15px; box-shadow:0 0 0 2.5px #fff, 0 0 16px rgba(255,255,255,.55); }
       .pin-label{
         position:absolute; left:50%; transform:translateX(-50%); bottom:36px;
         background:#0b151d; color:var(--text); border:1px solid var(--accent);
@@ -140,6 +142,7 @@
         padding:12px 14px; padding-inline-end:46px; box-shadow:0 8px 28px rgba(0,0,0,.55);
       }
       #sheet.on{ display:block; }
+      .mapbox:has(#sheet.on) .pin-label{ display:none; }
       #sheet-close{
         position:absolute; top:6px; inset-inline-end:6px; width:34px; height:34px;
         background:transparent; border:0; border-radius:8px; color:var(--muted);
@@ -156,7 +159,7 @@
       @media (max-width:899px){
         #sheet{ right:76px; padding:9px 12px; padding-inline-end:42px; }
         .s-place{ font-size:15.5px; display:inline; margin:0; }
-        .s-proj{ display:inline; margin:0; margin-inline-start:8px; font-size:13px; }
+        .s-proj{ display:inline-block; margin:0; margin-inline-start:10px; font-size:13px; }
         .s-meta{ margin-top:5px; gap:6px 10px; font-size:12.5px; }
         .s-cap{ white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:52vw; }
       }
@@ -232,16 +235,16 @@
       .back{ color:var(--accent); text-decoration:none; font-size:14px; font-weight:600; padding:8px 2px; }
       .langbtn{ background:var(--chip); color:var(--text); border:1px solid var(--line2); border-radius:999px; padding:7px 16px; font-family:inherit; font-size:13.5px; font-weight:600; cursor:pointer; min-height:36px; }
       .layers{ display:flex; gap:0; margin:0 0 14px; border:1px solid var(--line2); border-radius:999px; overflow:hidden; width:fit-content; max-width:100%; }
-      .layers button{ background:var(--panel); color:var(--muted); border:0; padding:10px 20px; font-family:inherit; font-size:14.5px; font-weight:600; cursor:pointer; min-height:44px; }
+      .layers button{ background:var(--panel); color:var(--muted); border:0; padding:10px 20px; font-family:inherit; font-size:14.5px; font-weight:600; cursor:pointer; min-height:44px; white-space:nowrap; }
       .layers button[aria-pressed="true"]{ background:#123528; color:#eafffa; }
-      @media (max-width:480px){ .layers{ width:100%; } .layers button{ flex:1; padding:10px 6px; font-size:13.5px; } }
+      @media (max-width:480px){ .layers{ width:100%; } .layers button{ flex:1; padding:10px 4px; font-size:13px; } }
       .pin.ly-q i{ box-shadow:0 0 0 2px #06131a, 0 0 0 4.5px var(--accent), 0 1px 5px rgba(0,0,0,.6); }
       .pin.st-unv i{ background:rgba(143,178,193,.25); border:2.5px dashed var(--muted); }
       .dot-unv{ background:var(--muted); }
       .badge.b-unv{ color:var(--muted); border-color:var(--muted); background:rgba(143,178,193,.08); }
       .pdot{ width:9px; height:9px; border-radius:50%; flex:none; display:inline-block; }
-      .pw-gas{ background:#ff9f43; } .pw-nuclear{ background:#c792ff; } .pw-hydro{ background:#4da3ff; }
-      .pw-renew{ background:#2fe6a7; } .pw-grid{ background:#8fb2c1; } .pw-fuelcell{ background:#ffd166; } .pw-undisclosed{ background:#5f8296; }
+      .pdot.pw-gas{ background:#ff9f43; } .pdot.pw-nuclear{ background:#c792ff; } .pdot.pw-hydro{ background:#4da3ff; }
+      .pdot.pw-renew{ background:#2fe6a7; } .pdot.pw-grid{ background:#8fb2c1; } .pdot.pw-fuelcell{ background:#ffd166; } .pdot.pw-undisclosed{ background:#5f8296; }
       .d-ltr{ text-align:right; }
       html[dir="ltr"] .d-ltr{ text-align:left; }
       html[dir="ltr"] .row{ text-align:left; }
@@ -258,12 +261,26 @@
       .pin.ly-sp.st-uc i{ border-radius:3px; transform:rotate(45deg); }
       .pin.ly-sp.st-unv i{ background:rgba(143,178,193,.25); border:2.5px dashed var(--muted); }
       .tydot{ width:9px; height:9px; border-radius:50%; flex:none; display:inline-block; }
-      .ty-launch{ background:#ff9f43; } .ty-hq{ background:#c792ff; } .ty-plant{ background:#4da3ff; }
-      .ty-test{ background:#ffd166; } .ty-nasa{ background:#f2f6fa; }
+      .tydot.ty-launch, .cdot.ty-launch{ background:#ff9f43; } .tydot.ty-hq, .cdot.ty-hq{ background:#c792ff; } .tydot.ty-plant, .cdot.ty-plant{ background:#4da3ff; }
+      .tydot.ty-test, .cdot.ty-test{ background:#ffd166; } .tydot.ty-nasa, .cdot.ty-nasa{ background:#f2f6fa; }
       #map[data-fp="gas"] .pin.ly-ai:not(.pw-gas), #map[data-fp="nuclear"] .pin.ly-ai:not(.pw-nuclear),
       #map[data-fp="hydro"] .pin.ly-ai:not(.pw-hydro), #map[data-fp="renew"] .pin.ly-ai:not(.pw-renew),
       #map[data-fp="grid"] .pin.ly-ai:not(.pw-grid), #map[data-fp="fuelcell"] .pin.ly-ai:not(.pw-fuelcell),
       #map[data-fp="undisclosed"] .pin.ly-ai:not(.pw-undisclosed){ opacity:.06; pointer-events:none; }
+      @media (max-width:899px){
+        main{ padding:10px 12px 32px; }
+        h1{ font-size:20px; margin:2px 0 4px; }
+        .verdict{ font-size:13px; line-height:1.45; margin:0 0 10px; }
+        .layers{ margin:0 0 10px; }
+        .stats{ gap:6px; margin-bottom:10px; }
+        .stat{ padding:5px 10px; border-radius:8px; }
+        .stat .n{ font-size:15px; } .stat .l{ font-size:12px; }
+        .filters{ gap:6px; margin-bottom:8px; }
+        .chip{ min-height:34px; padding:6px 12px; font-size:12.5px; max-width:100%; }
+        .flabel{ min-width:0; font-size:12px; }
+        .countline{ margin:0 0 8px; font-size:12px; }
+        #map{ height:52vh; min-height:340px; }
+      }
       .caveat{ margin-top:18px; font-size:12.5px; color:var(--faint); max-width:75ch; }
     </style>
   </head>
@@ -274,7 +291,7 @@
       <p class="verdict" id="verdict"></p>
 
       <div class="layers" role="group" aria-label="layer">
-        <button type="button" data-ly="ai" aria-pressed="true">AI Datacenters</button>
+        <button type="button" data-ly="ai" aria-pressed="true">AI</button>
         <button type="button" data-ly="q" aria-pressed="false">Quantum ⚛</button>
         <button type="button" data-ly="sp" aria-pressed="false">Space 🚀</button>
         <button type="button" data-ly="all" aria-pressed="false" data-i18n="all">الكل</button>
@@ -779,7 +796,16 @@
         mapEl.style.display = "";
         fallbackEl.style.display = "none";
         mapEl.innerHTML = "";
+        var VIEWS = {
+          ai:  { center:{ lat:38, lng:-98.5 }, zoom:3.1, zoomWide:3.9 },
+          q:   { center:{ lat:26, lng:18 },    zoom:0,   zoomWide:1.15 },
+          sp:  { center:{ lat:37.5, lng:-96 }, zoom:2.9, zoomWide:3.7 },
+          all: { center:{ lat:26, lng:18 },    zoom:0,   zoomWide:1.1 }
+        };
+        var view = VIEWS[state.ly] || VIEWS.ai;
         map = MapHelpers.mountMap(mapEl, {
+          center: view.center,
+          zoom: (mapEl.clientWidth >= 700 ? view.zoomWide : view.zoom),
           places: subset.map(function(i){ return { label: ALL[i].place, lat: ALL[i].lat, lng: ALL[i].lng }; }),
           baseStyle: "dark",
           scrollZoom: true, touchZoomRotate: true, dragPan: true,
