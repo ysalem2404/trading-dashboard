@@ -11,7 +11,8 @@ h1{font-size:20px;margin:4px 0 2px}
 svg{width:100%;height:auto;display:block}
 .node{cursor:pointer;transition:opacity .25s}
 .node text{fill:#e8eef4;font-size:10px;font-weight:800;text-anchor:middle;pointer-events:none}
-.badge text{fill:#0b1117;font-size:9px;font-weight:900}
+.halo{fill:none;stroke:#a855f7;stroke-width:4}
+.halo-glow{fill:none;stroke:#a855f7;stroke-opacity:.35;stroke-width:9}
 .chips{display:flex;gap:8px;margin:10px 0;flex-wrap:wrap}
 .chip{flex:1;min-width:100px;padding:10px;border-radius:999px;border:1px solid #27435c;background:#101a24;color:#e8eef4;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit}
 .chip.on{border-color:#7fd4c1;color:#7fd4c1;background:#12202e}
@@ -43,11 +44,13 @@ var COLORS={undervalued:'#2ea36b',fair:'#f5c451',overvalued:'#d9534f'};
 var LANG='ar', FILTER='all';
 var STR={
  ar:{title:'حلقات القيمة × الجودة 🧪',back:'← رجوع لحلقات القيمة',btn:'EN',
-     sub:'Prototype — ٣٦ سهم (١٢ لكل منطقة). اللون = منطقة التقييم، الرقم الصغير = اختبارات الجودة السبعة. دوس على أي عقدة للتفاصيل.',
+     sub:'Prototype — ٣٦ سهم (١٢ لكل منطقة). اللون = منطقة التقييم، الحلقة البنفسجي = جودة 7/7. دوس على أي عقدة للتفاصيل.',
+     purple:'حلقة بنفسجي = جودة 7/7',
      all:'الكل',hi:'جودة ≥ 6/7',lo:'جودة ≤ 3/7',
      undervalued:'Undervalued',fair:'Fair',overvalued:'Overvalued',quality:'الجودة',fy:'آخر سنة مالية'},
  en:{title:'Value Rings × Quality 🧪',back:'← Back to Value Rings',btn:'عربي',
-     sub:'Prototype — 36 stocks (12 per zone). Color = valuation zone, small badge = 7-test quality score. Tap any node for details.',
+     sub:'Prototype — 36 stocks (12 per zone). Color = valuation zone, purple ring = 7/7 quality. Tap any node for details.',
+     purple:'Purple ring = 7/7 quality',
      all:'All',hi:'Quality ≥ 6/7',lo:'Quality ≤ 3/7',
      undervalued:'Undervalued',fair:'Fair',overvalued:'Overvalued',quality:'Quality',fy:'Latest fiscal year'}};
 var TESTS={profitable:'Profitable (net income > 0)',sales_growing:'Sales growing YoY',positive_fcf:'Positive free cash flow',
@@ -65,19 +68,18 @@ function render(){
     items.forEach(function(s,i){
       var ang=(i/items.length)*Math.PI*2-Math.PI/2, rr=R[g]+((i%3)-1)*22;
       var x=cx+rr*Math.cos(ang), y=cy+rr*Math.sin(ang), rad=24;
-      var bx=x+rad*0.78, by=y-rad*0.78;
       out+='<g class="node" data-t="'+s.t+'" opacity="'+(match(s)?1:0.13)+'">'
+        +(s.score===7?'<circle class="halo-glow" cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="'+(rad+4)+'"/>'
+                     +'<circle class="halo" cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="'+(rad+4)+'"/>':'')
         +'<circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="'+rad+'" fill="'+COLORS[z]+'" fill-opacity="0.88" stroke="#0b1117" stroke-width="1.5"/>'
-        +'<text x="'+x.toFixed(1)+'" y="'+(y+3.5).toFixed(1)+'">'+s.t+'</text>'
-        +'<g class="badge"><circle cx="'+bx.toFixed(1)+'" cy="'+by.toFixed(1)+'" r="11" fill="#e8eef4" stroke="#0b1117" stroke-width="1.5"/>'
-        +'<text x="'+bx.toFixed(1)+'" y="'+(by+3.2).toFixed(1)+'">'+s.score+'/7</text></g></g>';
+        +'<text x="'+x.toFixed(1)+'" y="'+(y+3.5).toFixed(1)+'">'+s.t+'</text></g>';
     });
   });
   document.getElementById('chart').innerHTML='<svg viewBox="0 0 720 720">'+out+'</svg>';
   document.getElementById('legend').innerHTML=zones.map(function(z){
     var n=DATA.filter(function(s){return s.zone===z;}).length;
     return '<span><span class="dot" style="background:'+COLORS[z]+'"></span><bdi>'+STR[LANG][z]+'</bdi>: <b>'+n+'</b></span>';
-  }).join('')+'<span>◐ badge = '+STR[LANG].quality+' /7</span>';
+  }).join('')+'<span><span class="dot" style="background:transparent;border:3px solid #a855f7;width:7px;height:7px"></span>'+STR[LANG].purple+'</span>';
   document.querySelectorAll('.node').forEach(function(n){
     n.addEventListener('click',function(){ showDetail(DATA.filter(function(s){return s.t===n.getAttribute('data-t');})[0]); });
   });
@@ -90,7 +92,7 @@ function showDetail(s){
   }).join('');
   el.innerHTML='<div class="d-head"><span class="d-ticker">'+esc(s.t)+' <span style="color:#a9bccd;font-size:17px">'+esc(s.close)+'</span></span>'
     +'<span class="d-badge" style="color:'+COLORS[s.zone]+';border-color:'+COLORS[s.zone]+'">'+STR[LANG][s.zone]+'</span>'
-    +'<span class="d-badge" style="color:#e8eef4;border-color:#e8eef4">'+STR[LANG].quality+' '+s.score+'/7</span></div>'
+    +'<span class="d-badge" style="color:'+(s.score===7?'#c084fc':'#e8eef4')+';border-color:'+(s.score===7?'#a855f7':'#e8eef4')+'">'+STR[LANG].quality+' '+s.score+'/7</span></div>'
     +'<div style="color:#8fa3b5;font-size:13px">PEG '+(s.peg==null?'—':s.peg)+' · '+STR[LANG].fy+' '+esc(s.fy)+'</div>'
     +'<div class="tests">'+rows+'</div>';
 }
