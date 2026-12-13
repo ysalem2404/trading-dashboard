@@ -3,29 +3,35 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Portfolio Circles — دواير المعمل</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#0B1C33;color:#E8EEF6;font-family:-apple-system,'Segoe UI',Roboto,sans-serif}
-header{position:sticky;top:0;background:#0B1C33;padding:10px 14px;border-bottom:1px solid #1E3A5C;z-index:5}
-.top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
-a.back{color:#7FB2E5;text-decoration:none;font-size:15px}
-h1{font-size:20px;margin:6px 0 2px}.meta{color:#9FB4CC;font-size:13px}
-button.lang{background:#14304F;color:#E8EEF6;border:1px solid #2A4E78;border-radius:8px;padding:6px 14px;font-size:14px;cursor:pointer}
-.boxes{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin:12px 14px}
-.box{background:#10263F;border:1px solid #1E3A5C;border-radius:10px;padding:10px;text-align:center}
-.box b{display:block;font-size:19px}.box span{color:#9FB4CC;font-size:12px}
-.legend{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px;margin:0 14px 12px}
-.leg{background:#10263F;border:1px solid #1E3A5C;border-radius:10px;padding:10px;font-size:13px;line-height:1.5}
-.leg b{font-size:14px}.q{color:#4CC38A}.y{color:#E5C07B}.a{color:#E58BB1}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:14px;padding:0 14px 24px}
-.card{background:#10263F;border:1px solid #1E3A5C;border-radius:14px;padding:12px}
-.card h2{margin:2px 0;font-size:17px}.agg{color:#9FB4CC;font-size:12.5px;margin-bottom:6px;line-height:1.5}
-svg{width:100%;height:auto;display:block}
+*{box-sizing:border-box}html,body{height:100%}
+body{margin:0;background:#0B1C33;color:#E8EEF6;font-family:-apple-system,'Segoe UI',Roboto,sans-serif;
+ height:100dvh;overflow:hidden;display:flex;flex-direction:column}
+header{flex:0 0 auto;background:#0B1C33;padding:6px 12px;border-bottom:1px solid #1E3A5C}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+a.back{color:#7FB2E5;text-decoration:none;font-size:14px;white-space:nowrap}
+h1{font-size:16px;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.meta{color:#9FB4CC;font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hmid{flex:1;min-width:0;text-align:center}
+button.lang{background:#14304F;color:#E8EEF6;border:1px solid #2A4E78;border-radius:8px;padding:4px 12px;font-size:13px;cursor:pointer}
+.legend{flex:0 0 auto;display:flex;gap:14px;justify-content:center;padding:4px 10px;font-size:11.5px;
+ color:#9FB4CC;border-bottom:1px solid #16304E;white-space:nowrap;overflow:hidden}
+.legend b{font-size:11.5px}.q{color:#4CC38A}.y{color:#E5C07B}.a{color:#E58BB1}
+.grid{flex:1 1 auto;min-height:0;display:grid;grid-template-columns:repeat(3,1fr);
+ grid-template-rows:repeat(3,1fr);gap:8px;padding:8px}
+.card{background:#10263F;border:1px solid #1E3A5C;border-radius:12px;padding:6px 8px;
+ display:flex;flex-direction:column;min-height:0;min-width:0;cursor:pointer}
+.card h2{margin:0;font-size:clamp(11px,1.6vmin,15px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card .agg{display:none}
+svg{flex:1 1 auto;min-height:0;width:100%;height:100%;display:block}
 .node{cursor:pointer}.node circle{stroke:#0B1C33;stroke-width:1.5}
 .node text{fill:#0B1C33;font-weight:700;text-anchor:middle;pointer-events:none}
 .ring{fill:none;stroke:#2A4E78;stroke-width:1.5;stroke-dasharray:4 4}
 .center{fill:#E8EEF6;font-weight:700;text-anchor:middle}
 .centersub{fill:#9FB4CC;text-anchor:middle}
-#zoom{position:fixed;inset:0;background:rgba(5,13,24,.96);z-index:20;display:none;padding:16px;overflow:auto}
-#zoom .card{max-width:640px;margin:24px auto}
+#zoom{position:fixed;inset:0;background:rgba(5,13,24,.96);z-index:20;display:none;padding:14px}
+#zoom .card{max-width:min(640px,94vw);height:min(92dvh,720px);margin:2dvh auto;cursor:default}
+#zoom .card h2{font-size:18px}
+#zoom .card .agg{display:block;color:#9FB4CC;font-size:12.5px;margin:4px 0;line-height:1.5}
 #detail{position:fixed;z-index:30;width:250px;background:#14304F;border:1px solid #2A6CB0;border-radius:12px;padding:12px;display:none;box-shadow:0 8px 30px rgba(0,0,0,.5);cursor:move}
 #detail h3{margin:0 0 2px;font-size:17px}#detail .nm{color:#9FB4CC;font-size:13px;margin-bottom:8px}
 #detail table{width:100%;font-size:13.5px;border-collapse:collapse}
@@ -33,11 +39,11 @@ svg{width:100%;height:auto;display:block}
 #detail .notes{font-size:12px;color:#C8D6E8;margin-top:8px;line-height:1.5}
 #detail .x{position:absolute;top:6px;inset-inline-end:10px;cursor:pointer;color:#9FB4CC;font-size:16px}
 .pos{color:#4CC38A}.neg{color:#E5484D}
+@media (max-height:500px){.legend{display:none}h1{font-size:14px}}
 </style></head><body>
 <header><div class="top"><a class="back" href="./index.html">← رجوع للداش بورد</a>
-<button class="lang" id="langBtn">عربي</button></div>
-<h1 id="title">Portfolio Circles — دواير المعمل</h1><div class="meta" id="meta"></div></header>
-<div class="boxes" id="boxes"></div>
+<div class="hmid"><h1 id="title">Portfolio Circles — دواير المعمل</h1><div class="meta" id="meta"></div></div>
+<button class="lang" id="langBtn">عربي</button></div></header>
 <div class="legend" id="legend"></div>
 <div class="grid" id="grid"></div>
 <div id="zoom"><div class="card" id="zoomCard"></div></div>
@@ -61,7 +67,7 @@ function nodeSVG(m,i,n,prof){
  const a=(i/n)*Math.PI*2-Math.PI/2,x=160+118*Math.cos(a),y=160+118*Math.sin(a);
  const w=pctNum(m.w1);let fill=m.vacant?'#33475F':(w>0?'#2E7D5B':w<0?'#8C3A3E':'#3E5A7A');
  if(m.flag&&!m.vacant)fill='#8C6D1F';
- const r=n>10?24:27,fs=m.ticker.length>4?9.5:11;
+ const r=n>10?25:28,fs=m.ticker.length>4?10.5:12;
  const sub=m.vacant?'✕':(prof==='yield'&&m.yield!=='—'?m.yield:m.w1);
  return `<g class="node" data-t="${m.ticker}" data-c="${prof}"><circle cx="${x}" cy="${y}" r="${r}" fill="${fill}"/>
  <text x="${x}" y="${y-1}" font-size="${fs}">${m.ticker}</text>
@@ -88,13 +94,12 @@ function render(){
  document.getElementById('langBtn').textContent=lang==='ar'?'EN':'عربي';
  document.getElementById('meta').textContent=`${s.asof} ${D.asof} · ${s.next}: ${s.fri}`;
  const active=D.circles.reduce((a,c)=>a+c.members.filter(m=>!m.vacant).length,0);
- document.getElementById('boxes').innerHTML=
-  [[D.circles.length,s.circles],[active,s.names],[D.red.length,s.red],[D.yellow.length,s.yellow]]
-  .map(([v,l])=>`<div class="box"><b>${v}</b><span>${l}</span></div>`).join('');
+ document.getElementById('meta').textContent+=
+  ` · ${D.circles.length} ${s.circles} · ${active} ${s.names} · ${D.red.length} ${s.red} · ${D.yellow.length} ${s.yellow}`;
  document.getElementById('legend').innerHTML=
-  `<div class="leg"><b class="q">Quality · الجودة</b><br>${s.q}</div>
-   <div class="leg"><b class="y">Yield · العائد</b><br>${s.y}</div>
-   <div class="leg"><b class="a">Adventure · المغامرة</b><br>${s.a}</div>`;
+  `<span title="${s.q}"><b class="q">● Quality · الجودة</b></span>
+   <span title="${s.y}"><b class="y">● Yield · العائد</b></span>
+   <span title="${s.a}"><b class="a">● Adventure · المغامرة</b></span>`;
  document.getElementById('grid').innerHTML=
   D.circles.map(c=>`<div class="card" data-zoom="${c.code}">${cardHTML(c)}</div>`).join('')
   +bonusCard('red',D.red,'#E5484D','Red bonus','الدايرة الحمرا')
