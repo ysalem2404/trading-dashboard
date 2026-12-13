@@ -796,16 +796,42 @@
         mapEl.style.display = "";
         fallbackEl.style.display = "none";
         mapEl.innerHTML = "";
-        var VIEWS = {
-          ai:  { center:{ lat:38, lng:-98.5 }, zoom:3.1, zoomWide:3.9 },
-          q:   { center:{ lat:26, lng:18 },    zoom:0,   zoomWide:1.15 },
-          sp:  { center:{ lat:37.5, lng:-96 }, zoom:2.9, zoomWide:3.7 },
-          all: { center:{ lat:26, lng:18 },    zoom:0,   zoomWide:1.1 }
-        };
-        var view = VIEWS[state.ly] || VIEWS.ai;
+        // Fit ALL pins of the layer inside the actual container (MapLibre: world = 512*2^z px).
+        // Longitude wrap: start after the largest empty lng gap so quantum's 276° span
+        // takes the short way around instead of clipping the west coast / Australia.
+        function mercY(lat){ var s = Math.sin(Math.max(-85, Math.min(85, lat)) * Math.PI / 180); return 0.5 - Math.log((1 + s) / (1 - s)) / (4 * Math.PI); }
+        function fitView(idxs){
+          var W = mapEl.clientWidth || 800, H = mapEl.clientHeight || 500, PAD = W < 500 ? 18 : 40;
+          var lngs = idxs.map(function(i){ return ALL[i].lng; }).sort(function(a,b){ return a - b; });
+          // Direct span unless pins straddle the dateline (>310°), then wrap the short way.
+          var start = lngs[0];
+          if (lngs[lngs.length - 1] - lngs[0] > 310){
+            var gap = -1;
+            for (var k = 0; k < lngs.length; k++){
+              var nxt = (k + 1 < lngs.length) ? lngs[k + 1] : lngs[0] + 360;
+              if (nxt - lngs[k] > gap){ gap = nxt - lngs[k]; start = nxt; }
+            }
+          }
+          var xs = idxs.map(function(i){ var l = ALL[i].lng; while (l < start) l += 360; return l; });
+          var ys = idxs.map(function(i){ return mercY(ALL[i].lat); });
+          var dx = (Math.max.apply(null, xs) - Math.min.apply(null, xs)) / 360;
+          var dy = Math.max.apply(null, ys) - Math.min.apply(null, ys);
+          var zx = Math.log2(Math.max(50, W - 2 * PAD) / (512 * Math.max(dx, 1e-6)));
+          var zy = Math.log2(Math.max(50, H - 2 * PAD) / (512 * Math.max(dy, 1e-6)));
+          // Phone portrait + world span needs zoom < 0 (275° = 391px at z0 > 358px map);
+          // minZoom:-2 passed below so MapLibre doesn't clamp it back to 0 and clip.
+          var zoom = Math.max(-2, Math.min(zx, zy));
+          var cLng = (Math.max.apply(null, xs) + Math.min.apply(null, xs)) / 2;
+          while (cLng > 180) cLng -= 360;
+          var cY = (Math.max.apply(null, ys) + Math.min.apply(null, ys)) / 2;
+          var cLat = Math.atan(Math.sinh(Math.PI * (1 - 2 * cY))) * 180 / Math.PI;
+          return { center:{ lat:cLat, lng:cLng }, zoom:zoom };
+        }
+        var view = fitView(subset);
         map = MapHelpers.mountMap(mapEl, {
           center: view.center,
-          zoom: (mapEl.clientWidth >= 700 ? view.zoomWide : view.zoom),
+          zoom: view.zoom,
+          minZoom: -2,
           places: subset.map(function(i){ return { label: ALL[i].place, lat: ALL[i].lat, lng: ALL[i].lng }; }),
           baseStyle: "dark",
           scrollZoom: true, touchZoomRotate: true, dragPan: true,
