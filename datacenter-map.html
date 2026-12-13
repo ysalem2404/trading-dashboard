@@ -296,11 +296,15 @@
       #map{ position:relative; }
 
       /* icon pins (Dec 12): type glyph in tinted badge, 42px tap target unchanged */
-      .pico{ width:20px; height:20px; border-radius:50%; flex:none; display:inline-flex;
-        align-items:center; justify-content:center; color:#06131a; background:#8fb2c1;
+      .pico{ width:20px; height:20px; border-radius:50%; flex:none; display:inline-grid;
+        place-items:center; text-align:center; direction:ltr; unicode-bidi:isolate;
+        font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif;
+        color:#06131a; background:#8fb2c1;
         border:1.5px solid rgba(6,19,26,.9); box-shadow:0 0 0 1px rgba(255,255,255,.45), 0 1px 5px rgba(0,0,0,.65);
         pointer-events:none; }
-      .pico{ font-size:11px; line-height:1; } .legend .pico{ font-size:10px; }
+      .pico{ font-size:11px; line-height:1; }
+      .pico .pg{ display:block; line-height:1; transform:translateY(0.5px); }
+      .legend .pico{ font-size:10px; }
       .legend .pico{ width:18px; height:18px; }
       .pin.ly-ai.pw-gas .pico{ background:#ff9f43; } .pin.ly-ai.pw-nuclear .pico{ background:#c792ff; }
       .pin.ly-ai.pw-hydro .pico{ background:#4da3ff; } .pin.ly-ai.pw-renew .pico{ background:#2fe6a7; }
@@ -387,13 +391,13 @@
             <span><span class="cdot dot-uc dia"></span><span data-i18n="st_uc">تحت الإنشاء</span></span>
             <span><span class="cdot dot-ann"></span><span data-i18n="st_ann">مُعلن</span></span>
             <span><span class="cdot dot-unv"></span><span data-i18n="st_unv">غير موثّق</span></span>
-            <span><span class="pico" style="background:#ff9f43">🖥</span><span data-i18n="lg_ai">داتا سنتر AI</span></span>
-            <span><span class="pico" style="background:#2fe6a7">⚛</span><span data-i18n="lg_q">كوانتم</span></span>
-            <span><span class="pico" style="background:#ff9f43">🚀</span><span data-i18n="ty_launch">إطلاق</span></span>
-            <span><span class="pico" style="background:#c792ff">🏢</span><span data-i18n="ty_hq">مقر</span></span>
-            <span><span class="pico" style="background:#4da3ff">🏭</span><span data-i18n="ty_plant">مصنع</span></span>
-            <span><span class="pico" style="background:#ffd166">🧪</span><span data-i18n="ty_test">اختبار</span></span>
-            <span><span class="pico" style="background:#f2f6fa">★</span>NASA</span>
+            <span><span class="pico" style="background:#ff9f43"><span class="pg">🖥️</span></span><span data-i18n="lg_ai">داتا سنتر AI</span></span>
+            <span><span class="pico" style="background:#2fe6a7"><span class="pg">⚛</span></span><span data-i18n="lg_q">كوانتم</span></span>
+            <span><span class="pico" style="background:#ff9f43"><span class="pg">🚀</span></span><span data-i18n="ty_launch">إطلاق</span></span>
+            <span><span class="pico" style="background:#c792ff"><span class="pg">🏢</span></span><span data-i18n="ty_hq">مقر</span></span>
+            <span><span class="pico" style="background:#4da3ff"><span class="pg">🏭</span></span><span data-i18n="ty_plant">مصنع</span></span>
+            <span><span class="pico" style="background:#ffd166"><span class="pg">🎯</span></span><span data-i18n="ty_test">اختبار</span></span>
+            <span><span class="pico" style="background:#f2f6fa"><span class="pg">★</span></span>NASA</span>
           </div>
         </div>
 
@@ -862,19 +866,19 @@
         if (selected >= 0) selMap(selected);
       }
       var PIN_ICONS = {
-        server: '🖥',
+        server: '🖥\uFE0F',
         atom: '⚛',
         rocket: '🚀',
         hq: '🏢',
         plant: '🏭',
-        test: '🧪',
+        test: '🎯',
         nasa: '★'
       };
       function pinIcon(p){
         var k = p.layer === "ai" ? "server" : p.layer === "q" ? "atom" :
           p.ty === "launch" ? "rocket" : p.ty === "hq" ? "hq" : p.ty === "plant" ? "plant" :
           p.ty === "test" ? "test" : "nasa";
-        return '<span class="pico" aria-hidden="true">' + PIN_ICONS[k] + '</span>';
+        return '<span class="pico" aria-hidden="true"><span class="pg">' + PIN_ICONS[k] + '</span></span>';
       }
       function pinCls(p, sel){
         return "pin ly-" + p.layer + " st-" + p.status +
@@ -890,7 +894,7 @@
         ["Mexico",-102,23.5,""],["South America",-60,-15,"big"],["Europe",15,50,"big"],
         ["Africa",20,6,"big"],["Asia",88,46,"big"],["Australia",134,-25,"big"],
         ["Japan",138,37.5,""],["India",78,21,""],["China",104,34,""],
-        ["Pacific Ocean",-152,28,"ocean"],["Atlantic Ocean",-38,32,"ocean"],
+        ["Pacific Ocean",-146,28,"ocean"],["Atlantic Ocean",-38,32,"ocean"],
         ["Indian Ocean",78,-22,"ocean"],["Alaska",-152,64,""],["Greenland",-41,72,""]
       ];
       function mountPortrait(){
@@ -942,8 +946,12 @@
           var lx = (L[1] - minX) / (maxX - minX) * 100, ly = (mercY(L[2]) - minY) / (maxY - minY) * 100;
           return lx > 4 && lx < 96 && ly > 5 && ly < 95;
         }).map(function(L){
-          return '<span class="geolab ' + L[3] + '" style="left:' + ((L[1] - minX) / (maxX - minX) * 100).toFixed(2) +
-            '%;top:' + ((mercY(L[2]) - minY) / (maxY - minY) * 100).toFixed(2) + '%">' + L[0] + '</span>';
+          var fs = L[3] === "big" ? 13 : 11;
+          var halfW = (L[0].length * (fs * 0.72) + 8) / 2 / W * 100; // incl. letter-spacing
+          var lx = Math.max(halfW, Math.min(100 - halfW, (L[1] - minX) / (maxX - minX) * 100));
+          var ly = Math.max(3, Math.min(97, (mercY(L[2]) - minY) / (maxY - minY) * 100));
+          return '<span class="geolab ' + L[3] + '" style="left:' + lx.toFixed(2) +
+            '%;top:' + ly.toFixed(2) + '%">' + L[0] + '</span>';
         }).join("");
         var pins = subset.map(function(gi){
           var p = ALL[gi], sel = gi === selected;
@@ -1049,6 +1057,11 @@
       applyLang();
       showDetail(20, false);
       selMap(20);
+      // Glyph first-paint guard: if emoji font swapped in after mount, remount once
+      // so badges recenter on settled metrics (iPad UAT Dec 12).
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(function(){
+        mountLayer(); applyFilters(); if (selected >= 0) selMap(selected);
+      });
 
     </script>
   </body>
