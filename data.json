@@ -7,7 +7,7 @@
     "date_label": "Mon Dec 14, 2026",
     "generated": "2026-12-14T09:10:31",
     "generated_label": "Mon Dec 14, 2026, 9:10 AM ET",
-    "exported_at": "Mon Dec 14, 2026, 10:22 AM ET",
+    "exported_at": "Mon Dec 14, 2026, 12:19 PM ET",
     "headline": "Risk-off regime (-0.53); the portfolio scores 61.6/100, mode IMPROVE (+0.4 vs prior); 9 red and 18 amber flags, alert; top discovery HBAN (-6.7%). Judge score 61.6/100 is on scored holdings only. Cash and FXNAX are held and are not in that average.",
     "disclaimer": "Decision support for trades you place manually. Nothing is auto-executed.",
     "footer_disclaimer": "Decision support for trades you place manually. Nothing is auto-executed. You decide and place every trade. Not financial advice.",
@@ -3821,7 +3821,7 @@
   },
   "opportunity_board": {
     "asof": "2026-12-14",
-    "generated": "2026-12-14T10:22:33",
+    "generated": "2026-12-14T12:19:35",
     "weights": {
       "insider": 0.4,
       "edge_discovery": 0.35,
@@ -3830,12 +3830,12 @@
     },
     "formula": "RawDir=40i+35e+15x; BoardScore=clamp(RawDir*A+sign(RawDir)*10m,-100,100)",
     "counts": {
-      "opportunities": 8,
+      "opportunities": 9,
       "red_flags": 5,
-      "conflicts": 2,
+      "conflicts": 0,
       "layer_hits": {
         "insider": 59,
-        "edge": 63,
+        "edge": 53,
         "x": 0
       }
     },
@@ -3975,7 +3975,7 @@
         "valuation_band": "amber",
         "valuation_drivers": [
           "PEG 3.71 (Yahoo) \u2192 Overvalued",
-          "fwd P/E 17.0 vs list sector median 22.9 (-26%) \u2192 Undervalued",
+          "fwd P/E 17.0 vs list sector median 20.0 (-15%) \u2192 Fair",
           "Judge priced-in: stretched \u2192 Fair"
         ]
       },
@@ -4067,8 +4067,54 @@
         "valuation_band": "green",
         "valuation_drivers": [
           "PEG 0.13 (Yahoo) \u2192 Undervalued",
-          "fwd P/E 7.1 vs list sector median 22.9 (-69%) \u2192 Undervalued",
+          "fwd P/E 7.1 vs list sector median 20.0 (-64%) \u2192 Undervalued",
           "Judge priced-in: roughly fair \u2192 Fair"
+        ]
+      },
+      {
+        "ticker": "USAR",
+        "name": "USA Rare Earth, Inc.",
+        "tag": "opportunity",
+        "label": "Single layer",
+        "agreement": "single",
+        "layers": {
+          "insider": true,
+          "edge": false,
+          "x": false,
+          "muse": true
+        },
+        "i": 0.75,
+        "e": 0,
+        "x": 0.0,
+        "m": 1.0,
+        "raw_dir": 30.0,
+        "A": 1.0,
+        "board_score": 40.0,
+        "k": 1,
+        "is_holding": false,
+        "is_black_horse": true,
+        "muse_context": [
+          "Black Horse",
+          "Muse theme/watchlist"
+        ],
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/1970622/000145842326000012/0001458423-26-000012-index.html",
+        "reason": "Insider: officer/director buy $3.00M",
+        "price": 5.47,
+        "price_display": "$5.47",
+        "pe": null,
+        "pe_forward": null,
+        "pe_display": "NM",
+        "peg": null,
+        "peg_source": null,
+        "peg_display": "NM",
+        "is_etf": false,
+        "is_crypto": false,
+        "valuation": "Insufficient data",
+        "valuation_band": "grey",
+        "valuation_drivers": [
+          "PEG NM (negative earnings)",
+          "Fwd P/E unavailable",
+          "Judge priced-in: heroic \u2192 Overvalued"
         ]
       },
       {
@@ -4157,7 +4203,7 @@
         "valuation_band": "green",
         "valuation_drivers": [
           "PEG 0.61 (Yahoo) \u2192 Undervalued",
-          "fwd P/E 14.2 vs list sector median 22.9 (-38%) \u2192 Undervalued",
+          "fwd P/E 14.2 vs list sector median 20.0 (-29%) \u2192 Undervalued",
           "Judge priced-in unavailable"
         ]
       },
@@ -4250,7 +4296,7 @@
         "valuation_band": "red",
         "valuation_drivers": [
           "PEG 14.73 (Yahoo) \u2192 Overvalued",
-          "fwd P/E 90.3 vs list sector median 22.9 (+295%) \u2192 Overvalued",
+          "fwd P/E 90.3 vs list sector median 20.0 (+352%) \u2192 Overvalued",
           "Judge priced-in: stretched \u2192 Fair"
         ]
       },
@@ -4296,7 +4342,7 @@
         "valuation_band": "red",
         "valuation_drivers": [
           "PEG 3.82 (Yahoo) \u2192 Overvalued",
-          "fwd P/E 32.0 vs list sector median 22.9 (+40%) \u2192 Overvalued",
+          "fwd P/E 32.0 vs list sector median 20.0 (+61%) \u2192 Overvalued",
           "Judge priced-in: stretched \u2192 Fair"
         ]
       },
@@ -4388,7 +4434,7 @@
         "valuation_band": "amber",
         "valuation_drivers": [
           "PEG 2.25 (Yahoo) \u2192 Overvalued",
-          "fwd P/E 22.9 vs list sector median 22.9 (+0%) \u2192 Fair",
+          "fwd P/E 22.9 vs list sector median 20.0 (+15%) \u2192 Fair",
           "Judge priced-in: roughly fair \u2192 Fair"
         ]
       },
@@ -4439,100 +4485,7 @@
         ]
       }
     ],
-    "conflicts": [
-      {
-        "ticker": "USAR",
-        "name": "USA Rare Earth, Inc.",
-        "tag": "conflict",
-        "label": "Conflict / Watch",
-        "agreement": "conflict",
-        "layers": {
-          "insider": true,
-          "edge": true,
-          "x": false,
-          "muse": true
-        },
-        "i": 0.75,
-        "e": -0.45,
-        "x": 0.0,
-        "m": 1.0,
-        "raw_dir": 14.25,
-        "A": 0.65,
-        "board_score": 19.3,
-        "k": 2,
-        "is_holding": false,
-        "is_black_horse": true,
-        "muse_context": [
-          "Black Horse",
-          "Muse theme/watchlist"
-        ],
-        "sec_url": "https://www.sec.gov/Archives/edgar/data/1970622/000145842326000012/0001458423-26-000012-index.html",
-        "reason": "Insider: officer/director buy $3.00M | Edge: midday amber flag: USAR down -14.63% (premarket/intraday move), z=-2.2",
-        "price": 5.47,
-        "price_display": "$5.47",
-        "pe": null,
-        "pe_forward": null,
-        "pe_display": "NM",
-        "peg": null,
-        "peg_source": null,
-        "peg_display": "NM",
-        "is_etf": false,
-        "is_crypto": false,
-        "valuation": "Insufficient data",
-        "valuation_band": "grey",
-        "valuation_drivers": [
-          "PEG NM (negative earnings)",
-          "Fwd P/E unavailable",
-          "Judge priced-in: heroic \u2192 Overvalued"
-        ]
-      },
-      {
-        "ticker": "DDOG",
-        "name": "Datadog, Inc.",
-        "tag": "conflict",
-        "label": "Conflict / Watch",
-        "agreement": "conflict",
-        "layers": {
-          "insider": true,
-          "edge": true,
-          "x": false,
-          "muse": true
-        },
-        "i": -0.6,
-        "e": 0.45,
-        "x": 0.0,
-        "m": 1.0,
-        "raw_dir": -8.25,
-        "A": 0.65,
-        "board_score": -15.4,
-        "k": 2,
-        "is_holding": false,
-        "is_black_horse": true,
-        "muse_context": [
-          "Black Horse",
-          "Muse theme/watchlist"
-        ],
-        "sec_url": "https://www.sec.gov/Archives/edgar/data/1561550/000156155026000357/0001561550-26-000357-index.html",
-        "reason": "Insider: unscheduled sale $4.64M | Edge: midday scan: DDOG up +10.66% (premarket/intraday move), z=+2.4",
-        "price": 181.16,
-        "price_display": "$181.16",
-        "pe": 251.61,
-        "pe_forward": 56.92,
-        "pe_display": "251.6",
-        "peg": 5.21,
-        "peg_source": "pegRatio",
-        "peg_display": "5.21",
-        "is_etf": false,
-        "is_crypto": false,
-        "valuation": "Overvalued",
-        "valuation_band": "red",
-        "valuation_drivers": [
-          "PEG 5.21 (Yahoo) \u2192 Overvalued",
-          "fwd P/E 56.9 vs list sector median 22.9 (+149%) \u2192 Overvalued",
-          "Judge priced-in: stretched \u2192 Fair"
-        ]
-      }
-    ],
+    "conflicts": [],
     "disclaimer": "Research/paper only. Not financial advice.",
     "available": true,
     "valuation_asof": "2026-12-14",
@@ -4541,13 +4494,13 @@
     "valuation_counts": {
       "Undervalued": 3,
       "Fair": 4,
-      "Overvalued": 3,
+      "Overvalued": 2,
       "Insufficient data": 5,
       "N/A (crypto)": 0
     },
     "valuation_counts_by_group": {
       "opportunities": {
-        "Insufficient data": 2,
+        "Insufficient data": 3,
         "Fair": 3,
         "Undervalued": 3
       },
@@ -4555,10 +4508,6 @@
         "Overvalued": 2,
         "Insufficient data": 2,
         "Fair": 1
-      },
-      "conflicts": {
-        "Insufficient data": 1,
-        "Overvalued": 1
       }
     }
   },
@@ -4803,7 +4752,7 @@
   },
   "from_scratch": {
     "asof": "2026-12-14",
-    "generated": "2026-12-14T10:22:48",
+    "generated": "2026-12-14T12:19:39",
     "title": "From-Scratch Portfolios (UTMA + SEP-IRA)",
     "disclaimer": "Research/paper only. Not financial advice.",
     "method": {
@@ -8833,7 +8782,7 @@
   },
   "congress": {
     "available": true,
-    "generated": "2026-12-14T10:22:54",
+    "generated": "2026-12-14T12:19:41",
     "ref_date": "2026-12-14",
     "source": "House Clerk PTR PDFs + Senate eFD (congress/trades.csv knowledge base)",
     "kpis": {
@@ -23019,12 +22968,12 @@
   },
   "bluf": {
     "opportunity_board": {
-      "what": "All 13 board names are single-layer, so this is a watch-list of single catalysts, not confirmed convergence. The lead, APLD (+50), rests on insider alone. Held/paper-book names on the board: PANW.",
-      "caveat": "Board leans on Form 4 (59 insider vs 63 edge vs 0 X hits), so it inherits insider-data quirks (lag, option exercises, small-dollar/high-% sales); X contributes almost nothing today and Muse is only a context multiplier, not an independent vote.",
+      "what": "All 14 board names are single-layer, so this is a watch-list of single catalysts, not confirmed convergence. The lead, APLD (+50), rests on insider alone. Held/paper-book names on the board: PANW.",
+      "caveat": "Board leans on Form 4 (59 insider vs 53 edge vs 0 X hits), so it inherits insider-data quirks (lag, option exercises, small-dollar/high-% sales); X contributes almost nothing today and Muse is only a context multiplier, not an independent vote.",
       "trigger": "Strengthens: a second layer on APLD (Edge score or X velocity \u22652.0\u00d7) or a close above its 50-day on \u22651.5\u00d7 volume. Weakens: follow-on insider selling at PANW-type red flags or APLD losing its 200-day; any layer flipping sign puts it in Conflicts.",
       "basis": [
         "asof 2026-12-14",
-        "8 opps / 5 red flags"
+        "9 opps / 5 red flags"
       ]
     },
     "insider": {
