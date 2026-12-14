@@ -13,10 +13,10 @@
   "verdict_note": "Verdict is from NAV premium/discount (NAV vintage per fund, newest 2026-12-11): <= -0.5% Under value, within ±0.5% Fair value, >= +0.5% Over value. PE/PEG do not apply to a basket — verdict is NOT from PE/PEG.",
   "counts": {
    "circles": 14,
-   "funds": 125,
+   "funds": 126,
    "catalog": 61,
-   "us": 64,
-   "close_coverage": "125/125"
+   "us": 65,
+   "close_coverage": "126/126"
   },
   "format_notes": {
    "close": "display string, \"$\" + 2 decimals, e.g. \"$100.01\"",
@@ -275,7 +275,8 @@
     "DRNZ",
     "XAR",
     "DBC",
-    "URA"
+    "URA",
+    "GLDM"
    ]
   },
   {
@@ -5073,6 +5074,35 @@
    "high_52w": 41.17,
    "low_52w": 30.45,
    "status": "WATCH · no funded slot · not lab-carded",
+   "next_catalyst": null,
+   "valuation_basis": "basket — ETF, no single P/E",
+   "pe_trailing": null,
+   "pe_forward": null,
+   "peg": null
+  },
+  "GLDM": {
+   "ticker": "GLDM",
+   "name": "SPDR Gold MiniShares Trust",
+   "family": "State Street",
+   "exchange": "NYSE Arca",
+   "circle": "US sectors",
+   "circle_ar": "أمريكا — قطاعات",
+   "fee": 0.1,
+   "aum": 27969918976,
+   "close": "$73.58",
+   "close_value": 73.58,
+   "close_date": "2026-12-11",
+   "pct_change_1d": 0.78,
+   "pct_change_as_of": "2026-12-11",
+   "verdict": "Under value",
+   "flag": "Gold",
+   "count": null,
+   "holdings": [],
+   "nav_price": 74.02465,
+   "premium_discount_pct": -0.6,
+   "high_52w": 109.74,
+   "low_52w": 67.78,
+   "status": "Model gold sleeve 5% · basket-checked Dec 13, 2026",
    "next_catalyst": null,
    "valuation_basis": "basket — ETF, no single P/E",
    "pe_trailing": null,
@@ -10462,6 +10492,10 @@
   "URA": [
    62.28,
    25.97
+  ],
+  "GLDM": [
+   109.74,
+   67.78
   ]
  },
  "premDisc": {
@@ -10589,7 +10623,8 @@
   "DRNZ": "-0.70%",
   "XAR": "-0.02%",
   "DBC": "-0.44%",
-  "URA": "-4.78%"
+  "URA": "-4.78%",
+  "GLDM": "-0.60%"
  },
  "verdict": {
   "AAXJ": "Fair value",
@@ -10716,7 +10751,8 @@
   "DRNZ": "Under value",
   "XAR": "Fair value",
   "DBC": "Fair value",
-  "URA": "Under value"
+  "URA": "Under value",
+  "GLDM": "Under value"
  },
  "coMove": {
   "AAXJ": {
@@ -14261,6 +14297,36 @@
   "URA": {
    "co_movers": [],
    "weak": true
+  },
+  "GLDM": {
+   "co_movers": [
+    {
+     "ticker": "IAU",
+     "r": 1.0,
+     "reason": "Same circle: US sectors"
+    },
+    {
+     "ticker": "AFK",
+     "r": 0.74,
+     "reason": "Shared sector tape"
+    },
+    {
+     "ticker": "EZA",
+     "r": 0.74,
+     "reason": "Shared sector tape"
+    },
+    {
+     "ticker": "EPU",
+     "r": 0.7,
+     "reason": "Shared sector tape"
+    },
+    {
+     "ticker": "FMAT",
+     "r": 0.58,
+     "reason": "Same circle: US sectors"
+    }
+   ],
+   "weak": false
   }
  }
 }
