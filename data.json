@@ -23020,9 +23020,17 @@
     }
   },
   "nautilus": {
-    "status": "no setup",
-    "updated": "2026-12-14T09:20:57-05:00",
-    "health": "Mon Dec 14 pre-market: 20 names priced (Fri close, live Coinbase spot), all FLAT in risk-off after Fed hike; nothing auto-executed.",
+    "status": "no setup - post-close checked",
+    "updated": "2026-12-14T16:40:00-05:00",
+    "health": "Mon Dec 14 post-close: today's signals (Dec 14) graded, all FLAT so no stop or target hit; 7 names closed below their bearish levels (NVDA, RH, LZB, WGO, FLO, HPE, ENS); pytest 43 passed, backtest plumbing OK; nothing auto-executed.",
+    "post_close": {
+      "as_of": "2026-12-14T16:35:00-05:00",
+      "session": "Mon Dec 14 regular session close (Yahoo daily bars); BTC/ETH Coinbase spot",
+      "setups": "0 actionable setups; all 20 names + LMT FLAT/HOLD, so no entry, stop or target was set and none could hit or be invalidated.",
+      "level_checks": "Bearish closes below the morning 10-session-low levels: NVDA 123.62, RH 58.07, LZB 24.35, WGO 25.65, FLO 3.97, HPE 41.45, ENS 129.66. No constructive closes above any high. BTC ~46,422 and ETH ~1,426 still above their bearish breaks (45,617 / 1,401.40); crypto day not closed. All rows stay FLAT.",
+      "validation": "pytest 43 passed. backtest_runner (synthetic quotes) HOLD on LMT, TSLA, NVDA, PLTR, BTC, ETH, CHTR, HPE; no orders or fills; plumbing check only, not an edge. Known gaps: runner min_confidence 0.4 vs config 0.5; no daily-loss limit or kill switch yet.",
+      "execution": "Decision support only; nothing auto-executed."
+    },
     "note": "Decision support. You place trades manually; nothing auto-executes.",
     "mode": "decision support - manual execution by Yasser; nothing auto-executed",
     "repo": "https://github.com/ysalem2404/nautilus-integration",
