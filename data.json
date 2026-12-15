@@ -7,7 +7,7 @@
     "date_label": "Tue Dec 15, 2026",
     "generated": "2026-12-15T09:16:27",
     "generated_label": "Tue Dec 15, 2026, 9:16 AM ET",
-    "exported_at": "Tue Dec 15, 2026, 4:43 PM ET",
+    "exported_at": "Tue Dec 15, 2026, 4:50 PM ET",
     "headline": "Risk-off regime (-0.58); the portfolio scores 61.6/100, mode IMPROVE (+0.0 vs prior); 8 red and 18 amber flags, alert; top discovery PERI (+3.4%). Judge score 61.6/100 is on scored holdings only. Cash and FXNAX are held and are not in that average.",
     "disclaimer": "Decision support for trades you place manually. Nothing is auto-executed.",
     "footer_disclaimer": "Decision support for trades you place manually. Nothing is auto-executed. You decide and place every trade. Not financial advice.",
@@ -4321,7 +4321,7 @@
   },
   "opportunity_board": {
     "asof": "2026-12-15",
-    "generated": "2026-12-15T16:43:02",
+    "generated": "2026-12-15T16:50:29",
     "weights": {
       "insider": 0.4,
       "edge_discovery": 0.35,
@@ -4335,7 +4335,7 @@
       "conflicts": 0,
       "layer_hits": {
         "insider": 79,
-        "edge": 59,
+        "edge": 52,
         "x": 0
       }
     },
@@ -4847,52 +4847,6 @@
         ]
       },
       {
-        "ticker": "CRVL",
-        "name": "CorVel Corp.",
-        "tag": "red_flag",
-        "label": "Clean Agreement",
-        "agreement": "clean_agreement",
-        "layers": {
-          "insider": true,
-          "edge": true,
-          "x": false,
-          "muse": true
-        },
-        "i": -0.9,
-        "e": -0.45,
-        "x": 0.0,
-        "m": 1.0,
-        "raw_dir": -51.75,
-        "A": 1.12,
-        "board_score": -68.0,
-        "k": 2,
-        "is_holding": false,
-        "is_black_horse": true,
-        "muse_context": [
-          "Black Horse",
-          "Muse theme/watchlist"
-        ],
-        "sec_url": "https://www.sec.gov/Archives/edgar/data/874866/000192105126000018/0001921051-26-000018-index.html",
-        "reason": "Insider: unscheduled sale $512K | Edge: close amber flag: CRVL down -3.57% (daily move), z=-2.1",
-        "price": 85.67,
-        "price_display": "$85.67",
-        "pe": 36.0,
-        "pe_forward": null,
-        "pe_display": "36.0",
-        "peg": 2.19,
-        "peg_source": "pegRatio",
-        "peg_display": "2.19",
-        "is_etf": false,
-        "is_crypto": false,
-        "valuation": "Insufficient data",
-        "valuation_band": "grey",
-        "valuation_drivers": [
-          "PEG 2.19 (Yahoo) \u2192 Overvalued",
-          "Fwd P/E unavailable",
-          "Judge priced-in n/a (n/a: financial company, EV/FCF DCF not meaningful)"
-        ]
-      },
-      {
         "ticker": "AAPL",
         "name": "Apple Inc.",
         "tag": "red_flag",
@@ -5029,6 +4983,52 @@
           "fwd P/E 22.2 vs list sector median 19.1 (+17%) \u2192 Fair",
           "Judge priced-in: roughly fair \u2192 Fair"
         ]
+      },
+      {
+        "ticker": "ANT",
+        "name": "Anthropic, PBC Class A Common Stock",
+        "tag": "red_flag",
+        "label": "Single layer",
+        "agreement": "single",
+        "layers": {
+          "insider": true,
+          "edge": false,
+          "x": false,
+          "muse": true
+        },
+        "i": -0.9,
+        "e": 0,
+        "x": 0.0,
+        "m": 1.0,
+        "raw_dir": -36.0,
+        "A": 1.0,
+        "board_score": -46.0,
+        "k": 1,
+        "is_holding": false,
+        "is_black_horse": true,
+        "muse_context": [
+          "Black Horse",
+          "Muse theme/watchlist"
+        ],
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/2130357/000215794726000004/0002157947-26-000004-index.html",
+        "reason": "Insider: unscheduled sale $280.41M (IPO/offering)",
+        "price": 129.22,
+        "price_display": "$129.22",
+        "pe": null,
+        "pe_forward": null,
+        "pe_display": "NM",
+        "peg": null,
+        "peg_source": null,
+        "peg_display": "NM",
+        "is_etf": false,
+        "is_crypto": false,
+        "valuation": "Insufficient data",
+        "valuation_band": "grey",
+        "valuation_drivers": [
+          "PEG NM (negative earnings)",
+          "Fwd P/E unavailable",
+          "Judge priced-in: heroic \u2192 Overvalued"
+        ]
       }
     ],
     "conflicts": [],
@@ -5058,8 +5058,8 @@
     }
   },
   "x_pulse": {
-    "asof": "2026-12-14",
-    "generated": "2026-12-14T16:56:52",
+    "asof": "2026-12-15",
+    "generated": "2026-12-15T16:50:21",
     "quiet": true,
     "source": "X public posts via x MCP (search_posts_all, get_posts_counts_recent)",
     "method": {
@@ -5071,7 +5071,7 @@
       },
       "tickers_checked": 15,
       "posts_sampled": 75,
-      "x_calls": 18
+      "x_calls": 19
     },
     "headline": "Quiet: no ticker cleared v>=2.0 with >=3 quality authors.",
     "material": [],
@@ -5083,22 +5083,23 @@
         "count_24h": 12,
         "avg_7d_daily": 4.8,
         "daily_counts": [
-          18,
+          1,
           8,
           5,
           3,
           3,
           5,
-          12
+          12,
+          14
         ],
-        "sample_posts": 1,
-        "spam_posts_in_sample": 1,
+        "sample_posts": 0,
+        "spam_posts_in_sample": 0,
         "quality_authors": 0,
         "universe_ok": true,
         "overlap": "Holding / Listed",
-        "ret1d": -0.0443,
-        "ret5d": -0.0716,
-        "relvol": 0.92,
+        "ret1d": -0.0203,
+        "ret5d": -0.0951,
+        "relvol": 0.89,
         "judge": 53.4,
         "read": "Bearish / Risk",
         "x_score": 0.0,
@@ -5114,36 +5115,37 @@
       {
         "ticker": "LMT",
         "name": "LMT",
-        "velocity": 1.37,
-        "count_24h": 36,
+        "velocity": 1.64,
+        "count_24h": 43,
         "avg_7d_daily": 26.2,
         "daily_counts": [
-          34,
+          1,
           45,
           37,
           34,
           11,
           4,
-          36
+          43,
+          49
         ],
-        "sample_posts": 0,
+        "sample_posts": 1,
         "spam_posts_in_sample": 0,
-        "quality_authors": 0,
+        "quality_authors": 1,
         "universe_ok": true,
         "overlap": "Holding / Listed",
-        "ret1d": -0.0,
-        "ret5d": -0.0128,
-        "relvol": 0.62,
+        "ret1d": -0.0362,
+        "ret5d": -0.0558,
+        "relvol": 1.23,
         "judge": 69.4,
-        "read": "Early Watch",
+        "read": "Bearish / Risk",
         "x_score": 0.0,
         "gate_velocity": false,
         "gate_authors": false,
-        "snippet": null,
-        "post_url": null,
-        "post_author": null,
-        "post_followers": null,
-        "post_likes": null,
+        "snippet": "\ud83d\udea8 Daily Stock Picks \u2014 3\u20135 stocks worth watching! Potential upside of 30%\u201360%. \ud83d\udcc8\n\nToday\u2019s Top Picks:\n\n$UL $LMT $ISRG $CB\n\nClick here to receive free daily stock picks and the latest market updates:\n\n\ud83d\udc49 https://t.co/kdLfLDog59\n\nStay ahead of t",
+        "post_url": "https://x.com/StockMichael6/status/2132954263282418034",
+        "post_author": "StockMichael6",
+        "post_followers": 1183,
+        "post_likes": 0,
         "gate_note": "below gate: v<2.0"
       },
       {
@@ -5153,24 +5155,25 @@
         "count_24h": 11,
         "avg_7d_daily": 8.4,
         "daily_counts": [
-          11,
+          0,
           6,
           8,
           7,
           13,
           8,
-          11
+          11,
+          16
         ],
-        "sample_posts": 1,
-        "spam_posts_in_sample": 1,
+        "sample_posts": 0,
+        "spam_posts_in_sample": 0,
         "quality_authors": 0,
         "universe_ok": true,
         "overlap": "Holding / Listed",
-        "ret1d": -0.008,
-        "ret5d": 0.0113,
-        "relvol": 0.78,
+        "ret1d": -0.0212,
+        "ret5d": -0.0178,
+        "relvol": 0.99,
         "judge": null,
-        "read": "Early Watch",
+        "read": "Bearish / Risk",
         "x_score": 0.0,
         "gate_velocity": false,
         "gate_authors": false,
@@ -5188,22 +5191,23 @@
         "count_24h": 5,
         "avg_7d_daily": 4.2,
         "daily_counts": [
-          3,
+          0,
           4,
           3,
           8,
           2,
           4,
-          5
+          5,
+          0
         ],
         "sample_posts": 0,
         "spam_posts_in_sample": 0,
         "quality_authors": 0,
         "universe_ok": true,
         "overlap": "Holding / Listed",
-        "ret1d": 0.0017,
-        "ret5d": -0.0291,
-        "relvol": 0.77,
+        "ret1d": -0.0038,
+        "ret5d": -0.037,
+        "relvol": 0.65,
         "judge": null,
         "read": "Early Watch",
         "x_score": 0.0,
@@ -5219,61 +5223,27 @@
       {
         "ticker": "SMH",
         "name": "SMH",
-        "velocity": 0.61,
-        "count_24h": 180,
+        "velocity": 0.66,
+        "count_24h": 195,
         "avg_7d_daily": 295.0,
         "daily_counts": [
-          231,
+          24,
           359,
           442,
           321,
           185,
           168,
-          180
+          195,
+          177
         ],
-        "sample_posts": 1,
-        "spam_posts_in_sample": 1,
+        "sample_posts": 0,
+        "spam_posts_in_sample": 0,
         "quality_authors": 0,
         "universe_ok": true,
         "overlap": "Mesh-Linked",
-        "ret1d": -0.0285,
-        "ret5d": -0.0199,
-        "relvol": 0.96,
-        "judge": null,
-        "read": "Bearish / Risk",
-        "x_score": 0.0,
-        "gate_velocity": false,
-        "gate_authors": false,
-        "snippet": null,
-        "post_url": null,
-        "post_author": null,
-        "post_followers": null,
-        "post_likes": null,
-        "gate_note": "below gate: v<2.0"
-      },
-      {
-        "ticker": "XLV",
-        "name": "XLV",
-        "velocity": 0.58,
-        "count_24h": 9,
-        "avg_7d_daily": 15.6,
-        "daily_counts": [
-          24,
-          28,
-          18,
-          12,
-          14,
-          6,
-          9
-        ],
-        "sample_posts": 1,
-        "spam_posts_in_sample": 1,
-        "quality_authors": 0,
-        "universe_ok": true,
-        "overlap": "Holding / Listed",
-        "ret1d": -0.0059,
-        "ret5d": -0.0374,
-        "relvol": 1.02,
+        "ret1d": -0.0128,
+        "ret5d": -0.0315,
+        "relvol": 0.65,
         "judge": null,
         "read": "Early Watch",
         "x_score": 0.0,
@@ -5285,6 +5255,42 @@
         "post_followers": null,
         "post_likes": null,
         "gate_note": "below gate: v<2.0"
+      },
+      {
+        "ticker": "NVDA",
+        "name": "NVDA",
+        "velocity": 0.6,
+        "count_24h": 1177,
+        "avg_7d_daily": 1962.2,
+        "daily_counts": [
+          148,
+          2488,
+          2928,
+          2529,
+          1021,
+          845,
+          1177,
+          1493
+        ],
+        "sample_posts": 19,
+        "spam_posts_in_sample": 8,
+        "quality_authors": 9,
+        "universe_ok": true,
+        "overlap": "Holding / Listed",
+        "ret1d": -0.0356,
+        "ret5d": -0.0819,
+        "relvol": 0.88,
+        "judge": 65.0,
+        "read": "Bearish / Risk",
+        "x_score": 0.0,
+        "gate_velocity": false,
+        "gate_authors": true,
+        "snippet": "$NVDA counsel testified under oath that some \"analysts\"  were paid to create narratives to allow $NVDA to continue to sell chips to China.\n\n@SemiAnalysis_  has never issued any disclosures in any of their 'analysis'\n\nonly thing more egregio",
+        "post_url": "https://x.com/pennycheck/status/2132953968569381137",
+        "post_author": "pennycheck",
+        "post_followers": 72369,
+        "post_likes": 15,
+        "gate_note": "below gate: v<2.0"
       }
     ],
     "disclaimer": "Research/paper only. Not financial advice.",
@@ -5292,7 +5298,7 @@
   },
   "from_scratch": {
     "asof": "2026-12-15",
-    "generated": "2026-12-15T16:43:07",
+    "generated": "2026-12-15T16:50:32",
     "title": "From-Scratch Portfolios (UTMA + SEP-IRA)",
     "disclaimer": "Research/paper only. Not financial advice.",
     "method": {
@@ -5399,7 +5405,6 @@
           ],
           "leveraged": [],
           "stale": [
-            "ANT",
             "FSKAX",
             "FTIHX",
             "FXNAX",
@@ -5409,7 +5414,7 @@
             "AAPL",
             "ACHR",
             "ADP",
-            "CRVL",
+            "ANT",
             "PANW"
           ]
         },
@@ -5436,7 +5441,7 @@
       "layer_dates": {
         "opportunity_board": "2026-12-15",
         "insiders": "2026-12-15",
-        "x_pulse": "2026-12-14"
+        "x_pulse": "2026-12-15"
       },
       "horizon_rules": {
         "bond/cash": "Annual / Long-Term Holding",
@@ -6666,13 +6671,13 @@
               "tailwind": [],
               "headwind": [],
               "info": [
-                "X chatter 0.61x (below 2.0x gate)"
+                "X chatter 0.66x (below 2.0x gate)"
               ],
               "crowded": false
             },
             "pill": {
               "tone": "grey",
-              "text": "X chatter 0.61x (below 2.0x gate)"
+              "text": "X chatter 0.66x (below 2.0x gate)"
             },
             "thesis": "Concentrated semis/tech growth exposure (counts toward the AI cluster cap): Judge 67.2 (priced for less than history); 1Y +16.9%, vol 48%.",
             "sustainability": "Valid ~1 quarter (through the next earnings cycle); exit if it closes below its 50-day average ($497.68, last $412.72) or on Judge dropping more than 10 points.",
@@ -6766,14 +6771,12 @@
             "signals": {
               "tailwind": [],
               "headwind": [],
-              "info": [
-                "X chatter 0.58x (below 2.0x gate)"
-              ],
+              "info": [],
               "crowded": false
             },
             "pill": {
               "tone": "grey",
-              "text": "X chatter 0.58x (below 2.0x gate)"
+              "text": "Neutral - no live signal"
             },
             "thesis": "Healthcare diversifier (low correlation to the AI cluster): Judge 64.0 (heroic); 1Y +16.8%, vol 17%.",
             "sustainability": "Thesis expected to hold ~12 months; rebalance/exit if it closes below its 200-day average ($162.16, last $176.98) for 10 sessions or Judge falls below 54.",
@@ -8791,14 +8794,12 @@
             "signals": {
               "tailwind": [],
               "headwind": [],
-              "info": [
-                "X chatter 0.58x (below 2.0x gate)"
-              ],
+              "info": [],
               "crowded": false
             },
             "pill": {
               "tone": "grey",
-              "text": "X chatter 0.58x (below 2.0x gate)"
+              "text": "Neutral - no live signal"
             },
             "thesis": "Healthcare diversifier (low correlation to the AI cluster): Judge 64.0 (heroic); 1Y +16.8%, vol 17%.",
             "sustainability": "Thesis expected to hold ~12 months; rebalance/exit if it closes below its 200-day average ($162.16, last $176.98) for 10 sessions or Judge falls below 54.",
@@ -9324,7 +9325,7 @@
   },
   "congress": {
     "available": true,
-    "generated": "2026-12-15T16:43:09",
+    "generated": "2026-12-15T16:50:34",
     "ref_date": "2026-12-15",
     "source": "House Clerk PTR PDFs + Senate eFD (congress/trades.csv knowledge base)",
     "kpis": {
@@ -10004,7 +10005,7 @@
           "H-Strategic Competition Between United States & Chinese Communist Party"
         ],
         "ticker": "AXP",
-        "name": "AMERICAN EXPRESS CO CMN",
+        "name": "American Express Company",
         "side": "Sell",
         "asset_type": "ST",
         "amount_range": "$1,001 - $15,000",
@@ -33550,8 +33551,8 @@
   },
   "bluf": {
     "opportunity_board": {
-      "what": "1 of 15 names show multi-layer agreement (CRVL) \u2014 the higher-quality kind of signal; the rest are single-layer.",
-      "caveat": "Board leans on Form 4 (79 insider vs 59 edge vs 0 X hits), so it inherits insider-data quirks (lag, option exercises, small-dollar/high-% sales); X contributes almost nothing today and Muse is only a context multiplier, not an independent vote.",
+      "what": "All 15 board names are single-layer, so this is a watch-list of single catalysts, not confirmed convergence. The lead, APLD (+50), rests on insider alone. Held/paper-book names on the board: PANW.",
+      "caveat": "Board leans on Form 4 (79 insider vs 52 edge vs 0 X hits), so it inherits insider-data quirks (lag, option exercises, small-dollar/high-% sales); X contributes almost nothing today and Muse is only a context multiplier, not an independent vote.",
       "trigger": "Strengthens: a second layer on APLD (Edge score or X velocity \u22652.0\u00d7) or a close above its 50-day on \u22651.5\u00d7 volume. Weakens: follow-on insider selling at PANW-type red flags or APLD losing its 200-day; any layer flipping sign puts it in Conflicts.",
       "basis": [
         "asof 2026-12-15",
