@@ -7,7 +7,7 @@
     "date_label": "Wed Dec 16, 2026",
     "generated": "2026-12-16T09:12:54",
     "generated_label": "Wed Dec 16, 2026, 9:12 AM ET",
-    "exported_at": "Wed Dec 16, 2026, 10:24 AM ET",
+    "exported_at": "Wed Dec 16, 2026, 12:16 PM ET",
     "headline": "Risk-off regime (-0.59); the portfolio scores 61.8/100, mode IMPROVE (+0.2 vs prior); 9 red and 25 amber flags, alert; top discovery RLAY (+16.5%). Judge score 61.8/100 is on scored holdings only. Cash and FXNAX are held and are not in that average.",
     "disclaimer": "Decision support for trades you place manually. Nothing is auto-executed.",
     "footer_disclaimer": "Decision support for trades you place manually. Nothing is auto-executed. You decide and place every trade. Not financial advice.",
@@ -4295,7 +4295,7 @@
   },
   "opportunity_board": {
     "asof": "2026-12-16",
-    "generated": "2026-12-16T10:24:24",
+    "generated": "2026-12-16T12:16:51",
     "weights": {
       "insider": 0.4,
       "edge_discovery": 0.35,
@@ -4309,7 +4309,7 @@
       "conflicts": 0,
       "layer_hits": {
         "insider": 84,
-        "edge": 55,
+        "edge": 52,
         "x": 0
       }
     },
@@ -4821,52 +4821,6 @@
         ]
       },
       {
-        "ticker": "DIS",
-        "name": "The Walt Disney Company",
-        "tag": "red_flag",
-        "label": "Clean Agreement",
-        "agreement": "clean_agreement",
-        "layers": {
-          "insider": true,
-          "edge": true,
-          "x": false,
-          "muse": true
-        },
-        "i": -0.9,
-        "e": -0.75,
-        "x": 0.0,
-        "m": 1.0,
-        "raw_dir": -62.25,
-        "A": 1.12,
-        "board_score": -79.7,
-        "k": 2,
-        "is_holding": false,
-        "is_black_horse": true,
-        "muse_context": [
-          "Black Horse",
-          "Muse theme/watchlist"
-        ],
-        "sec_url": "https://www.sec.gov/Archives/edgar/data/1744489/000162828026075328/0001628280-26-075328-index.html",
-        "reason": "Insider: unscheduled sale $39.51M | Edge: midday red flag: DIS down -3.31% (premarket/intraday move), z=-3.1; Judge 62",
-        "price": 129.72,
-        "price_display": "$129.72",
-        "pe": 23.04,
-        "pe_forward": 15.12,
-        "pe_display": "23.0",
-        "peg": 0.61,
-        "peg_source": "pegRatio",
-        "peg_display": "0.61",
-        "is_etf": false,
-        "is_crypto": false,
-        "valuation": "Fair",
-        "valuation_band": "amber",
-        "valuation_drivers": [
-          "PEG 0.61 (Yahoo) \u2192 Undervalued",
-          "fwd P/E 15.1 vs XLC 15.6 (-3%) \u2192 Fair",
-          "Judge priced-in: stretched \u2192 Fair"
-        ]
-      },
-      {
         "ticker": "AAPL",
         "name": "Apple Inc.",
         "tag": "red_flag",
@@ -5003,6 +4957,52 @@
           "fwd P/E 22.2 vs list sector median 19.1 (+17%) \u2192 Fair",
           "Judge priced-in: roughly fair \u2192 Fair"
         ]
+      },
+      {
+        "ticker": "ANT",
+        "name": "Anthropic, PBC Class A Common Stock",
+        "tag": "red_flag",
+        "label": "Single layer",
+        "agreement": "single",
+        "layers": {
+          "insider": true,
+          "edge": false,
+          "x": false,
+          "muse": true
+        },
+        "i": -0.9,
+        "e": 0,
+        "x": 0.0,
+        "m": 1.0,
+        "raw_dir": -36.0,
+        "A": 1.0,
+        "board_score": -46.0,
+        "k": 1,
+        "is_holding": false,
+        "is_black_horse": true,
+        "muse_context": [
+          "Black Horse",
+          "Muse theme/watchlist"
+        ],
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/2130357/000215812026000003/0002158120-26-000003-index.html",
+        "reason": "Insider: unscheduled sale $280.41M (IPO/offering)",
+        "price": 129.22,
+        "price_display": "$129.22",
+        "pe": null,
+        "pe_forward": null,
+        "pe_display": "NM",
+        "peg": null,
+        "peg_source": null,
+        "peg_display": "NM",
+        "is_etf": false,
+        "is_crypto": false,
+        "valuation": "Insufficient data",
+        "valuation_band": "grey",
+        "valuation_drivers": [
+          "PEG NM (negative earnings)",
+          "Fwd P/E unavailable",
+          "Judge priced-in: heroic \u2192 Overvalued"
+        ]
       }
     ],
     "conflicts": [],
@@ -5013,9 +5013,9 @@
     "valuation_rule": "Valuation is a majority vote of three signals: (1) PEG \u2014 under 1.0 Undervalued, 1.0-2.0 Fair, over 2.0 Overvalued; (2) forward P/E versus the sector median of this list, or the SPDR sector ETF if fewer than 3 peers \u2014 more than 20% cheaper Undervalued, within 20% Fair, more than 20% richer Overvalued; (3) the latest Judge priced-in label \u2014 priced for less than history favors Undervalued, roughly fair or stretched is Fair, heroic favors Overvalued. Ties go to Fair. Two or more missing inputs read as Insufficient data. Hover a status to see which signals drove the call. ETFs show fund P/E when published and PEG as n/a. Negative earnings show NM. Crypto shows n/a for P/E and PEG and a status of N/A (crypto). Decision support for trades you place manually. Not financial advice.",
     "valuation_counts": {
       "Undervalued": 2,
-      "Fair": 6,
+      "Fair": 5,
       "Overvalued": 2,
-      "Insufficient data": 5,
+      "Insufficient data": 6,
       "N/A (crypto)": 0
     },
     "valuation_counts_by_group": {
@@ -5026,8 +5026,8 @@
       },
       "red_flags": {
         "Overvalued": 2,
-        "Fair": 2,
-        "Insufficient data": 1
+        "Insufficient data": 2,
+        "Fair": 1
       }
     }
   },
@@ -5272,7 +5272,7 @@
   },
   "from_scratch": {
     "asof": "2026-12-16",
-    "generated": "2026-12-16T10:24:41",
+    "generated": "2026-12-16T12:16:54",
     "title": "From-Scratch Portfolios (UTMA + SEP-IRA)",
     "disclaimer": "Research/paper only. Not financial advice.",
     "method": {
@@ -5380,7 +5380,6 @@
           ],
           "leveraged": [],
           "stale": [
-            "ANT",
             "FSKAX",
             "FTIHX",
             "FXNAX",
@@ -5390,7 +5389,7 @@
             "AAPL",
             "ACHR",
             "ADP",
-            "DIS",
+            "ANT",
             "PANW"
           ]
         },
@@ -9299,7 +9298,7 @@
   },
   "congress": {
     "available": true,
-    "generated": "2026-12-16T10:24:45",
+    "generated": "2026-12-16T12:16:57",
     "ref_date": "2026-12-16",
     "source": "House Clerk PTR PDFs + Senate eFD (congress/trades.csv knowledge base)",
     "kpis": {
@@ -33723,8 +33722,8 @@
   },
   "bluf": {
     "opportunity_board": {
-      "what": "1 of 15 names show multi-layer agreement (DIS) \u2014 the higher-quality kind of signal; the rest are single-layer.",
-      "caveat": "Board leans on Form 4 (84 insider vs 55 edge vs 0 X hits), so it inherits insider-data quirks (lag, option exercises, small-dollar/high-% sales); X contributes almost nothing today and Muse is only a context multiplier, not an independent vote.",
+      "what": "All 15 board names are single-layer, so this is a watch-list of single catalysts, not confirmed convergence. The lead, APLD (+50), rests on insider alone. Held/paper-book names on the board: PANW.",
+      "caveat": "Board leans on Form 4 (84 insider vs 52 edge vs 0 X hits), so it inherits insider-data quirks (lag, option exercises, small-dollar/high-% sales); X contributes almost nothing today and Muse is only a context multiplier, not an independent vote.",
       "trigger": "Strengthens: a second layer on APLD (Edge score or X velocity \u22652.0\u00d7) or a close above its 50-day on \u22651.5\u00d7 volume. Weakens: follow-on insider selling at PANW-type red flags or APLD losing its 200-day; any layer flipping sign puts it in Conflicts.",
       "basis": [
         "asof 2026-12-16",
