@@ -7,7 +7,7 @@
     "date_label": "Thu Dec 17, 2026",
     "generated": "2026-12-17T09:08:45",
     "generated_label": "Thu Dec 17, 2026, 9:08 AM ET",
-    "exported_at": "Thu Dec 17, 2026, 12:14 PM ET",
+    "exported_at": "Thu Dec 17, 2026, 2:15 PM ET",
     "headline": "Risk-off regime (-0.52); the portfolio scores 61.7/100, mode IMPROVE (-0.1 vs prior); 13 red and 25 amber flags, alert; top discovery ALKS (+27.2%). Judge score 61.7/100 is on scored holdings only. Cash and FXNAX are held and are not in that average.",
     "disclaimer": "Decision support for trades you place manually. Nothing is auto-executed.",
     "footer_disclaimer": "Decision support for trades you place manually. Nothing is auto-executed. You decide and place every trade. Not financial advice.",
@@ -4344,7 +4344,7 @@
   },
   "opportunity_board": {
     "asof": "2026-12-17",
-    "generated": "2026-12-17T12:14:09",
+    "generated": "2026-12-17T14:15:46",
     "weights": {
       "insider": 0.4,
       "edge_discovery": 0.35,
@@ -4358,7 +4358,7 @@
       "conflicts": 0,
       "layer_hits": {
         "insider": 85,
-        "edge": 60,
+        "edge": 58,
         "x": 0
       }
     },
@@ -4687,51 +4687,6 @@
         ]
       },
       {
-        "ticker": "KULR",
-        "name": "KULR Technology Group, Inc.",
-        "tag": "opportunity",
-        "label": "Clean Agreement",
-        "agreement": "clean_agreement",
-        "layers": {
-          "insider": true,
-          "edge": true,
-          "x": false,
-          "muse": true
-        },
-        "i": 1.0,
-        "e": 0.45,
-        "x": 0.0,
-        "m": 0.35,
-        "raw_dir": 55.75,
-        "A": 1.12,
-        "board_score": 65.9,
-        "k": 2,
-        "is_holding": false,
-        "is_black_horse": false,
-        "muse_context": [
-          "Muse theme/watchlist"
-        ],
-        "sec_url": "https://www.sec.gov/Archives/edgar/data/1662684/000110465926137043/0001104659-26-137043-index.html",
-        "reason": "Insider: cluster buy $37K | Edge: midday scan: KULR up +11.89% (premarket/intraday move), z=+2.0",
-        "price": 1.21,
-        "price_display": "$1.21",
-        "pe": null,
-        "pe_forward": null,
-        "pe_display": "NM",
-        "peg": null,
-        "peg_source": null,
-        "peg_display": "NM",
-        "is_etf": false,
-        "is_crypto": false,
-        "valuation": "Insufficient data",
-        "valuation_band": "grey",
-        "valuation_drivers": [
-          "PEG NM (negative earnings)",
-          "Fwd P/E unavailable",
-          "Judge priced-in unavailable"
-        ]
-      },
-      {
         "ticker": "ETN",
         "name": "Eaton Corporation plc",
         "tag": "opportunity",
@@ -4773,6 +4728,51 @@
         "valuation_drivers": [
           "PEG 2.23 (Yahoo) \u2192 Overvalued",
           "fwd P/E 19.2 vs XLI 26.9 (-29%) \u2192 Undervalued",
+          "Judge priced-in unavailable"
+        ]
+      },
+      {
+        "ticker": "KULR",
+        "name": "KULR Technology Group, Inc.",
+        "tag": "opportunity",
+        "label": "Single layer",
+        "agreement": "single",
+        "layers": {
+          "insider": true,
+          "edge": false,
+          "x": false,
+          "muse": true
+        },
+        "i": 1.0,
+        "e": 0,
+        "x": 0.0,
+        "m": 0.35,
+        "raw_dir": 40.0,
+        "A": 1.0,
+        "board_score": 43.5,
+        "k": 1,
+        "is_holding": false,
+        "is_black_horse": false,
+        "muse_context": [
+          "Muse theme/watchlist"
+        ],
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/1662684/000110465926137043/0001104659-26-137043-index.html",
+        "reason": "Insider: cluster buy $37K",
+        "price": 1.21,
+        "price_display": "$1.21",
+        "pe": null,
+        "pe_forward": null,
+        "pe_display": "NM",
+        "peg": null,
+        "peg_source": null,
+        "peg_display": "NM",
+        "is_etf": false,
+        "is_crypto": false,
+        "valuation": "Insufficient data",
+        "valuation_band": "grey",
+        "valuation_drivers": [
+          "PEG NM (negative earnings)",
+          "Fwd P/E unavailable",
           "Judge priced-in unavailable"
         ]
       },
@@ -5321,7 +5321,7 @@
   },
   "from_scratch": {
     "asof": "2026-12-17",
-    "generated": "2026-12-17T12:14:11",
+    "generated": "2026-12-17T14:15:49",
     "title": "From-Scratch Portfolios (UTMA + SEP-IRA)",
     "disclaimer": "Research/paper only. Not financial advice.",
     "method": {
@@ -9344,7 +9344,7 @@
   },
   "congress": {
     "available": true,
-    "generated": "2026-12-17T12:14:14",
+    "generated": "2026-12-17T14:15:52",
     "ref_date": "2026-12-17",
     "source": "House Clerk PTR PDFs + Senate eFD (congress/trades.csv knowledge base)",
     "kpis": {
@@ -36262,8 +36262,8 @@
   },
   "bluf": {
     "opportunity_board": {
-      "what": "1 of 15 names show multi-layer agreement (KULR) \u2014 the higher-quality kind of signal; the rest are single-layer.",
-      "caveat": "Board leans on Form 4 (85 insider vs 60 edge vs 0 X hits), so it inherits insider-data quirks (lag, option exercises, small-dollar/high-% sales); X contributes almost nothing today and Muse is only a context multiplier, not an independent vote.",
+      "what": "All 15 board names are single-layer, so this is a watch-list of single catalysts, not confirmed convergence. The lead, APLD (+50), rests on insider alone. Held/paper-book names on the board: PANW.",
+      "caveat": "Board leans on Form 4 (85 insider vs 58 edge vs 0 X hits), so it inherits insider-data quirks (lag, option exercises, small-dollar/high-% sales); X contributes almost nothing today and Muse is only a context multiplier, not an independent vote.",
       "trigger": "Strengthens: a second layer on APLD (Edge score or X velocity \u22652.0\u00d7) or a close above its 50-day on \u22651.5\u00d7 volume. Weakens: follow-on insider selling at PANW-type red flags or APLD losing its 200-day; any layer flipping sign puts it in Conflicts.",
       "basis": [
         "asof 2026-12-17",
