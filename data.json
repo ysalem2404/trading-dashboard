@@ -36315,14 +36315,14 @@
   },
   "nautilus": {
     "status": "no setup",
-    "updated": "2026-12-17T09:11:02-05:00",
-    "health": "Thu Dec 17 pre-market: 20 names priced (Wed close, live Coinbase spot), all FLAT, risk-off (-0.50, easing). Nothing auto-executed.",
+    "updated": "2026-12-17T16:42:31-05:00",
+    "health": "Thu Dec 17 post-close: all 20 names + LMT/AAPL FLAT, no entry/stop/target set. Constructive closes above morning highs: PLTR 194.80, STM 46.48, CDNA 89.52, EQIX 1,049.55. pytest 49 passed, backtest HOLD. Nothing auto-executed.",
     "post_close": {
-      "as_of": "2026-12-16T16:40:51-05:00",
-      "session": "Wed Dec 16 regular session close (Yahoo daily bars, matched to CNBC regular-session last; CNYA Yahoo 30.37 vs CNBC 30.27, both inside its levels); BTC/ETH Coinbase spot at 16:40 ET, UTC day not closed",
-      "setups": "0 actionable setups; all 20 names + LMT FLAT/HOLD, so no entry, stop or target was set and none could hit.",
-      "level_checks": "Bearish closes below the morning levels: TRN 25.99 (<26.71), ARCB 117.41 (<118.46), and LMT 578.30 (<587.21, Dec 15 low). AMTM 24.22 held just above 24.07. NVDA 123.28 closed back above its 119.11 bearish level. No constructive closes above any stated high. BTC ~43,967 and ETH ~1,351 above their bearish UTC-close levels (43,629 / 1,350) but traded below them intraday (lows 42,450 / 1,302.68); UTC day not closed. All rows stay FLAT.",
-      "validation": "pytest 47 passed. backtest_runner (synthetic quotes) HOLD on LMT, TSLA, NVDA, PLTR, BTC, ETH, CHTR, AMTM, AAPL; no orders or fills; plumbing check only, not an edge. AAPL is HOLD only because today's 09:28 ET supplement names it; an unlisted symbol (MSFT) still hits the demo BUY path. Known gaps: runner min_confidence 0.4 vs config 0.5; no daily-loss limit or kill switch yet.",
+      "as_of": "2026-12-17T16:42:31-05:00",
+      "session": "Thu Dec 17 regular session close (Yahoo daily bars, matched to CNBC regular-session last for all 22 names); BTC/ETH Coinbase spot at 16:40 ET, UTC day not closed",
+      "setups": "0 actionable setups; all 20 names + LMT/AAPL FLAT/HOLD, so no entry, stop or target was set and none could hit.",
+      "level_checks": "Constructive closes above the morning 10-session highs: PLTR 194.80 (>192.22), STM 46.48 (>44.98), CDNA 89.52 (>88.51), EQIX 1,049.55 (>1,038.47). No bearish closes below any stated low; STLD 204.81 held above 203.85 after an intraday low of 198.00; AMTM 24.19 held just above 24.03. LMT 582.65 stayed between 570.26 and 627.11. BTC ~45,843 below its 46,130 constructive UTC-close level (intraday high 46,444); ETH ~1,489 right at its 1,489 level (UTC day high 1,506.60); UTC day not closed. All rows stay FLAT.",
+      "validation": "pytest 49 passed. backtest_runner (synthetic quotes) HOLD on LMT, TSLA, NVDA, PLTR, BTC, ETH, STM, CDNA, EQIX, AAPL; no orders or fills; plumbing check only, not an edge. AAPL and LMT are HOLD only because today's 09:33 ET supplement names them; an unlisted symbol (MSFT) still hits the demo BUY path. Known gaps: runner min_confidence 0.4 vs config 0.5; no daily-loss limit or kill switch yet.",
       "execution": "Decision support only; nothing auto-executed."
     },
     "note": "Decision support. You place trades manually; nothing auto-executes.",
@@ -36824,6 +36824,6 @@
         ]
       }
     ],
-    "freshness": "Signals current as of Thu Dec 17 pre-market (equities Wed Dec 16 close, Yahoo + Nasdaq.com matched; crypto Coinbase spot live). Scanner picks come from this file's Wed Dec 16 premarket scan (one session old). Trader Expert sections in this file are dated Wed Dec 16 (previous trading day); the regime block here is still the Dec 15 close (-0.59), while the Wed Dec 16 close regime report reads risk-off -0.50. Views also use the Thu Dec 17 8:44 AM ET morning brief (paper books 0 orders). Muse lists as_of Thu Dec 17 07:34 ET (fish-tank). Post-close block below is from Wed Dec 16."
+    "freshness": "Signals current as of Thu Dec 17 pre-market (equities Wed Dec 16 close, Yahoo + Nasdaq.com matched; crypto Coinbase spot live). Scanner picks come from this file's Wed Dec 16 premarket scan (one session old). Trader Expert sections in this file are dated Wed Dec 16 (previous trading day); the regime block here is still the Dec 15 close (-0.59), while the Wed Dec 16 close regime report reads risk-off -0.50. Views also use the Thu Dec 17 8:44 AM ET morning brief (paper books 0 orders). Muse lists as_of Thu Dec 17 07:34 ET (fish-tank). Post-close block below is from Thu Dec 17."
   }
 }
