@@ -7,7 +7,7 @@
     "date_label": "Thu Dec 17, 2026",
     "generated": "2026-12-17T09:08:45",
     "generated_label": "Thu Dec 17, 2026, 9:08 AM ET",
-    "exported_at": "Thu Dec 17, 2026, 10:16 AM ET",
+    "exported_at": "Thu Dec 17, 2026, 12:14 PM ET",
     "headline": "Risk-off regime (-0.52); the portfolio scores 61.7/100, mode IMPROVE (-0.1 vs prior); 13 red and 25 amber flags, alert; top discovery ALKS (+27.2%). Judge score 61.7/100 is on scored holdings only. Cash and FXNAX are held and are not in that average.",
     "disclaimer": "Decision support for trades you place manually. Nothing is auto-executed.",
     "footer_disclaimer": "Decision support for trades you place manually. Nothing is auto-executed. You decide and place every trade. Not financial advice.",
@@ -4344,7 +4344,7 @@
   },
   "opportunity_board": {
     "asof": "2026-12-17",
-    "generated": "2026-12-17T10:16:07",
+    "generated": "2026-12-17T12:14:09",
     "weights": {
       "insider": 0.4,
       "edge_discovery": 0.35,
@@ -4358,150 +4358,12 @@
       "conflicts": 0,
       "layer_hits": {
         "insider": 85,
-        "edge": 67,
+        "edge": 60,
         "x": 0
       }
     },
     "x_pulse_quiet": true,
     "opportunities": [
-      {
-        "ticker": "PLD",
-        "name": "Prologis, Inc.",
-        "tag": "opportunity",
-        "label": "Clean Agreement",
-        "agreement": "clean_agreement",
-        "layers": {
-          "insider": true,
-          "edge": true,
-          "x": false,
-          "muse": true
-        },
-        "i": 0.75,
-        "e": 0.45,
-        "x": 0.0,
-        "m": 1.0,
-        "raw_dir": 45.75,
-        "A": 1.12,
-        "board_score": 61.2,
-        "k": 2,
-        "is_holding": false,
-        "is_black_horse": true,
-        "muse_context": [
-          "Black Horse",
-          "Muse theme/watchlist"
-        ],
-        "sec_url": "https://www.sec.gov/Archives/edgar/data/1045609/000119312526468660/0001193125-26-468660-index.html",
-        "reason": "Insider: officer/director buy $587K | Edge: midday scan: PLD up +2.07% (premarket/intraday move), z=+2.0",
-        "price": 125.66,
-        "price_display": "$125.66",
-        "pe": 27.68,
-        "pe_forward": 34.91,
-        "pe_display": "27.7",
-        "peg": 2.46,
-        "peg_source": "pegRatio",
-        "peg_display": "2.46",
-        "is_etf": false,
-        "is_crypto": false,
-        "valuation": "Fair",
-        "valuation_band": "amber",
-        "valuation_drivers": [
-          "PEG 2.46 (Yahoo) \u2192 Overvalued",
-          "fwd P/E 34.9 vs XLRE 31.0 (+13%) \u2192 Fair",
-          "Judge priced-in: stretched \u2192 Fair"
-        ]
-      },
-      {
-        "ticker": "UPBD",
-        "name": "Upbound Group, Inc.",
-        "tag": "opportunity",
-        "label": "Clean Agreement",
-        "agreement": "clean_agreement",
-        "layers": {
-          "insider": true,
-          "edge": true,
-          "x": false,
-          "muse": true
-        },
-        "i": 0.75,
-        "e": 0.45,
-        "x": 0.0,
-        "m": 1.0,
-        "raw_dir": 45.75,
-        "A": 1.12,
-        "board_score": 61.2,
-        "k": 2,
-        "is_holding": false,
-        "is_black_horse": true,
-        "muse_context": [
-          "Black Horse",
-          "Muse theme/watchlist"
-        ],
-        "sec_url": "https://www.sec.gov/Archives/edgar/data/933036/000119312526470347/0001193125-26-470347-index.html",
-        "reason": "Insider: officer/director buy $399K | Edge: midday scan: UPBD up +5.49% (premarket/intraday move), z=+2.2",
-        "price": 31.37,
-        "price_display": "$31.37",
-        "pe": 16.51,
-        "pe_forward": 6.85,
-        "pe_display": "16.5",
-        "peg": 0.12,
-        "peg_source": "pegRatio",
-        "peg_display": "0.12",
-        "is_etf": false,
-        "is_crypto": false,
-        "valuation": "Undervalued",
-        "valuation_band": "green",
-        "valuation_drivers": [
-          "PEG 0.12 (Yahoo) \u2192 Undervalued",
-          "fwd P/E 6.8 vs list sector median 22.6 (-70%) \u2192 Undervalued",
-          "Judge priced-in: roughly fair \u2192 Fair"
-        ]
-      },
-      {
-        "ticker": "ASTS",
-        "name": "AST SpaceMobile, Inc.",
-        "tag": "opportunity",
-        "label": "Clean Agreement",
-        "agreement": "clean_agreement",
-        "layers": {
-          "insider": true,
-          "edge": true,
-          "x": false,
-          "muse": true
-        },
-        "i": 0.75,
-        "e": 0.2,
-        "x": 0.0,
-        "m": 1.0,
-        "raw_dir": 37.0,
-        "A": 1.12,
-        "board_score": 51.4,
-        "k": 2,
-        "is_holding": false,
-        "is_black_horse": true,
-        "muse_context": [
-          "Black Horse",
-          "Muse theme/watchlist"
-        ],
-        "sec_url": "https://www.sec.gov/Archives/edgar/data/1780312/000110465926131559/0001104659-26-131559-index.html",
-        "reason": "Insider: officer/director buy $1.00M | Edge: midday scan: ASTS up +14.02% (premarket/intraday move), z=+2.7; Judge 29",
-        "price": 23.02,
-        "price_display": "$23.02",
-        "pe": null,
-        "pe_forward": null,
-        "pe_display": "NM",
-        "peg": null,
-        "peg_source": null,
-        "peg_display": "NM",
-        "is_etf": false,
-        "is_crypto": false,
-        "valuation": "Insufficient data",
-        "valuation_band": "grey",
-        "valuation_drivers": [
-          "PEG NM (negative earnings)",
-          "Fwd P/E unavailable",
-          "Judge priced-in: heroic \u2192 Overvalued"
-        ]
-      },
       {
         "ticker": "APLD",
         "name": "Applied Digital Corporation",
@@ -4532,6 +4394,52 @@
         "reason": "Insider: cluster buy $1.24M",
         "price": 11.0,
         "price_display": "$11.00",
+        "pe": null,
+        "pe_forward": null,
+        "pe_display": "NM",
+        "peg": null,
+        "peg_source": null,
+        "peg_display": "NM",
+        "is_etf": false,
+        "is_crypto": false,
+        "valuation": "Insufficient data",
+        "valuation_band": "grey",
+        "valuation_drivers": [
+          "PEG NM (negative earnings)",
+          "Fwd P/E unavailable",
+          "Judge priced-in: heroic \u2192 Overvalued"
+        ]
+      },
+      {
+        "ticker": "ASTS",
+        "name": "AST SpaceMobile, Inc.",
+        "tag": "opportunity",
+        "label": "Single layer",
+        "agreement": "single",
+        "layers": {
+          "insider": true,
+          "edge": false,
+          "x": false,
+          "muse": true
+        },
+        "i": 0.75,
+        "e": 0,
+        "x": 0.0,
+        "m": 1.0,
+        "raw_dir": 30.0,
+        "A": 1.0,
+        "board_score": 40.0,
+        "k": 1,
+        "is_holding": false,
+        "is_black_horse": true,
+        "muse_context": [
+          "Black Horse",
+          "Muse theme/watchlist"
+        ],
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/1780312/000110465926131559/0001104659-26-131559-index.html",
+        "reason": "Insider: officer/director buy $1.00M",
+        "price": 23.02,
+        "price_display": "$23.02",
         "pe": null,
         "pe_forward": null,
         "pe_display": "NM",
@@ -4590,7 +4498,53 @@
         "valuation_band": "amber",
         "valuation_drivers": [
           "PEG 3.66 (Yahoo) \u2192 Overvalued",
-          "fwd P/E 16.4 vs list sector median 22.6 (-27%) \u2192 Undervalued",
+          "fwd P/E 16.4 vs list sector median 19.5 (-16%) \u2192 Fair",
+          "Judge priced-in: stretched \u2192 Fair"
+        ]
+      },
+      {
+        "ticker": "PLD",
+        "name": "Prologis, Inc.",
+        "tag": "opportunity",
+        "label": "Single layer",
+        "agreement": "single",
+        "layers": {
+          "insider": true,
+          "edge": false,
+          "x": false,
+          "muse": true
+        },
+        "i": 0.75,
+        "e": 0,
+        "x": 0.0,
+        "m": 1.0,
+        "raw_dir": 30.0,
+        "A": 1.0,
+        "board_score": 40.0,
+        "k": 1,
+        "is_holding": false,
+        "is_black_horse": true,
+        "muse_context": [
+          "Black Horse",
+          "Muse theme/watchlist"
+        ],
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/1045609/000119312526468660/0001193125-26-468660-index.html",
+        "reason": "Insider: officer/director buy $587K",
+        "price": 125.66,
+        "price_display": "$125.66",
+        "pe": 27.68,
+        "pe_forward": 34.91,
+        "pe_display": "27.7",
+        "peg": 2.46,
+        "peg_source": "pegRatio",
+        "peg_display": "2.46",
+        "is_etf": false,
+        "is_crypto": false,
+        "valuation": "Fair",
+        "valuation_band": "amber",
+        "valuation_drivers": [
+          "PEG 2.46 (Yahoo) \u2192 Overvalued",
+          "fwd P/E 34.9 vs XLRE 31.0 (+13%) \u2192 Fair",
           "Judge priced-in: stretched \u2192 Fair"
         ]
       },
@@ -4641,6 +4595,52 @@
         ]
       },
       {
+        "ticker": "UPBD",
+        "name": "Upbound Group, Inc.",
+        "tag": "opportunity",
+        "label": "Single layer",
+        "agreement": "single",
+        "layers": {
+          "insider": true,
+          "edge": false,
+          "x": false,
+          "muse": true
+        },
+        "i": 0.75,
+        "e": 0,
+        "x": 0.0,
+        "m": 1.0,
+        "raw_dir": 30.0,
+        "A": 1.0,
+        "board_score": 40.0,
+        "k": 1,
+        "is_holding": false,
+        "is_black_horse": true,
+        "muse_context": [
+          "Black Horse",
+          "Muse theme/watchlist"
+        ],
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/933036/000119312526470347/0001193125-26-470347-index.html",
+        "reason": "Insider: officer/director buy $399K",
+        "price": 31.37,
+        "price_display": "$31.37",
+        "pe": 16.51,
+        "pe_forward": 6.85,
+        "pe_display": "16.5",
+        "peg": 0.12,
+        "peg_source": "pegRatio",
+        "peg_display": "0.12",
+        "is_etf": false,
+        "is_crypto": false,
+        "valuation": "Undervalued",
+        "valuation_band": "green",
+        "valuation_drivers": [
+          "PEG 0.12 (Yahoo) \u2192 Undervalued",
+          "fwd P/E 6.8 vs list sector median 19.5 (-65%) \u2192 Undervalued",
+          "Judge priced-in: roughly fair \u2192 Fair"
+        ]
+      },
+      {
         "ticker": "USAR",
         "name": "USA Rare Earth, Inc.",
         "tag": "opportunity",
@@ -4687,8 +4687,8 @@
         ]
       },
       {
-        "ticker": "HOOD",
-        "name": "Robinhood Markets, Inc.",
+        "ticker": "KULR",
+        "name": "KULR Technology Group, Inc.",
         "tag": "opportunity",
         "label": "Clean Agreement",
         "agreement": "clean_agreement",
@@ -4698,36 +4698,36 @@
           "x": false,
           "muse": true
         },
-        "i": 0.75,
+        "i": 1.0,
         "e": 0.45,
         "x": 0.0,
         "m": 0.35,
-        "raw_dir": 45.75,
+        "raw_dir": 55.75,
         "A": 1.12,
-        "board_score": 54.7,
+        "board_score": 65.9,
         "k": 2,
         "is_holding": false,
         "is_black_horse": false,
         "muse_context": [
           "Muse theme/watchlist"
         ],
-        "sec_url": "https://www.sec.gov/Archives/edgar/data/1783879/000110465926137350/0001104659-26-137350-index.html",
-        "reason": "Insider: officer/director buy $29.94M | Edge: midday scan: HOOD up +8.98% (premarket/intraday move), z=+2.2",
-        "price": 70.13,
-        "price_display": "$70.13",
-        "pe": 32.32,
-        "pe_forward": 21.53,
-        "pe_display": "32.3",
-        "peg": 0.36,
-        "peg_source": "pegRatio",
-        "peg_display": "0.36",
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/1662684/000110465926137043/0001104659-26-137043-index.html",
+        "reason": "Insider: cluster buy $37K | Edge: midday scan: KULR up +11.89% (premarket/intraday move), z=+2.0",
+        "price": 1.21,
+        "price_display": "$1.21",
+        "pe": null,
+        "pe_forward": null,
+        "pe_display": "NM",
+        "peg": null,
+        "peg_source": null,
+        "peg_display": "NM",
         "is_etf": false,
         "is_crypto": false,
-        "valuation": "Fair",
-        "valuation_band": "amber",
+        "valuation": "Insufficient data",
+        "valuation_band": "grey",
         "valuation_drivers": [
-          "PEG 0.36 (Yahoo) \u2192 Undervalued",
-          "fwd P/E 21.5 vs XLF 16.0 (+34%) \u2192 Overvalued",
+          "PEG NM (negative earnings)",
+          "Fwd P/E unavailable",
           "Judge priced-in unavailable"
         ]
       },
@@ -4777,8 +4777,8 @@
         ]
       },
       {
-        "ticker": "KULR",
-        "name": "KULR Technology Group, Inc.",
+        "ticker": "TSM",
+        "name": "Taiwan Semiconductor Manufacturing Company Limited",
         "tag": "opportunity",
         "label": "Single layer",
         "agreement": "single",
@@ -4801,23 +4801,23 @@
         "muse_context": [
           "Muse theme/watchlist"
         ],
-        "sec_url": "https://www.sec.gov/Archives/edgar/data/1662684/000110465926137043/0001104659-26-137043-index.html",
-        "reason": "Insider: cluster buy $37K",
-        "price": 1.21,
-        "price_display": "$1.21",
-        "pe": null,
-        "pe_forward": null,
-        "pe_display": "NM",
-        "peg": null,
-        "peg_source": null,
-        "peg_display": "NM",
+        "sec_url": "https://www.sec.gov/Archives/edgar/data/1046179/000104617926000803/0001046179-26-000803-index.html",
+        "reason": "Insider: cluster buy $920K",
+        "price": 333.4,
+        "price_display": "$333.40",
+        "pe": 21.99,
+        "pe_forward": 14.23,
+        "pe_display": "22.0",
+        "peg": 0.6,
+        "peg_source": "pegRatio",
+        "peg_display": "0.60",
         "is_etf": false,
         "is_crypto": false,
-        "valuation": "Insufficient data",
-        "valuation_band": "grey",
+        "valuation": "Undervalued",
+        "valuation_band": "green",
         "valuation_drivers": [
-          "PEG NM (negative earnings)",
-          "Fwd P/E unavailable",
+          "PEG 0.60 (Yahoo) \u2192 Undervalued",
+          "fwd P/E 14.2 vs list sector median 19.5 (-27%) \u2192 Undervalued",
           "Judge priced-in unavailable"
         ]
       }
@@ -4865,7 +4865,7 @@
         "valuation_band": "red",
         "valuation_drivers": [
           "PEG 14.41 (Yahoo) \u2192 Overvalued",
-          "fwd P/E 92.5 vs list sector median 22.6 (+310%) \u2192 Overvalued",
+          "fwd P/E 92.5 vs list sector median 19.5 (+375%) \u2192 Overvalued",
           "Judge priced-in: stretched \u2192 Fair"
         ]
       },
@@ -4911,7 +4911,7 @@
         "valuation_band": "red",
         "valuation_drivers": [
           "PEG 3.75 (Yahoo) \u2192 Overvalued",
-          "fwd P/E 30.9 vs list sector median 22.6 (+37%) \u2192 Overvalued",
+          "fwd P/E 30.9 vs list sector median 19.5 (+59%) \u2192 Overvalued",
           "Judge priced-in: stretched \u2192 Fair"
         ]
       },
@@ -5003,7 +5003,7 @@
         "valuation_band": "amber",
         "valuation_drivers": [
           "PEG 2.23 (Yahoo) \u2192 Overvalued",
-          "fwd P/E 22.6 vs list sector median 22.6 (+0%) \u2192 Fair",
+          "fwd P/E 22.6 vs list sector median 19.5 (+16%) \u2192 Fair",
           "Judge priced-in: roughly fair \u2192 Fair"
         ]
       },
@@ -5061,17 +5061,17 @@
     "valuation_asof_label": "Thu Dec 17, 2026 close",
     "valuation_rule": "Valuation is a majority vote of three signals: (1) PEG \u2014 under 1.0 Undervalued, 1.0-2.0 Fair, over 2.0 Overvalued; (2) forward P/E versus the sector median of this list, or the SPDR sector ETF if fewer than 3 peers \u2014 more than 20% cheaper Undervalued, within 20% Fair, more than 20% richer Overvalued; (3) the latest Judge priced-in label \u2014 priced for less than history favors Undervalued, roughly fair or stretched is Fair, heroic favors Overvalued. Ties go to Fair. Two or more missing inputs read as Insufficient data. Hover a status to see which signals drove the call. ETFs show fund P/E when published and PEG as n/a. Negative earnings show NM. Crypto shows n/a for P/E and PEG and a status of N/A (crypto). Decision support for trades you place manually. Not financial advice.",
     "valuation_counts": {
-      "Undervalued": 1,
-      "Fair": 7,
+      "Undervalued": 2,
+      "Fair": 6,
       "Overvalued": 2,
       "Insufficient data": 5,
       "N/A (crypto)": 0
     },
     "valuation_counts_by_group": {
       "opportunities": {
-        "Fair": 5,
-        "Undervalued": 1,
-        "Insufficient data": 4
+        "Insufficient data": 4,
+        "Fair": 4,
+        "Undervalued": 2
       },
       "red_flags": {
         "Overvalued": 2,
@@ -5321,7 +5321,7 @@
   },
   "from_scratch": {
     "asof": "2026-12-17",
-    "generated": "2026-12-17T10:16:20",
+    "generated": "2026-12-17T12:14:11",
     "title": "From-Scratch Portfolios (UTMA + SEP-IRA)",
     "disclaimer": "Research/paper only. Not financial advice.",
     "method": {
@@ -7160,9 +7160,9 @@
             "ma200": 399.55,
             "signals": {
               "tailwind": [
+                "Opportunity Board +44",
                 "Insider cluster buy $0.92M (2026-12-09)",
-                "Insider buy $0.50M (2026-11-18)",
-                "Insider buy $0.30M (2026-11-20)"
+                "Insider buy $0.50M (2026-11-18)"
               ],
               "headwind": [],
               "info": [],
@@ -7170,9 +7170,9 @@
             },
             "pill": {
               "tone": "green",
-              "text": "Insider cluster buy $0.92M (2026-12-09)"
+              "text": "Opportunity Board +44"
             },
-            "thesis": "Catalyst sleeve on live insider/board/X/Discovery evidence: Judge 77.4; quality CLEAN; 1Y +24.1%, vol 47%; Insider cluster buy $0.92M (2026-12-09).",
+            "thesis": "Catalyst sleeve on live insider/board/X/Discovery evidence: Judge 77.4; quality CLEAN; 1Y +24.1%, vol 47%; Opportunity Board +44.",
             "sustainability": "Valid ~1 quarter (through the next earnings cycle); exit if it closes below its 50-day average ($384.28, last $352.09) or on a new unscheduled insider sale or Opportunity Board Red Flag.",
             "data_source": "yfinance 2y auto-adjusted (total return)"
           }
@@ -9131,9 +9131,9 @@
             "ma200": 399.55,
             "signals": {
               "tailwind": [
+                "Opportunity Board +44",
                 "Insider cluster buy $0.92M (2026-12-09)",
-                "Insider buy $0.50M (2026-11-18)",
-                "Insider buy $0.30M (2026-11-20)"
+                "Insider buy $0.50M (2026-11-18)"
               ],
               "headwind": [],
               "info": [],
@@ -9141,9 +9141,9 @@
             },
             "pill": {
               "tone": "green",
-              "text": "Insider cluster buy $0.92M (2026-12-09)"
+              "text": "Opportunity Board +44"
             },
-            "thesis": "Catalyst sleeve on live insider/board/X/Discovery evidence: Judge 77.4; quality CLEAN; 1Y +24.1%, vol 47%; Insider cluster buy $0.92M (2026-12-09).",
+            "thesis": "Catalyst sleeve on live insider/board/X/Discovery evidence: Judge 77.4; quality CLEAN; 1Y +24.1%, vol 47%; Opportunity Board +44.",
             "sustainability": "Valid ~1 quarter (through the next earnings cycle); exit if it closes below its 50-day average ($384.28, last $352.09) or on a new unscheduled insider sale or Opportunity Board Red Flag.",
             "data_source": "yfinance 2y auto-adjusted (total return)"
           }
@@ -9344,7 +9344,7 @@
   },
   "congress": {
     "available": true,
-    "generated": "2026-12-17T10:16:39",
+    "generated": "2026-12-17T12:14:14",
     "ref_date": "2026-12-17",
     "source": "House Clerk PTR PDFs + Senate eFD (congress/trades.csv knowledge base)",
     "kpis": {
@@ -36262,9 +36262,9 @@
   },
   "bluf": {
     "opportunity_board": {
-      "what": "4 of 15 names show multi-layer agreement (PLD, UPBD, ASTS) \u2014 the higher-quality kind of signal; the rest are single-layer.",
-      "caveat": "Board leans on Form 4 (85 insider vs 67 edge vs 0 X hits), so it inherits insider-data quirks (lag, option exercises, small-dollar/high-% sales); X contributes almost nothing today and Muse is only a context multiplier, not an independent vote.",
-      "trigger": "Strengthens: a second layer on PLD (Edge score or X velocity \u22652.0\u00d7) or a close above its 50-day on \u22651.5\u00d7 volume. Weakens: follow-on insider selling at PANW-type red flags or PLD losing its 200-day; any layer flipping sign puts it in Conflicts.",
+      "what": "1 of 15 names show multi-layer agreement (KULR) \u2014 the higher-quality kind of signal; the rest are single-layer.",
+      "caveat": "Board leans on Form 4 (85 insider vs 60 edge vs 0 X hits), so it inherits insider-data quirks (lag, option exercises, small-dollar/high-% sales); X contributes almost nothing today and Muse is only a context multiplier, not an independent vote.",
+      "trigger": "Strengthens: a second layer on APLD (Edge score or X velocity \u22652.0\u00d7) or a close above its 50-day on \u22651.5\u00d7 volume. Weakens: follow-on insider selling at PANW-type red flags or APLD losing its 200-day; any layer flipping sign puts it in Conflicts.",
       "basis": [
         "asof 2026-12-17",
         "10 opps / 5 red flags"
