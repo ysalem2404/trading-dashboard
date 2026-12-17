@@ -1667,8 +1667,8 @@ var CO_MOVE = (MESH_DATA && MESH_DATA.coMove) || {};
       var sublineEl = document.getElementById("sublineEl");
       var AR_COPY = { verdict: verdictEl.innerHTML, sub: sublineEl.textContent };
       var EN_COPY = {
-        verdict: 'Black Horse space — BLACK HORSE — ONLY: 303 names in 16 sector circles — the full mesh.',
-        sub: "303 names from the Black Horse list — every stock is a node in its circle; its card carries the close, 1W%/1M%, PE/PEG, verdict, One # rails and next catalyst. Verdict is from PEG: under 1.0 undervalued, 1.0–2.0 fair, over 2.0 overvalued. The “Undervalued only” toggle shows just the 59 undervalued names."
+        verdict: 'Black Horse space — BLACK HORSE — ONLY: ' + TOTAL_STOCKS + ' names in ' + CIRCLES.length + ' sector circles — the full mesh.',
+        sub: TOTAL_STOCKS + " names from the Black Horse list — every stock is a node in its circle; its card carries the close, 1W%/1M%, PE/PEG, verdict, One # rails and next catalyst. Verdict is from PEG: under 1.0 undervalued, 1.0–2.0 fair, over 2.0 overvalued. The “Undervalued only” toggle shows just the " + ((MESH_DATA && MESH_DATA.meta && MESH_DATA.meta.counts && MESH_DATA.meta.counts.undervalued) || 59) + " undervalued names."
       };
       function splitEnLines(en){
         if (en.length <= 16) return [en];
@@ -1773,6 +1773,30 @@ var CO_MOVE = (MESH_DATA && MESH_DATA.coMove) || {};
           showMeshError("Fetch failed: " + (MESH_ERR && MESH_ERR.message ? MESH_ERR.message : MESH_ERR) + ".");
         } else if (meta) {
           var counts = meta.counts || {};
+          /* dynamic membership (Dec 17, 2026): headline counts derive from
+             the loaded data, so inserted names need no HTML edit */
+          (function(){
+            var toAr = function(n){ return String(n).replace(/\d/g, function(d){ return "٠١٢٣٤٥٦٧٨٩"[d]; }); };
+            var totalN = counts.stocks != null ? counts.stocks : TOTAL_STOCKS;
+            AR_COPY.verdict = AR_COPY.verdict.replace(/^[٠-٩]+/, toAr(totalN)).replace(/في [٠-٩]+/, "في " + toAr(CIRCLES.length));
+            AR_COPY.sub = AR_COPY.sub.replace(/^[٠-٩]+/, toAr(totalN));
+            if (counts.black_horse != null) AR_COPY.sub = AR_COPY.sub.replace(/منهم [٠-٩]+/, "منهم " + toAr(counts.black_horse));
+            if (counts.undervalued != null) AR_COPY.sub = AR_COPY.sub.replace(/الـ [٠-٩]+ اسم/, "الـ " + toAr(counts.undervalued) + " اسم");
+            if (LANG === "ar") { verdictEl.innerHTML = AR_COPY.verdict; sublineEl.textContent = AR_COPY.sub; }
+            var meshEl = document.getElementById("mesh");
+            if (meshEl) meshEl.setAttribute("aria-label", "Mesh of " + CIRCLES.length + " circles, " + totalN + " stocks");
+            document.querySelectorAll(".nt small").forEach(function(el){
+              el.textContent = el.textContent.replace(/\d+ CIRCLES · \d+ STOCKS/, CIRCLES.length + " CIRCLES · " + totalN + " STOCKS");
+            });
+            var vn = document.querySelector(".verdict-note");
+            if (vn) {
+              if (counts.undervalued != null) vn.innerHTML = vn.innerHTML.replace(/\d+ undervalued/, counts.undervalued + " undervalued");
+              if (counts.fair != null) vn.innerHTML = vn.innerHTML.replace(/\d+ fair/, counts.fair + " fair");
+              if (counts.overvalued != null) vn.innerHTML = vn.innerHTML.replace(/\d+ overvalued/, counts.overvalued + " overvalued");
+              if (counts.no_verdict != null) vn.innerHTML = vn.innerHTML.replace(/\d+ no verdict/, counts.no_verdict + " no verdict");
+              if (counts.black_horse != null) vn.innerHTML = vn.innerHTML.replace(/Black Horse \(\d+\)/, "Black Horse (" + counts.black_horse + ")");
+            }
+          })();
           var gv = document.querySelectorAll(".gauge .g-val");
           if (gv[0]) gv[0].textContent = counts.circles != null ? counts.circles : CIRCLES.length;
           if (gv[1]) gv[1].textContent = counts.stocks != null ? counts.stocks : Object.keys(STOCKS).length;
