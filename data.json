@@ -36749,15 +36749,15 @@
     }
   },
   "nautilus": {
-    "status": "no setup",
-    "updated": "2026-12-17T16:42:31-05:00",
-    "health": "Thu Dec 17 post-close: all 20 names + LMT/AAPL FLAT, no entry/stop/target set. Constructive closes above morning highs: PLTR 194.80, STM 46.48, CDNA 89.52, EQIX 1,049.55. pytest 49 passed, backtest HOLD. Nothing auto-executed.",
+    "status": "stale - signals from Thu Dec 17; no Fri Dec 18 morning cycle (morning routine paused until Mon Dec 21)",
+    "updated": "2026-12-18T16:32:08-05:00",
+    "health": "STALE: no Fri Dec 18 signals; the latest are from Thu Dec 17 (morning routine paused until Mon Dec 21, 9 AM ET). Nothing graded today. pytest 50 passed. Nothing auto-executed.",
     "post_close": {
-      "as_of": "2026-12-17T16:42:31-05:00",
-      "session": "Thu Dec 17 regular session close (Yahoo daily bars, matched to CNBC regular-session last for all 22 names); BTC/ETH Coinbase spot at 16:40 ET, UTC day not closed",
-      "setups": "0 actionable setups; all 20 names + LMT/AAPL FLAT/HOLD, so no entry, stop or target was set and none could hit.",
-      "level_checks": "Constructive closes above the morning 10-session highs: PLTR 194.80 (>192.22), STM 46.48 (>44.98), CDNA 89.52 (>88.51), EQIX 1,049.55 (>1,038.47). No bearish closes below any stated low; STLD 204.81 held above 203.85 after an intraday low of 198.00; AMTM 24.19 held just above 24.03. LMT 582.65 stayed between 570.26 and 627.11. BTC ~45,843 below its 46,130 constructive UTC-close level (intraday high 46,444); ETH ~1,489 right at its 1,489 level (UTC day high 1,506.60); UTC day not closed. All rows stay FLAT.",
-      "validation": "pytest 49 passed. backtest_runner (synthetic quotes) HOLD on LMT, TSLA, NVDA, PLTR, BTC, ETH, STM, CDNA, EQIX, AAPL; no orders or fills; plumbing check only, not an edge. AAPL and LMT are HOLD only because today's 09:33 ET supplement names them; an unlisted symbol (MSFT) still hits the demo BUY path. Known gaps: runner min_confidence 0.4 vs config 0.5; no daily-loss limit or kill switch yet.",
+      "as_of": "2026-12-18T16:32:08-05:00",
+      "session": "Fri Dec 18 post-close check",
+      "freshness": "No signals/daily_2026-12-18.json: the morning routine is paused until Mon Dec 21 (usage pause Yasser approved Dec 17). The only Dec 18 file is the outside supplement daily_2026-12-18_key.json (09:28 ET, LMT/AAPL HOLD), which is not the morning cycle. Nothing was graded today, and Thu Dec 17 signals were not republished as today's.",
+      "setups": "No setups dated today to grade. Thu Dec 17 rows were all FLAT with no entry, stop or target, so none could hit.",
+      "validation": "pytest 50 passed. Backtest plumbing check only (not graded as today's signals): HOLD on LMT, AAPL, TSLA; unlisted MSFT still reaches the demo BUY path. Known gaps unchanged: runner min_confidence 0.4 vs config 0.5; no daily-loss limit or kill switch yet.",
       "execution": "Decision support only; nothing auto-executed."
     },
     "note": "Decision support. You place trades manually; nothing auto-executes.",
