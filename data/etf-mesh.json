@@ -13,10 +13,10 @@
   "verdict_note": "Verdict is from NAV premium/discount (NAV vintage per fund, newest 2026-12-18): <= -0.5% Under value, within ±0.5% Fair value, >= +0.5% Over value. PE/PEG do not apply to a basket — verdict is NOT from PE/PEG.",
   "counts": {
    "circles": 14,
-   "funds": 134,
+   "funds": 135,
    "catalog": 61,
-   "us": 73,
-   "close_coverage": "134/134"
+   "us": 74,
+   "close_coverage": "135/135"
   },
   "format_notes": {
    "close": "display string, \"$\" + 2 decimals, e.g. \"$100.01\"",
@@ -284,7 +284,8 @@
     "GLDM",
     "DOCK",
     "HULL",
-    "IYT"
+    "IYT",
+    "ITA"
    ]
   },
   {
@@ -6261,6 +6262,86 @@
    "pe_forward": null,
    "peg": null
   },
+  "ITA": {
+   "ticker": "ITA",
+   "name": "iShares U.S. Aerospace & Defense ETF",
+   "family": "iShares",
+   "exchange": "Cboe BZX",
+   "circle": "US sectors",
+   "circle_ar": "أمريكا — قطاعات",
+   "fee": 0.37,
+   "aum": 11694785536,
+   "close": "$74.69",
+   "close_value": 74.69,
+   "close_date": "2026-12-21",
+   "pct_change_1d": 1.97,
+   "pct_change_as_of": "2026-12-21",
+   "verdict": "Fair value",
+   "flag": "Aerospace & defense · live Plan 31 leg",
+   "count": null,
+   "holdings": [
+    [
+     "GE Aerospace",
+     "GE",
+     21.61
+    ],
+    [
+     "RTX Corp",
+     "RTX",
+     16.84
+    ],
+    [
+     "Boeing Co",
+     "BA",
+     6.68
+    ],
+    [
+     "Lockheed Martin Corp",
+     "LMT",
+     5.32
+    ],
+    [
+     "Northrop Grumman Corp",
+     "NOC",
+     4.98
+    ],
+    [
+     "TransDigm Group Inc",
+     "TDG",
+     4.84
+    ],
+    [
+     "General Dynamics Corp",
+     "GD",
+     4.73
+    ],
+    [
+     "Howmet Aerospace Inc",
+     "HWM",
+     4.37
+    ],
+    [
+     "Honeywell Aerospace Inc",
+     "HONA",
+     3.94
+    ],
+    [
+     "L3Harris Technologies Inc",
+     "LHX",
+     3.75
+    ]
+   ],
+   "nav_price": 71.46426,
+   "premium_discount_pct": 0.05,
+   "high_52w": 85.53333,
+   "low_52w": 65.78667,
+   "status": "LIVE · Plan 31 defense leg $34.96",
+   "next_catalyst": null,
+   "valuation_basis": "basket — ETF, no single P/E",
+   "pe_trailing": null,
+   "pe_forward": null,
+   "peg": null
+  },
   "IWM": {
    "ticker": "IWM",
    "name": "iShares Russell 2000 ETF",
@@ -11176,6 +11257,10 @@
   "SMIZ": [
    44.773,
    35.651
+  ],
+  "ITA": [
+   85.53333,
+   65.78667
   ]
  },
  "premDisc": {
@@ -11312,7 +11397,8 @@
   "FTC": "-0.04%",
   "HULL": "+0.04%",
   "IYT": "+0.03%",
-  "SMIZ": "-0.21%"
+  "SMIZ": "-0.21%",
+  "ITA": "+0.05%"
  },
  "verdict": {
   "AAXJ": "Fair value",
@@ -11448,7 +11534,8 @@
   "FTC": "Fair value",
   "HULL": "Fair value",
   "IYT": "Fair value",
-  "SMIZ": "Fair value"
+  "SMIZ": "Fair value",
+  "ITA": "Fair value"
  },
  "coMove": {
   "AAXJ": {
@@ -15053,6 +15140,10 @@
    "weak": true
   },
   "SMIZ": {
+   "co_movers": [],
+   "weak": true
+  },
+  "ITA": {
    "co_movers": [],
    "weak": true
   }
