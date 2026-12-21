@@ -2,13 +2,13 @@
  "schema_version": 1,
  "page": "daily-report",
  "generated_by": "morning-brief.build_daily_brief",
- "date": "2026-12-18",
- "generated_at": "2026-12-18T08:38:50-05:00",
- "built": "2026-12-18 08:38 AM ET",
- "title": "Daily Report · Fri Dec 18, 2026",
- "eyebrow": "Morning Brief · Friday, December 18, 2026",
- "headline": "2 paper orders to approve. UTMA: Thursday's +3.2% S&P surge cut UTMA tax losses from ~112 to ~82, but NVDA +9.7% (5 sessions) / -11.4% (21 sessions) to Thu 12/17 close still flags (>10% 21D drop, below 200d) alongside LMT -5.8% (5 sessions) / -1.3% (21 sessions); with Micron, ECB and BOJ now behind us, XLV and SCHD (both above 200d) qualify for full staged buys.",
- "subheadline": "Thursday's chip-led surge (S&P 500 +3.19% to 7,197; SOX +8.7%) expanded the top tier to 23 names at 4-5★ (up from 15): REGN, V and MA hold 5★, CRWD/PWR/APH/HPE/NET/NXPI/TXN/ZS rise to 4★, while NKE falls to 0★ post-earnings. Cut 91 weak or duplicate names.",
+ "date": "2026-12-21",
+ "generated_at": "2026-12-21T08:43:27-05:00",
+ "built": "2026-12-21 08:43 AM ET",
+ "title": "Daily Report · Mon Dec 21, 2026",
+ "eyebrow": "Morning Brief · Monday, December 21, 2026",
+ "headline": "2 paper orders to approve. UTMA: Friday's +1.5% S&P rally cleared all 5D/21D drawdown flags (NVDA +10.7% (5 sessions) / -6.5% (21 sessions), LMT -1.5% (5 sessions) / +4.0% (21 sessions) to Fri 12/18 close), leaving NVDA, INTC and FCX flagged only as below-200d tax-loss candidates (~77 total) while XLV and SCHD remain ready for staged buys.",
+ "subheadline": "Friday's broad follow-through (S&P 500 +1.46% to 7,301; cyber & nuclear power leading) lifts the 4-5★ tier to 30 names (up from 23): TLN joins REGN, V and MA at 5★ while CRWD, CIBR and APP lead cyber/AI strength. Cut 91 weak or duplicate names.",
  "kpis": [
   {
    "label": "UTMA",
@@ -18,25 +18,25 @@
   },
   {
    "label": "Paper books A / B",
-   "value": "$499.50",
+   "value": "$498.06",
    "sub": "each · 2 orders",
    "tone": null
   },
   {
    "label": "Black Horse",
-   "value": "20 × 4★",
-   "sub": "3 5★ · 201 names",
+   "value": "26 × 4★",
+   "sub": "4 5★ · 201 names",
    "tone": null
   },
   {
    "label": "VIX",
-   "value": "20.70",
+   "value": "17.61",
    "sub": "no macro trigger tripped",
    "tone": null
   },
   {
    "label": "Data freshness",
-   "value": "12 days",
+   "value": "13 days",
    "sub": "Fidelity read 2026-12-02",
    "tone": "amber"
   }
@@ -58,11 +58,11 @@
    ],
    "summary": "Orders pending approval; no macro trigger has tripped.",
    "bullets": [
-    "Book A: equity $499.50 (−0.1%), 0 positions, cash $499.50.",
-    "Book B: equity $499.50 (−0.1%), 0 positions, cash $499.50.",
-    "SPY since 2026-11-25: +0.3%.",
-    "Macro (2026-12-17): VIX 20.7 · WTI 80.22 · Gold 3673.2 · 10y 4.9% · HY 3.89.",
-    "News layer: RKLB +0.26, XLE -0.19, RTX +0.15 (halve ≤ -0.20, block ≤ -0.40)."
+    "Book A: equity $498.06 (−0.4%), 0 positions, cash $498.06.",
+    "Book B: equity $498.06 (−0.4%), 0 positions, cash $498.06.",
+    "SPY since 2026-11-25: +1.5%.",
+    "Macro (2026-12-18): VIX 17.61 · WTI 81.21 · Gold 3655.9 · HY 3.71.",
+    "News layer: RKLB +0.22, RTX +0.18, INTC -0.14 (halve ≤ -0.20, block ≤ -0.40)."
    ],
    "tables": [],
    "risks": null,
@@ -79,9 +79,9 @@
    "number": 2,
    "title": "UTMA",
    "badges": [],
-   "summary": "Thursday's +3.2% S&P surge cut UTMA tax losses from ~112 to ~82, but NVDA +9.7% (5 sessions) / -11.4% (21 sessions) to Thu 12/17 close still flags (>10% 21D drop, below 200d) alongside LMT -5.8% (5 sessions) / -1.3% (21 sessions); with Micron, ECB and BOJ now behind us, XLV and SCHD (both above 200d) qualify for full staged buys.",
+   "summary": "Friday's +1.5% S&P rally cleared all 5D/21D drawdown flags (NVDA +10.7% (5 sessions) / -6.5% (21 sessions), LMT -1.5% (5 sessions) / +4.0% (21 sessions) to Fri 12/18 close), leaving NVDA, INTC and FCX flagged only as below-200d tax-loss candidates (~77 total) while XLV and SCHD remain ready for staged buys.",
    "bullets": [
-    "Actions: NVDA +9.7% (5 sessions) / -11.4% (21 sessions), INTC +10.0% (5 sessions) / +6.2% (21 sessions), FCX -1.7% (5 sessions) / -8.7% (21 sessions) to Thu 12/17 close: all remain well below 200d; tax-loss harvest before Dec 31, park proceeds in SGOV (no rebuy for 31 days); SOXX/COPX swaps still skipped (both below 200d). LMT -5.8% (5 sessions) / -1.3% (21 sessions) to Thu 12/17 close: hold, above 200d support. FSKAX/FTIHX below 200d: hold (core funds). FXNAX: hold. Market triggers: none hit (10-yr 4.97%, no 50 bp Fed move, Brent ~87.2 with no Hormuz deal, gold ~3,673)."
+    "Actions: NVDA +10.7% (5 sessions) / -6.5% (21 sessions), INTC +7.6% (5 sessions) / +7.6% (21 sessions), FCX -0.3% (5 sessions) / -1.1% (21 sessions) to Fri 12/18 close: all remain well below 200d; tax-loss harvest before Dec 31, park in SGOV (no rebuy for 31 days); SOXX (148.74) & COPX (60.99) swaps still skipped (both below 200d). LMT -1.5% (5 sessions) / +4.0% (21 sessions) to Fri 12/18 close: hold (reclaimed 50d, above 200d). FSKAX/FTIHX below 200d: hold (core). FXNAX: hold. Market triggers: none hit (10-yr 4.98%, no 50 bp Fed hike, Brent ~88-91 with no Hormuz deal, gold ~3,656)."
    ],
    "tables": [
     {
@@ -95,7 +95,7 @@
       },
       {
        "key": "close",
-       "label": "Close 12/17",
+       "label": "Close 12/18",
        "align": "right"
       },
       {
@@ -127,17 +127,17 @@
      "rows": [
       [
        "NVDA",
-       "137.77",
+       "141.22",
        {
-        "text": "+9.7%",
+        "text": "+10.7%",
         "tone": "pos"
        },
        {
-        "text": "−11.4%",
+        "text": "−6.5%",
         "tone": "neg"
        },
-       "below (199.14)",
-       "7.1%",
+       "below (198.93)",
+       "7.2%",
        {
         "text": "Tax-loss",
         "tone": "red"
@@ -145,16 +145,16 @@
       ],
       [
        "INTC",
-       "58.59",
+       "58.80",
        {
-        "text": "+10.0%",
+        "text": "+7.6%",
         "tone": "pos"
        },
        {
-        "text": "+6.2%",
+        "text": "+7.6%",
         "tone": "pos"
        },
-       "below (88.51)",
+       "below (88.57)",
        "3.4%",
        {
         "text": "Tax-loss",
@@ -163,16 +163,16 @@
       ],
       [
        "FCX",
-       "50.49",
+       "50.89",
        {
-        "text": "−1.7%",
+        "text": "−0.3%",
         "tone": "neg"
        },
        {
-        "text": "−8.7%",
+        "text": "−1.1%",
         "tone": "neg"
        },
-       "below (63.70)",
+       "below (63.65)",
        "3.1%",
        {
         "text": "Tax-loss",
@@ -181,35 +181,35 @@
       ],
       [
        "LMT",
-       "582.65",
+       "601.16",
        {
-        "text": "−5.8%",
+        "text": "−1.5%",
         "tone": "neg"
        },
        {
-        "text": "−1.3%",
-        "tone": "neg"
+        "text": "+4.0%",
+        "tone": "pos"
        },
-       "above (563.71)",
-       "11.5%",
+       "above (563.44)",
+       "11.8%",
        {
-        "text": "Watch",
-        "tone": "amber"
+        "text": "Hold",
+        "tone": "green"
        }
       ],
       [
        "FTIHX",
-       "17.74",
+       "17.75",
        {
-        "text": "−1.9%",
-        "tone": "neg"
+        "text": "+0.2%",
+        "tone": "pos"
        },
        {
-        "text": "−4.3%",
+        "text": "−3.3%",
         "tone": "neg"
        },
-       "below (19.19)",
-       "17.8%",
+       "below (19.18)",
+       "17.7%",
        {
         "text": "Watch",
         "tone": "amber"
@@ -217,17 +217,17 @@
       ],
       [
        "FSKAX",
-       "198.82",
+       "199.69",
        {
-        "text": "+2.1%",
+        "text": "+2.3%",
         "tone": "pos"
        },
        {
-        "text": "−1.5%",
+        "text": "−1.0%",
         "tone": "neg"
        },
-       "below (203.02)",
-       "44.9%",
+       "below (203.09)",
+       "44.8%",
        {
         "text": "Watch",
         "tone": "amber"
@@ -235,17 +235,17 @@
       ],
       [
        "FXNAX",
-       "10.11",
+       "10.12",
        {
         "text": "−0.5%",
         "tone": "neg"
        },
        {
-        "text": "+0.4%",
+        "text": "+0.2%",
         "tone": "pos"
        },
        "below (10.30)",
-       "12.1%",
+       "12.0%",
        {
         "text": "Hold",
         "tone": "green"
@@ -254,7 +254,7 @@
      ]
     }
    ],
-   "risks": "Micron capex jitters weighing on chips; 9T quad-witching volatility & UMich sentiment today; ~80% Jan Fed-hike odds; 10-yr near 5.0%; US strikes on Iranian antiship sites around Hormuz keep oil risk live; copper 5.45 weighs on FCX; PDBC -27.4% (21 sessions, RSI 21, cause unverified) — verify before buying. 1-4 week outlook: choppy consolidation below S&P 200d as hawkish central banks cap chip rallies; defensives (XLV, SCHD, LMT) and SGOV steadier; confidence medium-low.",
+   "risks": "PCE inflation print this week & Jan Fed-hike odds; House China AI-chip export bill & Taiwan transshipment crackdown; 10-yr near 5.0%; Iran tanker attacks & Houthi strike near Saudi Jazan port keep oil risk live; copper 5.49 weighs on FCX. 1-4 week outlook: holiday-thinned consolidation just below S&P 200d; defensives (XLV, SCHD, LMT) and SGOV steadier than chips; confidence medium-low.",
    "charts": [
     {
      "light": "data/daily-report/utma-performance-allocation.svg",
@@ -269,21 +269,17 @@
    "title": "Black Horse & watchlist screening",
    "badges": [
     {
-     "text": "3 × 5★",
+     "text": "4 × 5★",
      "tone": "green"
-    },
-    {
-     "text": "V in zone",
-     "tone": "teal"
     },
     {
      "text": "MA in zone",
      "tone": "teal"
     }
    ],
-   "summary": "Thursday's chip-led surge (S&P 500 +3.19% to 7,197; SOX +8.7%) expanded the top tier to 23 names at 4-5★ (up from 15): REGN, V and MA hold 5★, CRWD/PWR/APH/HPE/NET/NXPI/TXN/ZS rise to 4★, while NKE falls to 0★ post-earnings. Cut 91 weak or duplicate names.",
+   "summary": "Friday's broad follow-through (S&P 500 +1.46% to 7,301; cyber & nuclear power leading) lifts the 4-5★ tier to 30 names (up from 23): TLN joins REGN, V and MA at 5★ while CRWD, CIBR and APP lead cyber/AI strength. Cut 91 weak or duplicate names.",
    "bullets": [
-    "Proposed list changes: ADD ANET (Muse), AMGN (Muse), MSI (Muse), RBRK (Muse); REMOVE tier 1 = 91 names (all 0-1★ + core duplicates RSP/VTV/VFLO) → 114; optional tier 2 (2★ trim) → ~50. Yasser makes Fidelity edits himself and tells the chat."
+    "Proposed list changes: ADD RBRK (Muse), TENB (Muse), AMGN (Muse), MSI (Muse); REMOVE tier 1 = 91 names (all 0-1★ + core duplicates VOX, XLC) → 114; optional tier 2 (2★ trim) → ~50. Yasser makes Fidelity edits himself and tells the chat."
    ],
    "tables": [
     {
@@ -316,28 +312,28 @@
        "ANT",
        "Dark Horse",
        "3★",
-       "Anthropic (Nasdaq IPO Nov 19, 2026; LOW confidence due to <30d history); entry 110-120"
-      ],
-      [
-       "QTUM",
-       "Dark Horse",
-       "3★",
-       "131.44 above 20d/50d, below 200d (20d 123.38, 50d 130.83, 200d 139.20); RSI 55.8"
+       "Anthropic (Nasdaq IPO Nov 19, 2026; LOW confidence due to <30d history); entry 115-130"
       ],
       [
        "BUG",
        "Muse list",
        "4★",
-       "Above all MAs (56.64 vs 20d 52.38, 50d 49.18, 200d 38.80); RSI 62.3; entry 49.2-52.4"
+       "Above all MAs (59.77 vs 20d 53.00, 50d 49.42, 200d 38.97); RSI 67.6; entry 50-54"
       ],
       [
-       "PPA",
+       "CIBR",
        "Muse list",
-       "3★",
-       "159.97 above 20d/50d, below 200d (20d 158.18, 50d 157.24, 200d 167.43); RSI 51.9"
+       "4★",
+       "Above all MAs (116.36 vs 20d 104.52, 50d 101.88, 200d 88.87); RSI 67.8; entry 102-106"
       ],
       [
-       "ANET",
+       "RBRK",
+       "Proposed add",
+       "new",
+       "Muse"
+      ],
+      [
+       "TENB",
        "Proposed add",
        "new",
        "Muse"
@@ -350,12 +346,6 @@
       ],
       [
        "MSI",
-       "Proposed add",
-       "new",
-       "Muse"
-      ],
-      [
-       "RBRK",
        "Proposed add",
        "new",
        "Muse"
@@ -374,7 +364,7 @@
   }
  ],
  "footer": {
-  "sources": "Data as of Fidelity read 2026-12-02. Sources: Yahoo Finance closes, FRED, CME FedWatch, paper-trading report, Black Horse ratings 2026-12-18, Muse lists (fish-tank).",
+  "sources": "Data as of Fidelity read 2026-12-02. Sources: Yahoo Finance closes, FRED, CME FedWatch, paper-trading report, Black Horse ratings 2026-12-21, Muse lists (fish-tank).",
   "privacy": "UTMA dollar amounts are omitted on this page (the dashboard repo is public); weights and returns only.",
   "disclaimer": "Research/ops only. Not financial advice. No trades placed; nothing changed in Fidelity or SoFi."
  },
@@ -382,10 +372,9 @@
   "orders": 2,
   "fomc": "2027-01-27",
   "holdings_read": "2026-12-02",
-  "fresh_trading_days": 12,
+  "fresh_trading_days": 13,
   "tripped_triggers": [],
   "in_zone": [
-   "V",
    "MA"
   ],
   "n_ratings": 201,
