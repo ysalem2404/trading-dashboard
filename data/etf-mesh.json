@@ -13,10 +13,10 @@
   "verdict_note": "Verdict is from NAV premium/discount (NAV vintage per fund, newest 2026-12-18): <= -0.5% Under value, within ±0.5% Fair value, >= +0.5% Over value. PE/PEG do not apply to a basket — verdict is NOT from PE/PEG.",
   "counts": {
    "circles": 14,
-   "funds": 126,
+   "funds": 134,
    "catalog": 61,
-   "us": 65,
-   "close_coverage": "126/126"
+   "us": 73,
+   "close_coverage": "134/134"
   },
   "format_notes": {
    "close": "display string, \"$\" + 2 decimals, e.g. \"$100.01\"",
@@ -220,7 +220,12 @@
     "SPMO",
     "COWZ",
     "IJR",
-    "RSP"
+    "RSP",
+    "ARWG",
+    "CTEF",
+    "FAD",
+    "FTC",
+    "SMIZ"
    ]
   },
   {
@@ -276,7 +281,10 @@
     "XAR",
     "DBC",
     "URA",
-    "GLDM"
+    "GLDM",
+    "DOCK",
+    "HULL",
+    "IYT"
    ]
   },
   {
@@ -919,6 +927,86 @@
    "premium_discount_pct": 0.0702,
    "high_52w": 37.89,
    "low_52w": 24.475,
+   "status": "WATCH · no funded slot · not lab-carded",
+   "next_catalyst": null,
+   "valuation_basis": "basket — ETF, no single P/E",
+   "pe_trailing": null,
+   "pe_forward": null,
+   "peg": null
+  },
+  "ARWG": {
+   "ticker": "ARWG",
+   "name": "Archer Growth ETF",
+   "family": "Archer",
+   "exchange": "Cboe BZX",
+   "circle": "US broad",
+   "circle_ar": "أمريكا — عريض",
+   "fee": 0.85,
+   "aum": 14802941,
+   "close": "$25.74",
+   "close_value": 25.74,
+   "close_date": "2026-12-21",
+   "pct_change_1d": 0.01,
+   "pct_change_as_of": "2026-12-21",
+   "verdict": "Fair value",
+   "flag": "Growth · small AUM",
+   "count": null,
+   "holdings": [
+    [
+     "Zscaler Inc",
+     "ZS",
+     3.71
+    ],
+    [
+     "Appian Corp Class A",
+     "APPN",
+     3.49
+    ],
+    [
+     "Expeditors International of Washington Inc",
+     "EXPD",
+     3.06
+    ],
+    [
+     "Replimune Group Inc",
+     "REPL",
+     3.03
+    ],
+    [
+     "Arista Networks Inc",
+     "ANET",
+     2.98
+    ],
+    [
+     "Glaukos Corp",
+     "GKOS",
+     2.97
+    ],
+    [
+     "Concentra Group Holdings Parent Inc",
+     "CON",
+     2.96
+    ],
+    [
+     "Docusign Inc",
+     "DOCU",
+     2.77
+    ],
+    [
+     "Klaviyo Inc Class A common stock",
+     "KVYO",
+     2.76
+    ],
+    [
+     "RLI Corp",
+     "RLI",
+     2.76
+    ]
+   ],
+   "nav_price": 25.3475,
+   "premium_discount_pct": -0.002,
+   "high_52w": 27.36,
+   "low_52w": 22.095,
    "status": "WATCH · no funded slot · not lab-carded",
    "next_catalyst": null,
    "valuation_basis": "basket — ETF, no single P/E",
@@ -1956,6 +2044,86 @@
    "pe_forward": null,
    "peg": null
   },
+  "CTEF": {
+   "ticker": "CTEF",
+   "name": "Castellan Targeted Equity ETF",
+   "family": "Castellan Group",
+   "exchange": "Cboe BZX",
+   "circle": "US broad",
+   "circle_ar": "أمريكا — عريض",
+   "fee": 0.45,
+   "aum": 591904704,
+   "close": "$78.46",
+   "close_value": 78.46,
+   "close_date": "2026-12-21",
+   "pct_change_1d": -0.28,
+   "pct_change_as_of": "2026-12-21",
+   "verdict": "Fair value",
+   "flag": "Targeted equity",
+   "count": null,
+   "holdings": [
+    [
+     "Virtu Financial Inc Class A",
+     "VIRT",
+     6.23
+    ],
+    [
+     "Frontdoor Inc",
+     "FTDR",
+     5.87
+    ],
+    [
+     "Palomar Holdings Inc",
+     "PLMR",
+     5.71
+    ],
+    [
+     "Fortinet Inc",
+     "FTNT",
+     5.58
+    ],
+    [
+     "WEX Inc",
+     "WEX",
+     5.57
+    ],
+    [
+     "Affiliated Managers Group Inc",
+     "AMG",
+     5.04
+    ],
+    [
+     "Expeditors International of Washington Inc",
+     "EXPD",
+     4.91
+    ],
+    [
+     "McKesson Corp",
+     "MCK",
+     4.87
+    ],
+    [
+     "Bread Financial Holdings Inc",
+     "BFH",
+     4.72
+    ],
+    [
+     "Wolverine World Wide Inc",
+     "WWW",
+     4.62
+    ]
+   ],
+   "nav_price": 78.2486,
+   "premium_discount_pct": -0.1107,
+   "high_52w": 94.37,
+   "low_52w": 65.02,
+   "status": "WATCH · no funded slot · not lab-carded",
+   "next_catalyst": null,
+   "valuation_basis": "basket — ETF, no single P/E",
+   "pe_trailing": null,
+   "pe_forward": null,
+   "peg": null
+  },
   "DBA": {
    "ticker": "DBA",
    "name": "Invesco DB Agriculture",
@@ -2138,6 +2306,86 @@
    "premium_discount_pct": 0.01,
    "high_52w": 546.75,
    "low_52w": 450.44,
+   "status": "WATCH · no funded slot · not lab-carded",
+   "next_catalyst": null,
+   "valuation_basis": "basket — ETF, no single P/E",
+   "pe_trailing": null,
+   "pe_forward": null,
+   "peg": null
+  },
+  "DOCK": {
+   "ticker": "DOCK",
+   "name": "Corgi Ports, Rail & Freight ETF",
+   "family": "Corgi Funds",
+   "exchange": "Cboe BZX",
+   "circle": "US sectors",
+   "circle_ar": "أمريكا — قطاعات",
+   "fee": 0.35,
+   "aum": 912242,
+   "close": "$25.34",
+   "close_value": 25.34,
+   "close_date": "2026-12-21",
+   "pct_change_1d": 0.44,
+   "pct_change_as_of": "2026-12-21",
+   "verdict": "Fair value",
+   "flag": "Ports/rail/freight · tiny AUM — illiquid",
+   "count": null,
+   "holdings": [
+    [
+     "Union Pacific Corp",
+     "UNP",
+     8.99
+    ],
+    [
+     "CSX Corp",
+     "CSX",
+     5.51
+    ],
+    [
+     "Canadian National Railway Co",
+     "CNR.TO",
+     5.39
+    ],
+    [
+     "Canadian Pacific Kansas City Ltd",
+     "CP.TO",
+     5.23
+    ],
+    [
+     "United Parcel Service Inc Class B",
+     "UPS",
+     5.21
+    ],
+    [
+     "Norfolk Southern Corp",
+     "NSC",
+     4.91
+    ],
+    [
+     "FedEx Corp",
+     "FDX",
+     4.75
+    ],
+    [
+     "Westinghouse Air Brake Technologies Corp",
+     "WAB",
+     4.64
+    ],
+    [
+     "PACCAR Inc",
+     "PCAR",
+     4.64
+    ],
+    [
+     "Expeditors International of Washington Inc",
+     "EXPD",
+     3.61
+    ]
+   ],
+   "nav_price": 25.0752,
+   "premium_discount_pct": -0.0207,
+   "high_52w": 28.52,
+   "low_52w": 24.5,
    "status": "WATCH · no funded slot · not lab-carded",
    "next_catalyst": null,
    "valuation_basis": "basket — ETF, no single P/E",
@@ -3463,6 +3711,86 @@
    "premium_discount_pct": -0.0602,
    "high_52w": 81.76,
    "low_52w": 56.08,
+   "status": "WATCH · no funded slot · not lab-carded",
+   "next_catalyst": null,
+   "valuation_basis": "basket — ETF, no single P/E",
+   "pe_trailing": null,
+   "pe_forward": null,
+   "peg": null
+  },
+  "FAD": {
+   "ticker": "FAD",
+   "name": "First Trust Multi Cap Growth AlphaDEX Fund",
+   "family": "First Trust",
+   "exchange": "Nasdaq",
+   "circle": "US broad",
+   "circle_ar": "أمريكا — عريض",
+   "fee": 0.6,
+   "aum": 576561152,
+   "close": "$176.54",
+   "close_value": 176.54,
+   "close_date": "2026-12-21",
+   "pct_change_1d": -0.01,
+   "pct_change_as_of": "2026-12-21",
+   "verdict": "Fair value",
+   "flag": "Multi-cap growth AlphaDEX",
+   "count": null,
+   "holdings": [
+    [
+     "SharkNinja Inc",
+     "SN",
+     0.62
+    ],
+    [
+     "Corpay Inc",
+     "CPAY",
+     0.55
+    ],
+    [
+     "Expeditors International of Washington Inc",
+     "EXPD",
+     0.51
+    ],
+    [
+     "Agilent Technologies Inc",
+     "A",
+     0.5
+    ],
+    [
+     "Okta Inc Class A",
+     "OKTA",
+     0.49
+    ],
+    [
+     "Westinghouse Air Brake Technologies Corp",
+     "WAB",
+     0.48
+    ],
+    [
+     "Moderna Inc",
+     "MRNA",
+     0.48
+    ],
+    [
+     "Incyte Corp",
+     "INCY",
+     0.47
+    ],
+    [
+     "Eli Lilly and Co",
+     "LLY",
+     0.46
+    ],
+    [
+     "Medpace Holdings Inc",
+     "MEDP",
+     0.46
+    ]
+   ],
+   "nav_price": 174.31,
+   "premium_discount_pct": 0.218,
+   "high_52w": 200.22,
+   "low_52w": 150.01,
    "status": "WATCH · no funded slot · not lab-carded",
    "next_catalyst": null,
    "valuation_basis": "basket — ETF, no single P/E",
@@ -4840,6 +5168,86 @@
    "pe_forward": null,
    "peg": null
   },
+  "FTC": {
+   "ticker": "FTC",
+   "name": "First Trust Large Cap Growth AlphaDEX Fund",
+   "family": "First Trust",
+   "exchange": "Nasdaq",
+   "circle": "US broad",
+   "circle_ar": "أمريكا — عريض",
+   "fee": 0.57,
+   "aum": 1233566848,
+   "close": "$170.63",
+   "close_value": 170.63,
+   "close_date": "2026-12-21",
+   "pct_change_1d": 0.12,
+   "pct_change_as_of": "2026-12-21",
+   "verdict": "Fair value",
+   "flag": "Large-cap growth AlphaDEX",
+   "count": null,
+   "holdings": [
+    [
+     "SharkNinja Inc",
+     "SN",
+     1.27
+    ],
+    [
+     "Corpay Inc",
+     "CPAY",
+     1.13
+    ],
+    [
+     "Expeditors International of Washington Inc",
+     "EXPD",
+     1.05
+    ],
+    [
+     "Agilent Technologies Inc",
+     "A",
+     1.02
+    ],
+    [
+     "Okta Inc Class A",
+     "OKTA",
+     1.01
+    ],
+    [
+     "Westinghouse Air Brake Technologies Corp",
+     "WAB",
+     0.99
+    ],
+    [
+     "Moderna Inc",
+     "MRNA",
+     0.98
+    ],
+    [
+     "Incyte Corp",
+     "INCY",
+     0.97
+    ],
+    [
+     "Eli Lilly and Co",
+     "LLY",
+     0.94
+    ],
+    [
+     "Medpace Holdings Inc",
+     "MEDP",
+     0.94
+    ]
+   ],
+   "nav_price": 168.42,
+   "premium_discount_pct": -0.0416,
+   "high_52w": 194.18,
+   "low_52w": 147.94,
+   "status": "WATCH · no funded slot · not lab-carded",
+   "next_catalyst": null,
+   "valuation_basis": "basket — ETF, no single P/E",
+   "pe_trailing": null,
+   "pe_forward": null,
+   "peg": null
+  },
   "FTEC": {
    "ticker": "FTEC",
    "name": "Fidelity MSCI Information Technology Index ETF",
@@ -5429,6 +5837,86 @@
    "pe_forward": null,
    "peg": null
   },
+  "HULL": {
+   "ticker": "HULL",
+   "name": "Corgi Shipping & Global Logistics ETF",
+   "family": "Corgi Funds",
+   "exchange": "Cboe BZX",
+   "circle": "US sectors",
+   "circle_ar": "أمريكا — قطاعات",
+   "fee": 0.35,
+   "aum": 670818,
+   "close": "$27.29",
+   "close_value": 27.29,
+   "close_date": "2026-12-21",
+   "pct_change_1d": -0.0,
+   "pct_change_as_of": "2026-12-21",
+   "verdict": "Fair value",
+   "flag": "Shipping/logistics · tiny AUM — illiquid",
+   "count": null,
+   "holdings": [
+    [
+     "Amazon.com Inc",
+     "AMZN",
+     13.11
+    ],
+    [
+     "United Parcel Service Inc Class B",
+     "UPS",
+     4.91
+    ],
+    [
+     "Expeditors International of Washington Inc",
+     "EXPD",
+     4.45
+    ],
+    [
+     "FedEx Corp",
+     "FDX",
+     4.24
+    ],
+    [
+     "First American Government Obligs X",
+     "FGXXX",
+     3.94
+    ],
+    [
+     "Old Dominion Freight Line Inc Ordinary Shares",
+     "ODFL",
+     3.28
+    ],
+    [
+     "Frontline PLC",
+     "FRO",
+     3.1
+    ],
+    [
+     "The Descartes Systems Group Inc",
+     "DSG.TO",
+     3.06
+    ],
+    [
+     "JB Hunt Transport Services Inc",
+     "JBHT",
+     2.94
+    ],
+    [
+     "XPO Inc",
+     "XPO",
+     2.86
+    ]
+   ],
+   "nav_price": 26.7986,
+   "premium_discount_pct": 0.0425,
+   "high_52w": 28.39,
+   "low_52w": 24.34,
+   "status": "WATCH · no funded slot · not lab-carded",
+   "next_catalyst": null,
+   "valuation_basis": "basket — ETF, no single P/E",
+   "pe_trailing": null,
+   "pe_forward": null,
+   "peg": null
+  },
   "IAU": {
    "ticker": "IAU",
    "name": "iShares Gold Trust",
@@ -5846,6 +6334,86 @@
    "premium_discount_pct": 0.096,
    "high_52w": 305.18,
    "low_52w": 238.69,
+   "status": "WATCH · no funded slot · not lab-carded",
+   "next_catalyst": null,
+   "valuation_basis": "basket — ETF, no single P/E",
+   "pe_trailing": null,
+   "pe_forward": null,
+   "peg": null
+  },
+  "IYT": {
+   "ticker": "IYT",
+   "name": "iShares U.S. Transportation ETF",
+   "family": "iShares",
+   "exchange": "Cboe BZX",
+   "circle": "US sectors",
+   "circle_ar": "أمريكا — قطاعات",
+   "fee": 0.37,
+   "aum": 1999798144,
+   "close": "$78.67",
+   "close_value": 78.67,
+   "close_date": "2026-12-21",
+   "pct_change_1d": 0.37,
+   "pct_change_as_of": "2026-12-21",
+   "verdict": "Fair value",
+   "flag": "Transportation",
+   "count": null,
+   "holdings": [
+    [
+     "Union Pacific Corp",
+     "UNP",
+     18.26
+    ],
+    [
+     "Uber Technologies Inc",
+     "UBER",
+     13.82
+    ],
+    [
+     "CSX Corp",
+     "CSX",
+     9.76
+    ],
+    [
+     "United Parcel Service Inc Class B",
+     "UPS",
+     5.09
+    ],
+    [
+     "Delta Air Lines Inc",
+     "DAL",
+     4.73
+    ],
+    [
+     "FedEx Corp",
+     "FDX",
+     4.55
+    ],
+    [
+     "Norfolk Southern Corp",
+     "NSC",
+     4.5
+    ],
+    [
+     "United Airlines Holdings Inc",
+     "UAL",
+     4.43
+    ],
+    [
+     "Old Dominion Freight Line Inc Ordinary Shares",
+     "ODFL",
+     4.3
+    ],
+    [
+     "Expeditors International of Washington Inc",
+     "EXPD",
+     3.48
+    ]
+   ],
+   "nav_price": 77.53542,
+   "premium_discount_pct": 0.0317,
+   "high_52w": 90.06,
+   "low_52w": 72.04,
    "status": "WATCH · no funded slot · not lab-carded",
    "next_catalyst": null,
    "valuation_basis": "basket — ETF, no single P/E",
@@ -7555,6 +8123,86 @@
    "premium_discount_pct": 0.0534,
    "high_52w": 671.83,
    "low_52w": 338.06,
+   "status": "WATCH · no funded slot · not lab-carded",
+   "next_catalyst": null,
+   "valuation_basis": "basket — ETF, no single P/E",
+   "pe_trailing": null,
+   "pe_forward": null,
+   "peg": null
+  },
+  "SMIZ": {
+   "ticker": "SMIZ",
+   "name": "Zacks Small/Mid Cap ETF",
+   "family": "Zacks Funds",
+   "exchange": "NYSE Arca",
+   "circle": "US broad",
+   "circle_ar": "أمريكا — عريض",
+   "fee": 0.55,
+   "aum": 269065984,
+   "close": "$39.56",
+   "close_value": 39.56,
+   "close_date": "2026-12-21",
+   "pct_change_1d": 0.3,
+   "pct_change_as_of": "2026-12-21",
+   "verdict": "Fair value",
+   "flag": "Small/mid cap",
+   "count": null,
+   "holdings": [
+    [
+     "Vestis Corp",
+     "VSTS",
+     1.37
+    ],
+    [
+     "CommVault Systems Inc",
+     "CVLT",
+     1.18
+    ],
+    [
+     "Affiliated Managers Group Inc",
+     "AMG",
+     1.15
+    ],
+    [
+     "Arista Networks Inc",
+     "ANET",
+     1.09
+    ],
+    [
+     "Expeditors International of Washington Inc",
+     "EXPD",
+     1.08
+    ],
+    [
+     "International Seaways Inc",
+     "INSW",
+     1.04
+    ],
+    [
+     "United Community Banks Inc",
+     "UCB",
+     1.02
+    ],
+    [
+     "Franklin Electric Co Inc",
+     "FELE",
+     1.01
+    ],
+    [
+     "Northern Trust Corp",
+     "NTRS",
+     1.01
+    ],
+    [
+     "Amphenol Corp Class A",
+     "APH",
+     1.0
+    ]
+   ],
+   "nav_price": 38.95,
+   "premium_discount_pct": -0.2054,
+   "high_52w": 44.773,
+   "low_52w": 35.651,
    "status": "WATCH · no funded slot · not lab-carded",
    "next_catalyst": null,
    "valuation_basis": "basket — ETF, no single P/E",
@@ -10496,6 +11144,38 @@
   "GLDM": [
    109.74,
    67.78
+  ],
+  "ARWG": [
+   27.36,
+   22.095
+  ],
+  "CTEF": [
+   94.37,
+   65.02
+  ],
+  "DOCK": [
+   28.52,
+   24.5
+  ],
+  "FAD": [
+   200.22,
+   150.01
+  ],
+  "FTC": [
+   194.18,
+   147.94
+  ],
+  "HULL": [
+   28.39,
+   24.34
+  ],
+  "IYT": [
+   90.06,
+   72.04
+  ],
+  "SMIZ": [
+   44.773,
+   35.651
   ]
  },
  "premDisc": {
@@ -10624,7 +11304,15 @@
   "XAR": "+0.06%",
   "DBC": "+0.03%",
   "URA": "-4.78%",
-  "GLDM": "-0.07%"
+  "GLDM": "-0.07%",
+  "ARWG": "-0.00%",
+  "CTEF": "-0.11%",
+  "DOCK": "-0.02%",
+  "FAD": "+0.22%",
+  "FTC": "-0.04%",
+  "HULL": "+0.04%",
+  "IYT": "+0.03%",
+  "SMIZ": "-0.21%"
  },
  "verdict": {
   "AAXJ": "Fair value",
@@ -10752,7 +11440,15 @@
   "XAR": "Fair value",
   "DBC": "Fair value",
   "URA": "Under value",
-  "GLDM": "Fair value"
+  "GLDM": "Fair value",
+  "ARWG": "Fair value",
+  "CTEF": "Fair value",
+  "DOCK": "Fair value",
+  "FAD": "Fair value",
+  "FTC": "Fair value",
+  "HULL": "Fair value",
+  "IYT": "Fair value",
+  "SMIZ": "Fair value"
  },
  "coMove": {
   "AAXJ": {
@@ -14327,6 +15023,38 @@
     }
    ],
    "weak": false
+  },
+  "ARWG": {
+   "co_movers": [],
+   "weak": true
+  },
+  "CTEF": {
+   "co_movers": [],
+   "weak": true
+  },
+  "DOCK": {
+   "co_movers": [],
+   "weak": true
+  },
+  "FAD": {
+   "co_movers": [],
+   "weak": true
+  },
+  "FTC": {
+   "co_movers": [],
+   "weak": true
+  },
+  "HULL": {
+   "co_movers": [],
+   "weak": true
+  },
+  "IYT": {
+   "co_movers": [],
+   "weak": true
+  },
+  "SMIZ": {
+   "co_movers": [],
+   "weak": true
   }
  }
 }
