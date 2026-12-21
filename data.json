@@ -35555,15 +35555,15 @@
     }
   },
   "nautilus": {
-    "status": "current - Mon Dec 21 pre-market (20 names priced; all FLAT)",
-    "updated": "2026-12-21T09:17:36-05:00",
-    "health": "Mon Dec 21 pre-market: 20 names priced (Fri close, live Coinbase spot), all FLAT, risk-off (-0.22, easing). Nothing auto-executed.",
+    "status": "current - Mon Dec 21 post-close (20 names FLAT; PLTR, COLO closed above constructive levels)",
+    "updated": "2026-12-21T16:35:34-05:00",
+    "health": "Mon Dec 21 post-close: signals current, 20 FLAT. PLTR, COLO closed above constructive levels. pytest 54 passed. Nothing auto-executed.",
     "post_close": {
-      "as_of": "2026-12-18T16:32:08-05:00",
-      "session": "Fri Dec 18 post-close check",
-      "freshness": "No signals/daily_2026-12-18.json: the morning routine is paused until Mon Dec 21 (usage pause Yasser approved Dec 17). The only Dec 18 file is the outside supplement daily_2026-12-18_key.json (09:28 ET, LMT/AAPL HOLD), which is not the morning cycle. Nothing was graded today, and Thu Dec 17 signals were not republished as today's.",
-      "setups": "No setups dated today to grade. Thu Dec 17 rows were all FLAT with no entry, stop or target, so none could hit.",
-      "validation": "pytest 50 passed. Backtest plumbing check only (not graded as today's signals): HOLD on LMT, AAPL, TSLA; unlisted MSFT still reaches the demo BUY path. Known gaps unchanged: runner min_confidence 0.4 vs config 0.5; no daily-loss limit or kill switch yet.",
+      "as_of": "2026-12-21T16:35:34-05:00",
+      "session": "Mon Dec 21 post-close check",
+      "freshness": "signals/daily_2026-12-21.json present (morning cycle 09:17 ET, 20 names, all FLAT). Today's rows graded against the Mon Dec 21 close.",
+      "setups": "No directional setups today: all 20 rows FLAT with no stop or target, so none could be hit. Constructive closes above the morning 10-session highs: PLTR 207.04 > 206.32, COLO 42.50 > 42.42. Intraday highs above but closes back below: TSLA, NVDA, NVGS, FLO. No bearish closes below any stated low. BNKD had no Monday trades (last print Fri Dec 18), not graded. BTC ~44,807 and ETH ~1,473 (Coinbase 16:35 ET) inside their levels; UTC day not closed.",
+      "validation": "pytest 54 passed. Backtest on the SIM venue: HOLD on all 200 synthetic ticks for checked universe names and for LMT/AAPL from the outside key file; 0 orders. Unlisted MSFT still reaches the demo BUY path. Known gaps unchanged: runner min_confidence 0.4 vs config 0.5; no daily-loss limit or kill switch yet.",
       "execution": "Decision support only; nothing auto-executed."
     },
     "note": "Decision support. You place trades manually; nothing auto-executes.",
@@ -36099,6 +36099,6 @@
         "price_asof": "2026-12-18T16:00:00-05:00"
       }
     ],
-    "freshness": "Signals current as of Mon Dec 21 pre-market (equities Fri Dec 18 close, Yahoo + Nasdaq.com matched; crypto Coinbase spot live at 09:17 ET). Prior Thu Dec 17 signals treated as expired (Fri Dec 18 morning cycle skipped during usage pause). Scanner picks come from this file's Fri Dec 18 premarket scan (current; DV and IRDM excluded, IRDM halted/acquired by Rocket Lab after Dec 16). Trader Expert sections in this file are dated Fri Dec 18 (previous trading day); Mon Dec 21 08:50 AM ET premarket scan reads risk-off -0.221 (easing from -0.333). Morning brief built Mon Dec 21 08:43 AM ET (paper books proposed QTUM/RTX, neither in this universe). Muse lists as_of Fri Dec 18 17:01 ET. Post-close block below is from Fri Dec 18."
+    "freshness": "Signals current as of Mon Dec 21 pre-market (equities Fri Dec 18 close, Yahoo + Nasdaq.com matched; crypto Coinbase spot live at 09:17 ET). Prior Thu Dec 17 signals treated as expired (Fri Dec 18 morning cycle skipped during usage pause). Scanner picks come from this file's Fri Dec 18 premarket scan (current; DV and IRDM excluded, IRDM halted/acquired by Rocket Lab after Dec 16). Trader Expert sections in this file are dated Fri Dec 18 (previous trading day); Mon Dec 21 08:50 AM ET premarket scan reads risk-off -0.221 (easing from -0.333). Morning brief built Mon Dec 21 08:43 AM ET (paper books proposed QTUM/RTX, neither in this universe). Muse lists as_of Fri Dec 18 17:01 ET. Post-close block below is from Mon Dec 21."
   }
 }
