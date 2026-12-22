@@ -7,7 +7,7 @@
     "date_label": "Tue Dec 22, 2026",
     "generated": "2026-12-22T09:16:30",
     "generated_label": "Tue Dec 22, 2026, 9:16 AM ET",
-    "exported_at": "Tue Dec 22, 2026, 4:46 PM ET",
+    "exported_at": "Tue Dec 22, 2026, 4:50 PM ET",
     "headline": "Neutral regime (-0.09); the portfolio scores 62.0/100, mode IMPROVE (+0.3 vs prior); 5 red and 16 amber flags, alert; top discovery CARS (+32.0%). Judge score 62.0/100 is on scored holdings only. Cash and FXNAX are held and are not in that average.",
     "disclaimer": "Decision support for trades you place manually. Nothing is auto-executed.",
     "footer_disclaimer": "Decision support for trades you place manually. Nothing is auto-executed. You decide and place every trade. Not financial advice.",
@@ -4247,7 +4247,7 @@
   },
   "opportunity_board": {
     "asof": "2026-12-22",
-    "generated": "2026-12-22T16:46:04",
+    "generated": "2026-12-22T16:50:14",
     "weights": {
       "insider": 0.4,
       "edge_discovery": 0.35,
@@ -4262,10 +4262,10 @@
       "layer_hits": {
         "insider": 79,
         "edge": 57,
-        "x": 0
+        "x": 1
       }
     },
-    "x_pulse_quiet": true,
+    "x_pulse_quiet": false,
     "opportunities": [
       {
         "ticker": "APLD",
@@ -4893,9 +4893,9 @@
     }
   },
   "x_pulse": {
-    "asof": "2026-12-21",
-    "generated": "2026-12-21T16:53:10",
-    "quiet": true,
+    "asof": "2026-12-22",
+    "generated": "2026-12-22T16:49:58",
+    "quiet": false,
     "source": "X public posts via x MCP (search_posts_all, get_posts_counts_recent)",
     "method": {
       "velocity": "last full UTC day count / mean of 5 prior full UTC days; query = ticker + buy/add/watch intent phrases, -retweets, -spam terms (X strips '$' so cashtag operator unavailable; raw counts include some spam)",
@@ -4905,226 +4905,262 @@
         "crowding_v": 3.5
       },
       "tickers_checked": 15,
-      "posts_sampled": 72,
+      "posts_sampled": 74,
       "x_calls": 18
     },
-    "headline": "Quiet: no ticker cleared v>=2.0 with >=3 quality authors.",
-    "material": [],
+    "headline": "1 name(s) cleared v>=2.0 with >=3 quality authors: ASTS 2.35x",
+    "material": [
+      {
+        "ticker": "ASTS",
+        "name": "ASTS",
+        "velocity": 2.35,
+        "count_24h": 189,
+        "avg_7d_daily": 80.4,
+        "daily_counts": [
+          17,
+          152,
+          94,
+          87,
+          27,
+          42,
+          189,
+          133
+        ],
+        "sample_posts": 13,
+        "spam_posts_in_sample": 9,
+        "quality_authors": 4,
+        "universe_ok": true,
+        "overlap": "Holding / Listed",
+        "ret1d": -0.0825,
+        "ret5d": 0.3107,
+        "relvol": 1.12,
+        "judge": 29.1,
+        "read": "Bearish / Risk",
+        "x_score": -0.65,
+        "gate_velocity": true,
+        "gate_authors": true,
+        "snippet": "\ud83d\udd25 7 STOCKS I'M WATCHING FOR 2030:\n\n$ASTS\n$RKLB\n$IREN\n$NBIS\n$CRWV\n$HIMS\n$ONDS\nCould one of these become a major long-term winner?\nWhich ticker am I missing? \ud83d\udc47",
+        "post_url": "https://x.com/zues9nhe/status/2135459393164693852",
+        "post_author": "zues9nhe",
+        "post_followers": 10561,
+        "post_likes": 1
+      }
+    ],
     "watch_chatter": [
       {
-        "ticker": "SMH",
-        "name": "SMH",
-        "velocity": 0.99,
-        "count_24h": 205,
-        "avg_7d_daily": 207.2,
+        "ticker": "INTC",
+        "name": "INTC",
+        "velocity": 3.81,
+        "count_24h": 290,
+        "avg_7d_daily": 76.2,
         "daily_counts": [
-          16,
-          195,
-          234,
-          223,
-          197,
-          187,
-          205,
-          200
-        ],
-        "sample_posts": 0,
-        "spam_posts_in_sample": 0,
-        "quality_authors": 0,
-        "universe_ok": true,
-        "overlap": "Mesh-Linked",
-        "ret1d": -0.0099,
-        "ret5d": 0.123,
-        "relvol": 0.69,
-        "judge": null,
-        "read": "Early Watch",
-        "x_score": 0.0,
-        "gate_velocity": false,
-        "gate_authors": false,
-        "snippet": null,
-        "post_url": null,
-        "post_author": null,
-        "post_followers": null,
-        "post_likes": null,
-        "gate_note": "below gate: v<2.0"
-      },
-      {
-        "ticker": "URA",
-        "name": "URA",
-        "velocity": 0.94,
-        "count_24h": 6,
-        "avg_7d_daily": 6.4,
-        "daily_counts": [
-          0,
-          0,
-          6,
-          15,
           5,
-          6,
-          6,
-          8
+          120,
+          102,
+          115,
+          17,
+          27,
+          290,
+          269
         ],
         "sample_posts": 1,
         "spam_posts_in_sample": 1,
         "quality_authors": 0,
         "universe_ok": true,
         "overlap": "Holding / Listed",
-        "ret1d": -0.001,
-        "ret5d": 0.0536,
-        "relvol": 1.08,
-        "judge": null,
-        "read": "Early Watch",
+        "ret1d": -0.0394,
+        "ret5d": 0.1081,
+        "relvol": 0.83,
+        "judge": 42.5,
+        "read": "Crowding / Contrarian",
         "x_score": 0.0,
-        "gate_velocity": false,
+        "gate_velocity": true,
         "gate_authors": false,
         "snippet": null,
         "post_url": null,
         "post_author": null,
         "post_followers": null,
         "post_likes": null,
-        "gate_note": "below gate: v<2.0"
-      },
-      {
-        "ticker": "XLV",
-        "name": "XLV",
-        "velocity": 0.9,
-        "count_24h": 13,
-        "avg_7d_daily": 14.4,
-        "daily_counts": [
-          0,
-          7,
-          21,
-          25,
-          11,
-          8,
-          13,
-          11
-        ],
-        "sample_posts": 0,
-        "spam_posts_in_sample": 0,
-        "quality_authors": 0,
-        "universe_ok": true,
-        "overlap": "Holding / Listed",
-        "ret1d": 0.0001,
-        "ret5d": -0.0019,
-        "relvol": 0.75,
-        "judge": null,
-        "read": "Early Watch",
-        "x_score": 0.0,
-        "gate_velocity": false,
-        "gate_authors": false,
-        "snippet": null,
-        "post_url": null,
-        "post_author": null,
-        "post_followers": null,
-        "post_likes": null,
-        "gate_note": "below gate: v<2.0"
-      },
-      {
-        "ticker": "SCHD",
-        "name": "SCHD",
-        "velocity": 0.82,
-        "count_24h": 24,
-        "avg_7d_daily": 29.2,
-        "daily_counts": [
-          4,
-          45,
-          30,
-          26,
-          22,
-          23,
-          24,
-          21
-        ],
-        "sample_posts": 0,
-        "spam_posts_in_sample": 0,
-        "quality_authors": 0,
-        "universe_ok": true,
-        "overlap": "Holding / Listed",
-        "ret1d": 0.0,
-        "ret5d": 0.0167,
-        "relvol": 1.09,
-        "judge": null,
-        "read": "Early Watch",
-        "x_score": 0.0,
-        "gate_velocity": false,
-        "gate_authors": false,
-        "snippet": null,
-        "post_url": null,
-        "post_author": null,
-        "post_followers": null,
-        "post_likes": null,
-        "gate_note": "below gate: v<2.0"
+        "gate_note": "below gate: <3 quality authors"
       },
       {
         "ticker": "TSLA",
         "name": "TSLA",
-        "velocity": 0.69,
-        "count_24h": 250,
-        "avg_7d_daily": 364.4,
+        "velocity": 2.02,
+        "count_24h": 635,
+        "avg_7d_daily": 314.0,
         "daily_counts": [
-          36,
-          502,
+          37,
           332,
           348,
           417,
           223,
           250,
-          573
+          635,
+          422
         ],
-        "sample_posts": 10,
-        "spam_posts_in_sample": 8,
+        "sample_posts": 2,
+        "spam_posts_in_sample": 1,
         "quality_authors": 1,
         "universe_ok": true,
         "overlap": "Holding / Listed",
-        "ret1d": -0.0046,
-        "ret5d": 0.0799,
-        "relvol": 0.7,
+        "ret1d": 0.0016,
+        "ret5d": 0.0709,
+        "relvol": 0.49,
         "judge": 36.2,
+        "read": "Early Watch",
+        "x_score": 0.0,
+        "gate_velocity": true,
+        "gate_authors": false,
+        "snippet": "Nvidia shares fell 4.60% today.\n\n$TSLA   +0.16%  $392.16\n$NVDA   -4.60%  $134.93\n$AMZN   +1.19%  $272.83\n$GOOGL  -0.08%  $289.92\n$SPCX   -0.94%  $150.35\n\nNasdaq   -1.08%  24,745.98\nS&amp;P 500  -0.42%   7,318.07\nDow      -0.04%  49,781.23\nB",
+        "post_url": "https://x.com/Faisalwaqas/status/2135492003043451384",
+        "post_author": "Faisalwaqas",
+        "post_followers": 211,
+        "post_likes": 0,
+        "gate_note": "below gate: <3 quality authors"
+      },
+      {
+        "ticker": "CRWD",
+        "name": "CRWD",
+        "velocity": 1.53,
+        "count_24h": 125,
+        "avg_7d_daily": 81.8,
+        "daily_counts": [
+          8,
+          90,
+          103,
+          121,
+          48,
+          47,
+          125,
+          69
+        ],
+        "sample_posts": 4,
+        "spam_posts_in_sample": 0,
+        "quality_authors": 2,
+        "universe_ok": true,
+        "overlap": "Holding / Listed",
+        "ret1d": -0.0104,
+        "ret5d": 0.0937,
+        "relvol": 0.48,
+        "judge": null,
         "read": "Early Watch",
         "x_score": 0.0,
         "gate_velocity": false,
         "gate_authors": false,
-        "snippet": "Close check: $TSLA faded $406.20 \u2192 $391.54 (-0.5%). Recovery first, then the dip \u2014 Optexp candle so far. Still above my $388.89 entry / 385 strike; watching below $370 into Thu expiry. $SPY +0.6%, $QQQ flat. My opinion, not financial advice",
-        "post_url": "https://x.com/tstradesss/status/2135130264443752740",
-        "post_author": "tstradesss",
-        "post_followers": 283,
+        "snippet": "$SAIL $ZS $CRWD $PANW\n\nCybersecurity has been all over the news to end the year. This month even the US Justice Department got hacked.\n\nSeven weeks ago I wrote a deep dive on cyber, and it's been a gem to look back on. Most of it has held u",
+        "post_url": "https://x.com/ren_stocks/status/2135489009812132128",
+        "post_author": "ren_stocks",
+        "post_followers": 55562,
+        "post_likes": 6,
+        "gate_note": "below gate: v<2.0"
+      },
+      {
+        "ticker": "PLTR",
+        "name": "PLTR",
+        "velocity": 1.15,
+        "count_24h": 221,
+        "avg_7d_daily": 191.4,
+        "daily_counts": [
+          25,
+          235,
+          234,
+          247,
+          119,
+          122,
+          221,
+          215
+        ],
+        "sample_posts": 5,
+        "spam_posts_in_sample": 4,
+        "quality_authors": 1,
+        "universe_ok": true,
+        "overlap": "Holding / Listed",
+        "ret1d": -0.0062,
+        "ret5d": 0.1562,
+        "relvol": 0.83,
+        "judge": 66.3,
+        "read": "Early Watch",
+        "x_score": 0.0,
+        "gate_velocity": false,
+        "gate_authors": false,
+        "snippet": "Past Picks. Market Performance Speaks for Itself!\n\nFor reference, here are some of the stock opportunities I've highlighted in the past:\n\n\ud83d\ude80 $NBIS: $20 \u2192 +1,199%\n\n\ud83d\ude80 $RKLB: $16 \u2192 +544%\n\n\ud83d\ude80 $AMD: $100 \u2192 +305%\n\n\ud83d\ude80 $ASTS: $20 \u2192 +269%\n\n\ud83d\ude80 $PLTR: $40",
+        "post_url": "https://x.com/marcosmiami2/status/2135473036556140933",
+        "post_author": "marcosmiami2",
+        "post_followers": 526,
+        "post_likes": 3,
+        "gate_note": "below gate: v<2.0"
+      },
+      {
+        "ticker": "SMH",
+        "name": "SMH",
+        "velocity": 1.1,
+        "count_24h": 231,
+        "avg_7d_daily": 209.2,
+        "daily_counts": [
+          20,
+          234,
+          223,
+          197,
+          187,
+          205,
+          231,
+          246
+        ],
+        "sample_posts": 2,
+        "spam_posts_in_sample": 0,
+        "quality_authors": 1,
+        "universe_ok": true,
+        "overlap": "Mesh-Linked",
+        "ret1d": -0.0474,
+        "ret5d": 0.0837,
+        "relvol": 0.86,
+        "judge": null,
+        "read": "Bearish / Risk",
+        "x_score": 0.0,
+        "gate_velocity": false,
+        "gate_authors": false,
+        "snippet": "volAI daily market summary: $SMH slid 4.73% as chip export-control pressure snapped a four-session rally.\n\nProvisional closes had $SPY down 0.41% and $QQQ down 1.33%, while chip-design software took the brunt of the move with $CDNS down 13.",
+        "post_url": "https://x.com/volfrontier/status/2135491454130921816",
+        "post_author": "volfrontier",
+        "post_followers": 276,
         "post_likes": 0,
         "gate_note": "below gate: v<2.0"
       },
       {
-        "ticker": "LMT",
-        "name": "LMT",
-        "velocity": 0.64,
-        "count_24h": 25,
-        "avg_7d_daily": 38.8,
+        "ticker": "NVDA",
+        "name": "NVDA",
+        "velocity": 1.06,
+        "count_24h": 1766,
+        "avg_7d_daily": 1665.6,
         "daily_counts": [
-          7,
-          53,
-          39,
-          50,
-          47,
-          5,
-          25,
-          13
+          131,
+          1990,
+          2661,
+          1833,
+          873,
+          971,
+          1766,
+          1871
         ],
-        "sample_posts": 0,
-        "spam_posts_in_sample": 0,
-        "quality_authors": 0,
+        "sample_posts": 24,
+        "spam_posts_in_sample": 14,
+        "quality_authors": 8,
         "universe_ok": true,
         "overlap": "Holding / Listed",
-        "ret1d": 0.0144,
-        "ret5d": -0.0008,
-        "relvol": 0.73,
-        "judge": 72.0,
-        "read": "Confirming",
+        "ret1d": -0.046,
+        "ret5d": 0.1318,
+        "relvol": 0.63,
+        "judge": 59.2,
+        "read": "Bearish / Risk",
         "x_score": 0.0,
         "gate_velocity": false,
-        "gate_authors": false,
-        "snippet": null,
-        "post_url": null,
-        "post_author": null,
-        "post_followers": null,
-        "post_likes": null,
+        "gate_authors": true,
+        "snippet": "$NVDA don't panic \ud83d\udc40\n\nPrice is down 4% and I'm close to buying more.\n\nIf price tests the 200WMA and bounces off that level convincingly, I will buy more.\n\nWave B target: 54% \ud83d\ude80 https://t.co/nbNCt0UG04 https://t.co/NbascLgbsx",
+        "post_url": "https://x.com/EchoAnalysis/status/2135488549248242042",
+        "post_author": "EchoAnalysis",
+        "post_followers": 38952,
+        "post_likes": 32,
         "gate_note": "below gate: v<2.0"
       }
     ],
@@ -5133,7 +5169,7 @@
   },
   "from_scratch": {
     "asof": "2026-12-22",
-    "generated": "2026-12-22T16:46:08",
+    "generated": "2026-12-22T16:50:16",
     "title": "From-Scratch Portfolios (UTMA + SEP-IRA)",
     "disclaimer": "Research/paper only. Not financial advice.",
     "method": {
@@ -5280,7 +5316,7 @@
       "layer_dates": {
         "opportunity_board": "2026-12-22",
         "insiders": "2026-12-22",
-        "x_pulse": "2026-12-21"
+        "x_pulse": "2026-12-22"
       },
       "horizon_rules": {
         "bond/cash": "Annual / Long-Term Holding",
@@ -6510,13 +6546,13 @@
               "tailwind": [],
               "headwind": [],
               "info": [
-                "X chatter 0.99x (below 2.0x gate)"
+                "X chatter 1.1x (below 2.0x gate)"
               ],
               "crowded": false
             },
             "pill": {
               "tone": "grey",
-              "text": "X chatter 0.99x (below 2.0x gate)"
+              "text": "X chatter 1.1x (below 2.0x gate)"
             },
             "thesis": "Concentrated semis/tech growth exposure (counts toward the AI cluster cap): Judge 67.2 (priced for less than history); 1Y +23.7%, vol 49%.",
             "sustainability": "Valid ~1 quarter (through the next earnings cycle); exit if it closes below its 50-day average ($480.71, last $438.23) or on Judge dropping more than 10 points.",
@@ -6610,14 +6646,12 @@
             "signals": {
               "tailwind": [],
               "headwind": [],
-              "info": [
-                "X chatter 0.9x (below 2.0x gate)"
-              ],
+              "info": [],
               "crowded": false
             },
             "pill": {
               "tone": "grey",
-              "text": "X chatter 0.9x (below 2.0x gate)"
+              "text": "Neutral - no live signal"
             },
             "thesis": "Healthcare diversifier (low correlation to the AI cluster): Judge 64.0 (heroic); 1Y +17.7%, vol 17%.",
             "sustainability": "Thesis expected to hold ~12 months; rebalance/exit if it closes below its 200-day average ($162.13, last $178.65) for 10 sessions or Judge falls below 54.",
@@ -8527,14 +8561,12 @@
             "signals": {
               "tailwind": [],
               "headwind": [],
-              "info": [
-                "X chatter 0.82x (below 2.0x gate)"
-              ],
+              "info": [],
               "crowded": false
             },
             "pill": {
               "tone": "grey",
-              "text": "X chatter 0.82x (below 2.0x gate)"
+              "text": "Neutral - no live signal"
             },
             "thesis": "Dividend-growth income equity: Judge 61.5 (stretched); 1Y +28.9%, vol 12%.",
             "sustainability": "Thesis expected to hold ~12 months; rebalance/exit if it closes below its 200-day average ($32.6, last $34.27) for 10 sessions or Judge falls below 52.",
@@ -8634,14 +8666,12 @@
             "signals": {
               "tailwind": [],
               "headwind": [],
-              "info": [
-                "X chatter 0.9x (below 2.0x gate)"
-              ],
+              "info": [],
               "crowded": false
             },
             "pill": {
               "tone": "grey",
-              "text": "X chatter 0.9x (below 2.0x gate)"
+              "text": "Neutral - no live signal"
             },
             "thesis": "Healthcare diversifier (low correlation to the AI cluster): Judge 64.0 (heroic); 1Y +17.7%, vol 17%.",
             "sustainability": "Thesis expected to hold ~12 months; rebalance/exit if it closes below its 200-day average ($162.13, last $178.65) for 10 sessions or Judge falls below 54.",
@@ -9162,7 +9192,7 @@
   },
   "congress": {
     "available": true,
-    "generated": "2026-12-22T16:46:10",
+    "generated": "2026-12-22T16:50:19",
     "ref_date": "2026-12-22",
     "source": "House Clerk PTR PDFs + Senate eFD (congress/trades.csv knowledge base)",
     "kpis": {
@@ -36421,7 +36451,7 @@
   "bluf": {
     "opportunity_board": {
       "what": "All 13 board names are single-layer, so this is a watch-list of single catalysts, not confirmed convergence. The lead, APLD (+50), rests on insider alone. Held/paper-book names on the board: CRWD, PANW.",
-      "caveat": "Board leans on Form 4 (79 insider vs 57 edge vs 0 X hits), so it inherits insider-data quirks (lag, option exercises, small-dollar/high-% sales); X contributes almost nothing today and Muse is only a context multiplier, not an independent vote.",
+      "caveat": "Board leans on Form 4 (79 insider vs 57 edge vs 1 X hits), so it inherits insider-data quirks (lag, option exercises, small-dollar/high-% sales); X contributes almost nothing today and Muse is only a context multiplier, not an independent vote.",
       "trigger": "Strengthens: a second layer on APLD (Edge score or X velocity \u22652.0\u00d7) or a close above its 50-day on \u22651.5\u00d7 volume. Weakens: follow-on insider selling at CRWD-type red flags or APLD losing its 200-day; any layer flipping sign puts it in Conflicts.",
       "basis": [
         "asof 2026-12-22",
@@ -36438,10 +36468,13 @@
       ]
     },
     "x_pulse": {
-      "what": "Nothing cleared the velocity gate: chatter is at baseline, which is a non-signal rather than a bearish one.",
-      "caveat": "Only 15 tickers were sampled via public X posts (X strips cashtags), so a quiet board means no confirmed spike among them, not none elsewhere.",
-      "trigger": "Strengthens: a name reaching \u22652.0\u00d7 velocity with \u22653 independent quality authors. Weakens: velocity driven by one account or promo spam.",
-      "basis": []
+      "what": "ASTS velocity 2.35\u00d7 is mostly promotional/low-quality chatter around a news item (contract-win list posts), so it signals attention, not conviction; price read is \u201cBearish / Risk\u201d (1d -8.2%, 5d +31.1%).",
+      "caveat": "9/13 sampled posts were spam and only 4 quality authors passed (gate is 3), so the spike clears the gate narrowly; only 15 tickers were checked and counts exclude the cashtag operator.",
+      "trigger": "Strengthens: velocity holding \u22652\u00d7 for a 2nd day with \u22655 quality authors and relative volume \u22651.5\u00d7 (now 1.12\u00d7). Weakens: velocity back under 1.5\u00d7 tomorrow, or velocity >3.5\u00d7 with price extended (crowding).",
+      "basis": [
+        "1 material",
+        "asof 2026-12-22"
+      ]
     },
     "from_scratch": {
       "utma": {
