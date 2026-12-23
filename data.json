@@ -36505,9 +36505,9 @@
     }
   },
   "nautilus": {
-    "status": "current - Wed Dec 23 pre-market (20 names; 0 setups, 20 FLAT)",
-    "updated": "2026-12-23T09:20:00-05:00",
-    "health": "Wed Dec 23 pre-market: signals current (20 names, 0 setups, 20 FLAT). Regime shifted to neutral (-0.09 vs -0.221 prior); morning brief trading books 100% cash (0 orders, provider bar lag). Nothing auto-executed.",
+    "status": "current - Wed Dec 23 post-close (20 names; 0 setups, 20 FLAT)",
+    "updated": "2026-12-23T16:40:06-05:00",
+    "health": "Wed Dec 23 post-close: 20 FLAT, 0 setups; EADSY >55.68 constructive. 58 tests pass; SIM HOLD all 22. Manual only.",
     "note": "Decision support. You place trades manually; nothing auto-executes.",
     "mode": "decision support - manual execution by Yasser; nothing auto-executed",
     "repo": "https://github.com/ysalem2404/nautilus-integration",
@@ -37048,11 +37048,11 @@
       }
     ],
     "post_close": {
-      "as_of": "2026-12-22T16:37:03-05:00",
-      "session": "Tue Dec 22 post-close check",
-      "freshness": "signals/daily_2026-12-22.json present (morning cycle 09:20 ET, 20 names, all FLAT). Today's rows graded against Tue Dec 22 close.",
-      "setups": "No directional setups today: all 20 rows FLAT with no stop or target, so none could be hit. Constructive close above morning 10-session high: FLO 5.33 (+16.9%, H 5.49, V 25.4M) > 4.78. No intraday-only breaches and no bearish closes below any stated low across the other 17 equities or LMT (614.74, +0.8%) / AAPL (341.54, -0.1%). Notable inside-range moves: SERV -9.7%, ONDS -8.5%, IQMX +5.9%, XE -5.3%, RCAT -5.2%, NVDA -4.6%, UPBD +3.8%. Crypto (Coinbase ~16:36 ET, UTC day open): BTC ~47,765 (+5.4%) and ETH ~1,540 (+4.6%), both inside their stated ranges.",
-      "validation": "pytest 56 passed (0.10s). Backtest on SIM venue: HOLD on all 200 synthetic ticks for all 20 universe names plus LMT/AAPL from the outside key file; 0 orders, 0 fills. Unlisted MSFT still reaches demo BUY path (1 simulated fill). Known gaps unchanged: runner min_confidence 0.4 vs config/strategy default 0.5; daily-loss limit and kill switch not yet implemented; synthetic quotes only.",
+      "as_of": "2026-12-23T16:40:06-05:00",
+      "session": "Wed Dec 23 post-close check",
+      "freshness": "signals/daily_2026-12-23.json present (morning cycle 09:20 ET, 20 names, all FLAT). Today's rows graded against Wed Dec 23 close.",
+      "setups": "No directional setups today: all 20 rows FLAT with no stop or target, so none could be hit. Constructive close above morning 10-session high: EADSY 56.16 Yahoo / 56.18 CNBC (+0.9%) > 55.68. No intraday-only breaches and no bearish closes below any stated low across the other 17 equities or LMT (620.56, +0.9%) / AAPL (342.43, +0.3%). Notable inside-range moves: FLO -6.4%, COHR +5.3%, NVDA +4.4%, TSEM +3.2%, WGO +2.5%, AMTM -2.1%, CHTR +2.0%. Crypto (Coinbase ~16:39 ET, UTC day open): BTC ~46,868 (+0.1%) and ETH ~1,514 (+0.4%), both inside their stated ranges.",
+      "validation": "pytest 58 passed (0.10s). Backtest on SIM venue: HOLD on all 200 synthetic ticks for all 20 universe names plus LMT/AAPL from the outside key file; 0 orders, 0 fills. Unlisted MSFT still reaches demo BUY path (1 simulated fill). Known gaps unchanged: runner min_confidence 0.4 vs config/strategy default 0.5; daily-loss limit and kill switch not yet implemented; synthetic quotes only.",
       "execution": "Decision support only; nothing auto-executed."
     }
   }
