@@ -36496,9 +36496,9 @@
     }
   },
   "nautilus": {
-    "status": "current - Thu Dec 24 (20 names; 0 setups, 20 FLAT; mutual funds excluded, INTU replaces FLVRX; Christmas Eve early close 1:00 PM ET)",
-    "updated": "2026-12-24T15:31:28-05:00",
-    "health": "Thu Dec 24: 20 names, 0 setups, all FLAT and priced; mutual funds excluded, INTU replaces FLVRX. Manual only; nothing auto-executed.",
+    "status": "current - Thu Dec 24 post-close (20 names; 0 setups, 20 FLAT; pytest 64 passed; SIM HOLD on all 22; mutual funds excluded, INTU replaces FLVRX)",
+    "updated": "2026-12-24T16:37:00-05:00",
+    "health": "Thu Dec 24 post-close (1:00 PM ET early close): 20 names, 0 setups, all FLAT; pytest 64 passed; SIM HOLD 22/22 (0 orders); constructive closes INTU (>283.46) and PCG (>14.98). Manual only; nothing auto-executed.",
     "note": "Decision support. You place trades manually; nothing auto-executes.",
     "mode": "decision support - manual execution by Yasser; nothing auto-executed",
     "repo": "https://github.com/ysalem2404/nautilus-integration",
@@ -36751,7 +36751,7 @@
         "side": "FLAT",
         "conviction": 0.4,
         "confidence": 0.4,
-        "entry": 279.0,
+        "entry": 279,
         "stop": null,
         "target": null,
         "size_pct": null,
@@ -37035,11 +37035,11 @@
       }
     ],
     "post_close": {
-      "as_of": "2026-12-23T16:40:06-05:00",
-      "session": "Wed Dec 23 post-close check",
-      "freshness": "signals/daily_2026-12-23.json present (morning cycle 09:20 ET, 20 names, all FLAT). Today's rows graded against Wed Dec 23 close.",
-      "setups": "No directional setups today: all 20 rows FLAT with no stop or target, so none could be hit. Constructive close above morning 10-session high: EADSY 56.16 Yahoo / 56.18 CNBC (+0.9%) > 55.68. No intraday-only breaches and no bearish closes below any stated low across the other 17 equities or LMT (620.56, +0.9%) / AAPL (342.43, +0.3%). Notable inside-range moves: FLO -6.4%, COHR +5.3%, NVDA +4.4%, TSEM +3.2%, WGO +2.5%, AMTM -2.1%, CHTR +2.0%. Crypto (Coinbase ~16:39 ET, UTC day open): BTC ~46,868 (+0.1%) and ETH ~1,514 (+0.4%), both inside their stated ranges.",
-      "validation": "pytest 58 passed (0.10s). Backtest on SIM venue: HOLD on all 200 synthetic ticks for all 20 universe names plus LMT/AAPL from the outside key file; 0 orders, 0 fills. Unlisted MSFT still reaches demo BUY path (1 simulated fill). Known gaps unchanged: runner min_confidence 0.4 vs config/strategy default 0.5; daily-loss limit and kill switch not yet implemented; synthetic quotes only.",
+      "as_of": "2026-12-24T16:37:00-05:00",
+      "session": "Thu Dec 24 post-close check (Christmas Eve early close 1:00 PM ET)",
+      "freshness": "signals/daily_2026-12-24.json present (morning cycle 09:18 ET, refreshed 15:30 ET in 459117d to exclude mutual funds: FLVRX replaced by INTU; 20 names, all FLAT). Today's rows graded against Thu Dec 24 1:00 PM ET close.",
+      "setups": "No directional setups today: all 20 rows FLAT with no stop or target, so none could be hit. Constructive closes above morning 10-session high (Yahoo & CNBC exact): INTU 284.41 (+1.9%) > 283.46, PCG 15.01 (+1.5%) > 14.98. Intraday-only high breaches (closed back below): KNTK (H 59.49 > 59.23, C 59.14), FAD (H 177.42 > 177.07, C 177.00), KYCCF (CNBC OTCPK H 98.93 > 98.31, last 97.62; Yahoo thin 100 sh at 97.50). Intraday-only low breach (closed back above): ARBE (L 0.2152 < 0.228, C 0.2336, -7.6%). No bearish closes below any stated low across the 18 equity universe names or LMT (624.79, +0.7%) / AAPL (345.67, +0.9%). Notable inside-range moves: USAR +4.7%, FLO +4.2%, CHTR +3.0%, KOID +2.8%, LUMA -1.1%. Crypto (Coinbase ~16:36 ET, UTC day open): BTC ~48,409 (-0.2%; intraday H 49,841 Yahoo / 49,926 CNBC > 49,500) and ETH ~1,544 (-1.6%; intraday H 1,599 Yahoo / 1,601 CNBC > 1,588.60), both back inside stated ranges.",
+      "validation": "pytest 64 passed (0.09s; up from 58 on Dec 23 after mutual fund exclusion tests in 459117d). Backtest on SIM venue: HOLD on all 200 synthetic ticks for all 20 universe names plus LMT/AAPL from the outside key file (09:25 ET); 0 orders, 0 fills. Unlisted MSFT and now-excluded FLVRX still reach demo BUY path (1 simulated fill each, 7.0 qty @ 150.05). Known gaps unchanged: runner min_confidence 0.4 vs config/strategy default 0.5; daily-loss limit and kill switch not yet implemented; synthetic quotes only.",
       "execution": "Decision support only; nothing auto-executed."
     }
   }
