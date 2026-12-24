@@ -13,10 +13,10 @@
   "verdict_note": "Verdict is from NAV premium/discount (NAV vintage per fund, newest 2026-12-18): <= -0.5% Under value, within ±0.5% Fair value, >= +0.5% Over value. PE/PEG do not apply to a basket — verdict is NOT from PE/PEG.",
   "counts": {
    "circles": 14,
-   "funds": 135,
+   "funds": 141,
    "catalog": 61,
-   "us": 74,
-   "close_coverage": "135/135"
+   "us": 80,
+   "close_coverage": "141/141"
   },
   "format_notes": {
    "close": "display string, \"$\" + 2 decimals, e.g. \"$100.01\"",
@@ -225,7 +225,10 @@
     "CTEF",
     "FAD",
     "FTC",
-    "SMIZ"
+    "SMIZ",
+    "BERK",
+    "FIV",
+    "JUSE"
    ]
   },
   {
@@ -285,7 +288,10 @@
     "DOCK",
     "HULL",
     "IYT",
-    "ITA"
+    "ITA",
+    "FYEG",
+    "KGRD",
+    "WAGI"
    ]
   },
   {
@@ -1088,6 +1094,81 @@
    "premium_discount_pct": 0.4222,
    "high_52w": 37.33,
    "low_52w": 29.05,
+   "status": "WATCH · no funded slot · not lab-carded",
+   "next_catalyst": null,
+   "valuation_basis": "basket — ETF, no single P/E",
+   "pe_trailing": null,
+   "pe_forward": null,
+   "peg": null
+  },
+  "BERK": {
+   "ticker": "BERK",
+   "name": "VistaShares Berkshire Select ETF",
+   "family": "VistaShares",
+   "exchange": "NYSE Arca",
+   "circle": "US broad",
+   "circle_ar": "أمريكا — عريض",
+   "fee": 0.0,
+   "aum": 1020000,
+   "close": "$20.70",
+   "close_value": 20.7,
+   "close_date": "2026-12-24",
+   "pct_change_1d": 1.12,
+   "pct_change_as_of": "2026-12-24",
+   "verdict": "Fair value",
+   "flag": "Berkshire top-20 · tiny AUM — illiquid · fee waived to Dec 2027",
+   "count": 21,
+   "holdings": [
+    [
+     "Berkshire Hathaway B",
+     "BRK.B",
+     10.17
+    ],
+    [
+     "Apple",
+     "AAPL",
+     7.22
+    ],
+    [
+     "American Express",
+     "AXP",
+     5.14
+    ],
+    [
+     "Verisign",
+     "VRSN",
+     5.08
+    ],
+    [
+     "Sirius XM",
+     "SIRI",
+     4.8
+    ],
+    [
+     "Alphabet A",
+     "GOOGL",
+     4.75
+    ],
+    [
+     "Alphabet C",
+     "GOOG",
+     4.68
+    ],
+    [
+     "Delta Air Lines",
+     "DAL",
+     4.4
+    ],
+    [
+     "Kroger",
+     "KR",
+     4.4
+    ]
+   ],
+   "nav_price": 19.91,
+   "premium_discount_pct": -0.1005,
+   "high_52w": 20.7,
+   "low_52w": 19.55,
    "status": "WATCH · no funded slot · not lab-carded",
    "next_catalyst": null,
    "valuation_basis": "basket — ETF, no single P/E",
@@ -4274,6 +4355,76 @@
    "pe_forward": null,
    "peg": null
   },
+  "FIV": {
+   "ticker": "FIV",
+   "name": "Corgi Bloomberg 500 ETF",
+   "family": "Corgi Funds",
+   "exchange": "Cboe BZX",
+   "circle": "US broad",
+   "circle_ar": "أمريكا — عريض",
+   "fee": 0.01,
+   "aum": 786000,
+   "close": "$26.38",
+   "close_value": 26.38,
+   "close_date": "2026-12-24",
+   "pct_change_1d": 0.69,
+   "pct_change_as_of": "2026-12-24",
+   "verdict": "Fair value",
+   "flag": "Bloomberg 500 · tiny AUM — illiquid",
+   "count": 410,
+   "holdings": [
+    [
+     "Apple",
+     "AAPL",
+     7.58
+    ],
+    [
+     "Microsoft",
+     "MSFT",
+     5.27
+    ],
+    [
+     "NVIDIA",
+     "NVDA",
+     5.0
+    ],
+    [
+     "Amazon",
+     "AMZN",
+     4.17
+    ],
+    [
+     "Broadcom",
+     "AVGO",
+     2.9
+    ],
+    [
+     "Alphabet A",
+     "GOOGL",
+     2.54
+    ],
+    [
+     "Eli Lilly",
+     "LLY",
+     2.03
+    ],
+    [
+     "SpaceX",
+     "SPCX",
+     1.12
+    ]
+   ],
+   "nav_price": 26.2052,
+   "premium_discount_pct": -0.0198,
+   "high_52w": 26.41,
+   "low_52w": 24.54,
+   "status": "WATCH · no funded slot · not lab-carded",
+   "next_catalyst": null,
+   "valuation_basis": "basket — ETF, no single P/E",
+   "pe_trailing": null,
+   "pe_forward": null,
+   "peg": null
+  },
   "FLAX": {
    "ticker": "FLAX",
    "name": "Franklin FTSE Asia ex Japan",
@@ -5489,6 +5640,46 @@
    "pe_forward": null,
    "peg": null
   },
+  "FYEG": {
+   "ticker": "FYEG",
+   "name": "Fidelity Yield Enhanced Gold ETF",
+   "family": "Fidelity Investments",
+   "exchange": "Cboe BZX",
+   "circle": "US sectors",
+   "circle_ar": "أمريكا — قطاعات",
+   "fee": 0.75,
+   "aum": 4400000,
+   "close": "$29.56",
+   "close_value": 29.56,
+   "close_date": "2026-12-24",
+   "pct_change_1d": 0.36,
+   "pct_change_as_of": "2026-12-24",
+   "verdict": "Fair value",
+   "flag": "Gold derivatives + call income · NOT bullion · tiny AUM",
+   "count": null,
+   "holdings": [
+    [
+     "US Treasury bill Mar 2027",
+     null,
+     75.7
+    ],
+    [
+     "US dollar cash",
+     null,
+     26.29
+    ]
+   ],
+   "nav_price": 29.45589,
+   "premium_discount_pct": -0.0044,
+   "high_52w": 30.055,
+   "low_52w": 29.24,
+   "status": "WATCH · no funded slot · not lab-carded",
+   "next_catalyst": null,
+   "valuation_basis": "basket — ETF, no single P/E",
+   "pe_trailing": null,
+   "pe_forward": null,
+   "peg": null
+  },
   "GLDM": {
    "ticker": "GLDM",
    "name": "SPDR Gold MiniShares Trust",
@@ -6502,6 +6693,81 @@
    "pe_forward": null,
    "peg": null
   },
+  "JUSE": {
+   "ticker": "JUSE",
+   "name": "JPMorgan U.S. Analyst ETF",
+   "family": "J.P. Morgan",
+   "exchange": "Nasdaq",
+   "circle": "US broad",
+   "circle_ar": "أمريكا — عريض",
+   "fee": 0.35,
+   "aum": 267000000,
+   "close": "$53.10",
+   "close_value": 53.1,
+   "close_date": "2026-12-24",
+   "pct_change_1d": 0.63,
+   "pct_change_as_of": "2026-12-24",
+   "verdict": "Fair value",
+   "flag": "JPM analyst best ideas · seeded $250M",
+   "count": 89,
+   "holdings": [
+    [
+     "Microsoft",
+     "MSFT",
+     6.29
+    ],
+    [
+     "Apple",
+     "AAPL",
+     6.18
+    ],
+    [
+     "Amazon",
+     "AMZN",
+     5.73
+    ],
+    [
+     "NVIDIA",
+     "NVDA",
+     5.59
+    ],
+    [
+     "Alphabet C",
+     "GOOG",
+     4.13
+    ],
+    [
+     "Broadcom",
+     "AVGO",
+     3.69
+    ],
+    [
+     "Meta",
+     "META",
+     3.5
+    ],
+    [
+     "Mastercard",
+     "MA",
+     2.9
+    ],
+    [
+     "Exxon Mobil",
+     "XOM",
+     1.5
+    ]
+   ],
+   "nav_price": 52.79,
+   "premium_discount_pct": -0.0379,
+   "high_52w": 53.1016,
+   "low_52w": 50.93,
+   "status": "WATCH · no funded slot · not lab-carded",
+   "next_catalyst": null,
+   "valuation_basis": "basket — ETF, no single P/E",
+   "pe_trailing": null,
+   "pe_forward": null,
+   "peg": null
+  },
   "KBA": {
    "ticker": "KBA",
    "name": "KraneShares Bosera MSCI China A 50 Connect",
@@ -6575,6 +6841,86 @@
    "premium_discount_pct": -0.3256,
    "high_52w": 35.46,
    "low_52w": 27.07,
+   "status": "WATCH · no funded slot · not lab-carded",
+   "next_catalyst": null,
+   "valuation_basis": "basket — ETF, no single P/E",
+   "pe_trailing": null,
+   "pe_forward": null,
+   "peg": null
+  },
+  "KGRD": {
+   "ticker": "KGRD",
+   "name": "Kayne Power Equity ETF",
+   "family": "Kayne Anderson",
+   "exchange": "NYSE Arca",
+   "circle": "US sectors",
+   "circle_ar": "أمريكا — قطاعات",
+   "fee": 0.85,
+   "aum": 97598180,
+   "close": "$26.55",
+   "close_value": 26.55,
+   "close_date": "2026-12-24",
+   "pct_change_1d": 0.8,
+   "pct_change_as_of": "2026-12-24",
+   "verdict": "Fair value",
+   "flag": "Power / grid / utilities · seeded ~$94M",
+   "count": 42,
+   "holdings": [
+    [
+     "Williams",
+     "WMB",
+     6.18
+    ],
+    [
+     "Dominion Energy",
+     "D",
+     4.63
+    ],
+    [
+     "Iberdrola",
+     null,
+     4.58
+    ],
+    [
+     "Entergy",
+     "ETR",
+     4.56
+    ],
+    [
+     "IDACORP",
+     "IDA",
+     4.53
+    ],
+    [
+     "PPL",
+     "PPL",
+     4.53
+    ],
+    [
+     "Constellation Energy",
+     "CEG",
+     4.2
+    ],
+    [
+     "Loews",
+     "L",
+     3.89
+    ],
+    [
+     "Eaton",
+     "ETN",
+     3.84
+    ],
+    [
+     "Clearway Energy",
+     "CWEN",
+     3.82
+    ]
+   ],
+   "nav_price": 26.36,
+   "premium_discount_pct": -0.0759,
+   "high_52w": 26.51,
+   "low_52w": 24.84,
    "status": "WATCH · no funded slot · not lab-carded",
    "next_catalyst": null,
    "valuation_basis": "basket — ETF, no single P/E",
@@ -9440,6 +9786,81 @@
    "pe_forward": null,
    "peg": null
   },
+  "WAGI": {
+   "ticker": "WAGI",
+   "name": "WisdomTree AI Infrastructure Fund",
+   "family": "WisdomTree",
+   "exchange": "Cboe BZX",
+   "circle": "US sectors",
+   "circle_ar": "أمريكا — قطاعات",
+   "fee": 0.45,
+   "aum": 850680,
+   "close": "$32.86",
+   "close_value": 32.86,
+   "close_date": "2026-12-24",
+   "pct_change_1d": 0.61,
+   "pct_change_as_of": "2026-12-24",
+   "verdict": "Fair value",
+   "flag": "AI infrastructure · tiny AUM — illiquid",
+   "count": 61,
+   "holdings": [
+    [
+     "NVIDIA",
+     "NVDA",
+     7.98
+    ],
+    [
+     "Taiwan Semiconductor",
+     "TSM",
+     7.77
+    ],
+    [
+     "Broadcom",
+     "AVGO",
+     4.41
+    ],
+    [
+     "Arista Networks",
+     "ANET",
+     4.11
+    ],
+    [
+     "Vertiv",
+     "VRT",
+     3.8
+    ],
+    [
+     "Eaton",
+     "ETN",
+     3.04
+    ],
+    [
+     "Micron",
+     "MU",
+     2.77
+    ],
+    [
+     "ASML",
+     "ASML",
+     2.31
+    ],
+    [
+     "Coherent",
+     "COHR",
+     1.85
+    ]
+   ],
+   "nav_price": 32.628,
+   "premium_discount_pct": 0.0981,
+   "high_52w": 34.18,
+   "low_52w": 32.02,
+   "status": "WATCH · no funded slot · not lab-carded",
+   "next_catalyst": null,
+   "valuation_basis": "basket — ETF, no single P/E",
+   "pe_trailing": null,
+   "pe_forward": null,
+   "peg": null
+  },
   "WQTM": {
    "ticker": "WQTM",
    "name": "WisdomTree Quantum Computing Fund",
@@ -11261,6 +11682,30 @@
   "ITA": [
    85.53333,
    65.78667
+  ],
+  "BERK": [
+   20.7,
+   19.55
+  ],
+  "FIV": [
+   26.41,
+   24.54
+  ],
+  "FYEG": [
+   30.055,
+   29.24
+  ],
+  "JUSE": [
+   53.1016,
+   50.93
+  ],
+  "KGRD": [
+   26.51,
+   24.84
+  ],
+  "WAGI": [
+   34.18,
+   32.02
   ]
  },
  "premDisc": {
@@ -11398,7 +11843,13 @@
   "HULL": "+0.04%",
   "IYT": "+0.03%",
   "SMIZ": "-0.21%",
-  "ITA": "+0.05%"
+  "ITA": "+0.05%",
+  "BERK": "-0.10%",
+  "FIV": "-0.02%",
+  "FYEG": "-0.00%",
+  "JUSE": "-0.04%",
+  "KGRD": "-0.08%",
+  "WAGI": "+0.10%"
  },
  "verdict": {
   "AAXJ": "Fair value",
@@ -11535,7 +11986,13 @@
   "HULL": "Fair value",
   "IYT": "Fair value",
   "SMIZ": "Fair value",
-  "ITA": "Fair value"
+  "ITA": "Fair value",
+  "BERK": "Fair value",
+  "FIV": "Fair value",
+  "FYEG": "Fair value",
+  "JUSE": "Fair value",
+  "KGRD": "Fair value",
+  "WAGI": "Fair value"
  },
  "coMove": {
   "AAXJ": {
@@ -15144,6 +15601,30 @@
    "weak": true
   },
   "ITA": {
+   "co_movers": [],
+   "weak": true
+  },
+  "BERK": {
+   "co_movers": [],
+   "weak": true
+  },
+  "FIV": {
+   "co_movers": [],
+   "weak": true
+  },
+  "FYEG": {
+   "co_movers": [],
+   "weak": true
+  },
+  "JUSE": {
+   "co_movers": [],
+   "weak": true
+  },
+  "KGRD": {
+   "co_movers": [],
+   "weak": true
+  },
+  "WAGI": {
    "co_movers": [],
    "weak": true
   }
