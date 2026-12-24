@@ -36496,16 +36496,16 @@
     }
   },
   "nautilus": {
-    "status": "current - Thu Dec 24 pre-market (20 names; 0 setups, 20 FLAT; Christmas Eve early close 1:00 PM ET)",
-    "updated": "2026-12-24T09:19:15-05:00",
-    "health": "Thu Dec 24 pre-market: 20 names, 0 setups, all FLAT; brief says no trades today, books in cash; FLVRX price unverified (entry unset); half-day session. Manual only.",
+    "status": "current - Thu Dec 24 (20 names; 0 setups, 20 FLAT; mutual funds excluded, INTU replaces FLVRX; Christmas Eve early close 1:00 PM ET)",
+    "updated": "2026-12-24T15:31:28-05:00",
+    "health": "Thu Dec 24: 20 names, 0 setups, all FLAT and priced; mutual funds excluded, INTU replaces FLVRX. Manual only; nothing auto-executed.",
     "note": "Decision support. You place trades manually; nothing auto-executes.",
     "mode": "decision support - manual execution by Yasser; nothing auto-executed",
     "repo": "https://github.com/ysalem2404/nautilus-integration",
     "automation": "Weekdays 09:00 and 16:30 America/New_York",
-    "universe_summary": "20 names (cap 20). Pinned (from earlier scanner): TSLA, NVDA, PLTR, BTC, ETH (TSLA/NVDA/PLTR also Muse Dark Horse). Scanner (dashboard Wed Dec 23 movers/unusual volume): KBA, KOID, ARBE, KNTK, FLVRX, USAR, ALMU, PCG, EZA, KYCCF, LUMA, FAD (ARBE, USAR, KYCCF also Muse Dark Horse; DV excluded, taken private; IRDM excluded, halted/acquired by Rocket Lab). Muse Dark Horse Tier 1 fills: CHTR, AMTM, FLO. Entered vs Dec 23 (12): KBA, KOID, ARBE, KNTK, FLVRX, USAR, ALMU, PCG, EZA, KYCCF, LUMA, FAD. Left (12): IDHQ, BAESY, QTUM, EADSY, TSEM, ASML, COHR, SNSR, SMRF, WLDR, WGO, INTU. Names only in outside daily_*_key.json files were not added.",
+    "universe_summary": "20 names (cap 20). Pinned (from earlier scanner): TSLA, NVDA, PLTR, BTC, ETH (TSLA/NVDA/PLTR also Muse Dark Horse). Scanner (dashboard Wed Dec 23 movers/unusual volume): KBA, KOID, ARBE, KNTK, USAR, ALMU, PCG, EZA, KYCCF, LUMA, FAD (ARBE, USAR, KYCCF also Muse Dark Horse; DV excluded, taken private; IRDM excluded, halted/acquired by Rocket Lab; FLVRX excluded as a mutual fund). Muse Dark Horse Tier 1 fills: CHTR, AMTM, FLO, INTU (INTU added in place of FLVRX after Yasser excluded mutual funds on Dec 24). Entered vs Dec 23 (11): KBA, KOID, ARBE, KNTK, USAR, ALMU, PCG, EZA, KYCCF, LUMA, FAD. Left (11): IDHQ, BAESY, QTUM, EADSY, TSEM, ASML, COHR, SNSR, SMRF, WLDR, WGO. Names only in outside daily_*_key.json files were not added.",
     "universe_file": "signals/universe_2026-12-24.json",
-    "freshness": "Signals current as of Thu Dec 24 pre-market (equities Wed Dec 23 close, Yahoo + CNBC cross-checked: 17/17 exact within rounding; FLVRX Dec 23 NAV unverified - Yahoo bars end Dec 21 and no second source - so its entry is unset; crypto Coinbase spot live at 09:18 ET). Scanner picks from Wed Dec 23 dashboard (current; DV and IRDM excluded). Trader Expert dashboard sections dated Wed Dec 23 close (current); regime block dated Mon Dec 21 (-0.09, neutral). Morning brief built Thu Dec 24 08:43 AM ET (NO TRADES TODAY; Books A/B 100% cash, 0 orders; Fidelity holdings snapshot 16 trading days old, Dec 2). Muse lists: fish-tank as_of 2026-12-24 07:33 ET (newer than local 2026-12-23 17:02 ET copy; same universe either way).",
+    "freshness": "Signals current as of Thu Dec 24 (equities Wed Dec 23 close; the 17 equities carried from the morning were Yahoo + CNBC cross-checked, 17/17 exact; INTU Wed Dec 23 close 279.00 matched on Yahoo, Nasdaq.com and CNBC; crypto Coinbase spot live at 09:18 ET). Mutual funds (5-letter tickers ending in X, e.g. FLVRX) are excluded from the universe per Yasser, Dec 24; universe and daily files refreshed in nautilus-integration 459117d. Scanner picks from Wed Dec 23 dashboard (current; DV and IRDM excluded). Trader Expert dashboard sections dated Wed Dec 23 close (current); regime block dated Mon Dec 21 (-0.09, neutral). Morning brief built Thu Dec 24 08:43 AM ET (NO TRADES TODAY; Books A/B 100% cash, 0 orders; Fidelity holdings snapshot 16 trading days old, Dec 2). Muse lists: fish-tank as_of 2026-12-24 07:33 ET.",
     "signals": [
       {
         "symbol": "TSLA",
@@ -36746,30 +36746,30 @@
         "price_asof": "2026-12-23T16:00:00-05:00"
       },
       {
-        "symbol": "FLVRX",
+        "symbol": "INTU",
         "direction": "FLAT",
         "side": "FLAT",
         "conviction": 0.4,
         "confidence": 0.4,
-        "entry": null,
+        "entry": 279.0,
         "stop": null,
         "target": null,
         "size_pct": null,
         "size_hint": "small",
-        "invalidation": "No verified current price, so no levels set. Re-evaluate once a dated Dec 23 NAV is confirmed by two sources. No level is an order.",
-        "reason": "Scanner mover (daily fallback +1.49%, z=+2.4). Canadian mutual fund (Fidelity Dividend Plus Class Series F8, CAD) priced by NAV: Yahoo daily bars stop at Dec 21 (13.3641); Yahoo quote shows 13.5354 stamped Dec 24 08:32 ET with no dated Dec 22/23 bars, and no independent second source confirmed a Dec 23 NAV. Price not verified as current, so no entry published; FLAT.",
-        "signal_origin": "scanner",
+        "invalidation": "Constructive on a close above 283.46 (10-session high); bearish on a close below 264.46 (10-session low). No level is an order.",
+        "reason": "Wed Dec 23 close 279.00 (+0.35% 1d; 5d +3.38%), 20d 275.79 / 50d 308.26 / 200d 331.9. Dark Horse Tier 1 fill, added in place of FLVRX after mutual funds were excluded from the universe (Yasser, Dec 24). +0.35% Wed, just above 20d (275.79) while well below 50d (308.26) and 200d (331.9), inside 10-session range 264.46-283.46. No Trader Expert directional call; FLAT.",
+        "signal_origin": "dark_horse",
         "origins": [
-          "scanner"
+          "dark_horse"
         ],
-        "origin_label": "scanner",
-        "source": "nautilus-integration/signals/daily_2026-12-24.json; universe signals/universe_2026-12-24.json (pinned list + trading-dashboard scanner as of Wed Dec 23 + Muse AI Dark Horse from fish-tank as of 2026-12-24 07:33 ET, newer than local copy 2026-12-23 17:02 ET; same universe from either copy; DV and IRDM excluded); views from trading-dashboard Trader Expert sections dated Wed Dec 23 close (exported Wed Dec 23 4:57 PM ET; regime block neutral -0.09 dated Mon Dec 21, improved from risk-off -0.221 Dec 18; trend -0.50, VIX term +1.00); Thalassa morning brief / trading books (Thu Dec 24, built 08:43 AM ET): NO TRADES TODAY, Book A and Book B 100% cash/SGOV, 0 orders (data=OK | draft=OK); Christmas Eve early close 1:00 PM ET, thin holiday liquidity. Default FLAT; universe membership is not a setup.",
-        "timestamp": "2026-12-24T09:18:13-05:00",
+        "origin_label": "dark_horse",
+        "source": "nautilus-integration/signals/daily_2026-12-24.json; universe signals/universe_2026-12-24.json (pinned list + trading-dashboard scanner as of Wed Dec 23 + Muse AI Dark Horse from fish-tank as of 2026-12-24 07:33 ET, newer than local copy 2026-12-23 17:02 ET; same universe from either copy; DV and IRDM excluded; mutual funds such as FLVRX excluded per Yasser Dec 24); views from trading-dashboard Trader Expert sections dated Wed Dec 23 close (exported Wed Dec 23 4:57 PM ET; regime block neutral -0.09 dated Mon Dec 21, improved from risk-off -0.221 Dec 18; trend -0.50, VIX term +1.00); Thalassa morning brief / trading books (Thu Dec 24, built 08:43 AM ET): NO TRADES TODAY, Book A and Book B 100% cash/SGOV, 0 orders (data=OK | draft=OK); Christmas Eve early close 1:00 PM ET, thin holiday liquidity. Default FLAT; universe membership is not a setup.",
+        "timestamp": "2026-12-24T15:30:29-05:00",
         "status": "trade prep - not executed (manual decision)",
         "active": true,
-        "atr14": null,
-        "price_source": "Unverified: Yahoo daily bars for FLVRX (CAD mutual fund NAV) end 2026-12-21 (13.3641); Yahoo quote 13.5354 stamped 2026-12-24 08:32 ET has no dated Dec 22/23 bar; CNBC returned no quote; EODData latest row 22 Dec 13.36. Dec 23 NAV not confirmed by two sources, so no entry published.",
-        "price_asof": null
+        "atr14": 10.46,
+        "price_source": "Wed Dec 23 close: Yahoo Finance daily bars (279.0, fetched Dec 24 3:29 PM ET) cross-checked vs Nasdaq.com historical (12/23/2026 close $279.00) and CNBC previous_day_closing ($279.00), diff 0.00%; ATR14 (Wilder) from Yahoo daily bars (through 2026-12-23)",
+        "price_asof": "2026-12-23T16:00:00-05:00"
       },
       {
         "symbol": "USAR",
