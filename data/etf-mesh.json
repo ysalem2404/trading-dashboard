@@ -13,10 +13,10 @@
   "verdict_note": "Verdict is from NAV premium/discount (NAV vintage per fund, newest 2026-12-18): <= -0.5% Under value, within ±0.5% Fair value, >= +0.5% Over value. PE/PEG do not apply to a basket — verdict is NOT from PE/PEG.",
   "counts": {
    "circles": 14,
-   "funds": 141,
+   "funds": 144,
    "catalog": 61,
-   "us": 80,
-   "close_coverage": "141/141"
+   "us": 83,
+   "close_coverage": "144/144"
   },
   "format_notes": {
    "close": "display string, \"$\" + 2 decimals, e.g. \"$100.01\"",
@@ -291,7 +291,10 @@
     "ITA",
     "FYEG",
     "KGRD",
-    "WAGI"
+    "WAGI",
+    "PICK",
+    "REMX",
+    "REXC"
    ]
   },
   {
@@ -7728,6 +7731,61 @@
    "pe_forward": null,
    "peg": null
   },
+  "PICK": {
+   "ticker": "PICK",
+   "name": "iShares MSCI Global Metals & Mining Producers ETF",
+   "family": "iShares",
+   "exchange": "Cboe BZX",
+   "circle": "US sectors",
+   "circle_ar": "أمريكا — قطاعات",
+   "fee": 0.39,
+   "aum": 2003507840,
+   "close": "$49.72",
+   "close_value": 49.72,
+   "close_date": "2026-12-24",
+   "pct_change_1d": 0.2,
+   "pct_change_as_of": "2026-12-24",
+   "verdict": "Fair value",
+   "flag": "Global metals/mining ballast · rare-earth exposure negligible",
+   "count": 250,
+   "holdings": [
+    [
+     "BHP",
+     "BHP",
+     14.6
+    ],
+    [
+     "Rio Tinto",
+     "RIO",
+     6.3
+    ],
+    [
+     "Freeport-McMoRan",
+     "FCX",
+     5.6
+    ],
+    [
+     "Nucor",
+     "NUE",
+     4.6
+    ],
+    [
+     "Glencore",
+     null,
+     4.4
+    ]
+   ],
+   "nav_price": 49.60332,
+   "premium_discount_pct": 0.0336,
+   "high_52w": 69.02,
+   "low_52w": 45.86,
+   "status": "WATCH · no funded slot · not lab-carded",
+   "next_catalyst": null,
+   "valuation_basis": "basket — ETF, no single P/E",
+   "pe_trailing": null,
+   "pe_forward": null,
+   "peg": null
+  },
   "PPA": {
    "ticker": "PPA",
    "name": "Invesco Aerospace & Defense ETF",
@@ -7961,6 +8019,121 @@
    "premium_discount_pct": -0.2844,
    "high_52w": 170.0,
    "low_52w": 101.41,
+   "status": "WATCH · no funded slot · not lab-carded",
+   "next_catalyst": null,
+   "valuation_basis": "basket — ETF, no single P/E",
+   "pe_trailing": null,
+   "pe_forward": null,
+   "peg": null
+  },
+  "REMX": {
+   "ticker": "REMX",
+   "name": "VanEck Rare Earth and Strategic Metals ETF",
+   "family": "VanEck",
+   "exchange": "NYSE Arca",
+   "circle": "US sectors",
+   "circle_ar": "أمريكا — قطاعات",
+   "fee": 0.53,
+   "aum": 1208317056,
+   "close": "$47.28",
+   "close_value": 47.28,
+   "close_date": "2026-12-24",
+   "pct_change_1d": -0.59,
+   "pct_change_as_of": "2026-12-24",
+   "verdict": "Fair value",
+   "flag": "Rare earth/strategic metals · holds China ~29% · lithium dilution",
+   "count": 37,
+   "holdings": [
+    [
+     "Albemarle",
+     "ALB",
+     7.8
+    ],
+    [
+     "China Northern Rare Earth",
+     null,
+     7.4
+    ],
+    [
+     "Lynas Rare Earths",
+     null,
+     6.9
+    ],
+    [
+     "SQM",
+     "SQM",
+     6.7
+    ],
+    [
+     "MP Materials",
+     "MP",
+     6.0
+    ],
+    [
+     "Pilbara Minerals",
+     null,
+     5.7
+    ]
+   ],
+   "nav_price": 47.34,
+   "premium_discount_pct": 0.4647,
+   "high_52w": 111.55,
+   "low_52w": 41.43,
+   "status": "WATCH · no funded slot · not lab-carded",
+   "next_catalyst": null,
+   "valuation_basis": "basket — ETF, no single P/E",
+   "pe_trailing": null,
+   "pe_forward": null,
+   "peg": null
+  },
+  "REXC": {
+   "ticker": "REXC",
+   "name": "Sprott Rare Earths Ex-China ETF",
+   "family": "Sprott",
+   "exchange": "Nasdaq",
+   "circle": "US sectors",
+   "circle_ar": "أمريكا — قطاعات",
+   "fee": 0.65,
+   "aum": 67234352,
+   "close": "$12.97",
+   "close_value": 12.97,
+   "close_date": "2026-12-24",
+   "pct_change_1d": -0.38,
+   "pct_change_as_of": "2026-12-24",
+   "verdict": "Over value",
+   "flag": "Purest ex-China rare earth · small AUM — watch only",
+   "count": 42,
+   "holdings": [
+    [
+     "Lynas Rare Earths",
+     null,
+     21.0
+    ],
+    [
+     "MP Materials",
+     "MP",
+     20.0
+    ],
+    [
+     "Sunrise Energy Metals",
+     null,
+     6.3
+    ],
+    [
+     "USA Rare Earth",
+     "USAR",
+     5.1
+    ],
+    [
+     "Critical Metals",
+     "CRML",
+     2.9
+    ]
+   ],
+   "nav_price": 12.91,
+   "premium_discount_pct": 0.8521,
+   "high_52w": 25.39,
+   "low_52w": 10.33,
    "status": "WATCH · no funded slot · not lab-carded",
    "next_catalyst": null,
    "valuation_basis": "basket — ETF, no single P/E",
@@ -11706,6 +11879,18 @@
   "WAGI": [
    34.18,
    32.02
+  ],
+  "PICK": [
+   69.02,
+   45.86
+  ],
+  "REMX": [
+   111.55,
+   41.43
+  ],
+  "REXC": [
+   25.39,
+   10.33
   ]
  },
  "premDisc": {
@@ -11849,7 +12034,10 @@
   "FYEG": "-0.00%",
   "JUSE": "-0.04%",
   "KGRD": "-0.08%",
-  "WAGI": "+0.10%"
+  "WAGI": "+0.10%",
+  "PICK": "+0.03%",
+  "REMX": "+0.46%",
+  "REXC": "+0.85%"
  },
  "verdict": {
   "AAXJ": "Fair value",
@@ -11992,7 +12180,10 @@
   "FYEG": "Fair value",
   "JUSE": "Fair value",
   "KGRD": "Fair value",
-  "WAGI": "Fair value"
+  "WAGI": "Fair value",
+  "PICK": "Fair value",
+  "REMX": "Fair value",
+  "REXC": "Over value"
  },
  "coMove": {
   "AAXJ": {
@@ -15625,6 +15816,18 @@
    "weak": true
   },
   "WAGI": {
+   "co_movers": [],
+   "weak": true
+  },
+  "PICK": {
+   "co_movers": [],
+   "weak": true
+  },
+  "REMX": {
+   "co_movers": [],
+   "weak": true
+  },
+  "REXC": {
    "co_movers": [],
    "weak": true
   }
