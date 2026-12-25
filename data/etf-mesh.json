@@ -13,10 +13,10 @@
   "verdict_note": "Verdict is from NAV premium/discount (NAV vintage per fund, newest 2026-12-18): <= -0.5% Under value, within ±0.5% Fair value, >= +0.5% Over value. PE/PEG do not apply to a basket — verdict is NOT from PE/PEG.",
   "counts": {
    "circles": 14,
-   "funds": 144,
+   "funds": 146,
    "catalog": 61,
-   "us": 83,
-   "close_coverage": "144/144"
+   "us": 85,
+   "close_coverage": "146/146"
   },
   "format_notes": {
    "close": "display string, \"$\" + 2 decimals, e.g. \"$100.01\"",
@@ -294,7 +294,9 @@
     "WAGI",
     "PICK",
     "REMX",
-    "REXC"
+    "REXC",
+    "BOTZ",
+    "DTCR"
    ]
   },
   {
@@ -1172,6 +1174,66 @@
    "premium_discount_pct": -0.1005,
    "high_52w": 20.7,
    "low_52w": 19.55,
+   "status": "WATCH · no funded slot · not lab-carded",
+   "next_catalyst": null,
+   "valuation_basis": "basket — ETF, no single P/E",
+   "pe_trailing": null,
+   "pe_forward": null,
+   "peg": null
+  },
+  "BOTZ": {
+   "ticker": "BOTZ",
+   "name": "Global X Robotics & Artificial Intelligence ETF",
+   "family": "Global X",
+   "exchange": "Nasdaq",
+   "circle": "US sectors",
+   "circle_ar": "أمريكا — قطاعات",
+   "fee": 0.68,
+   "aum": 2850000000,
+   "close": "$31.89",
+   "close_value": 31.89,
+   "close_date": "2026-12-24",
+   "pct_change_1d": 1.82,
+   "pct_change_as_of": "2026-12-24",
+   "verdict": "Fair value",
+   "flag": "Robotics/AI global · industrials-led · ISRG/Keyence/Fanuc top · NVDA ~6%",
+   "count": 81,
+   "holdings": [
+    [
+     "Intuitive Surgical",
+     "ISRG",
+     10.4
+    ],
+    [
+     "Keyence",
+     null,
+     8.7
+    ],
+    [
+     "Fanuc",
+     null,
+     8.5
+    ],
+    [
+     "ABB",
+     null,
+     7.6
+    ],
+    [
+     "NVIDIA",
+     "NVDA",
+     6.1
+    ],
+    [
+     "SMC",
+     null,
+     4.6
+    ]
+   ],
+   "nav_price": 31.74,
+   "premium_discount_pct": 0.4726,
+   "high_52w": 41.71,
+   "low_52w": 27.205,
    "status": "WATCH · no funded slot · not lab-carded",
    "next_catalyst": null,
    "valuation_basis": "basket — ETF, no single P/E",
@@ -2551,6 +2613,66 @@
    "premium_discount_pct": -0.6964,
    "high_52w": 30.12,
    "low_52w": 11.837,
+   "status": "WATCH · no funded slot · not lab-carded",
+   "next_catalyst": null,
+   "valuation_basis": "basket — ETF, no single P/E",
+   "pe_trailing": null,
+   "pe_forward": null,
+   "peg": null
+  },
+  "DTCR": {
+   "ticker": "DTCR",
+   "name": "Global X Data Center & Digital Infrastructure ETF",
+   "family": "Global X",
+   "exchange": "Nasdaq",
+   "circle": "US sectors",
+   "circle_ar": "أمريكا — قطاعات",
+   "fee": 0.5,
+   "aum": 1610000000,
+   "close": "$25.27",
+   "close_value": 25.27,
+   "close_date": "2026-12-24",
+   "pct_change_1d": 0.6,
+   "pct_change_as_of": "2026-12-24",
+   "verdict": "Fair value",
+   "flag": "Data-center REITs/towers · concentrated 25 holdings · AMT/EQIX/DLR top",
+   "count": 25,
+   "holdings": [
+    [
+     "American Tower",
+     "AMT",
+     15.9
+    ],
+    [
+     "Equinix",
+     "EQIX",
+     13.9
+    ],
+    [
+     "Digital Realty",
+     "DLR",
+     13.5
+    ],
+    [
+     "Crown Castle",
+     "CCI",
+     11.6
+    ],
+    [
+     "SBA Communications",
+     "SBAC",
+     5.2
+    ],
+    [
+     "Keppel DC REIT",
+     null,
+     4.8
+    ]
+   ],
+   "nav_price": 25.29,
+   "premium_discount_pct": -0.0791,
+   "high_52w": 32.79,
+   "low_52w": 20.94,
    "status": "WATCH · no funded slot · not lab-carded",
    "next_catalyst": null,
    "valuation_basis": "basket — ETF, no single P/E",
@@ -11891,6 +12013,14 @@
   "REXC": [
    25.39,
    10.33
+  ],
+  "BOTZ": [
+   41.71,
+   27.205
+  ],
+  "DTCR": [
+   32.79,
+   20.94
   ]
  },
  "premDisc": {
@@ -12037,7 +12167,9 @@
   "WAGI": "+0.10%",
   "PICK": "+0.03%",
   "REMX": "+0.46%",
-  "REXC": "+0.85%"
+  "REXC": "+0.85%",
+  "BOTZ": "+0.47%",
+  "DTCR": "-0.08%"
  },
  "verdict": {
   "AAXJ": "Fair value",
@@ -12183,7 +12315,9 @@
   "WAGI": "Fair value",
   "PICK": "Fair value",
   "REMX": "Fair value",
-  "REXC": "Over value"
+  "REXC": "Over value",
+  "BOTZ": "Fair value",
+  "DTCR": "Fair value"
  },
  "coMove": {
   "AAXJ": {
@@ -15828,6 +15962,14 @@
    "weak": true
   },
   "REXC": {
+   "co_movers": [],
+   "weak": true
+  },
+  "BOTZ": {
+   "co_movers": [],
+   "weak": true
+  },
+  "DTCR": {
    "co_movers": [],
    "weak": true
   }
