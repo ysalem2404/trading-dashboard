@@ -13,10 +13,10 @@
   "verdict_note": "Verdict is from NAV premium/discount (NAV vintage per fund, newest 2026-12-18): <= -0.5% Under value, within ±0.5% Fair value, >= +0.5% Over value. PE/PEG do not apply to a basket — verdict is NOT from PE/PEG.",
   "counts": {
    "circles": 14,
-   "funds": 146,
+   "funds": 147,
    "catalog": 61,
-   "us": 85,
-   "close_coverage": "146/146"
+   "us": 86,
+   "close_coverage": "147/147"
   },
   "format_notes": {
    "close": "display string, \"$\" + 2 decimals, e.g. \"$100.01\"",
@@ -309,7 +309,8 @@
    "funds": [
     "SCHD",
     "VYM",
-    "FDVV"
+    "FDVV",
+    "FYEE"
    ]
   }
  ],
@@ -5758,6 +5759,66 @@
    "premium_discount_pct": -0.0353,
    "high_52w": 41.17,
    "low_52w": 30.45,
+   "status": "WATCH · no funded slot · not lab-carded",
+   "next_catalyst": null,
+   "valuation_basis": "basket — ETF, no single P/E",
+   "pe_trailing": null,
+   "pe_forward": null,
+   "peg": null
+  },
+  "FYEE": {
+   "ticker": "FYEE",
+   "name": "Fidelity Yield Enhanced Equity ETF",
+   "family": "Fidelity Investments",
+   "exchange": "Cboe BZX",
+   "circle": "US dividends",
+   "circle_ar": "أمريكا — توزيعات",
+   "fee": 0.28,
+   "aum": 365185088,
+   "close": "$28.63",
+   "close_value": 28.63,
+   "close_date": "2026-12-24",
+   "pct_change_1d": 0.6,
+   "pct_change_as_of": "2026-12-24",
+   "verdict": "Fair value",
+   "flag": "Option-income large-cap · sells calls, ~9.5% trailing distributions · caps upside",
+   "count": 190,
+   "holdings": [
+    [
+     "Apple Inc",
+     "AAPL",
+     8.28
+    ],
+    [
+     "NVIDIA Corp",
+     "NVDA",
+     5.66
+    ],
+    [
+     "Microsoft Corp",
+     "MSFT",
+     5.32
+    ],
+    [
+     "Amazon.com Inc",
+     "AMZN",
+     4.25
+    ],
+    [
+     "Broadcom Inc",
+     "AVGO",
+     2.48
+    ],
+    [
+     "Meta Platforms Inc Class A",
+     "META",
+     2.43
+    ]
+   ],
+   "nav_price": 28.6194,
+   "premium_discount_pct": 0.037,
+   "high_52w": 30.52,
+   "low_52w": 26.29,
    "status": "WATCH · no funded slot · not lab-carded",
    "next_catalyst": null,
    "valuation_basis": "basket — ETF, no single P/E",
@@ -12021,6 +12082,10 @@
   "DTCR": [
    32.79,
    20.94
+  ],
+  "FYEE": [
+   30.52,
+   26.29
   ]
  },
  "premDisc": {
@@ -12169,7 +12234,8 @@
   "REMX": "+0.46%",
   "REXC": "+0.85%",
   "BOTZ": "+0.47%",
-  "DTCR": "-0.08%"
+  "DTCR": "-0.08%",
+  "FYEE": "+0.04%"
  },
  "verdict": {
   "AAXJ": "Fair value",
@@ -12317,7 +12383,8 @@
   "REMX": "Fair value",
   "REXC": "Over value",
   "BOTZ": "Fair value",
-  "DTCR": "Fair value"
+  "DTCR": "Fair value",
+  "FYEE": "Fair value"
  },
  "coMove": {
   "AAXJ": {
@@ -15970,6 +16037,10 @@
    "weak": true
   },
   "DTCR": {
+   "co_movers": [],
+   "weak": true
+  },
+  "FYEE": {
    "co_movers": [],
    "weak": true
   }
