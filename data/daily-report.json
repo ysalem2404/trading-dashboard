@@ -2,13 +2,13 @@
  "schema_version": 1,
  "page": "daily-report",
  "generated_by": "morning-brief.build_daily_brief",
- "date": "2026-12-24",
- "generated_at": "2026-12-24T08:43:45-05:00",
- "built": "2026-12-24 08:43 AM ET",
- "title": "Daily Report · Thu Dec 24, 2026",
- "eyebrow": "Morning Brief · Thursday, December 24, 2026",
- "headline": "No trades today. UTMA: US-China's 6-month trade truce lifted NVDA +4.4% (with NYT citing SpaceX as a potential top buyer) and INTC +2.0% on Wed 12/23, yet NVDA -14.7% (21 sessions) still triggers a >10% drawdown flag (NVDA +14.2% (5 sessions) / -14.7% (21 sessions), INTC +8.1% (5 sessions) / -2.8% (21 sessions), FCX +7.1% (5 sessions) / +3.7% (21 sessions) to Wed 12/23 close), keeping ~77 year-end tax-loss harvesting and staged SCHD/XLV buys in focus.",
- "subheadline": "US-China's 6-month trade truce lifted analog semis MPWR (+2.2%) and NXPI (+1.8%) to 5★ alongside REGN, V, MA, OKE and KNTK (DIS trims 5→4★ on RSI 68.1) while quantum/spec names (RGTI, SATL, LAES) sold off 6-9%; cut 79 weak or duplicate names.",
+ "date": "2026-12-25",
+ "generated_at": "2026-12-25T08:41:41-05:00",
+ "built": "2026-12-25 08:41 AM ET",
+ "title": "Daily Report · Fri Dec 25, 2026",
+ "eyebrow": "Morning Brief · Friday, December 25, 2026",
+ "headline": "Markets closed (Christmas). UTMA: S&P 500 (+0.71% to 7,430.93) reclaimed its 200d on Christmas Eve as NVDA +3.0% (5 sessions) / -8.7% (21 sessions) to Thu 12/24 close cleared its >10% 21-session drawdown flag, while INTC -2.6% (5 sessions) / +4.1% (21 sessions) and FCX +1.4% (5 sessions) / +7.2% (21 sessions) remain deep below 200d with only 4 sessions left (Mon 12/28–Thu 12/31) for ~78 year-end tax-loss harvesting and staged SCHD/XLV buys.",
+ "subheadline": "Christmas Eve's broad rally lifted ABT (+1.2%) and defense-ordnance play NPK (+0.5%) to 5★ (now 9 total) and propelled WMT 2→4★ after reclaiming its 20d/50d MAs, while RKLB (-1.7%) and GLW (-1.8%) lost their 20d MAs; cut 76 weak or duplicate names.",
  "kpis": [
   {
    "label": "UTMA",
@@ -24,8 +24,8 @@
   },
   {
    "label": "Black Horse",
-   "value": "21 × 4★",
-   "sub": "7 5★ · 201 names",
+   "value": "25 × 4★",
+   "sub": "9 5★ · 201 names",
    "tone": null
   },
   {
@@ -36,7 +36,7 @@
   },
   {
    "label": "Data freshness",
-   "value": "16 days",
+   "value": "17 days",
    "sub": "Fidelity read 2026-12-02",
    "tone": "amber"
   }
@@ -79,9 +79,9 @@
    "number": 2,
    "title": "UTMA",
    "badges": [],
-   "summary": "US-China's 6-month trade truce lifted NVDA +4.4% (with NYT citing SpaceX as a potential top buyer) and INTC +2.0% on Wed 12/23, yet NVDA -14.7% (21 sessions) still triggers a >10% drawdown flag (NVDA +14.2% (5 sessions) / -14.7% (21 sessions), INTC +8.1% (5 sessions) / -2.8% (21 sessions), FCX +7.1% (5 sessions) / +3.7% (21 sessions) to Wed 12/23 close), keeping ~77 year-end tax-loss harvesting and staged SCHD/XLV buys in focus.",
+   "summary": "S&P 500 (+0.71% to 7,430.93) reclaimed its 200d on Christmas Eve as NVDA +3.0% (5 sessions) / -8.7% (21 sessions) to Thu 12/24 close cleared its >10% 21-session drawdown flag, while INTC -2.6% (5 sessions) / +4.1% (21 sessions) and FCX +1.4% (5 sessions) / +7.2% (21 sessions) remain deep below 200d with only 4 sessions left (Mon 12/28–Thu 12/31) for ~78 year-end tax-loss harvesting and staged SCHD/XLV buys.",
    "bullets": [
-    "Actions: NVDA +14.2% (5 sessions) / -14.7% (21 sessions), INTC +8.1% (5 sessions) / -2.8% (21 sessions), FCX +7.1% (5 sessions) / +3.7% (21 sessions) to Wed 12/23 close: all well below 200d (NVDA also >10% 21D drawdown); tax-loss harvest before Dec 31, park in SGOV (100.33, no rebuy 31 days); SOXX (143.13) & COPX (61.19) swaps skipped (both well below 200d). LMT +7.3% (5 sessions) / +8.6% (21 sessions) to Wed 12/23 close: hold. FSKAX/FTIHX below 200d: hold (core). FXNAX: hold. Market triggers: none hit (10-yr 5.03% vs 5.35%, no 50 bp hike, Brent ~87.8 / WTI ~80.7 with no Hormuz deal, gold ~3,654 vs 3,400)."
+    "Actions: NVDA +3.0% (5 sessions) / -8.7% (21 sessions), INTC -2.6% (5 sessions) / +4.1% (21 sessions), FCX +1.4% (5 sessions) / +7.2% (21 sessions) to Thu 12/24 close: all deep below 200d; tax-loss harvest in the final 4 sessions before Dec 31 and park in SGOV (100.37, no rebuy 31 days); SOXX (141.76, -13.2% vs 200d) & COPX (61.24, -22.6% vs 200d) swaps still deferred. LMT +7.2% (5 sessions) / +6.5% (21 sessions) to Thu 12/24 close: hold (Pentagon confirmed China Xian-33 orbital missile test = defense/space tailwind). FSKAX/FTIHX below 200d: hold (core). FXNAX: hold. Market triggers: none hit (10-yr 5.03% vs 5.35%, no 50 bp hike, Brent 90.80 / WTI 80.93 with Hormuz mine strikes & no deal, gold 3,647 vs 3,400)."
    ],
    "tables": [
     {
@@ -95,7 +95,7 @@
       },
       {
        "key": "close",
-       "label": "Close 12/23",
+       "label": "Close 12/24",
        "align": "right"
       },
       {
@@ -127,17 +127,17 @@
      "rows": [
       [
        "NVDA",
-       "140.81",
+       "141.83",
        {
-        "text": "+14.2%",
+        "text": "+3.0%",
         "tone": "pos"
        },
        {
-        "text": "−14.7%",
+        "text": "−8.7%",
         "tone": "neg"
        },
-       "below (198.29)",
-       "7.1%",
+       "below (198.07)",
+       "6.3%",
        {
         "text": "Tax-loss",
         "tone": "red"
@@ -145,17 +145,17 @@
       ],
       [
        "INTC",
-       "58.00",
+       "57.07",
        {
-        "text": "+8.1%",
-        "tone": "pos"
-       },
-       {
-        "text": "−2.8%",
+        "text": "−2.6%",
         "tone": "neg"
        },
-       "below (88.76)",
-       "3.3%",
+       {
+        "text": "+4.1%",
+        "tone": "pos"
+       },
+       "below (88.81)",
+       "2.9%",
        {
         "text": "Tax-loss",
         "tone": "red"
@@ -163,17 +163,17 @@
       ],
       [
        "FCX",
-       "51.53",
+       "51.18",
        {
-        "text": "+7.1%",
+        "text": "+1.4%",
         "tone": "pos"
        },
        {
-        "text": "+3.7%",
+        "text": "+7.2%",
         "tone": "pos"
        },
-       "below (63.50)",
-       "3.1%",
+       "below (63.45)",
+       "2.7%",
        {
         "text": "Tax-loss",
         "tone": "red"
@@ -181,17 +181,17 @@
       ],
       [
        "LMT",
-       "620.56",
+       "624.79",
        {
-        "text": "+7.3%",
+        "text": "+7.2%",
         "tone": "pos"
        },
        {
-        "text": "+8.6%",
+        "text": "+6.5%",
         "tone": "pos"
        },
-       "above (562.73)",
-       "12.1%",
+       "above (562.61)",
+       "10.7%",
        {
         "text": "Hold",
         "tone": "green"
@@ -199,17 +199,17 @@
       ],
       [
        "FTIHX",
-       "17.97",
+       "18.05",
        {
-        "text": "+3.4%",
+        "text": "+1.8%",
         "tone": "pos"
        },
        {
-        "text": "−0.4%",
-        "tone": "neg"
+        "text": "+0.3%",
+        "tone": "pos"
        },
        "below (19.18)",
-       "17.8%",
+       "15.8%",
        {
         "text": "Watch",
         "tone": "amber"
@@ -217,17 +217,17 @@
       ],
       [
        "FSKAX",
-       "201.64",
+       "203.05",
        {
-        "text": "+4.6%",
+        "text": "+2.1%",
         "tone": "pos"
        },
        {
-        "text": "+1.2%",
+        "text": "+2.4%",
         "tone": "pos"
        },
-       "below (203.31)",
-       "44.8%",
+       "below (203.40)",
+       "39.8%",
        {
         "text": "Watch",
         "tone": "amber"
@@ -237,7 +237,7 @@
        "FXNAX",
        "10.10",
        {
-        "text": "−0.6%",
+        "text": "−0.1%",
         "tone": "neg"
        },
        {
@@ -245,7 +245,7 @@
         "tone": "neg"
        },
        "below (10.29)",
-       "11.9%",
+       "10.5%",
        {
         "text": "Hold",
         "tone": "green"
@@ -254,7 +254,7 @@
      ]
     }
    ],
-   "risks": "Jan +25 bp Fed-hike odds after 3.4% core PCE; Beijing retaliation risk over House AI-chip export bill & Taiwan chip cyberattacks (FLTW -1.5% Wed, -7.3% 21D); 10-yr above 5.0%; Hormuz tanker mines despite oil pullback; thin holiday liquidity. 1-4 week outlook: Santa-rally bounce testing S&P 200d, but 5% yields favor defensives (XLV, SCHD, LMT) and SGOV over semis; confidence medium-low.",
+   "risks": "Jan +25 bp Fed-hike odds after 3.4% Nov core PCE; 10-yr stuck above 5.0%; Iran claiming more Hormuz mine strikes; China orbital-weapons escalation & Taiwan risk (FLTW -7.3% 5D); thin year-end liquidity. 1-4 week outlook: Santa-rally break above S&P 200d helps near-term tone, but 5% yields favor defensives (XLV, SCHD, LMT) and SGOV over semis; confidence medium-low.",
    "charts": [
     {
      "light": "data/daily-report/utma-performance-allocation.svg",
@@ -269,13 +269,17 @@
    "title": "Black Horse & watchlist screening",
    "badges": [
     {
-     "text": "7 × 5★",
+     "text": "9 × 5★",
      "tone": "green"
+    },
+    {
+     "text": "NPK in zone",
+     "tone": "teal"
     }
    ],
-   "summary": "US-China's 6-month trade truce lifted analog semis MPWR (+2.2%) and NXPI (+1.8%) to 5★ alongside REGN, V, MA, OKE and KNTK (DIS trims 5→4★ on RSI 68.1) while quantum/spec names (RGTI, SATL, LAES) sold off 6-9%; cut 79 weak or duplicate names.",
+   "summary": "Christmas Eve's broad rally lifted ABT (+1.2%) and defense-ordnance play NPK (+0.5%) to 5★ (now 9 total) and propelled WMT 2→4★ after reclaiming its 20d/50d MAs, while RKLB (-1.7%) and GLW (-1.8%) lost their 20d MAs; cut 76 weak or duplicate names.",
    "bullets": [
-    "Proposed list changes: ADD ARGX, QLYS, MSI, RBRK, OKTA (all Muse); REMOVE tier 1 = 79 names (all 77 0-1★ + core duplicates VOX, XLC) → 127; optional tier 2 (2★ trim) → ~50. Yasser makes Fidelity edits himself and tells the chat."
+    "Proposed list changes: ADD ARGX, QLYS, MSI, GE, OKTA (all 5★ Muse-only); REMOVE tier 1 = all 0-1★ names (74) + core-duplicate ETFs VOX & XLC = 76 names → 130 (optional tier 2: trim 2★/core dups SPY, RSP, VTV, COWZ, VFLO, SPMO toward 50-name cap)."
    ],
    "tables": [
     {
@@ -308,60 +312,60 @@
        "ANT",
        "Dark Horse",
        "3★",
-       "Anthropic (Nasdaq IPO Nov 19, 2026; LOW confidence <30d history); entry 120-135"
+       "157.05 (1D +2.71%, 5D +14.22%); Anthropic IPO Nov 19 2026 — low confidence until more chart history"
       ],
       [
        "BUG",
        "Muse list",
        "4★",
-       "60.64 above all MAs (20d 55.08, 50d 50.09, 200d 39.47); RSI 68.3; entry 50-59"
+       "61.36 above all MAs (20d 55.77, 50d 50.39, 200d 39.65); RSI 69.5; entry 50.4-55.8"
       ],
       [
        "CIBR",
        "Muse list",
        "4★",
-       "118.21 above all MAs (20d 108.15, 50d 102.44, 200d 89.65); RSI 68.4; entry 102-115"
+       "119.2 above all MAs (20d 109.36, 50d 102.75, 200d 89.91); RSI 69.5; entry 103-109"
       ],
       [
        "PPA",
        "Muse list",
        "4★",
-       "167.28 above all MAs (20d 161.33, 50d 158.19, 200d 167.15); RSI 61.6; entry 158-162"
+       "168.16 above all MAs (20d 162.09, 50d 158.49, 200d 167.1); RSI 62.8; entry 158-162"
       ],
       [
        "ARGX",
        "Proposed add",
        "new",
-       "all Muse"
+       "all 5★ Muse-only"
       ],
       [
        "QLYS",
        "Proposed add",
        "new",
-       "all Muse"
+       "all 5★ Muse-only"
       ],
       [
        "MSI",
        "Proposed add",
        "new",
-       "all Muse"
+       "all 5★ Muse-only"
       ],
       [
-       "RBRK",
+       "GE",
        "Proposed add",
        "new",
-       "all Muse"
+       "all 5★ Muse-only"
       ],
       [
        "OKTA",
        "Proposed add",
        "new",
-       "all Muse"
+       "all 5★ Muse-only"
       ]
      ]
     }
    ],
-   "risks": null,
+   "risks": "5.03% 10-yr yield & Jan +25 bp Fed-hike odds cap high-multiple tech; China Xian-33 orbital test & Taiwan cyber risk; Hormuz mine strikes; thin year-end holiday liquidity; ANT low confidence (Nov 19 IPO).",
    "charts": [
     {
      "light": "data/daily-report/black-horse-ratings-entries.svg",
@@ -372,7 +376,7 @@
   }
  ],
  "footer": {
-  "sources": "Data as of Fidelity read 2026-12-02. Sources: Yahoo Finance closes, FRED, CME FedWatch, paper-trading report, Black Horse ratings 2026-12-24, Muse lists (fish-tank).",
+  "sources": "Data as of Fidelity read 2026-12-02. Sources: Yahoo Finance closes, FRED, CME FedWatch, paper-trading report, Black Horse ratings 2026-12-25, Muse lists (fish-tank).",
   "privacy": "UTMA dollar amounts are omitted on this page (the dashboard repo is public); weights and returns only.",
   "disclaimer": "Research/ops only. Not financial advice. No trades placed; nothing changed in Fidelity or SoFi."
  },
@@ -380,9 +384,11 @@
   "orders": 0,
   "fomc": "2027-01-27",
   "holdings_read": "2026-12-02",
-  "fresh_trading_days": 16,
+  "fresh_trading_days": 17,
   "tripped_triggers": [],
-  "in_zone": [],
+  "in_zone": [
+   "NPK"
+  ],
   "n_ratings": 201,
   "charts_base": "data/daily-report/",
   "chart_stems": [
