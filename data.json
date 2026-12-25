@@ -36564,9 +36564,9 @@
     }
   },
   "nautilus": {
-    "status": "current - Fri Dec 25 morning, Christmas Day, US equities closed (20 names; 0 setups, 20 FLAT; pytest 65 passed; mutual funds excluded, VDIGX dropped)",
-    "updated": "2026-12-25T09:21:50-05:00",
-    "health": "Fri Dec 25 (Christmas Day): US equity markets closed, next session Mon Dec 28; 20 names, 0 setups, all FLAT. Trader Expert brief published today (no trades); dashboard scanner movers/unusual dated Wed Dec 23, one session behind the Thu Dec 24 close; regime block dated Wed Dec 23. Crypto priced live on Coinbase. Manual only; nothing auto-executed.",
+    "status": "current - Fri Dec 25 post-close, Christmas Day (US equities closed; 20 names, 0 setups, all FLAT; pytest 66 passed; crypto BTC/ETH intraday high breaches pulled back inside range)",
+    "updated": "2026-12-25T16:32:00-05:00",
+    "health": "Fri Dec 25 post-close (Christmas Day): US equities closed (next session Mon Dec 28); 20 names, 0 setups, all FLAT. pytest 66 passed; SIM backtest HOLD on all 20 universe + LMT/AAPL (0 orders). Crypto BTC/ETH breached 10-session highs intraday (UTC Dec 25) and pulled back below. Manual only; nothing auto-executed.",
     "note": "Decision support. You place trades manually; nothing auto-executes.",
     "mode": "decision support - manual execution by Yasser; nothing auto-executed",
     "repo": "https://github.com/ysalem2404/nautilus-integration",
@@ -37104,11 +37104,11 @@
       }
     ],
     "post_close": {
-      "as_of": "2026-12-24T16:37:00-05:00",
-      "session": "Thu Dec 24 post-close check (Christmas Eve early close 1:00 PM ET)",
-      "freshness": "signals/daily_2026-12-24.json present (morning cycle 09:18 ET, refreshed 15:30 ET in 459117d to exclude mutual funds: FLVRX replaced by INTU; 20 names, all FLAT). Today's rows graded against Thu Dec 24 1:00 PM ET close.",
-      "setups": "No directional setups today: all 20 rows FLAT with no stop or target, so none could be hit. Constructive closes above morning 10-session high (Yahoo & CNBC exact): INTU 284.41 (+1.9%) > 283.46, PCG 15.01 (+1.5%) > 14.98. Intraday-only high breaches (closed back below): KNTK (H 59.49 > 59.23, C 59.14), FAD (H 177.42 > 177.07, C 177.00), KYCCF (CNBC OTCPK H 98.93 > 98.31, last 97.62; Yahoo thin 100 sh at 97.50). Intraday-only low breach (closed back above): ARBE (L 0.2152 < 0.228, C 0.2336, -7.6%). No bearish closes below any stated low across the 18 equity universe names or LMT (624.79, +0.7%) / AAPL (345.67, +0.9%). Notable inside-range moves: USAR +4.7%, FLO +4.2%, CHTR +3.0%, KOID +2.8%, LUMA -1.1%. Crypto (Coinbase ~16:36 ET, UTC day open): BTC ~48,409 (-0.2%; intraday H 49,841 Yahoo / 49,926 CNBC > 49,500) and ETH ~1,544 (-1.6%; intraday H 1,599 Yahoo / 1,601 CNBC > 1,588.60), both back inside stated ranges.",
-      "validation": "pytest 64 passed (0.09s; up from 58 on Dec 23 after mutual fund exclusion tests in 459117d). Backtest on SIM venue: HOLD on all 200 synthetic ticks for all 20 universe names plus LMT/AAPL from the outside key file (09:25 ET); 0 orders, 0 fills. Unlisted MSFT and now-excluded FLVRX still reach demo BUY path (1 simulated fill each, 7.0 qty @ 150.05). Known gaps unchanged: runner min_confidence 0.4 vs config/strategy default 0.5; daily-loss limit and kill switch not yet implemented; synthetic quotes only.",
+      "as_of": "2026-12-25T16:32:00-05:00",
+      "session": "Fri Dec 25 post-close check (Christmas Day; US equities closed, crypto 24/7)",
+      "freshness": "signals/daily_2026-12-25.json present (morning cycle 09:21 ET, 41eeff5; 20 names, 0 setups, all FLAT; mutual fund VDIGX excluded) plus outside key supplement signals/daily_2026-12-25_key.json (09:35 ET, 6a7799b; LMT/AAPL/NVDA/TSLA/PLTR, all FLAT). US equities confirmed closed (SPY/TSLA/NVDA/PLTR/LMT/AAPL last bar 2026-12-24 1:00 PM ET); only 24/7 crypto checked live.",
+      "setups": "No directional setups today: all 20 rows FLAT with no stop or target, so none could be hit. US equities closed for Christmas Day (next session Mon Dec 28). Crypto (24/7, ~16:32 ET; UTC Dec 25 bar still open): BTC intraday-only high breach above stated 10-session high 49,926.29 (Yahoo UTC H 50,582.84 / Kraken 24h H 50,937.20), pulled back below \u2014 Coinbase 49,719.60 (-0.13% vs morning 49,784.75, +1.08% vs Dec 24 UTC close 49,187.50), Kraken 49,693.90, Yahoo 49,699.20; ETH intraday-only high breach above stated 10-session high 1,602.44 (Yahoo UTC H 1,621.78 / Kraken 24h H 1,625.42), pulled back below \u2014 Coinbase 1,583.71 (-0.41% vs morning 1,590.29, +1.52% vs Dec 24 UTC close 1,560.00), Kraken 1,583.18, Yahoo 1,582.88.",
+      "validation": "pytest 66 passed in 0.12s (up from 65 this morning after daily_2026-12-25_key.json joined the parametrized signal-load test). SIM backtest (200 synthetic ticks): HOLD on all 20 universe names plus LMT/AAPL from the key supplement; 0 orders, 0 positions, 0 errors. Controls MSFT (unlisted), VDIGX (excluded mutual fund dropped today), and FLVRX (excluded mutual fund dropped Dec 24) still reach demo BUY path (1 simulated fill each, 7.0 qty @ 150.05). Config/risk parity unchanged: runner min_confidence 0.4 vs config/strategy default 0.5; max_position_value (50,000) enforced in example_strategy.py; daily-loss limit and kill switch not yet implemented; synthetic quotes only.",
       "execution": "Decision support only; nothing auto-executed."
     }
   }
