@@ -357,10 +357,12 @@
         { en: "South Korea", ar: "كوريا الجنوبية", lat: 36.5, lng: 127.9, models: [
           ["Clova X", "Naver"], ["HyperCLOVA X", "Naver"] ] },
         { en: "Japan", ar: "اليابان", lat: 36.2, lng: 138.3, models: [
-          ["Sakana AI", "Sakana AI"], ["Elyza", "Elyza"] ] },
+          ["Sakana AI", "Sakana AI"], ["Elyza", "Elyza"],
+          ["Noetra-110B", "Noetra"], ["Noetra-226B-A20B", "Noetra"] ] },
         { en: "India", ar: "الهند", lat: 21.1, lng: 78.9, models: [
           ["Krutrim", "Krutrim"], ["Sarvam", "Sarvam AI"], ["EKA-1", "Soket Labs"],
-          ["Dhīr 2B", "ZenteiQ"], ["Dhīr 5B", "ZenteiQ"], ["Chariot-1", "Chariot AI"] ] },
+          ["Dhīr 2B", "ZenteiQ"], ["Dhīr 5B", "ZenteiQ"], ["Chariot-1", "Chariot AI"],
+          ["PRATHAM", "Neuralix AI"] ] },
         { en: "Russia", ar: "روسيا", lat: 60.0, lng: 100.0, models: [
           ["GigaChat", "Sber"], ["YandexGPT", "Yandex"] ] },
         { en: "Spain", ar: "إسبانيا", lat: 40.2, lng: -3.6, models: [
@@ -439,7 +441,7 @@
           taiwanNote: "Taiwan appeared in the original map with a Llama icon only — no model named for it." }
       };
       var REGIONS = [
-        { ar: "آسيا والمحيط الهادئ", en: "Asia-Pacific", n: 18 },
+        { ar: "آسيا والمحيط الهادئ", en: "Asia-Pacific", n: 21 },
         { ar: "أوروبا", en: "Europe", n: 14 },
         { ar: "الأمريكتين", en: "Americas", n: 10 },
         { ar: "الشرق الأوسط وأفريقيا", en: "Middle East & Africa", n: 8 }
@@ -456,7 +458,7 @@
       var selected = -1;
 
       function sharePct(n) {
-        var p = (n / 50) * 100;
+        var p = (n / 53) * 100;
         return (p % 1 === 0 ? p.toFixed(0) : p.toFixed(1)) + "%";
       }
 
@@ -501,18 +503,18 @@
 
       function renderChips() {
         document.getElementById("chips").innerHTML =
-          '<span class="chip"><b class="mono">50</b> ' + modelWord(50) + '</span>' +
+          '<span class="chip"><b class="mono">53</b> ' + modelWord(53) + '</span>' +
           '<span class="chip"><b class="mono">22</b> ' + (lang === "en" ? "countries" : "دولة") + '</span>' +
-          '<span class="chip">' + (lang === "en" ? "USA alone" : "أمريكا لوحدها") + ' <span class="mono">14.0%</span></span>' +
-          '<span class="chip">' + (lang === "en" ? "China" : "الصين") + ' <span class="mono">10.0%</span></span>';
+          '<span class="chip">' + (lang === "en" ? "USA alone" : "أمريكا لوحدها") + ' <span class="mono">13.2%</span></span>' +
+          '<span class="chip">' + (lang === "en" ? "China" : "الصين") + ' <span class="mono">9.4%</span></span>';
       }
       function renderRegions() {
-        var max = 18, html = "";
+        var max = 21, html = "";
         REGIONS.forEach(function (r) {
           html += '<div class="region"><div class="rrow"><span class="rname">' + esc(lang === "en" ? r.en : r.ar) + '</span>' +
             '<span class="ren mono">' + esc(lang === "en" ? r.ar : r.en) + '</span>' +
             '<span class="rnum"><span class="mono">' + r.n + '</span> ' + modelWord(r.n) + '</span>' +
-            '<span class="rpct mono">' + (r.n / 50 * 100).toFixed(1) + '%</span></div>' +
+            '<span class="rpct mono">' + (r.n / 53 * 100).toFixed(1) + '%</span></div>' +
             '<div class="bar"><i style="width:' + (r.n / max * 100).toFixed(1) + '%"></i></div></div>';
         });
         document.getElementById("regions").innerHTML = html;
