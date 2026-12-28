@@ -13,10 +13,10 @@
   "verdict_note": "Verdict is from NAV premium/discount (NAV vintage per fund, newest 2026-12-18): <= -0.5% Under value, within ±0.5% Fair value, >= +0.5% Over value. PE/PEG do not apply to a basket — verdict is NOT from PE/PEG.",
   "counts": {
    "circles": 14,
-   "funds": 147,
+   "funds": 148,
    "catalog": 61,
-   "us": 86,
-   "close_coverage": "147/147"
+   "us": 87,
+   "close_coverage": "148/148"
   },
   "format_notes": {
    "close": "display string, \"$\" + 2 decimals, e.g. \"$100.01\"",
@@ -296,7 +296,8 @@
     "REMX",
     "REXC",
     "BOTZ",
-    "DTCR"
+    "DTCR",
+    "LUMA"
    ]
   },
   {
@@ -7434,6 +7435,61 @@
    "pe_forward": null,
    "peg": null
   },
+  "LUMA": {
+   "ticker": "LUMA",
+   "name": "KraneShares Photonic and Optical ETF",
+   "family": "KraneShares",
+   "exchange": "NYSE Arca",
+   "circle": "US sectors",
+   "circle_ar": "أمريكا — قطاعات",
+   "fee": 1.0,
+   "aum": 9365475,
+   "close": "$16.64",
+   "close_value": 16.64,
+   "close_date": "2026-12-28",
+   "pct_change_1d": 0.0,
+   "pct_change_as_of": "2026-12-28",
+   "verdict": "Fair value",
+   "flag": "Photonics/optical pure-play · COHR ~7.3% + STM ~3.5% · private Ayar Labs top ~10% · tiny ~$9.4M, fee 1.00%",
+   "count": 30,
+   "holdings": [
+    [
+     "Ayar Labs (private)",
+     null,
+     10.09
+    ],
+    [
+     "Coherent",
+     "COHR",
+     7.28
+    ],
+    [
+     "MACOM",
+     "MTSI",
+     6.38
+    ],
+    [
+     "Lumentum",
+     "LITE",
+     5.29
+    ],
+    [
+     "STMicroelectronics",
+     "STM",
+     3.54
+    ]
+   ],
+   "nav_price": 16.64,
+   "premium_discount_pct": 0.0,
+   "high_52w": 28.14,
+   "low_52w": 14.1,
+   "status": "WATCH · no funded slot · not lab-carded",
+   "next_catalyst": null,
+   "valuation_basis": "basket — ETF, no single P/E",
+   "pe_trailing": null,
+   "pe_forward": null,
+   "peg": null
+  },
   "MCH": {
    "ticker": "MCH",
    "name": "Matthews China Active",
@@ -12086,6 +12142,10 @@
   "FYEE": [
    30.52,
    26.29
+  ],
+  "LUMA": [
+   28.14,
+   14.1
   ]
  },
  "premDisc": {
@@ -12235,7 +12295,8 @@
   "REXC": "+0.85%",
   "BOTZ": "+0.47%",
   "DTCR": "-0.08%",
-  "FYEE": "+0.04%"
+  "FYEE": "+0.04%",
+  "LUMA": "+0.00%"
  },
  "verdict": {
   "AAXJ": "Fair value",
@@ -12384,7 +12445,8 @@
   "REXC": "Over value",
   "BOTZ": "Fair value",
   "DTCR": "Fair value",
-  "FYEE": "Fair value"
+  "FYEE": "Fair value",
+  "LUMA": "Fair value"
  },
  "coMove": {
   "AAXJ": {
@@ -16041,6 +16103,10 @@
    "weak": true
   },
   "FYEE": {
+   "co_movers": [],
+   "weak": true
+  },
+  "LUMA": {
    "co_movers": [],
    "weak": true
   }
