@@ -7,7 +7,7 @@
     "date_label": "Mon Dec 28, 2026",
     "generated": "2026-12-28T09:18:25",
     "generated_label": "Mon Dec 28, 2026, 9:18 AM ET",
-    "exported_at": "Mon Dec 28, 2026, 12:30 PM ET",
+    "exported_at": "Mon Dec 28, 2026, 4:43 PM ET",
     "headline": "Neutral regime (+0.14); the portfolio scores 62.2/100, mode IMPROVE (+0.0 vs prior); 4 red and 15 amber flags, alert; top discovery XIFR (+95.6%). Judge score 62.2/100 is on scored holdings only. Cash and FXNAX are held and are not in that average.",
     "disclaimer": "Decision support for trades you place manually. Nothing is auto-executed.",
     "footer_disclaimer": "Decision support for trades you place manually. Nothing is auto-executed. You decide and place every trade. Not financial advice.",
@@ -15,7 +15,7 @@
       "Master report 2026-12-28 (summary.json, judge, roadmap)",
       "Holdings file owned by Thalassa (read-only at build time)",
       "Copilot premarket: session 2026-12-28, last bar Mon Dec 28 09:00 AM ET",
-      "Copilot discover: session 2026-12-24",
+      "Copilot discover: session 2026-12-28",
       "Copilot close: official run",
       "Black Horse ratings: blackhorse-ratings-2026-12-28.json",
       "Black Horse valuation: Yahoo Finance trailing/forward P/E and PEG as of Mon Dec 28, 2026 close; status is a majority vote of PEG, forward P/E vs sector, and the latest Judge priced-in label.",
@@ -2139,145 +2139,150 @@
     ]
   },
   "discovery": {
-    "asof": "2026-12-24",
+    "asof": "2026-12-28",
     "candidates": [
       {
-        "ticker": "XIFR",
-        "name": "XPLR Infrastructure, LP",
-        "ret": 0.9564,
-        "move": "+95.6%",
+        "ticker": "COKE",
+        "name": "Coca-Cola Consolidated, Inc.",
+        "ret": 0.0254,
+        "move": "+2.5%",
         "direction": "bullish",
-        "score": 64.5,
-        "score_display": "64.5",
-        "sector": "n/a",
-        "new_high": false,
+        "score": 48.3,
+        "score_display": "48.3",
+        "sector": "Consumer Staples",
+        "new_high": true,
         "new_low": false,
-        "why": "Bullish: 11.4x volume, +95.6% (+31.6\u03c3)."
+        "why": "Bullish: +2.5% (+1.1\u03c3), new 52-week high, relative-strength breakout vs SPY (3-month). Links: theme: XLP; moves with: CHTR 0.61, VYX 0.55, ADP 0.53."
       },
       {
-        "ticker": "BEP",
-        "name": "Brookfield Renewable Partners Inc.",
-        "ret": -0.0359,
-        "move": "-3.6%",
-        "direction": "bearish",
-        "score": 50.9,
-        "score_display": "50.9",
-        "sector": "n/a",
-        "new_high": false,
+        "ticker": "CON",
+        "name": "Concentra Group Holdings Parent, Inc.",
+        "ret": 0.0107,
+        "move": "+1.1%",
+        "direction": "bullish",
+        "score": 44.4,
+        "score_display": "44.4",
+        "sector": "Health Care",
+        "new_high": true,
         "new_low": false,
-        "why": "Bearish: 6.4x volume, -3.6% (-1.8\u03c3). Links: moves with: LAES 0.58, ICLN 0.57, IQMX 0.56."
+        "why": "Bullish: +1.1% (+0.6\u03c3), new 52-week high, relative-strength breakout vs SPY (3-month). Links: theme: XLV; moves with: MMM 0.73, FLVRX 0.71, XLRE 0.65."
       },
       {
         "ticker": "CVLT",
         "name": "Commvault Systems, Inc.",
-        "ret": 0.015,
-        "move": "+1.5%",
+        "ret": 0.014,
+        "move": "+1.4%",
         "direction": "bullish",
-        "score": 43.5,
-        "score_display": "43.5",
+        "score": 43.3,
+        "score_display": "43.3",
         "sector": "Information Technology",
         "new_high": true,
         "new_low": false,
-        "why": "Bullish: +1.5% (+0.5\u03c3), new 52-week high, relative-strength breakout vs SPY (3-month). Links: theme: XLK, QQQ, CRWD, PLTR, PANW; moves with: BUG 0.80, WCBR 0.79, CIBR 0.78."
+        "why": "Bullish: +1.4% (+0.4\u03c3), new 52-week high, relative-strength breakout vs SPY (3-month). Links: theme: XLK, QQQ, CRWD, PLTR, PANW; moves with: BUG 0.80, WCBR 0.79, CIBR 0.78."
       },
       {
-        "ticker": "AGLT",
-        "name": "Agility Robotics, Inc.",
-        "ret": 0.2283,
-        "move": "+22.8%",
+        "ticker": "PLMR",
+        "name": "Palomar Holdings, Inc.",
+        "ret": 0.0119,
+        "move": "+1.2%",
         "direction": "bullish",
-        "score": 38.6,
-        "score_display": "38.6",
-        "sector": "n/a",
-        "new_high": false,
-        "new_low": false,
-        "why": "Bullish: 2.4x volume, +22.8% (+2.7\u03c3). Links: theme: ROBO, KOID, SYM; moves with: RR 0.52, GRAB 0.51."
-      },
-      {
-        "ticker": "ATHM",
-        "name": "Autohome Inc.",
-        "ret": 0.0339,
-        "move": "+3.4%",
-        "direction": "bullish",
-        "score": 37.6,
-        "score_display": "37.6",
-        "sector": "n/a",
+        "score": 32.3,
+        "score_display": "32.3",
+        "sector": "Financials",
         "new_high": true,
         "new_low": false,
-        "why": "Bullish: +3.4% (+1.5\u03c3), new 52-week high. Links: moves with: TREE 0.70, XYZ 0.68, MCHI 0.67."
-      },
-      {
-        "ticker": "AHR",
-        "name": "American Healthcare REIT, Inc.",
-        "ret": 0.0195,
-        "move": "+1.9%",
-        "direction": "bullish",
-        "score": 36.7,
-        "score_display": "36.7",
-        "sector": "Real Estate",
-        "new_high": true,
-        "new_low": false,
-        "why": "Bullish: +2.0% (+1.2\u03c3), new 52-week high. Links: theme: XLRE; moves with: FREL 0.62, SPG 0.61, FHLC 0.60."
-      },
-      {
-        "ticker": "WELL",
-        "name": "Welltower Inc.",
-        "ret": 0.0152,
-        "move": "+1.5%",
-        "direction": "bullish",
-        "score": 34.8,
-        "score_display": "34.8",
-        "sector": "Real Estate",
-        "new_high": true,
-        "new_low": false,
-        "why": "Bullish: +1.5% (+1.1\u03c3), new 52-week high. Links: theme: XLRE; moves with: FREL 0.79, XLRE 0.76, MCD 0.69."
-      },
-      {
-        "ticker": "AMT",
-        "name": "American Tower Corporation (REI",
-        "ret": 0.0155,
-        "move": "+1.6%",
-        "direction": "bullish",
-        "score": 33.0,
-        "score_display": "33.0",
-        "sector": "Real Estate",
-        "new_high": true,
-        "new_low": false,
-        "why": "Bullish: +1.5% (+0.8\u03c3), new 52-week high. Links: theme: XLRE; moves with: NSRGY 0.64, CL 0.61, ABT 0.60."
+        "why": "Bullish: +1.2% (+0.6\u03c3), new 52-week high. Links: theme: XLF; moves with: SONY 0.55, DUK 0.54, VIX9D 0.53."
       },
       {
         "ticker": "FIVE",
         "name": "Five Below, Inc.",
-        "ret": -0.0273,
+        "ret": -0.0274,
         "move": "-2.7%",
         "direction": "bearish",
-        "score": 28.3,
-        "score_display": "28.3",
+        "score": 31.9,
+        "score_display": "31.9",
         "sector": "Consumer Discretionary",
         "new_high": false,
         "new_low": true,
-        "why": "Bearish: -2.7% (-1.0\u03c3), new 52-week low. Links: theme: XLY; moves with: XRT 0.69, LOW 0.61, RTH 0.60."
+        "why": "Bearish: 1.5x volume, -2.7% (-1.0\u03c3), new 52-week low. Links: theme: XLY; moves with: XRT 0.68, LOW 0.61, RTH 0.59."
       },
       {
-        "ticker": "ATEN",
-        "name": "A10 Networks, Inc.",
-        "ret": -0.0093,
-        "move": "-0.9%",
-        "direction": "bearish",
-        "score": 17.7,
-        "score_display": "17.7",
+        "ticker": "TPC",
+        "name": "Tutor Perini Corporation",
+        "ret": 0.0132,
+        "move": "+1.3%",
+        "direction": "bullish",
+        "score": 31.4,
+        "score_display": "31.4",
+        "sector": "Industrials",
+        "new_high": false,
+        "new_low": false,
+        "why": "Bullish: +1.3% (+0.5\u03c3), within 2% of 52-week high, relative-strength breakout vs SPY (3-month). Links: theme: XLI; moves with: FLY 0.81, ORBX 0.79, LASR 0.78."
+      },
+      {
+        "ticker": "RAL",
+        "name": "Ralliant Corporation",
+        "ret": 0.0053,
+        "move": "+0.5%",
+        "direction": "bullish",
+        "score": 29.2,
+        "score_display": "29.2",
         "sector": "Information Technology",
         "new_high": false,
         "new_low": false,
-        "why": "Bearish: -0.9% (-0.2\u03c3), within 2% of 52-week high. Links: theme: XLK, QQQ, CRWD, PLTR, PANW; moves with: FITE 0.73, CIBR 0.69, SKYY 0.69."
+        "why": "Bullish: +0.5% (+0.2\u03c3), within 2% of 52-week high, relative-strength breakout vs SPY (3-month). Links: theme: XLK, QQQ; moves with: AEHR 0.85, FLR 0.84, ARKK 0.84."
+      },
+      {
+        "ticker": "SLAB",
+        "name": "Silicon Laboratories, Inc.",
+        "ret": -0.0055,
+        "move": "-0.5%",
+        "direction": "bearish",
+        "score": 28.7,
+        "score_display": "28.7",
+        "sector": "Information Technology",
+        "new_high": false,
+        "new_low": false,
+        "why": "Bearish: -0.6% (-2.2\u03c3), within 2% of 52-week high. Links: theme: XLK, QQQ, SMH, SOXX, NVDA (held)."
+      },
+      {
+        "ticker": "AMT",
+        "name": "American Tower Corporation (REI",
+        "ret": 0.0002,
+        "move": "+0.0%",
+        "direction": "bullish",
+        "score": 27.3,
+        "score_display": "27.3",
+        "sector": "Real Estate",
+        "new_high": true,
+        "new_low": false,
+        "why": "Bullish: +0.0% (+0.0\u03c3), new 52-week high. Links: theme: XLRE; moves with: NSRGY 0.64, CL 0.61, ABT 0.60."
+      },
+      {
+        "ticker": "NATL",
+        "name": "NCR Atleos Corporation",
+        "ret": -0.0111,
+        "move": "-1.1%",
+        "direction": "bearish",
+        "score": 23.7,
+        "score_display": "23.7",
+        "sector": "Financials",
+        "new_high": false,
+        "new_low": false,
+        "why": "Bearish: -1.1% (-1.3\u03c3), within 2% of 52-week high. Links: theme: XLF; moves with: XLB 0.75, RTH 0.75, SPG 0.75."
       }
     ],
     "names": {
-      "XIFR": "XPLR Infrastructure, LP",
-      "BEP": "Brookfield Renewable Partners Inc.",
-      "LAES": "SEALSQ Corp",
-      "ICLN": "iShares Global Clean Energy ETF",
-      "IQMX": "IQM Quantum Computers Oyj",
+      "COKE": "Coca-Cola Consolidated, Inc.",
+      "XLP": "State Street Consumer Staples Select Sector SPDR ETF",
+      "CHTR": "Charter Communications, Inc.",
+      "VYX": "NCR Voyix Corporation",
+      "ADP": "Automatic Data Processing, Inc.",
+      "CON": "Concentra Group Holdings Parent, Inc.",
+      "XLV": "State Street Health Care Select Sector SPDR ETF",
+      "MMM": "3M Company",
+      "FLVRX": "Fidelity Dividend Plus Class",
+      "XLRE": "State Street Real Estate Select Sector SPDR ETF",
       "CVLT": "Commvault Systems, Inc.",
       "XLK": "State Street Technology Select Sector SPDR ETF",
       "QQQ": "Invesco QQQ Trust",
@@ -2287,37 +2292,36 @@
       "BUG": "Global X Cybersecurity ETF",
       "WCBR": "WisdomTree Cybersecurity Fund",
       "CIBR": "First Trust NASDAQ Cybersecurity ETF",
-      "AGLT": "Agility Robotics, Inc.",
-      "ROBO": "Robo Global Robotics and Automation Index ETF",
-      "KOID": "KraneShares Global Humanoid Robotics and Physical AI Index ETF",
-      "SYM": "Symbotic Inc.",
-      "RR": "Richtech Robotics Inc.",
-      "GRAB": "Grab Holdings Limited",
-      "ATHM": "Autohome Inc.",
-      "TREE": "LendingTree, Inc.",
-      "XYZ": "Block, Inc.",
-      "MCHI": "iShares MSCI China",
-      "AHR": "American Healthcare REIT, Inc.",
-      "XLRE": "State Street Real Estate Select Sector SPDR ETF",
-      "FREL": "Fidelity MSCI Real Estate Index ETF",
-      "SPG": "Simon Property Group, Inc.",
-      "FHLC": "Fidelity MSCI Health Care Index ETF",
-      "WELL": "Welltower Inc.",
-      "MCD": "McDonald's Corporation",
-      "AMT": "American Tower Corporation (REI",
-      "NSRGY": "Nestle S.A.",
-      "CL": "Colgate-Palmolive Company",
-      "ABT": "Abbott Laboratories",
+      "PLMR": "Palomar Holdings, Inc.",
+      "XLF": "State Street Financial Select Sector SPDR ETF",
+      "SONY": "Sony Group Corporation",
+      "DUK": "Duke Energy Corporation (Holdin",
       "FIVE": "Five Below, Inc.",
       "XLY": "State Street Consumer Discretionary Select Sector SPDR ETF",
       "XRT": "State Street SPDR S&P Retail ETF",
       "LOW": "Lowe's Companies, Inc.",
       "RTH": "VanEck Retail ETF",
-      "ATEN": "A10 Networks, Inc.",
-      "FITE": "State Street SPDR S&P Kensho Future Security ETF",
-      "SKYY": "First Trust Cloud Computing ETF",
+      "TPC": "Tutor Perini Corporation",
+      "XLI": "State Street Industrial Select Sector SPDR ETF",
+      "FLY": "Firefly Aerospace Inc.",
+      "ORBX": "Global X Space Tech ETF",
+      "LASR": "nLIGHT, Inc.",
+      "RAL": "Ralliant Corporation",
+      "AEHR": "Aehr Test Systems, Inc.",
+      "FLR": "Fluor Corporation",
+      "ARKK": "ARK Innovation ETF",
+      "SLAB": "Silicon Laboratories, Inc.",
+      "SMH": "VanEck Semiconductor ETF",
+      "SOXX": "iShares Semiconductor ETF",
+      "NVDA": "NVIDIA Corporation",
+      "AMT": "American Tower Corporation (REI",
+      "NSRGY": "Nestle S.A.",
+      "CL": "Colgate-Palmolive Company",
+      "ABT": "Abbott Laboratories",
+      "NATL": "NCR Atleos Corporation",
+      "XLB": "State Street Materials Select Sector SPDR ETF",
+      "SPG": "Simon Property Group, Inc.",
       "AGG": "iShares Core U.S. Aggregate Bond ETF",
-      "CON": "Concentra Group Holdings Parent, Inc.",
       "CSCO": "Cisco Systems, Inc.",
       "CVX": "Chevron Corporation",
       "KRT": "Karat Packaging Inc.",
@@ -2326,14 +2330,12 @@
       "SCHD": "Schwab U.S. Dividend Equity ETF",
       "SGOV": "iShares 0-3 Month Treasury Bond ETF",
       "SHO": "Sunstone Hotel Investors, Inc.",
-      "SMH": "VanEck Semiconductor ETF",
       "TSM": "Taiwan Semiconductor Manufacturing Company Limited",
       "V": "Visa Inc.",
       "VEA": "Vanguard FTSE Developed Markets Index Fund ETF Shares",
       "VTI": "Vanguard Morningstar Total Stock Market ETF",
       "VXUS": "Vanguard Total International Stock Index Fund ETF Shares",
-      "XLE": "State Street Energy Select Sector SPDR ETF",
-      "XLV": "State Street Health Care Select Sector SPDR ETF"
+      "XLE": "State Street Energy Select Sector SPDR ETF"
     },
     "charts": "discovery_charts.json"
   },
@@ -4420,7 +4422,7 @@
   },
   "opportunity_board": {
     "asof": "2026-12-28",
-    "generated": "2026-12-28T12:30:03",
+    "generated": "2026-12-28T16:43:47",
     "weights": {
       "insider": 0.4,
       "edge_discovery": 0.35,
@@ -4434,7 +4436,7 @@
       "conflicts": 0,
       "layer_hits": {
         "insider": 72,
-        "edge": 53,
+        "edge": 54,
         "x": 0
       }
     },
@@ -5260,7 +5262,7 @@
   },
   "from_scratch": {
     "asof": "2026-12-28",
-    "generated": "2026-12-28T12:30:18",
+    "generated": "2026-12-28T16:43:49",
     "title": "From-Scratch Portfolios (UTMA + SEP-IRA)",
     "disclaimer": "Research/paper only. Not financial advice.",
     "method": {
@@ -5344,12 +5346,14 @@
         ],
         "signal": [
           "TSM",
+          "PLMR",
+          "CON",
           "GEV",
           "AMT",
-          "WELL",
+          "COKE",
+          "RAL",
           "GRAB",
-          "KRT",
-          "ATHM"
+          "KRT"
         ]
       },
       "exclusions": {
@@ -5445,7 +5449,7 @@
         "short": "UTMA",
         "mandate": "14-year-old beneficiary, 7-15+ yr horizon, taxable: growth compounders + low-turnover core ETFs, 85-95% equity, 5-15% ballast.",
         "composite": {
-          "score": 96.04,
+          "score": 98.04,
           "max": 100,
           "target": [
             90,
@@ -5474,7 +5478,7 @@
                 "quality_verdicts": {
                   "LLY": "CLEAN",
                   "MSFT": "n/a",
-                  "CON": "n/a",
+                  "CON": "WATCH",
                   "CVX": "n/a",
                   "SHO": "CLEAN",
                   "TSM": "CLEAN",
@@ -5563,10 +5567,10 @@
               "id": "signals",
               "label": "Live Signal & Sentiment",
               "max": 15,
-              "score": 13.0,
+              "score": 15.0,
               "formula": "clamp(9 + 6 x min(1, tailwindWeight/0.15) - 30 x redFlagWeight - 20 x crowdedWeight - 10 x insiderSale/bearishWeight, 0, 15)",
               "inputs": {
-                "tailwind_weight": 0.1,
+                "tailwind_weight": 0.17,
                 "red_flag_weight": 0.0,
                 "crowded_weight": 0.0,
                 "insider_sale_or_bearish_weight": 0.0
@@ -5607,7 +5611,7 @@
           "equity_weight": 0.9,
           "bond_cash_weight": 0.1,
           "annual_weight": 0.73,
-          "tailwind_weight": 0.1
+          "tailwind_weight": 0.17
         },
         "curve": {
           "dates": [
@@ -6768,7 +6772,7 @@
               "valuation": 14.66,
               "catalyst": 14.99
             },
-            "quality": null,
+            "quality": "WATCH",
             "mesh_groups": [],
             "in_ai_cluster": false,
             "price": 46.13,
@@ -6785,16 +6789,18 @@
             "ma50": 42.39,
             "ma200": 32.38,
             "signals": {
-              "tailwind": [],
+              "tailwind": [
+                "Discovery bullish scan 44.4"
+              ],
               "headwind": [],
               "info": [],
               "crowded": false
             },
             "pill": {
-              "tone": "grey",
-              "text": "Neutral - no live signal"
+              "tone": "green",
+              "text": "Discovery bullish scan 44.4"
             },
-            "thesis": "Quality compounder: Judge 67.3 (roughly fair); 1Y +134.4%, vol 29%.",
+            "thesis": "Quality compounder: Judge 67.3 (roughly fair); quality WATCH; 1Y +134.4%, vol 29%; Discovery bullish scan 44.4.",
             "sustainability": "Thesis expected to hold ~12 months; rebalance/exit if it closes below its 200-day average ($32.38, last $46.13) for 10 sessions or Judge falls below 57.",
             "data_source": "yfinance 2y auto-adjusted (total return)"
           },
@@ -7126,12 +7132,12 @@
           "added": [],
           "removed": [],
           "reweighted": [],
-          "score_change": -0.36,
+          "score_change": 1.64,
           "prev_score": 96.4
         },
         "optimizer": {
           "method": "Deterministic slot template + coordinate-ascent swaps (2 passes, top-12 per pool) maximizing the composite",
-          "trials": 52,
+          "trials": 53,
           "hysteresis_pts": 1.0
         }
       },
@@ -9106,7 +9112,7 @@
         },
         "optimizer": {
           "method": "Deterministic slot template + coordinate-ascent swaps (2 passes, top-12 per pool) maximizing the composite",
-          "trials": 56,
+          "trials": 58,
           "hysteresis_pts": 1.0
         }
       }
@@ -9290,7 +9296,7 @@
   },
   "congress": {
     "available": true,
-    "generated": "2026-12-28T12:30:27",
+    "generated": "2026-12-28T16:43:53",
     "ref_date": "2026-12-28",
     "source": "House Clerk PTR PDFs + Senate eFD (congress/trades.csv knowledge base)",
     "kpis": {
@@ -79876,7 +79882,7 @@
           "H-Education & Workforce"
         ],
         "ticker": "SSNC",
-        "name": "SS&C Technologies Holdings, Inc.",
+        "name": "SS&C Technologies Holdings, Inc. - Common Stock",
         "side": "Buy",
         "asset_type": "ST",
         "amount_range": "$1,001 - $15,000",
@@ -79902,7 +79908,7 @@
           "H-Education & Workforce"
         ],
         "ticker": "SSNC",
-        "name": "SS&C Technologies Holdings, Inc.",
+        "name": "SS&C Technologies Holdings, Inc. - Common Stock",
         "side": "Buy",
         "asset_type": "ST",
         "amount_range": "$1,001 - $15,000",
@@ -79928,7 +79934,7 @@
           "H-Education & Workforce"
         ],
         "ticker": "SSNC",
-        "name": "SS&C Technologies Holdings, Inc.",
+        "name": "SS&C Technologies Holdings, Inc. - Common Stock",
         "side": "Buy",
         "asset_type": "ST",
         "amount_range": "$1,001 - $15,000",
@@ -100542,7 +100548,7 @@
           "H-Foreign Affairs"
         ],
         "ticker": "ELF",
-        "name": "e.l.f. Beauty, Inc.",
+        "name": "ELF",
         "side": "Buy",
         "asset_type": "ST",
         "amount_range": "$1,001 - $15,000",
@@ -109892,7 +109898,7 @@
           "H-Foreign Affairs"
         ],
         "ticker": "BEP",
-        "name": "BEP",
+        "name": "Brookfield Renewable Partners Inc.",
         "side": "Buy",
         "asset_type": "ST",
         "amount_range": "$1,001 - $15,000",
@@ -121351,7 +121357,7 @@
           "H-Small Business"
         ],
         "ticker": "TKO",
-        "name": "TKO Group Holdings, Inc.",
+        "name": "TKO",
         "side": "Sell",
         "asset_type": "ST",
         "amount_range": "$1,001 - $15,000",
@@ -122643,7 +122649,7 @@
   "bluf": {
     "opportunity_board": {
       "what": "All 12 board names are single-layer, so this is a watch-list of single catalysts, not confirmed convergence. The lead, USAR (+50), rests on insider alone. Held/paper-book names on the board: CRWD, PANW.",
-      "caveat": "Board leans on Form 4 (72 insider vs 53 edge vs 0 X hits), so it inherits insider-data quirks (lag, option exercises, small-dollar/high-% sales); X contributes almost nothing today and Muse is only a context multiplier, not an independent vote.",
+      "caveat": "Board leans on Form 4 (72 insider vs 54 edge vs 0 X hits), so it inherits insider-data quirks (lag, option exercises, small-dollar/high-% sales); X contributes almost nothing today and Muse is only a context multiplier, not an independent vote.",
       "trigger": "Strengthens: a second layer on USAR (Edge score or X velocity \u22652.0\u00d7) or a close above its 50-day on \u22651.5\u00d7 volume. Weakens: follow-on insider selling at CRWD-type red flags or USAR losing its 200-day; any layer flipping sign puts it in Conflicts.",
       "basis": [
         "asof 2026-12-28",
@@ -122668,10 +122674,10 @@
     "from_scratch": {
       "utma": {
         "what": "UTMA reads Annual validity \u2014 90% equity, 73% Annual-horizon, cluster 14%. UTMA is a long-runway growth sleeve (higher equity/cluster tolerance): vol 14.0% vs 9.4% in the other account, so growth/cyclical tilt drives the difference.",
-        "caveat": "The 1Y curve is a look-ahead fit (today's picks scored on the same year), so +28% vs SPY +8% is not a forecast; composite 96.04 sits above the 90\u201395 target because pillar caps are lenient \u2014 it measures construction fit, not expected return.",
+        "caveat": "The 1Y curve is a look-ahead fit (today's picks scored on the same year), so +28% vs SPY +8% is not a forecast; composite 98.04 sits above the 90\u201395 target because pillar caps are lenient \u2014 it measures construction fit, not expected return.",
         "trigger": "Strengthens: regime stays out of RISK-OFF and Annual-horizon weight stays \u226570% (now 73%). Weakens: VIX close >25 or SPY below its 200-day ($733.24) for 5 sessions \u2192 re-underwrite.",
         "basis": [
-          "composite 96.04"
+          "composite 98.04"
         ]
       },
       "sep_ira": {
