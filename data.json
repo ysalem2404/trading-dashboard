@@ -36564,16 +36564,16 @@
     }
   },
   "nautilus": {
-    "status": "current - Fri Dec 25 post-close, Christmas Day (US equities closed; 20 names, 0 setups, all FLAT; pytest 66 passed; crypto BTC/ETH intraday high breaches pulled back inside range)",
-    "updated": "2026-12-25T16:32:00-05:00",
-    "health": "Fri Dec 25 post-close (Christmas Day): US equities closed (next session Mon Dec 28); 20 names, 0 setups, all FLAT. pytest 66 passed; SIM backtest HOLD on all 20 universe + LMT/AAPL (0 orders). Crypto BTC/ETH breached 10-session highs intraday (UTC Dec 25) and pulled back below. Manual only; nothing auto-executed.",
+    "status": "current - Mon Dec 28 pre-market (20 names; 0 setups, 20 FLAT; pytest 65 passed; equities priced at the Thu Dec 24 close)",
+    "updated": "2026-12-28T09:16:18-05:00",
+    "health": "Mon Dec 28 pre-market: 20 names, 0 setups, all FLAT. Futures risk-off after the US strike on Cuba and the China AI-chip export law; Trader Expert brief today says no trades. Scanner and regime inputs dated Wed Dec 23, one session behind the Thu Dec 24 close. Manual only; nothing auto-executed.",
     "note": "Decision support. You place trades manually; nothing auto-executes.",
     "mode": "decision support - manual execution by Yasser; nothing auto-executed",
     "repo": "https://github.com/ysalem2404/nautilus-integration",
     "automation": "Weekdays 09:00 and 16:30 America/New_York",
-    "universe_summary": "20 names (cap 20). Pinned (from earlier scanner): TSLA, NVDA, PLTR, BTC, ETH (TSLA/NVDA/PLTR also Muse Dark Horse). Scanner (dashboard Wed Dec 23 movers/unusual volume): HUBG, ANT, SABR, ARBE, USAR, AFK (ANT, SABR, ARBE, USAR also Muse Dark Horse; DV excluded, taken private; IRDM excluded, halted/acquired by Rocket Lab; VDIGX excluded as a mutual fund). Muse Dark Horse fills: CHTR, AMTM, FLO, INTU, MMS, LULU, RH, ENS, POST. Entered vs Dec 24 (9): HUBG, ANT, SABR, AFK, MMS, LULU, RH, ENS, POST. Left (9): KBA, KOID, KNTK, ALMU, PCG, EZA, KYCCF, LUMA, FAD.",
-    "universe_file": "signals/universe_2026-12-25.json",
-    "freshness": "Signals current as of Fri Dec 25 morning (Christmas Day; US equities closed). Equities priced at the Thu Dec 24 1:00 PM ET early close, Yahoo + CNBC cross-checked 18/18 (17 exact; USAR CNBC 6.10 vs Yahoo 6.095, rounding). Crypto Coinbase spot live at 09:21 ET. Mutual funds excluded per Yasser Dec 24; build_universe dropped VDIGX. Scanner picks from Wed Dec 23 dashboard (one session behind the Thu Dec 24 close; DV, IRDM, VDIGX excluded). Trader Expert dashboard sections dated Thu Dec 24 (meta 2026-12-24); regime block neutral -0.05 dated Wed Dec 23. Morning brief Fri Dec 25 built ~08:41 AM ET (MARKETS CLOSED, NO TRADES TODAY, 0 orders; holdings snapshot Dec 2). Muse lists: fish-tank as_of 2026-12-25 07:33 ET (newer than local 01:07 ET; content identical).",
+    "universe_summary": "20 names (cap 20), unchanged vs Dec 25. Pinned (from earlier scanner): TSLA, NVDA, PLTR, BTC, ETH (TSLA/NVDA/PLTR also Muse Dark Horse). Scanner (dashboard Wed Dec 23 movers/unusual volume): HUBG, ANT, SABR, ARBE, USAR, AFK (ANT, SABR, ARBE, USAR also Muse Dark Horse; DV and IRDM excluded; VDIGX excluded as a mutual fund). Muse Dark Horse fills: CHTR, AMTM, FLO, INTU, MMS, LULU, RH, ENS, POST.",
+    "universe_file": "signals/universe_2026-12-28.json",
+    "freshness": "Signals current as of Mon Dec 28 pre-market (09:16 AM ET). Equities priced at the Thu Dec 24 1:00 PM ET early close, Yahoo + CNBC cross-checked 18/18 (17 exact; USAR CNBC 6.10 vs Yahoo 6.095, rounding). Crypto Coinbase spot live at 09:16 ET. Trader Expert dashboard sections dated Thu Dec 24 (previous trading day); regime block neutral -0.05 and scanner picks dated Wed Dec 23 (one session behind). Morning brief Mon Dec 28 built 08:42 AM ET. Muse lists as_of 2026-12-25 18:14 ET (local and fish-tank match). Mutual funds excluded.",
     "signals": [
       {
         "symbol": "TSLA",
@@ -36587,19 +36587,19 @@
         "size_pct": null,
         "size_hint": "small",
         "invalidation": "Constructive on a close above 406.2 (10-session high); bearish on a close below 343.6 (10-session low). No level is an order.",
-        "reason": "Thu Dec 24 close 393.52 (-0.13% 1d; 5d +4.65%), 20d 385.5 / 50d 382.97 / 200d 378.92. Pinned+Dark Horse. No Trader Expert directional call in today's brief; neutral regime; US equities closed today (Christmas Day). FLAT.",
+        "reason": "Thu Dec 24 close 393.52 (-0.13% 1d; 5d +4.65%), 20d 385.5 / 50d 382.97 / 200d 378.92. Pinned+Dark Horse. No Trader Expert directional call in today's Mon Dec 28 brief; futures risk-off pre-market (S&P -0.6%, Nasdaq-100 -1.1% ~7:30 AM ET). FLAT.",
         "signal_origin": "pinned",
         "origins": [
           "pinned",
           "dark_horse"
         ],
         "origin_label": "pinned (from earlier scanner)",
-        "source": "nautilus-integration/signals/daily_2026-12-25.json; universe signals/universe_2026-12-25.json (pinned list + trading-dashboard scanner as of Wed Dec 23 + Muse AI Dark Horse from fish-tank as of 2026-12-25 07:33 ET, newer than /workspace/muse-lists 2026-12-25 01:07 ET; identical content apart from the as_of line; DV and IRDM excluded; mutual fund VDIGX excluded); views from trading-dashboard Trader Expert sections (dashboard meta Thu Dec 24, 2026; regime block neutral -0.05 dated Wed Dec 23); Trader Expert morning brief Fri Dec 25 (built ~08:41 AM ET): MARKETS CLOSED (Christmas Day), NO TRADES TODAY, 0 orders to approve, next session Mon Dec 28; Books A/B 100% cash. Default FLAT; universe membership is not a setup.",
-        "timestamp": "2026-12-25T09:21:17-05:00",
+        "source": "nautilus-integration/signals/daily_2026-12-28.json; universe signals/universe_2026-12-28.json (pinned list + trading-dashboard scanner as of Wed Dec 23 + Muse AI Dark Horse as of 2026-12-25 18:14 ET, same as fish-tank; DV and IRDM excluded; mutual fund VDIGX excluded); views from trading-dashboard Trader Expert sections (dashboard meta Thu Dec 24, 2026; regime block neutral -0.05 dated Wed Dec 23); Trader Expert morning brief Mon Dec 28 (built 08:42 AM ET): no trades today, 0 orders; futures risk-off after the US strike on Cuba and the China AI-chip export law. Default FLAT; universe membership is not a setup.",
+        "timestamp": "2026-12-28T09:16:05-05:00",
         "status": "trade prep - not executed (manual decision)",
         "active": true,
         "atr14": 16.35,
-        "price_source": "Thu Dec 24 close (1:00 PM ET early close): Yahoo Finance (393.52, fetched Dec 25 09:20 ET) cross-checked vs CNBC quote ($393.52, diff 0.00%); ATR14 (Wilder) from Yahoo daily bars (through 2026-12-24)",
+        "price_source": "Thu Dec 24 close (1:00 PM ET early close): Yahoo Finance (393.52, fetched Dec 28 09:15 ET) cross-checked vs CNBC quote ($393.52, diff 0.00%); ATR14 (Wilder) from Yahoo daily bars (through 2026-12-24)",
         "price_asof": "2026-12-24T13:00:00-05:00"
       },
       {
@@ -36614,19 +36614,19 @@
         "size_pct": null,
         "size_hint": "small",
         "invalidation": "Constructive on a close above 145.93 (10-session high); bearish on a close below 118.25 (10-session low). No level is an order.",
-        "reason": "Thu Dec 24 close 141.83 (+0.72% 1d; 5d +2.95%), 20d 137.58 / 50d 167.21 / 200d 198.07. Pinned+Dark Horse. Today's UTMA brief: NVDA +3.0% over 5 sessions / -8.7% over 21 sessions to the Thu 12/24 close, cleared its >10% 21-session drawdown flag, still below 50d/200d; flagged for year-end tax-loss harvesting, not a long setup. No directional call; FLAT.",
+        "reason": "Thu Dec 24 close 141.83 (+0.72% 1d; 5d +2.95%), 20d 137.58 / 50d 167.21 / 200d 198.07. Pinned+Dark Horse. Today's brief: China AI-chip export bill became law, pressuring NVDA into a lower open; NVDA +3.0% 5 sessions / -8.7% 21 sessions to Thu 12/24, deep below 200d, flagged for year-end tax-loss harvest in UTMA, not a long setup. No directional call; FLAT.",
         "signal_origin": "pinned",
         "origins": [
           "pinned",
           "dark_horse"
         ],
         "origin_label": "pinned (from earlier scanner)",
-        "source": "nautilus-integration/signals/daily_2026-12-25.json; universe signals/universe_2026-12-25.json (pinned list + trading-dashboard scanner as of Wed Dec 23 + Muse AI Dark Horse from fish-tank as of 2026-12-25 07:33 ET, newer than /workspace/muse-lists 2026-12-25 01:07 ET; identical content apart from the as_of line; DV and IRDM excluded; mutual fund VDIGX excluded); views from trading-dashboard Trader Expert sections (dashboard meta Thu Dec 24, 2026; regime block neutral -0.05 dated Wed Dec 23); Trader Expert morning brief Fri Dec 25 (built ~08:41 AM ET): MARKETS CLOSED (Christmas Day), NO TRADES TODAY, 0 orders to approve, next session Mon Dec 28; Books A/B 100% cash. Default FLAT; universe membership is not a setup.",
-        "timestamp": "2026-12-25T09:21:17-05:00",
+        "source": "nautilus-integration/signals/daily_2026-12-28.json; universe signals/universe_2026-12-28.json (pinned list + trading-dashboard scanner as of Wed Dec 23 + Muse AI Dark Horse as of 2026-12-25 18:14 ET, same as fish-tank; DV and IRDM excluded; mutual fund VDIGX excluded); views from trading-dashboard Trader Expert sections (dashboard meta Thu Dec 24, 2026; regime block neutral -0.05 dated Wed Dec 23); Trader Expert morning brief Mon Dec 28 (built 08:42 AM ET): no trades today, 0 orders; futures risk-off after the US strike on Cuba and the China AI-chip export law. Default FLAT; universe membership is not a setup.",
+        "timestamp": "2026-12-28T09:16:05-05:00",
         "status": "trade prep - not executed (manual decision)",
         "active": true,
         "atr14": 8.59,
-        "price_source": "Thu Dec 24 close (1:00 PM ET early close): Yahoo Finance (141.83, fetched Dec 25 09:20 ET) cross-checked vs CNBC quote ($141.83, diff 0.00%); ATR14 (Wilder) from Yahoo daily bars (through 2026-12-24)",
+        "price_source": "Thu Dec 24 close (1:00 PM ET early close): Yahoo Finance (141.83, fetched Dec 28 09:15 ET) cross-checked vs CNBC quote ($141.83, diff 0.00%); ATR14 (Wilder) from Yahoo daily bars (through 2026-12-24)",
         "price_asof": "2026-12-24T13:00:00-05:00"
       },
       {
@@ -36641,19 +36641,19 @@
         "size_pct": null,
         "size_hint": "small",
         "invalidation": "Constructive on a close above 210.97 (10-session high); bearish on a close below 173.11 (10-session low). No level is an order.",
-        "reason": "Thu Dec 24 close 208.16 (+0.16% 1d; 5d +6.86%), 20d 187.02 / 50d 180.58 / 200d 158.92. Pinned+Dark Horse. No Trader Expert directional call; neutral regime; US equities closed today. FLAT.",
+        "reason": "Thu Dec 24 close 208.16 (+0.16% 1d; 5d +6.86%), 20d 187.02 / 50d 180.58 / 200d 158.92. Pinned+Dark Horse. No Trader Expert directional call; risk-off futures pre-market. FLAT.",
         "signal_origin": "pinned",
         "origins": [
           "pinned",
           "dark_horse"
         ],
         "origin_label": "pinned (from earlier scanner)",
-        "source": "nautilus-integration/signals/daily_2026-12-25.json; universe signals/universe_2026-12-25.json (pinned list + trading-dashboard scanner as of Wed Dec 23 + Muse AI Dark Horse from fish-tank as of 2026-12-25 07:33 ET, newer than /workspace/muse-lists 2026-12-25 01:07 ET; identical content apart from the as_of line; DV and IRDM excluded; mutual fund VDIGX excluded); views from trading-dashboard Trader Expert sections (dashboard meta Thu Dec 24, 2026; regime block neutral -0.05 dated Wed Dec 23); Trader Expert morning brief Fri Dec 25 (built ~08:41 AM ET): MARKETS CLOSED (Christmas Day), NO TRADES TODAY, 0 orders to approve, next session Mon Dec 28; Books A/B 100% cash. Default FLAT; universe membership is not a setup.",
-        "timestamp": "2026-12-25T09:21:17-05:00",
+        "source": "nautilus-integration/signals/daily_2026-12-28.json; universe signals/universe_2026-12-28.json (pinned list + trading-dashboard scanner as of Wed Dec 23 + Muse AI Dark Horse as of 2026-12-25 18:14 ET, same as fish-tank; DV and IRDM excluded; mutual fund VDIGX excluded); views from trading-dashboard Trader Expert sections (dashboard meta Thu Dec 24, 2026; regime block neutral -0.05 dated Wed Dec 23); Trader Expert morning brief Mon Dec 28 (built 08:42 AM ET): no trades today, 0 orders; futures risk-off after the US strike on Cuba and the China AI-chip export law. Default FLAT; universe membership is not a setup.",
+        "timestamp": "2026-12-28T09:16:05-05:00",
         "status": "trade prep - not executed (manual decision)",
         "active": true,
         "atr14": 7.94,
-        "price_source": "Thu Dec 24 close (1:00 PM ET early close): Yahoo Finance (208.16, fetched Dec 25 09:20 ET) cross-checked vs CNBC quote ($208.16, diff 0.00%); ATR14 (Wilder) from Yahoo daily bars (through 2026-12-24)",
+        "price_source": "Thu Dec 24 close (1:00 PM ET early close): Yahoo Finance (208.16, fetched Dec 28 09:15 ET) cross-checked vs CNBC quote ($208.16, diff 0.00%); ATR14 (Wilder) from Yahoo daily bars (through 2026-12-24)",
         "price_asof": "2026-12-24T13:00:00-05:00"
       },
       {
@@ -36662,25 +36662,25 @@
         "side": "FLAT",
         "conviction": 0.4,
         "confidence": 0.4,
-        "entry": 49784.75,
+        "entry": 48562.39,
         "stop": null,
         "target": null,
         "size_pct": null,
         "size_hint": "small",
-        "invalidation": "Constructive on a close above 49926.29 (10-session high); bearish on a close below 42450.00 (10-session low). No level is an order.",
-        "reason": "Coinbase spot 49784.75 (+1.23% vs Dec 24 UTC close 49181.35; 5d +4.5% to Dec 24), 20d 46526.1 / 50d 57128.64 / 200d 68509.49. Pinned. Brief notes BTC ~$50,356 (+2.4%) on the US-China trade truce at the Thu close. Crypto trades 24/7, but no Trader Expert directional call or verified high-conviction setup; FLAT.",
+        "invalidation": "Constructive on a close above 50681.33 (10-session high); bearish on a close below 43773.67 (10-session low). No level is an order.",
+        "reason": "Coinbase spot 48562.39 (-1.39% vs Dec 27 UTC close 49249.08; 5d +2.7% to Dec 27), 20d 47106.86 / 50d 55548.08 / 200d 68320.63. Pinned. Coinbase spot drifting lower into Monday; no Trader Expert directional call or verified high-conviction setup. FLAT.",
         "signal_origin": "pinned",
         "origins": [
           "pinned"
         ],
         "origin_label": "pinned (from earlier scanner)",
-        "source": "nautilus-integration/signals/daily_2026-12-25.json; universe signals/universe_2026-12-25.json (pinned list + trading-dashboard scanner as of Wed Dec 23 + Muse AI Dark Horse from fish-tank as of 2026-12-25 07:33 ET, newer than /workspace/muse-lists 2026-12-25 01:07 ET; identical content apart from the as_of line; DV and IRDM excluded; mutual fund VDIGX excluded); views from trading-dashboard Trader Expert sections (dashboard meta Thu Dec 24, 2026; regime block neutral -0.05 dated Wed Dec 23); Trader Expert morning brief Fri Dec 25 (built ~08:41 AM ET): MARKETS CLOSED (Christmas Day), NO TRADES TODAY, 0 orders to approve, next session Mon Dec 28; Books A/B 100% cash. Default FLAT; universe membership is not a setup.",
-        "timestamp": "2026-12-25T09:21:17-05:00",
+        "source": "nautilus-integration/signals/daily_2026-12-28.json; universe signals/universe_2026-12-28.json (pinned list + trading-dashboard scanner as of Wed Dec 23 + Muse AI Dark Horse as of 2026-12-25 18:14 ET, same as fish-tank; DV and IRDM excluded; mutual fund VDIGX excluded); views from trading-dashboard Trader Expert sections (dashboard meta Thu Dec 24, 2026; regime block neutral -0.05 dated Wed Dec 23); Trader Expert morning brief Mon Dec 28 (built 08:42 AM ET): no trades today, 0 orders; futures risk-off after the US strike on Cuba and the China AI-chip export law. Default FLAT; universe membership is not a setup.",
+        "timestamp": "2026-12-28T09:16:05-05:00",
         "status": "trade prep - not executed (manual decision)",
         "active": true,
-        "atr14": 2949.89,
-        "price_source": "Live Coinbase spot ($49784.75) fetched Dec 25 09:21 ET; ATR14 (Wilder) and 10d range from Coinbase Exchange daily candles (completed UTC days through 2026-12-24)",
-        "price_asof": "2026-12-25T09:21:17-05:00"
+        "atr14": 2665.08,
+        "price_source": "Live Coinbase spot ($48562.39) fetched Dec 28 09:16 ET; ATR14 (Wilder) and 10d range from Coinbase Exchange daily candles (completed UTC days through 2026-12-27)",
+        "price_asof": "2026-12-28T09:16:05-05:00"
       },
       {
         "symbol": "ETH",
@@ -36688,25 +36688,25 @@
         "side": "FLAT",
         "conviction": 0.4,
         "confidence": 0.4,
-        "entry": 1590.29,
+        "entry": 1541.77,
         "stop": null,
         "target": null,
         "size_pct": null,
         "size_hint": "small",
-        "invalidation": "Constructive on a close above 1602.44 (10-session high); bearish on a close below 1302.68 (10-session low). No level is an order.",
-        "reason": "Coinbase spot 1590.29 (+1.94% vs Dec 24 UTC close 1559.99; 5d -0.2% to Dec 24), 20d 1462.64 / 50d 1675.69 / 200d 2035.7. Pinned. No Trader Expert directional call or verified high-conviction setup; FLAT.",
+        "invalidation": "Constructive on a close above 1624.40 (10-session high); bearish on a close below 1412.83 (10-session low). No level is an order.",
+        "reason": "Coinbase spot 1541.77 (-2.28% vs Dec 27 UTC close 1577.69; 5d +2.1% to Dec 27), 20d 1489.8 / 50d 1636.44 / 200d 2034.67. Pinned. Coinbase spot drifting lower into Monday; no Trader Expert directional call or verified setup. FLAT.",
         "signal_origin": "pinned",
         "origins": [
           "pinned"
         ],
         "origin_label": "pinned (from earlier scanner)",
-        "source": "nautilus-integration/signals/daily_2026-12-25.json; universe signals/universe_2026-12-25.json (pinned list + trading-dashboard scanner as of Wed Dec 23 + Muse AI Dark Horse from fish-tank as of 2026-12-25 07:33 ET, newer than /workspace/muse-lists 2026-12-25 01:07 ET; identical content apart from the as_of line; DV and IRDM excluded; mutual fund VDIGX excluded); views from trading-dashboard Trader Expert sections (dashboard meta Thu Dec 24, 2026; regime block neutral -0.05 dated Wed Dec 23); Trader Expert morning brief Fri Dec 25 (built ~08:41 AM ET): MARKETS CLOSED (Christmas Day), NO TRADES TODAY, 0 orders to approve, next session Mon Dec 28; Books A/B 100% cash. Default FLAT; universe membership is not a setup.",
-        "timestamp": "2026-12-25T09:21:17-05:00",
+        "source": "nautilus-integration/signals/daily_2026-12-28.json; universe signals/universe_2026-12-28.json (pinned list + trading-dashboard scanner as of Wed Dec 23 + Muse AI Dark Horse as of 2026-12-25 18:14 ET, same as fish-tank; DV and IRDM excluded; mutual fund VDIGX excluded); views from trading-dashboard Trader Expert sections (dashboard meta Thu Dec 24, 2026; regime block neutral -0.05 dated Wed Dec 23); Trader Expert morning brief Mon Dec 28 (built 08:42 AM ET): no trades today, 0 orders; futures risk-off after the US strike on Cuba and the China AI-chip export law. Default FLAT; universe membership is not a setup.",
+        "timestamp": "2026-12-28T09:16:05-05:00",
         "status": "trade prep - not executed (manual decision)",
         "active": true,
-        "atr14": 99.08,
-        "price_source": "Live Coinbase spot ($1590.29) fetched Dec 25 09:21 ET; ATR14 (Wilder) and 10d range from Coinbase Exchange daily candles (completed UTC days through 2026-12-24)",
-        "price_asof": "2026-12-25T09:21:17-05:00"
+        "atr14": 90.03,
+        "price_source": "Live Coinbase spot ($1541.77) fetched Dec 28 09:16 ET; ATR14 (Wilder) and 10d range from Coinbase Exchange daily candles (completed UTC days through 2026-12-27)",
+        "price_asof": "2026-12-28T09:16:05-05:00"
       },
       {
         "symbol": "HUBG",
@@ -36720,18 +36720,18 @@
         "size_pct": null,
         "size_hint": "small",
         "invalidation": "Constructive on a close above 21.33 (10-session high); bearish on a close below 16.2 (10-session low). No level is an order.",
-        "reason": "Thu Dec 24 close 18.74 (+3.19% 1d; 5d -9.16%), 20d 20.87 / 50d 23.52 / 200d 35.9. Scanner mover (Wed Dec 23 scanner, -11.59%, z=-3.0). Scanner input is dated Wed Dec 23, one session behind the Thu Dec 24 close. A scanner move alone is not a setup; FLAT.",
+        "reason": "Thu Dec 24 close 18.74 (+3.19% 1d; 5d -9.16%), 20d 20.87 / 50d 23.52 / 200d 35.9. Scanner mover (Wed Dec 23 scanner, -11.59%, z=-3.0); scanner input is one session behind the Thu Dec 24 close. A scanner move alone is not a setup; FLAT.",
         "signal_origin": "scanner",
         "origins": [
           "scanner"
         ],
         "origin_label": "scanner",
-        "source": "nautilus-integration/signals/daily_2026-12-25.json; universe signals/universe_2026-12-25.json (pinned list + trading-dashboard scanner as of Wed Dec 23 + Muse AI Dark Horse from fish-tank as of 2026-12-25 07:33 ET, newer than /workspace/muse-lists 2026-12-25 01:07 ET; identical content apart from the as_of line; DV and IRDM excluded; mutual fund VDIGX excluded); views from trading-dashboard Trader Expert sections (dashboard meta Thu Dec 24, 2026; regime block neutral -0.05 dated Wed Dec 23); Trader Expert morning brief Fri Dec 25 (built ~08:41 AM ET): MARKETS CLOSED (Christmas Day), NO TRADES TODAY, 0 orders to approve, next session Mon Dec 28; Books A/B 100% cash. Default FLAT; universe membership is not a setup.",
-        "timestamp": "2026-12-25T09:21:17-05:00",
+        "source": "nautilus-integration/signals/daily_2026-12-28.json; universe signals/universe_2026-12-28.json (pinned list + trading-dashboard scanner as of Wed Dec 23 + Muse AI Dark Horse as of 2026-12-25 18:14 ET, same as fish-tank; DV and IRDM excluded; mutual fund VDIGX excluded); views from trading-dashboard Trader Expert sections (dashboard meta Thu Dec 24, 2026; regime block neutral -0.05 dated Wed Dec 23); Trader Expert morning brief Mon Dec 28 (built 08:42 AM ET): no trades today, 0 orders; futures risk-off after the US strike on Cuba and the China AI-chip export law. Default FLAT; universe membership is not a setup.",
+        "timestamp": "2026-12-28T09:16:05-05:00",
         "status": "trade prep - not executed (manual decision)",
         "active": true,
         "atr14": 1.35,
-        "price_source": "Thu Dec 24 close (1:00 PM ET early close): Yahoo Finance (18.74, fetched Dec 25 09:20 ET) cross-checked vs CNBC quote ($18.74, diff 0.00%); ATR14 (Wilder) from Yahoo daily bars (through 2026-12-24)",
+        "price_source": "Thu Dec 24 close (1:00 PM ET early close): Yahoo Finance (18.74, fetched Dec 28 09:15 ET) cross-checked vs CNBC quote ($18.74, diff 0.00%); ATR14 (Wilder) from Yahoo daily bars (through 2026-12-24)",
         "price_asof": "2026-12-24T13:00:00-05:00"
       },
       {
@@ -36746,19 +36746,19 @@
         "size_pct": null,
         "size_hint": "small",
         "invalidation": "Constructive on a close above 161.87 (10-session high); bearish on a close below 114.55 (10-session low). No level is an order.",
-        "reason": "Thu Dec 24 close 157.05 (+2.71% 1d; 5d +14.22%), 20d 126.47 / 50d None / 200d n/a. Scanner+Dark Horse. Brief flags ANT as low confidence (Nov 19 IPO). No directional call; FLAT.",
+        "reason": "Thu Dec 24 close 157.05 (+2.71% 1d; 5d +14.22%), 20d 126.47 / 50d None / 200d n/a. Scanner+Dark Horse. Low-confidence recent IPO; no Trader Expert directional call; FLAT.",
         "signal_origin": "scanner",
         "origins": [
           "scanner",
           "dark_horse"
         ],
         "origin_label": "scanner",
-        "source": "nautilus-integration/signals/daily_2026-12-25.json; universe signals/universe_2026-12-25.json (pinned list + trading-dashboard scanner as of Wed Dec 23 + Muse AI Dark Horse from fish-tank as of 2026-12-25 07:33 ET, newer than /workspace/muse-lists 2026-12-25 01:07 ET; identical content apart from the as_of line; DV and IRDM excluded; mutual fund VDIGX excluded); views from trading-dashboard Trader Expert sections (dashboard meta Thu Dec 24, 2026; regime block neutral -0.05 dated Wed Dec 23); Trader Expert morning brief Fri Dec 25 (built ~08:41 AM ET): MARKETS CLOSED (Christmas Day), NO TRADES TODAY, 0 orders to approve, next session Mon Dec 28; Books A/B 100% cash. Default FLAT; universe membership is not a setup.",
-        "timestamp": "2026-12-25T09:21:17-05:00",
+        "source": "nautilus-integration/signals/daily_2026-12-28.json; universe signals/universe_2026-12-28.json (pinned list + trading-dashboard scanner as of Wed Dec 23 + Muse AI Dark Horse as of 2026-12-25 18:14 ET, same as fish-tank; DV and IRDM excluded; mutual fund VDIGX excluded); views from trading-dashboard Trader Expert sections (dashboard meta Thu Dec 24, 2026; regime block neutral -0.05 dated Wed Dec 23); Trader Expert morning brief Mon Dec 28 (built 08:42 AM ET): no trades today, 0 orders; futures risk-off after the US strike on Cuba and the China AI-chip export law. Default FLAT; universe membership is not a setup.",
+        "timestamp": "2026-12-28T09:16:05-05:00",
         "status": "trade prep - not executed (manual decision)",
         "active": true,
         "atr14": 12.29,
-        "price_source": "Thu Dec 24 close (1:00 PM ET early close): Yahoo Finance (157.05, fetched Dec 25 09:20 ET) cross-checked vs CNBC quote ($157.05, diff 0.00%); ATR14 (Wilder) from Yahoo daily bars (through 2026-12-24)",
+        "price_source": "Thu Dec 24 close (1:00 PM ET early close): Yahoo Finance (157.05, fetched Dec 28 09:15 ET) cross-checked vs CNBC quote ($157.05, diff 0.00%); ATR14 (Wilder) from Yahoo daily bars (through 2026-12-24)",
         "price_asof": "2026-12-24T13:00:00-05:00"
       },
       {
@@ -36780,12 +36780,12 @@
           "dark_horse"
         ],
         "origin_label": "scanner",
-        "source": "nautilus-integration/signals/daily_2026-12-25.json; universe signals/universe_2026-12-25.json (pinned list + trading-dashboard scanner as of Wed Dec 23 + Muse AI Dark Horse from fish-tank as of 2026-12-25 07:33 ET, newer than /workspace/muse-lists 2026-12-25 01:07 ET; identical content apart from the as_of line; DV and IRDM excluded; mutual fund VDIGX excluded); views from trading-dashboard Trader Expert sections (dashboard meta Thu Dec 24, 2026; regime block neutral -0.05 dated Wed Dec 23); Trader Expert morning brief Fri Dec 25 (built ~08:41 AM ET): MARKETS CLOSED (Christmas Day), NO TRADES TODAY, 0 orders to approve, next session Mon Dec 28; Books A/B 100% cash. Default FLAT; universe membership is not a setup.",
-        "timestamp": "2026-12-25T09:21:17-05:00",
+        "source": "nautilus-integration/signals/daily_2026-12-28.json; universe signals/universe_2026-12-28.json (pinned list + trading-dashboard scanner as of Wed Dec 23 + Muse AI Dark Horse as of 2026-12-25 18:14 ET, same as fish-tank; DV and IRDM excluded; mutual fund VDIGX excluded); views from trading-dashboard Trader Expert sections (dashboard meta Thu Dec 24, 2026; regime block neutral -0.05 dated Wed Dec 23); Trader Expert morning brief Mon Dec 28 (built 08:42 AM ET): no trades today, 0 orders; futures risk-off after the US strike on Cuba and the China AI-chip export law. Default FLAT; universe membership is not a setup.",
+        "timestamp": "2026-12-28T09:16:05-05:00",
         "status": "trade prep - not executed (manual decision)",
         "active": true,
         "atr14": 0.13,
-        "price_source": "Thu Dec 24 close (1:00 PM ET early close): Yahoo Finance (1.63, fetched Dec 25 09:20 ET) cross-checked vs CNBC quote ($1.63, diff 0.00%); ATR14 (Wilder) from Yahoo daily bars (through 2026-12-24)",
+        "price_source": "Thu Dec 24 close (1:00 PM ET early close): Yahoo Finance (1.63, fetched Dec 28 09:15 ET) cross-checked vs CNBC quote ($1.63, diff 0.00%); ATR14 (Wilder) from Yahoo daily bars (through 2026-12-24)",
         "price_asof": "2026-12-24T13:00:00-05:00"
       },
       {
@@ -36800,19 +36800,19 @@
         "size_pct": null,
         "size_hint": "small",
         "invalidation": "Constructive on a close above 0.38 (10-session high); bearish on a close below 0.215 (10-session low). No level is an order.",
-        "reason": "Thu Dec 24 close 0.2336 (-7.51% 1d; 5d -34.27%), 20d 0.3399 / 50d 0.3899 / 200d 0.6693. Scanner+Dark Horse. Black Horse 0-star (suggested removal) in today's brief; sub-$1. No long setup; FLAT.",
+        "reason": "Thu Dec 24 close 0.2336 (-7.51% 1d; 5d -34.27%), 20d 0.3399 / 50d 0.3899 / 200d 0.6693. Scanner+Dark Horse. Black Horse 0-star (pending removal per the Dec 25/28 list proposal); sub-$1. No long setup; FLAT.",
         "signal_origin": "scanner",
         "origins": [
           "scanner",
           "dark_horse"
         ],
         "origin_label": "scanner",
-        "source": "nautilus-integration/signals/daily_2026-12-25.json; universe signals/universe_2026-12-25.json (pinned list + trading-dashboard scanner as of Wed Dec 23 + Muse AI Dark Horse from fish-tank as of 2026-12-25 07:33 ET, newer than /workspace/muse-lists 2026-12-25 01:07 ET; identical content apart from the as_of line; DV and IRDM excluded; mutual fund VDIGX excluded); views from trading-dashboard Trader Expert sections (dashboard meta Thu Dec 24, 2026; regime block neutral -0.05 dated Wed Dec 23); Trader Expert morning brief Fri Dec 25 (built ~08:41 AM ET): MARKETS CLOSED (Christmas Day), NO TRADES TODAY, 0 orders to approve, next session Mon Dec 28; Books A/B 100% cash. Default FLAT; universe membership is not a setup.",
-        "timestamp": "2026-12-25T09:21:17-05:00",
+        "source": "nautilus-integration/signals/daily_2026-12-28.json; universe signals/universe_2026-12-28.json (pinned list + trading-dashboard scanner as of Wed Dec 23 + Muse AI Dark Horse as of 2026-12-25 18:14 ET, same as fish-tank; DV and IRDM excluded; mutual fund VDIGX excluded); views from trading-dashboard Trader Expert sections (dashboard meta Thu Dec 24, 2026; regime block neutral -0.05 dated Wed Dec 23); Trader Expert morning brief Mon Dec 28 (built 08:42 AM ET): no trades today, 0 orders; futures risk-off after the US strike on Cuba and the China AI-chip export law. Default FLAT; universe membership is not a setup.",
+        "timestamp": "2026-12-28T09:16:05-05:00",
         "status": "trade prep - not executed (manual decision)",
         "active": true,
         "atr14": 0.0409,
-        "price_source": "Thu Dec 24 close (1:00 PM ET early close): Yahoo Finance (0.2336, fetched Dec 25 09:20 ET) cross-checked vs CNBC quote ($0.2336, diff 0.00%); ATR14 (Wilder) from Yahoo daily bars (through 2026-12-24)",
+        "price_source": "Thu Dec 24 close (1:00 PM ET early close): Yahoo Finance (0.2336, fetched Dec 28 09:15 ET) cross-checked vs CNBC quote ($0.2336, diff 0.00%); ATR14 (Wilder) from Yahoo daily bars (through 2026-12-24)",
         "price_asof": "2026-12-24T13:00:00-05:00"
       },
       {
@@ -36827,19 +36827,19 @@
         "size_pct": null,
         "size_hint": "small",
         "invalidation": "Constructive on a close above 6.99 (10-session high); bearish on a close below 4.37 (10-session low). No level is an order.",
-        "reason": "Thu Dec 24 close 6.1 (+4.73% 1d; 5d +23.13%), 20d 6.24 / 50d 7.64 / 200d 16.26. Scanner+Dark Horse. Black Horse 0-star (suggested removal) in today's brief. No long setup; FLAT.",
+        "reason": "Thu Dec 24 close 6.1 (+4.73% 1d; 5d +23.13%), 20d 6.24 / 50d 7.64 / 200d 16.26. Scanner+Dark Horse. Black Horse 0-star (pending removal). No long setup; FLAT.",
         "signal_origin": "scanner",
         "origins": [
           "scanner",
           "dark_horse"
         ],
         "origin_label": "scanner",
-        "source": "nautilus-integration/signals/daily_2026-12-25.json; universe signals/universe_2026-12-25.json (pinned list + trading-dashboard scanner as of Wed Dec 23 + Muse AI Dark Horse from fish-tank as of 2026-12-25 07:33 ET, newer than /workspace/muse-lists 2026-12-25 01:07 ET; identical content apart from the as_of line; DV and IRDM excluded; mutual fund VDIGX excluded); views from trading-dashboard Trader Expert sections (dashboard meta Thu Dec 24, 2026; regime block neutral -0.05 dated Wed Dec 23); Trader Expert morning brief Fri Dec 25 (built ~08:41 AM ET): MARKETS CLOSED (Christmas Day), NO TRADES TODAY, 0 orders to approve, next session Mon Dec 28; Books A/B 100% cash. Default FLAT; universe membership is not a setup.",
-        "timestamp": "2026-12-25T09:21:17-05:00",
+        "source": "nautilus-integration/signals/daily_2026-12-28.json; universe signals/universe_2026-12-28.json (pinned list + trading-dashboard scanner as of Wed Dec 23 + Muse AI Dark Horse as of 2026-12-25 18:14 ET, same as fish-tank; DV and IRDM excluded; mutual fund VDIGX excluded); views from trading-dashboard Trader Expert sections (dashboard meta Thu Dec 24, 2026; regime block neutral -0.05 dated Wed Dec 23); Trader Expert morning brief Mon Dec 28 (built 08:42 AM ET): no trades today, 0 orders; futures risk-off after the US strike on Cuba and the China AI-chip export law. Default FLAT; universe membership is not a setup.",
+        "timestamp": "2026-12-28T09:16:05-05:00",
         "status": "trade prep - not executed (manual decision)",
         "active": true,
         "atr14": 0.78,
-        "price_source": "Thu Dec 24 close (1:00 PM ET early close): Yahoo Finance (6.095, fetched Dec 25 09:20 ET) cross-checked vs CNBC quote ($6.10, diff 0.08%); ATR14 (Wilder) from Yahoo daily bars (through 2026-12-24)",
+        "price_source": "Thu Dec 24 close (1:00 PM ET early close): Yahoo Finance (6.095, fetched Dec 28 09:15 ET) cross-checked vs CNBC quote ($6.10, diff 0.08%); ATR14 (Wilder) from Yahoo daily bars (through 2026-12-24)",
         "price_asof": "2026-12-24T13:00:00-05:00"
       },
       {
@@ -36860,12 +36860,12 @@
           "scanner"
         ],
         "origin_label": "scanner",
-        "source": "nautilus-integration/signals/daily_2026-12-25.json; universe signals/universe_2026-12-25.json (pinned list + trading-dashboard scanner as of Wed Dec 23 + Muse AI Dark Horse from fish-tank as of 2026-12-25 07:33 ET, newer than /workspace/muse-lists 2026-12-25 01:07 ET; identical content apart from the as_of line; DV and IRDM excluded; mutual fund VDIGX excluded); views from trading-dashboard Trader Expert sections (dashboard meta Thu Dec 24, 2026; regime block neutral -0.05 dated Wed Dec 23); Trader Expert morning brief Fri Dec 25 (built ~08:41 AM ET): MARKETS CLOSED (Christmas Day), NO TRADES TODAY, 0 orders to approve, next session Mon Dec 28; Books A/B 100% cash. Default FLAT; universe membership is not a setup.",
-        "timestamp": "2026-12-25T09:21:17-05:00",
+        "source": "nautilus-integration/signals/daily_2026-12-28.json; universe signals/universe_2026-12-28.json (pinned list + trading-dashboard scanner as of Wed Dec 23 + Muse AI Dark Horse as of 2026-12-25 18:14 ET, same as fish-tank; DV and IRDM excluded; mutual fund VDIGX excluded); views from trading-dashboard Trader Expert sections (dashboard meta Thu Dec 24, 2026; regime block neutral -0.05 dated Wed Dec 23); Trader Expert morning brief Mon Dec 28 (built 08:42 AM ET): no trades today, 0 orders; futures risk-off after the US strike on Cuba and the China AI-chip export law. Default FLAT; universe membership is not a setup.",
+        "timestamp": "2026-12-28T09:16:05-05:00",
         "status": "trade prep - not executed (manual decision)",
         "active": true,
         "atr14": 0.53,
-        "price_source": "Thu Dec 24 close (1:00 PM ET early close): Yahoo Finance (23.59, fetched Dec 25 09:20 ET) cross-checked vs CNBC quote ($23.59, diff 0.00%); ATR14 (Wilder) from Yahoo daily bars (through 2026-12-24)",
+        "price_source": "Thu Dec 24 close (1:00 PM ET early close): Yahoo Finance (23.59, fetched Dec 28 09:15 ET) cross-checked vs CNBC quote ($23.59, diff 0.00%); ATR14 (Wilder) from Yahoo daily bars (through 2026-12-24)",
         "price_asof": "2026-12-24T13:00:00-05:00"
       },
       {
@@ -36886,12 +36886,12 @@
           "dark_horse"
         ],
         "origin_label": "dark_horse",
-        "source": "nautilus-integration/signals/daily_2026-12-25.json; universe signals/universe_2026-12-25.json (pinned list + trading-dashboard scanner as of Wed Dec 23 + Muse AI Dark Horse from fish-tank as of 2026-12-25 07:33 ET, newer than /workspace/muse-lists 2026-12-25 01:07 ET; identical content apart from the as_of line; DV and IRDM excluded; mutual fund VDIGX excluded); views from trading-dashboard Trader Expert sections (dashboard meta Thu Dec 24, 2026; regime block neutral -0.05 dated Wed Dec 23); Trader Expert morning brief Fri Dec 25 (built ~08:41 AM ET): MARKETS CLOSED (Christmas Day), NO TRADES TODAY, 0 orders to approve, next session Mon Dec 28; Books A/B 100% cash. Default FLAT; universe membership is not a setup.",
-        "timestamp": "2026-12-25T09:21:17-05:00",
+        "source": "nautilus-integration/signals/daily_2026-12-28.json; universe signals/universe_2026-12-28.json (pinned list + trading-dashboard scanner as of Wed Dec 23 + Muse AI Dark Horse as of 2026-12-25 18:14 ET, same as fish-tank; DV and IRDM excluded; mutual fund VDIGX excluded); views from trading-dashboard Trader Expert sections (dashboard meta Thu Dec 24, 2026; regime block neutral -0.05 dated Wed Dec 23); Trader Expert morning brief Mon Dec 28 (built 08:42 AM ET): no trades today, 0 orders; futures risk-off after the US strike on Cuba and the China AI-chip export law. Default FLAT; universe membership is not a setup.",
+        "timestamp": "2026-12-28T09:16:05-05:00",
         "status": "trade prep - not executed (manual decision)",
         "active": true,
         "atr14": 8.25,
-        "price_source": "Thu Dec 24 close (1:00 PM ET early close): Yahoo Finance (184.47, fetched Dec 25 09:20 ET) cross-checked vs CNBC quote ($184.47, diff 0.00%); ATR14 (Wilder) from Yahoo daily bars (through 2026-12-24)",
+        "price_source": "Thu Dec 24 close (1:00 PM ET early close): Yahoo Finance (184.47, fetched Dec 28 09:15 ET) cross-checked vs CNBC quote ($184.47, diff 0.00%); ATR14 (Wilder) from Yahoo daily bars (through 2026-12-24)",
         "price_asof": "2026-12-24T13:00:00-05:00"
       },
       {
@@ -36912,12 +36912,12 @@
           "dark_horse"
         ],
         "origin_label": "dark_horse",
-        "source": "nautilus-integration/signals/daily_2026-12-25.json; universe signals/universe_2026-12-25.json (pinned list + trading-dashboard scanner as of Wed Dec 23 + Muse AI Dark Horse from fish-tank as of 2026-12-25 07:33 ET, newer than /workspace/muse-lists 2026-12-25 01:07 ET; identical content apart from the as_of line; DV and IRDM excluded; mutual fund VDIGX excluded); views from trading-dashboard Trader Expert sections (dashboard meta Thu Dec 24, 2026; regime block neutral -0.05 dated Wed Dec 23); Trader Expert morning brief Fri Dec 25 (built ~08:41 AM ET): MARKETS CLOSED (Christmas Day), NO TRADES TODAY, 0 orders to approve, next session Mon Dec 28; Books A/B 100% cash. Default FLAT; universe membership is not a setup.",
-        "timestamp": "2026-12-25T09:21:17-05:00",
+        "source": "nautilus-integration/signals/daily_2026-12-28.json; universe signals/universe_2026-12-28.json (pinned list + trading-dashboard scanner as of Wed Dec 23 + Muse AI Dark Horse as of 2026-12-25 18:14 ET, same as fish-tank; DV and IRDM excluded; mutual fund VDIGX excluded); views from trading-dashboard Trader Expert sections (dashboard meta Thu Dec 24, 2026; regime block neutral -0.05 dated Wed Dec 23); Trader Expert morning brief Mon Dec 28 (built 08:42 AM ET): no trades today, 0 orders; futures risk-off after the US strike on Cuba and the China AI-chip export law. Default FLAT; universe membership is not a setup.",
+        "timestamp": "2026-12-28T09:16:05-05:00",
         "status": "trade prep - not executed (manual decision)",
         "active": true,
         "atr14": 0.85,
-        "price_source": "Thu Dec 24 close (1:00 PM ET early close): Yahoo Finance (24.93, fetched Dec 25 09:20 ET) cross-checked vs CNBC quote ($24.93, diff 0.00%); ATR14 (Wilder) from Yahoo daily bars (through 2026-12-24)",
+        "price_source": "Thu Dec 24 close (1:00 PM ET early close): Yahoo Finance (24.93, fetched Dec 28 09:15 ET) cross-checked vs CNBC quote ($24.93, diff 0.00%); ATR14 (Wilder) from Yahoo daily bars (through 2026-12-24)",
         "price_asof": "2026-12-24T13:00:00-05:00"
       },
       {
@@ -36932,18 +36932,18 @@
         "size_pct": null,
         "size_hint": "small",
         "invalidation": "Constructive on a close above 5.49 (10-session high); bearish on a close below 3.92 (10-session low). No level is an order.",
-        "reason": "Thu Dec 24 close 5.2 (+4.21% 1d; 5d +22.07%), 20d 4.54 / 50d 5.4 / 200d 7.0. Dark Horse. Black Horse 0-star (suggested removal) in today's brief. No long setup; FLAT.",
+        "reason": "Thu Dec 24 close 5.2 (+4.21% 1d; 5d +22.07%), 20d 4.54 / 50d 5.4 / 200d 7.0. Dark Horse. Black Horse 0-star (pending removal). No long setup; FLAT.",
         "signal_origin": "dark_horse",
         "origins": [
           "dark_horse"
         ],
         "origin_label": "dark_horse",
-        "source": "nautilus-integration/signals/daily_2026-12-25.json; universe signals/universe_2026-12-25.json (pinned list + trading-dashboard scanner as of Wed Dec 23 + Muse AI Dark Horse from fish-tank as of 2026-12-25 07:33 ET, newer than /workspace/muse-lists 2026-12-25 01:07 ET; identical content apart from the as_of line; DV and IRDM excluded; mutual fund VDIGX excluded); views from trading-dashboard Trader Expert sections (dashboard meta Thu Dec 24, 2026; regime block neutral -0.05 dated Wed Dec 23); Trader Expert morning brief Fri Dec 25 (built ~08:41 AM ET): MARKETS CLOSED (Christmas Day), NO TRADES TODAY, 0 orders to approve, next session Mon Dec 28; Books A/B 100% cash. Default FLAT; universe membership is not a setup.",
-        "timestamp": "2026-12-25T09:21:17-05:00",
+        "source": "nautilus-integration/signals/daily_2026-12-28.json; universe signals/universe_2026-12-28.json (pinned list + trading-dashboard scanner as of Wed Dec 23 + Muse AI Dark Horse as of 2026-12-25 18:14 ET, same as fish-tank; DV and IRDM excluded; mutual fund VDIGX excluded); views from trading-dashboard Trader Expert sections (dashboard meta Thu Dec 24, 2026; regime block neutral -0.05 dated Wed Dec 23); Trader Expert morning brief Mon Dec 28 (built 08:42 AM ET): no trades today, 0 orders; futures risk-off after the US strike on Cuba and the China AI-chip export law. Default FLAT; universe membership is not a setup.",
+        "timestamp": "2026-12-28T09:16:05-05:00",
         "status": "trade prep - not executed (manual decision)",
         "active": true,
         "atr14": 0.37,
-        "price_source": "Thu Dec 24 close (1:00 PM ET early close): Yahoo Finance (5.2, fetched Dec 25 09:20 ET) cross-checked vs CNBC quote ($5.20, diff 0.00%); ATR14 (Wilder) from Yahoo daily bars (through 2026-12-24)",
+        "price_source": "Thu Dec 24 close (1:00 PM ET early close): Yahoo Finance (5.2, fetched Dec 28 09:15 ET) cross-checked vs CNBC quote ($5.20, diff 0.00%); ATR14 (Wilder) from Yahoo daily bars (through 2026-12-24)",
         "price_asof": "2026-12-24T13:00:00-05:00"
       },
       {
@@ -36958,18 +36958,18 @@
         "size_pct": null,
         "size_hint": "small",
         "invalidation": "Constructive on a close above 286.2 (10-session high); bearish on a close below 264.46 (10-session low). No level is an order.",
-        "reason": "Thu Dec 24 close 284.41 (+1.94% 1d; 5d +3.79%), 20d 276.43 / 50d 307.74 / 200d 331.12. Dark Horse. Thu Dec 24 close cleared the prior 10-session high noted post-close; no Trader Expert directional call today; US equities closed. FLAT.",
+        "reason": "Thu Dec 24 close 284.41 (+1.94% 1d; 5d +3.79%), 20d 276.43 / 50d 307.74 / 200d 331.12. Dark Horse. Above its prior 10-session high at the Thu Dec 24 close, but no Trader Expert directional call and risk-off futures today; FLAT.",
         "signal_origin": "dark_horse",
         "origins": [
           "dark_horse"
         ],
         "origin_label": "dark_horse",
-        "source": "nautilus-integration/signals/daily_2026-12-25.json; universe signals/universe_2026-12-25.json (pinned list + trading-dashboard scanner as of Wed Dec 23 + Muse AI Dark Horse from fish-tank as of 2026-12-25 07:33 ET, newer than /workspace/muse-lists 2026-12-25 01:07 ET; identical content apart from the as_of line; DV and IRDM excluded; mutual fund VDIGX excluded); views from trading-dashboard Trader Expert sections (dashboard meta Thu Dec 24, 2026; regime block neutral -0.05 dated Wed Dec 23); Trader Expert morning brief Fri Dec 25 (built ~08:41 AM ET): MARKETS CLOSED (Christmas Day), NO TRADES TODAY, 0 orders to approve, next session Mon Dec 28; Books A/B 100% cash. Default FLAT; universe membership is not a setup.",
-        "timestamp": "2026-12-25T09:21:17-05:00",
+        "source": "nautilus-integration/signals/daily_2026-12-28.json; universe signals/universe_2026-12-28.json (pinned list + trading-dashboard scanner as of Wed Dec 23 + Muse AI Dark Horse as of 2026-12-25 18:14 ET, same as fish-tank; DV and IRDM excluded; mutual fund VDIGX excluded); views from trading-dashboard Trader Expert sections (dashboard meta Thu Dec 24, 2026; regime block neutral -0.05 dated Wed Dec 23); Trader Expert morning brief Mon Dec 28 (built 08:42 AM ET): no trades today, 0 orders; futures risk-off after the US strike on Cuba and the China AI-chip export law. Default FLAT; universe membership is not a setup.",
+        "timestamp": "2026-12-28T09:16:05-05:00",
         "status": "trade prep - not executed (manual decision)",
         "active": true,
         "atr14": 10.23,
-        "price_source": "Thu Dec 24 close (1:00 PM ET early close): Yahoo Finance (284.41, fetched Dec 25 09:20 ET) cross-checked vs CNBC quote ($284.41, diff 0.00%); ATR14 (Wilder) from Yahoo daily bars (through 2026-12-24)",
+        "price_source": "Thu Dec 24 close (1:00 PM ET early close): Yahoo Finance (284.41, fetched Dec 28 09:15 ET) cross-checked vs CNBC quote ($284.41, diff 0.00%); ATR14 (Wilder) from Yahoo daily bars (through 2026-12-24)",
         "price_asof": "2026-12-24T13:00:00-05:00"
       },
       {
@@ -36990,12 +36990,12 @@
           "dark_horse"
         ],
         "origin_label": "dark_horse",
-        "source": "nautilus-integration/signals/daily_2026-12-25.json; universe signals/universe_2026-12-25.json (pinned list + trading-dashboard scanner as of Wed Dec 23 + Muse AI Dark Horse from fish-tank as of 2026-12-25 07:33 ET, newer than /workspace/muse-lists 2026-12-25 01:07 ET; identical content apart from the as_of line; DV and IRDM excluded; mutual fund VDIGX excluded); views from trading-dashboard Trader Expert sections (dashboard meta Thu Dec 24, 2026; regime block neutral -0.05 dated Wed Dec 23); Trader Expert morning brief Fri Dec 25 (built ~08:41 AM ET): MARKETS CLOSED (Christmas Day), NO TRADES TODAY, 0 orders to approve, next session Mon Dec 28; Books A/B 100% cash. Default FLAT; universe membership is not a setup.",
-        "timestamp": "2026-12-25T09:21:17-05:00",
+        "source": "nautilus-integration/signals/daily_2026-12-28.json; universe signals/universe_2026-12-28.json (pinned list + trading-dashboard scanner as of Wed Dec 23 + Muse AI Dark Horse as of 2026-12-25 18:14 ET, same as fish-tank; DV and IRDM excluded; mutual fund VDIGX excluded); views from trading-dashboard Trader Expert sections (dashboard meta Thu Dec 24, 2026; regime block neutral -0.05 dated Wed Dec 23); Trader Expert morning brief Mon Dec 28 (built 08:42 AM ET): no trades today, 0 orders; futures risk-off after the US strike on Cuba and the China AI-chip export law. Default FLAT; universe membership is not a setup.",
+        "timestamp": "2026-12-28T09:16:05-05:00",
         "status": "trade prep - not executed (manual decision)",
         "active": true,
         "atr14": 2.19,
-        "price_source": "Thu Dec 24 close (1:00 PM ET early close): Yahoo Finance (60.57, fetched Dec 25 09:20 ET) cross-checked vs CNBC quote ($60.57, diff 0.00%); ATR14 (Wilder) from Yahoo daily bars (through 2026-12-24)",
+        "price_source": "Thu Dec 24 close (1:00 PM ET early close): Yahoo Finance (60.57, fetched Dec 28 09:15 ET) cross-checked vs CNBC quote ($60.57, diff 0.00%); ATR14 (Wilder) from Yahoo daily bars (through 2026-12-24)",
         "price_asof": "2026-12-24T13:00:00-05:00"
       },
       {
@@ -37010,18 +37010,18 @@
         "size_pct": null,
         "size_hint": "small",
         "invalidation": "Constructive on a close above 100.75 (10-session high); bearish on a close below 87.81 (10-session low). No level is an order.",
-        "reason": "Thu Dec 24 close 96.18 (+0.74% 1d; 5d +4.12%), 20d 96.8 / 50d 101.91 / 200d 118.98. Dark Horse. Black Horse 0-star (suggested removal) in today's brief. No long setup; FLAT.",
+        "reason": "Thu Dec 24 close 96.18 (+0.74% 1d; 5d +4.12%), 20d 96.8 / 50d 101.91 / 200d 118.98. Dark Horse. Black Horse 0-star (pending removal). No long setup; FLAT.",
         "signal_origin": "dark_horse",
         "origins": [
           "dark_horse"
         ],
         "origin_label": "dark_horse",
-        "source": "nautilus-integration/signals/daily_2026-12-25.json; universe signals/universe_2026-12-25.json (pinned list + trading-dashboard scanner as of Wed Dec 23 + Muse AI Dark Horse from fish-tank as of 2026-12-25 07:33 ET, newer than /workspace/muse-lists 2026-12-25 01:07 ET; identical content apart from the as_of line; DV and IRDM excluded; mutual fund VDIGX excluded); views from trading-dashboard Trader Expert sections (dashboard meta Thu Dec 24, 2026; regime block neutral -0.05 dated Wed Dec 23); Trader Expert morning brief Fri Dec 25 (built ~08:41 AM ET): MARKETS CLOSED (Christmas Day), NO TRADES TODAY, 0 orders to approve, next session Mon Dec 28; Books A/B 100% cash. Default FLAT; universe membership is not a setup.",
-        "timestamp": "2026-12-25T09:21:17-05:00",
+        "source": "nautilus-integration/signals/daily_2026-12-28.json; universe signals/universe_2026-12-28.json (pinned list + trading-dashboard scanner as of Wed Dec 23 + Muse AI Dark Horse as of 2026-12-25 18:14 ET, same as fish-tank; DV and IRDM excluded; mutual fund VDIGX excluded); views from trading-dashboard Trader Expert sections (dashboard meta Thu Dec 24, 2026; regime block neutral -0.05 dated Wed Dec 23); Trader Expert morning brief Mon Dec 28 (built 08:42 AM ET): no trades today, 0 orders; futures risk-off after the US strike on Cuba and the China AI-chip export law. Default FLAT; universe membership is not a setup.",
+        "timestamp": "2026-12-28T09:16:05-05:00",
         "status": "trade prep - not executed (manual decision)",
         "active": true,
         "atr14": 3.95,
-        "price_source": "Thu Dec 24 close (1:00 PM ET early close): Yahoo Finance (96.18, fetched Dec 25 09:20 ET) cross-checked vs CNBC quote ($96.18, diff 0.00%); ATR14 (Wilder) from Yahoo daily bars (through 2026-12-24)",
+        "price_source": "Thu Dec 24 close (1:00 PM ET early close): Yahoo Finance (96.18, fetched Dec 28 09:15 ET) cross-checked vs CNBC quote ($96.18, diff 0.00%); ATR14 (Wilder) from Yahoo daily bars (through 2026-12-24)",
         "price_asof": "2026-12-24T13:00:00-05:00"
       },
       {
@@ -37036,18 +37036,18 @@
         "size_pct": null,
         "size_hint": "small",
         "invalidation": "Constructive on a close above 78.75 (10-session high); bearish on a close below 55.3 (10-session low). No level is an order.",
-        "reason": "Thu Dec 24 close 56.89 (+0.64% 1d; 5d -5.04%), 20d 77.82 / 50d 108.14 / 200d 135.53. Dark Horse. Black Horse 0-star (suggested removal) in today's brief. No long setup; FLAT.",
+        "reason": "Thu Dec 24 close 56.89 (+0.64% 1d; 5d -5.04%), 20d 77.82 / 50d 108.14 / 200d 135.53. Dark Horse. Black Horse 0-star (pending removal). No long setup; FLAT.",
         "signal_origin": "dark_horse",
         "origins": [
           "dark_horse"
         ],
         "origin_label": "dark_horse",
-        "source": "nautilus-integration/signals/daily_2026-12-25.json; universe signals/universe_2026-12-25.json (pinned list + trading-dashboard scanner as of Wed Dec 23 + Muse AI Dark Horse from fish-tank as of 2026-12-25 07:33 ET, newer than /workspace/muse-lists 2026-12-25 01:07 ET; identical content apart from the as_of line; DV and IRDM excluded; mutual fund VDIGX excluded); views from trading-dashboard Trader Expert sections (dashboard meta Thu Dec 24, 2026; regime block neutral -0.05 dated Wed Dec 23); Trader Expert morning brief Fri Dec 25 (built ~08:41 AM ET): MARKETS CLOSED (Christmas Day), NO TRADES TODAY, 0 orders to approve, next session Mon Dec 28; Books A/B 100% cash. Default FLAT; universe membership is not a setup.",
-        "timestamp": "2026-12-25T09:21:17-05:00",
+        "source": "nautilus-integration/signals/daily_2026-12-28.json; universe signals/universe_2026-12-28.json (pinned list + trading-dashboard scanner as of Wed Dec 23 + Muse AI Dark Horse as of 2026-12-25 18:14 ET, same as fish-tank; DV and IRDM excluded; mutual fund VDIGX excluded); views from trading-dashboard Trader Expert sections (dashboard meta Thu Dec 24, 2026; regime block neutral -0.05 dated Wed Dec 23); Trader Expert morning brief Mon Dec 28 (built 08:42 AM ET): no trades today, 0 orders; futures risk-off after the US strike on Cuba and the China AI-chip export law. Default FLAT; universe membership is not a setup.",
+        "timestamp": "2026-12-28T09:16:05-05:00",
         "status": "trade prep - not executed (manual decision)",
         "active": true,
         "atr14": 5.64,
-        "price_source": "Thu Dec 24 close (1:00 PM ET early close): Yahoo Finance (56.89, fetched Dec 25 09:20 ET) cross-checked vs CNBC quote ($56.89, diff 0.00%); ATR14 (Wilder) from Yahoo daily bars (through 2026-12-24)",
+        "price_source": "Thu Dec 24 close (1:00 PM ET early close): Yahoo Finance (56.89, fetched Dec 28 09:15 ET) cross-checked vs CNBC quote ($56.89, diff 0.00%); ATR14 (Wilder) from Yahoo daily bars (through 2026-12-24)",
         "price_asof": "2026-12-24T13:00:00-05:00"
       },
       {
@@ -37062,18 +37062,18 @@
         "size_pct": null,
         "size_hint": "small",
         "invalidation": "Constructive on a close above 136.83 (10-session high); bearish on a close below 127.45 (10-session low). No level is an order.",
-        "reason": "Thu Dec 24 close 132.96 (+0.51% 1d; 5d -2.13%), 20d 133.88 / 50d 145.75 / 200d 185.32. Dark Horse. Black Horse 0-star (suggested removal) in today's brief. No long setup; FLAT.",
+        "reason": "Thu Dec 24 close 132.96 (+0.51% 1d; 5d -2.13%), 20d 133.88 / 50d 145.75 / 200d 185.32. Dark Horse. Black Horse 0-star (pending removal). No long setup; FLAT.",
         "signal_origin": "dark_horse",
         "origins": [
           "dark_horse"
         ],
         "origin_label": "dark_horse",
-        "source": "nautilus-integration/signals/daily_2026-12-25.json; universe signals/universe_2026-12-25.json (pinned list + trading-dashboard scanner as of Wed Dec 23 + Muse AI Dark Horse from fish-tank as of 2026-12-25 07:33 ET, newer than /workspace/muse-lists 2026-12-25 01:07 ET; identical content apart from the as_of line; DV and IRDM excluded; mutual fund VDIGX excluded); views from trading-dashboard Trader Expert sections (dashboard meta Thu Dec 24, 2026; regime block neutral -0.05 dated Wed Dec 23); Trader Expert morning brief Fri Dec 25 (built ~08:41 AM ET): MARKETS CLOSED (Christmas Day), NO TRADES TODAY, 0 orders to approve, next session Mon Dec 28; Books A/B 100% cash. Default FLAT; universe membership is not a setup.",
-        "timestamp": "2026-12-25T09:21:17-05:00",
+        "source": "nautilus-integration/signals/daily_2026-12-28.json; universe signals/universe_2026-12-28.json (pinned list + trading-dashboard scanner as of Wed Dec 23 + Muse AI Dark Horse as of 2026-12-25 18:14 ET, same as fish-tank; DV and IRDM excluded; mutual fund VDIGX excluded); views from trading-dashboard Trader Expert sections (dashboard meta Thu Dec 24, 2026; regime block neutral -0.05 dated Wed Dec 23); Trader Expert morning brief Mon Dec 28 (built 08:42 AM ET): no trades today, 0 orders; futures risk-off after the US strike on Cuba and the China AI-chip export law. Default FLAT; universe membership is not a setup.",
+        "timestamp": "2026-12-28T09:16:05-05:00",
         "status": "trade prep - not executed (manual decision)",
         "active": true,
         "atr14": 4.64,
-        "price_source": "Thu Dec 24 close (1:00 PM ET early close): Yahoo Finance (132.96, fetched Dec 25 09:20 ET) cross-checked vs CNBC quote ($132.96, diff 0.00%); ATR14 (Wilder) from Yahoo daily bars (through 2026-12-24)",
+        "price_source": "Thu Dec 24 close (1:00 PM ET early close): Yahoo Finance (132.96, fetched Dec 28 09:15 ET) cross-checked vs CNBC quote ($132.96, diff 0.00%); ATR14 (Wilder) from Yahoo daily bars (through 2026-12-24)",
         "price_asof": "2026-12-24T13:00:00-05:00"
       },
       {
@@ -37088,18 +37088,18 @@
         "size_pct": null,
         "size_hint": "small",
         "invalidation": "Constructive on a close above 80.28 (10-session high); bearish on a close below 71.84 (10-session low). No level is an order.",
-        "reason": "Thu Dec 24 close 74.07 (+2.26% 1d; 5d -0.64%), 20d 78.06 / 50d 79.9 / 200d 87.38. Dark Horse. Black Horse 0-star (suggested removal) in today's brief. No long setup; FLAT.",
+        "reason": "Thu Dec 24 close 74.07 (+2.26% 1d; 5d -0.64%), 20d 78.06 / 50d 79.9 / 200d 87.38. Dark Horse. Black Horse 0-star (pending removal). No long setup; FLAT.",
         "signal_origin": "dark_horse",
         "origins": [
           "dark_horse"
         ],
         "origin_label": "dark_horse",
-        "source": "nautilus-integration/signals/daily_2026-12-25.json; universe signals/universe_2026-12-25.json (pinned list + trading-dashboard scanner as of Wed Dec 23 + Muse AI Dark Horse from fish-tank as of 2026-12-25 07:33 ET, newer than /workspace/muse-lists 2026-12-25 01:07 ET; identical content apart from the as_of line; DV and IRDM excluded; mutual fund VDIGX excluded); views from trading-dashboard Trader Expert sections (dashboard meta Thu Dec 24, 2026; regime block neutral -0.05 dated Wed Dec 23); Trader Expert morning brief Fri Dec 25 (built ~08:41 AM ET): MARKETS CLOSED (Christmas Day), NO TRADES TODAY, 0 orders to approve, next session Mon Dec 28; Books A/B 100% cash. Default FLAT; universe membership is not a setup.",
-        "timestamp": "2026-12-25T09:21:17-05:00",
+        "source": "nautilus-integration/signals/daily_2026-12-28.json; universe signals/universe_2026-12-28.json (pinned list + trading-dashboard scanner as of Wed Dec 23 + Muse AI Dark Horse as of 2026-12-25 18:14 ET, same as fish-tank; DV and IRDM excluded; mutual fund VDIGX excluded); views from trading-dashboard Trader Expert sections (dashboard meta Thu Dec 24, 2026; regime block neutral -0.05 dated Wed Dec 23); Trader Expert morning brief Mon Dec 28 (built 08:42 AM ET): no trades today, 0 orders; futures risk-off after the US strike on Cuba and the China AI-chip export law. Default FLAT; universe membership is not a setup.",
+        "timestamp": "2026-12-28T09:16:05-05:00",
         "status": "trade prep - not executed (manual decision)",
         "active": true,
         "atr14": 2.4,
-        "price_source": "Thu Dec 24 close (1:00 PM ET early close): Yahoo Finance (74.07, fetched Dec 25 09:20 ET) cross-checked vs CNBC quote ($74.07, diff 0.00%); ATR14 (Wilder) from Yahoo daily bars (through 2026-12-24)",
+        "price_source": "Thu Dec 24 close (1:00 PM ET early close): Yahoo Finance (74.07, fetched Dec 28 09:15 ET) cross-checked vs CNBC quote ($74.07, diff 0.00%); ATR14 (Wilder) from Yahoo daily bars (through 2026-12-24)",
         "price_asof": "2026-12-24T13:00:00-05:00"
       }
     ],
@@ -37107,7 +37107,7 @@
       "as_of": "2026-12-25T16:32:00-05:00",
       "session": "Fri Dec 25 post-close check (Christmas Day; US equities closed, crypto 24/7)",
       "freshness": "signals/daily_2026-12-25.json present (morning cycle 09:21 ET, 41eeff5; 20 names, 0 setups, all FLAT; mutual fund VDIGX excluded) plus outside key supplement signals/daily_2026-12-25_key.json (09:35 ET, 6a7799b; LMT/AAPL/NVDA/TSLA/PLTR, all FLAT). US equities confirmed closed (SPY/TSLA/NVDA/PLTR/LMT/AAPL last bar 2026-12-24 1:00 PM ET); only 24/7 crypto checked live.",
-      "setups": "No directional setups today: all 20 rows FLAT with no stop or target, so none could be hit. US equities closed for Christmas Day (next session Mon Dec 28). Crypto (24/7, ~16:32 ET; UTC Dec 25 bar still open): BTC intraday-only high breach above stated 10-session high 49,926.29 (Yahoo UTC H 50,582.84 / Kraken 24h H 50,937.20), pulled back below \u2014 Coinbase 49,719.60 (-0.13% vs morning 49,784.75, +1.08% vs Dec 24 UTC close 49,187.50), Kraken 49,693.90, Yahoo 49,699.20; ETH intraday-only high breach above stated 10-session high 1,602.44 (Yahoo UTC H 1,621.78 / Kraken 24h H 1,625.42), pulled back below \u2014 Coinbase 1,583.71 (-0.41% vs morning 1,590.29, +1.52% vs Dec 24 UTC close 1,560.00), Kraken 1,583.18, Yahoo 1,582.88.",
+      "setups": "No directional setups today: all 20 rows FLAT with no stop or target, so none could be hit. US equities closed for Christmas Day (next session Mon Dec 28). Crypto (24/7, ~16:32 ET; UTC Dec 25 bar still open): BTC intraday-only high breach above stated 10-session high 49,926.29 (Yahoo UTC H 50,582.84 / Kraken 24h H 50,937.20), pulled back below — Coinbase 49,719.60 (-0.13% vs morning 49,784.75, +1.08% vs Dec 24 UTC close 49,187.50), Kraken 49,693.90, Yahoo 49,699.20; ETH intraday-only high breach above stated 10-session high 1,602.44 (Yahoo UTC H 1,621.78 / Kraken 24h H 1,625.42), pulled back below — Coinbase 1,583.71 (-0.41% vs morning 1,590.29, +1.52% vs Dec 24 UTC close 1,560.00), Kraken 1,583.18, Yahoo 1,582.88.",
       "validation": "pytest 66 passed in 0.12s (up from 65 this morning after daily_2026-12-25_key.json joined the parametrized signal-load test). SIM backtest (200 synthetic ticks): HOLD on all 20 universe names plus LMT/AAPL from the key supplement; 0 orders, 0 positions, 0 errors. Controls MSFT (unlisted), VDIGX (excluded mutual fund dropped today), and FLVRX (excluded mutual fund dropped Dec 24) still reach demo BUY path (1 simulated fill each, 7.0 qty @ 150.05). Config/risk parity unchanged: runner min_confidence 0.4 vs config/strategy default 0.5; max_position_value (50,000) enforced in example_strategy.py; daily-loss limit and kill switch not yet implemented; synthetic quotes only.",
       "execution": "Decision support only; nothing auto-executed."
     }
