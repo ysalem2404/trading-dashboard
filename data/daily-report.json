@@ -2,13 +2,13 @@
  "schema_version": 1,
  "page": "daily-report",
  "generated_by": "morning-brief.build_daily_brief",
- "date": "2026-12-25",
- "generated_at": "2026-12-25T08:41:41-05:00",
- "built": "2026-12-25 08:41 AM ET",
- "title": "Daily Report · Fri Dec 25, 2026",
- "eyebrow": "Morning Brief · Friday, December 25, 2026",
- "headline": "Markets closed (Christmas). UTMA: S&P 500 (+0.71% to 7,430.93) reclaimed its 200d on Christmas Eve as NVDA +3.0% (5 sessions) / -8.7% (21 sessions) to Thu 12/24 close cleared its >10% 21-session drawdown flag, while INTC -2.6% (5 sessions) / +4.1% (21 sessions) and FCX +1.4% (5 sessions) / +7.2% (21 sessions) remain deep below 200d with only 4 sessions left (Mon 12/28–Thu 12/31) for ~78 year-end tax-loss harvesting and staged SCHD/XLV buys.",
- "subheadline": "Christmas Eve's broad rally lifted ABT (+1.2%) and defense-ordnance play NPK (+0.5%) to 5★ (now 9 total) and propelled WMT 2→4★ after reclaiming its 20d/50d MAs, while RKLB (-1.7%) and GLW (-1.8%) lost their 20d MAs; cut 76 weak or duplicate names.",
+ "date": "2026-12-28",
+ "generated_at": "2026-12-28T08:42:56-05:00",
+ "built": "2026-12-28 08:42 AM ET",
+ "title": "Daily Report · Mon Dec 28, 2026",
+ "eyebrow": "Morning Brief · Monday, December 28, 2026",
+ "headline": "No trades today. UTMA: Futures point to a risk-off start to the year's last 4 sessions (S&P -0.6%, Nasdaq-100 -1.1% at ~7:30 AM ET) after the US strike on Cuba and Trump letting the China AI-chip export bill become law, which pressures NVDA +3.0% (5 sessions) / -8.7% (21 sessions) and INTC -2.6% (5 sessions) / +4.1% (21 sessions) to Thu 12/24 close; today is the cleanest day for the ~78 tax-loss harvest (NVDA/INTC/FCX) and the staged SCHD/XLV start.",
+ "subheadline": "No session has traded since the 12/25 ratings, so stars are unchanged (9 at 5★). The new risk is the China chip-export law: semis on the list (NXPI 5★, MPWR 5★, TXN 4★) and Muse chip names face a lower open, while the defensive 5★ names (REGN, ABT, V, MA, OKE) and defense (NPK 5★, PPA 4★) fit the risk-off tape.",
  "kpis": [
   {
    "label": "UTMA",
@@ -18,7 +18,7 @@
   },
   {
    "label": "Paper books A / B",
-   "value": "$498.29",
+   "value": "$498.49",
    "sub": "each · 0 orders",
    "tone": null
   },
@@ -30,7 +30,7 @@
   },
   {
    "label": "VIX",
-   "value": "15.59",
+   "value": "17.26",
    "sub": "no macro trigger tripped",
    "tone": null
   },
@@ -58,11 +58,11 @@
    ],
    "summary": "No rule entry signal; no macro trigger has tripped.",
    "bullets": [
-    "Book A: equity $498.29 (−0.3%), 0 positions, cash $498.29.",
-    "Book B: equity $498.29 (−0.3%), 0 positions, cash $498.29.",
-    "SPY since 2026-11-25: +2.5%.",
-    "Macro (2026-12-23): VIX 15.59 · WTI 80.76 · Gold 3655.1 · 10y 5.02% · HY 3.58.",
-    "News layer: SOXX -0.30, RKLB +0.27, RTX +0.26 (halve ≤ -0.20, block ≤ -0.40)."
+    "Book A: equity $498.49 (−0.3%), 0 positions, cash $498.49.",
+    "Book B: equity $498.49 (−0.3%), 0 positions, cash $498.49.",
+    "SPY since 2026-11-25: +3.3%.",
+    "Macro (2026-12-24): VIX 17.26 · WTI 81.07 · Gold 3606.2 · 10y 5.02% · HY 3.55.",
+    "News layer: SOXX -0.25, RKLB +0.24, RTX +0.23 (halve ≤ -0.20, block ≤ -0.40)."
    ],
    "tables": [],
    "risks": null,
@@ -79,9 +79,9 @@
    "number": 2,
    "title": "UTMA",
    "badges": [],
-   "summary": "S&P 500 (+0.71% to 7,430.93) reclaimed its 200d on Christmas Eve as NVDA +3.0% (5 sessions) / -8.7% (21 sessions) to Thu 12/24 close cleared its >10% 21-session drawdown flag, while INTC -2.6% (5 sessions) / +4.1% (21 sessions) and FCX +1.4% (5 sessions) / +7.2% (21 sessions) remain deep below 200d with only 4 sessions left (Mon 12/28–Thu 12/31) for ~78 year-end tax-loss harvesting and staged SCHD/XLV buys.",
+   "summary": "Futures point to a risk-off start to the year's last 4 sessions (S&P -0.6%, Nasdaq-100 -1.1% at ~7:30 AM ET) after the US strike on Cuba and Trump letting the China AI-chip export bill become law, which pressures NVDA +3.0% (5 sessions) / -8.7% (21 sessions) and INTC -2.6% (5 sessions) / +4.1% (21 sessions) to Thu 12/24 close; today is the cleanest day for the ~78 tax-loss harvest (NVDA/INTC/FCX) and the staged SCHD/XLV start.",
    "bullets": [
-    "Actions: NVDA +3.0% (5 sessions) / -8.7% (21 sessions), INTC -2.6% (5 sessions) / +4.1% (21 sessions), FCX +1.4% (5 sessions) / +7.2% (21 sessions) to Thu 12/24 close: all deep below 200d; tax-loss harvest in the final 4 sessions before Dec 31 and park in SGOV (100.37, no rebuy 31 days); SOXX (141.76, -13.2% vs 200d) & COPX (61.24, -22.6% vs 200d) swaps still deferred. LMT +7.2% (5 sessions) / +6.5% (21 sessions) to Thu 12/24 close: hold (Pentagon confirmed China Xian-33 orbital missile test = defense/space tailwind). FSKAX/FTIHX below 200d: hold (core). FXNAX: hold. Market triggers: none hit (10-yr 5.03% vs 5.35%, no 50 bp hike, Brent 90.80 / WTI 80.93 with Hormuz mine strikes & no deal, gold 3,647 vs 3,400)."
+    "Actions: NVDA +3.0% (5 sessions) / -8.7% (21 sessions), INTC -2.6% (5 sessions) / +4.1% (21 sessions), FCX +1.4% (5 sessions) / +7.2% (21 sessions) to Thu 12/24 close: all deep below 200d. Harvest the losses by Thu 12/31 and park the cash in SGOV (100.37). No rebuy for 31 days. SOXX/COPX swaps stay deferred (both below 200d). LMT: hold. FSKAX/FTIHX: hold (core). FXNAX: hold. Market triggers: none hit (10-yr 5.03% vs 5.35%, no 50 bp hike, Brent 88 with no Hormuz deal (Iran says the strait stays closed), gold 3,609 vs 3,400)."
    ],
    "tables": [
     {
@@ -254,7 +254,7 @@
      ]
     }
    ],
-   "risks": "Jan +25 bp Fed-hike odds after 3.4% Nov core PCE; 10-yr stuck above 5.0%; Iran claiming more Hormuz mine strikes; China orbital-weapons escalation & Taiwan risk (FLTW -7.3% 5D); thin year-end liquidity. 1-4 week outlook: Santa-rally break above S&P 200d helps near-term tone, but 5% yields favor defensives (XLV, SCHD, LMT) and SGOV over semis; confidence medium-low.",
+   "risks": "US-Cuba escalation; China retaliation after the chip export law, plus Taiwan risk; Iran's Hormuz mine campaign; Jan +25 bp hike; thin year-end liquidity. 1-4 week outlook: risk-off start to the week. Defensives (XLV, SCHD, LMT) and SGOV beat semis into January; confidence medium-low.",
    "charts": [
     {
      "light": "data/daily-report/utma-performance-allocation.svg",
@@ -277,9 +277,9 @@
      "tone": "teal"
     }
    ],
-   "summary": "Christmas Eve's broad rally lifted ABT (+1.2%) and defense-ordnance play NPK (+0.5%) to 5★ (now 9 total) and propelled WMT 2→4★ after reclaiming its 20d/50d MAs, while RKLB (-1.7%) and GLW (-1.8%) lost their 20d MAs; cut 76 weak or duplicate names.",
+   "summary": "No session has traded since the 12/25 ratings, so stars are unchanged (9 at 5★). The new risk is the China chip-export law: semis on the list (NXPI 5★, MPWR 5★, TXN 4★) and Muse chip names face a lower open, while the defensive 5★ names (REGN, ABT, V, MA, OKE) and defense (NPK 5★, PPA 4★) fit the risk-off tape.",
    "bullets": [
-    "Proposed list changes: ADD ARGX, QLYS, MSI, GE, OKTA (all 5★ Muse-only); REMOVE tier 1 = all 0-1★ names (74) + core-duplicate ETFs VOX & XLC = 76 names → 130 (optional tier 2: trim 2★/core dups SPY, RSP, VTV, COWZ, VFLO, SPMO toward 50-name cap)."
+    "Proposed list changes: ADD ARGX, QLYS, MSI, GE, OKTA (all 5★, Muse-only); REMOVE all 0-1★ names (74) plus the core-duplicate ETFs VOX and XLC = 76 names, taking the list to 130. Same as 12/25 and still pending."
    ],
    "tables": [
     {
@@ -336,36 +336,36 @@
        "ARGX",
        "Proposed add",
        "new",
-       "all 5★ Muse-only"
+       "all 5★, Muse-only"
       ],
       [
        "QLYS",
        "Proposed add",
        "new",
-       "all 5★ Muse-only"
+       "all 5★, Muse-only"
       ],
       [
        "MSI",
        "Proposed add",
        "new",
-       "all 5★ Muse-only"
+       "all 5★, Muse-only"
       ],
       [
        "GE",
        "Proposed add",
        "new",
-       "all 5★ Muse-only"
+       "all 5★, Muse-only"
       ],
       [
        "OKTA",
        "Proposed add",
        "new",
-       "all 5★ Muse-only"
+       "all 5★, Muse-only"
       ]
      ]
     }
    ],
-   "risks": "5.03% 10-yr yield & Jan +25 bp Fed-hike odds cap high-multiple tech; China Xian-33 orbital test & Taiwan cyber risk; Hormuz mine strikes; thin year-end holiday liquidity; ANT low confidence (Nov 19 IPO).",
+   "risks": "China retaliation after the chip export law and AI-valuation pressure (FT report that OpenAI growth is slowing); US-Cuba escalation; Hormuz mines; 10-yr at 5.03% with ~84-90% odds of a Jan +25 bp hike; thin year-end liquidity; ANT low confidence (Nov 19 IPO).",
    "charts": [
     {
      "light": "data/daily-report/black-horse-ratings-entries.svg",
@@ -376,7 +376,7 @@
   }
  ],
  "footer": {
-  "sources": "Data as of Fidelity read 2026-12-02. Sources: Yahoo Finance closes, FRED, CME FedWatch, paper-trading report, Black Horse ratings 2026-12-25, Muse lists (fish-tank).",
+  "sources": "Data as of Fidelity read 2026-12-02. Sources: Yahoo Finance closes, FRED, CME FedWatch, paper-trading report, Black Horse ratings 2026-12-28, Muse lists (fish-tank).",
   "privacy": "UTMA dollar amounts are omitted on this page (the dashboard repo is public); weights and returns only.",
   "disclaimer": "Research/ops only. Not financial advice. No trades placed; nothing changed in Fidelity or SoFi."
  },
