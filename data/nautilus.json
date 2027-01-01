@@ -1,7 +1,7 @@
 {
-  "status": "current - Fri Jan 1, 2027 morning, New Year's Day, US markets closed; next session Mon Jan 4 (20 names; 0 setups, 20 FLAT; pytest 75 passed)",
-  "updated": "2027-01-01T09:12:10-05:00",
-  "health": "Fri Jan 1 (New Year's Day): US markets closed, next session Mon Jan 4; 20 names, 0 setups, all FLAT; pytest 75 passed.",
+  "status": "current - Fri Jan 1 post-close, New Year's Day, US markets closed; next session Mon Jan 4 (20 names; 0 setups, 20 FLAT; pytest 76 passed; SIM backtest HOLD, 0 orders)",
+  "updated": "2027-01-01T16:40:05-05:00",
+  "health": "Fri Jan 1 post-close (New Year's Day): markets closed, next session Mon Jan 4; 20 names, 0 setups, all FLAT; pytest 76 passed.",
   "note": "Decision support. You place trades manually; nothing auto-executes. Backtests are available for validation.",
   "mode": "decision support - manual execution by Yasser; nothing auto-executed",
   "repo": "https://github.com/ysalem2404/nautilus-integration",
@@ -535,11 +535,11 @@
     }
   ],
   "post_close": {
-    "as_of": "2026-12-31T16:33:00-05:00",
-    "session": "Thu Dec 31 post-close check (year-end session)",
-    "freshness": "signals/daily_2026-12-31.json present (morning cycle 09:20 ET, a7c38a9; 20 names, 0 setups, all FLAT). No same-day key supplement.",
-    "setups": "No directional setups today: all 20 rows FLAT with no stop or target, so none could be hit. Watch levels: TUR closed 29.29 above constructive 28.80 (+2.16% vs morning 28.67). QUCY closed 0.5595 below bearish 0.56 (-4.86% vs 0.5881). AMTM closed 23.95 below bearish 24.01 (-1.60% vs 24.34). Yahoo and CNBC matched. PGJ low 19.93 touched bearish 19.93 and closed 20.04. Crypto pulled back inside range after intraday highs above the morning constructive levels: BTC 49,384.88 (morning 50,843.73; day high 51,656.60 vs 50,681.33), ETH 1,594.94 (morning 1,639.25; day high 1,658.90 vs 1,624.40). UTC crypto day still open until 19:00 ET.",
-    "validation": "pytest 74 passed in 0.09s. SIM backtest (200 synthetic ticks): HOLD on all 20 universe names; 0 orders, 0 positions, 0 errors. LMT, AAPL, MSFT, VDIGX and FLVRX have no Dec 31 universe row and reach the demo BUY path (1 simulated fill each, 7.0 qty @ 150.05). Config/risk parity unchanged: runner min_confidence 0.4 vs config/strategy default 0.5; max_position_value (50,000) enforced in example_strategy.py; daily-loss limit and kill switch not yet implemented; synthetic quotes only.",
+    "as_of": "2027-01-01T16:40:05-05:00",
+    "session": "Fri Jan 1 post-close check (New Year's Day; US markets closed; next session Mon Jan 4)",
+    "freshness": "signals/daily_2027-01-01.json present (morning cycle 09:12 ET, 25c1d27; 20 names, 0 setups, all FLAT), plus key supplement signals/daily_2027-01-01_key.json (09:45 ET; LMT FLAT).",
+    "setups": "No directional setups today: all 20 rows plus LMT FLAT with no stop or target, so none could be hit. US equities did not trade (last bar Thu Dec 31). Crypto stayed inside its stated ranges: BTC 47,719.75 (-3.35% vs morning 49,372.43; day H 49,596.25 / L 47,645; range 44,586.90-51,656.60) and ETH 1,566.13 (-3.13% vs morning 1,616.76; day H 1,628.04 / L 1,560.55; range 1,444.47-1,658.90). UTC crypto day still open until 19:00 ET.",
+    "validation": "pytest 76 passed in 0.09s. SIM backtest (200 synthetic ticks): HOLD on all 20 universe names and LMT; 0 orders, 0 positions, 0 errors. AAPL, MSFT, VDIGX and FLVRX have no Jan 1 signal row and reach the demo BUY path (1 simulated fill each, 7.0 qty @ 150.05). Config/risk parity unchanged: runner min_confidence 0.4 vs config/strategy default 0.5; max_position_value (50,000) enforced in example_strategy.py; daily-loss limit and kill switch not yet implemented; synthetic quotes only.",
     "execution": "Decision support only; nothing auto-executed."
   }
 }
